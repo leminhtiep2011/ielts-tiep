@@ -48,7 +48,7 @@ class Village extends P.Scene{
   this.spawnPoint={x:spawn.x,y:spawn.y};
   this.player=this.physics.add.sprite(spawn.x,spawn.y,'hero').setCollideWorldBounds(true);
   this.player.body.setSize(16,18).setOffset(4,10);
-  window.addEventListener('wq-avatar-updated',(event:any)=>{const a=event.detail||window.WordQuestAvatar;if(a&&(window as any).WQAvatarRenderer){const c=(window as any).WQAvatarRenderer.draw(a);this.textures.remove('hero');this.textures.addCanvas('hero',c);this.player.setTexture('hero');}});
+  window.addEventListener('wq-avatar-updated',(event:any)=>{const a=event.detail||(window as any).WordQuestAvatar;if(a&&(window as any).WQAvatarRenderer){const c=(window as any).WQAvatarRenderer.draw(a);this.textures.remove('hero');this.textures.addCanvas('hero',c);this.player.setTexture('hero');}});
   objectLayerObjects(m,'Districts').forEach((o:any)=>{const props=Object.fromEntries((o.properties||[]).map((v:any)=>[v.name,v.value]));this.districts.push({...o,...props});});
   this.createBuildings(objectLayerObjects(m,'Buildings'));
   this.createProps(objectLayerObjects(m,'Props'));
