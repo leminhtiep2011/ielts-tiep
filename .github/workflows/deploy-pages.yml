@@ -1,0 +1,48 @@
+name: Deploy Tiep to GitHub Pages
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: true
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      # Build the Word Quest game; if it fails, the committed game files are used instead.
+      - name: Build Word Quest
+        id: wq
+        continue-on-error: true
+        working-directory: Word-Quest
+        run: |
+          npm install --no-audit --no-fund
+          npm run build
+      - name: Prepare site
+        run: |
+          mkdir -p _site
+          rsync -a --exclude='.git/' --exclude='.github/' --exclude='**/node_modules/' --exclude='_site/' --exclude='Word-Quest/dist/' ./ _site/
+          if [ "${{ steps.wq.outcome }}" = "success" ] && [ -f Word-Quest/dist/index.html ]; then
+            rsync -a Word-Quest/dist/ _site/Word-Quest/
+          else
+            echo "::warning::Word Quest build failed - deploying the committed game files."
+          fi
+          touch _site/.nojekyll
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+          include-hidden-files: true
+      - id: deployment
+        uses: actions/deploy-pages@v4
