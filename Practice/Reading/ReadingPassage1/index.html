@@ -1,0 +1,1281 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+
+<meta charset="UTF-8"><script src="../../../assets/tiep-core.js?v=1"></script>
+
+<meta
+  name="viewport"
+  content="width=device-width,initial-scale=1.0"
+>
+
+<meta
+  http-equiv="Cache-Control"
+  content="no-cache, no-store, must-revalidate"
+>
+
+<title>Reading Passage 1</title>
+
+
+<style>
+
+:root{
+  --ink:#191733;
+  --muted:#75708F;
+  --line:#FDEADD;
+  --bg:#FEF7F2;
+  --purple:#242151;
+  --purple-main:#F36159;
+}
+
+*{
+  box-sizing:border-box;
+}
+
+body{
+  margin:0;
+
+  font-family:
+    Inter,
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    Arial,
+    sans-serif;
+
+  color:var(--ink);
+
+  background:
+    radial-gradient(
+      circle at 8% 0%,
+      rgba(251,138,89,.1),
+      transparent 24%
+    ),
+    linear-gradient(
+      180deg,
+      #FFFBF8,
+      #FEF6F1
+    );
+}
+
+
+.wrap{
+  width:min(
+    1100px,
+    calc(100% - 24px)
+  );
+
+  margin:auto;
+}
+
+
+/* =========================================================
+   HEADER
+========================================================= */
+
+.top{
+  position:sticky;
+
+  top:0;
+
+  z-index:20;
+
+  background:
+    rgba(255,255,255,.94);
+
+  backdrop-filter:
+    blur(12px);
+
+  border-bottom:
+    1px solid var(--line);
+}
+
+
+.topin{
+  min-height:62px;
+
+  display:flex;
+
+  align-items:center;
+
+  justify-content:space-between;
+
+  gap:12px;
+}
+
+
+.back{
+  color:#34315E;
+
+  text-decoration:none;
+
+  border:
+    1px solid var(--line);
+
+  background:#fff;
+
+  border-radius:10px;
+
+  padding:
+    8px 11px;
+
+  font-size:11px;
+
+  font-weight:900;
+}
+
+
+.brand{
+  font-weight:950;
+
+  color:#1F1C45;
+}
+
+
+.student{
+  font-size:11px;
+
+  color:var(--muted);
+
+  font-weight:800;
+}
+
+
+/* =========================================================
+   MAIN
+========================================================= */
+
+main{
+  padding:
+    26px 0 50px;
+}
+
+
+.hero{
+  padding:24px;
+
+  border:
+    1px solid rgba(255,255,255,.95);
+
+  border-radius:22px;
+
+  background:
+    linear-gradient(
+      120deg,
+      #fff,
+      #FEF9F5 55%,
+      #FEF5EF
+    );
+
+  box-shadow:
+    0 10px 28px
+    rgba(32,29,71,.06);
+
+  margin-bottom:16px;
+}
+
+
+.eyebrow{
+  display:inline-block;
+
+  font-size:10px;
+
+  letter-spacing:.1em;
+
+  text-transform:uppercase;
+
+  color:#FA7A43;
+
+  font-weight:950;
+}
+
+
+.hero h1{
+  margin:
+    7px 0 6px;
+
+  font-size:31px;
+
+  color:#1F1C45;
+
+  letter-spacing:-.035em;
+}
+
+
+.hero p{
+  margin:0;
+
+  color:var(--muted);
+
+  font-size:12px;
+}
+
+
+/* =========================================================
+   LIST HEADER
+========================================================= */
+
+.head{
+  display:flex;
+
+  align-items:end;
+
+  justify-content:space-between;
+
+  gap:14px;
+
+  margin:
+    20px 0 11px;
+}
+
+
+.head h2{
+  margin:0;
+
+  font-size:22px;
+
+  color:#1F1C45;
+}
+
+
+.head p{
+  margin:
+    4px 0 0;
+
+  color:var(--muted);
+
+  font-size:11px;
+}
+
+
+.count{
+  font-size:11px;
+
+  color:#706C83;
+
+  font-weight:900;
+}
+
+
+/* =========================================================
+   GRID
+========================================================= */
+
+.grid{
+  display:grid;
+
+  grid-template-columns:
+    1fr 1fr;
+
+  gap:12px;
+}
+
+
+/* =========================================================
+   CARD
+========================================================= */
+
+.card{
+  min-height:160px;
+
+  display:flex;
+
+  flex-direction:column;
+
+  text-decoration:none;
+
+  color:inherit;
+
+  padding:20px;
+
+  border:
+    1px solid var(--line);
+
+  border-radius:18px;
+
+  background:#fff;
+
+  box-shadow:
+    0 6px 18px
+    rgba(32,29,71,.04);
+
+  transition:
+    .16s ease;
+}
+
+
+.card:hover{
+  transform:
+    translateY(-3px);
+
+  border-color:
+    #FBC7BD;
+
+  box-shadow:
+    0 13px 30px
+    rgba(32,29,71,.09);
+}
+
+
+.card-top{
+  display:flex;
+
+  align-items:center;
+
+  justify-content:space-between;
+
+  gap:10px;
+
+  margin-bottom:15px;
+}
+
+
+.badge{
+  min-width:42px;
+
+  height:42px;
+
+  padding:
+    0 10px;
+
+  border-radius:12px;
+
+  background:#FEF2EA;
+
+  color:#F15148;
+
+  display:grid;
+
+  place-items:center;
+
+  font-size:11px;
+
+  font-weight:950;
+}
+
+
+.practice-label{
+  color:#F25F58;
+
+  font-size:10px;
+
+  font-weight:950;
+
+  letter-spacing:.05em;
+}
+
+
+.copy{
+  flex:1;
+
+  min-width:0;
+}
+
+
+.copy b{
+  display:block;
+
+  margin-bottom:7px;
+
+  color:#16152A;
+
+  font-size:19px;
+
+  line-height:1.25;
+}
+
+
+.copy span{
+  display:block;
+
+  color:var(--muted);
+
+  font-size:11px;
+
+  line-height:1.45;
+}
+
+
+.meta-row{
+  display:flex;
+
+  flex-wrap:wrap;
+
+  gap:6px;
+
+  margin-top:14px;
+}
+
+
+.meta-chip{
+  padding:
+    6px 9px;
+
+  border:
+    1px solid #FDEADD;
+
+  border-radius:999px;
+
+  background:#fff;
+
+  color:#464355;
+
+  font-size:9px;
+
+  font-weight:850;
+}
+
+
+.start{
+  margin-top:auto;
+
+  padding-top:17px;
+
+  color:#F25C54;
+
+  font-size:11px;
+
+  font-weight:950;
+}
+
+
+.arrow{
+  float:right;
+}
+
+
+/* =========================================================
+   LOADING
+========================================================= */
+
+.skeleton{
+  min-height:160px;
+
+  padding:20px;
+
+  border:
+    1px solid var(--line);
+
+  border-radius:18px;
+
+  background:#fff;
+
+  overflow:hidden;
+
+  position:relative;
+}
+
+
+.skeleton::after{
+  content:"";
+
+  position:absolute;
+
+  inset:0;
+
+  transform:
+    translateX(-100%);
+
+  background:
+    linear-gradient(
+      90deg,
+      transparent,
+      rgba(243,98,91,.07),
+      transparent
+    );
+
+  animation:
+    loading 1.15s infinite;
+}
+
+
+@keyframes loading{
+
+  100%{
+    transform:
+      translateX(100%);
+  }
+
+}
+
+
+.sk-line{
+  height:10px;
+
+  margin-bottom:10px;
+
+  border-radius:99px;
+
+  background:#FEEEE4;
+}
+
+
+.sk-line.small{
+  width:25%;
+}
+
+
+.sk-line.medium{
+  width:65%;
+}
+
+
+.sk-line.large{
+  width:90%;
+}
+
+
+/* =========================================================
+   EMPTY
+========================================================= */
+
+.empty{
+  grid-column:
+    1 / -1;
+
+  padding:34px;
+
+  text-align:center;
+
+  background:#fff;
+
+  border:
+    1px dashed #DCDBE3;
+
+  border-radius:14px;
+
+  color:#7F7B92;
+
+  font-size:12px;
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media(max-width:750px){
+
+  .grid{
+    grid-template-columns:
+      1fr;
+  }
+
+  .student{
+    display:none;
+  }
+
+}
+
+
+/* Cambridge passage catalog: upcoming source files are visible but not playable. */
+.card-pending{background:#FFFCFA;border-style:dashed;cursor:default;box-shadow:none}
+.card-pending:hover{transform:none;box-shadow:none;border-color:var(--line)}
+.card-pending .badge{background:#FEEEE4;color:#817D95}
+.card-pending .practice-label{color:#7E7A92}
+.card-pending .start{color:#7B7790}
+</style>
+
+<link rel="stylesheet" href="../../../assets/practice-catalog-v1.css?v=20261203-practice01"><style>
+body.sc-practice-catalog #grid .card{min-height:154px!important;padding:18px 20px!important;justify-content:flex-start!important;gap:0!important}
+body.sc-practice-catalog #grid .card-top{margin-bottom:12px!important}
+body.sc-practice-catalog #grid .badge{width:64px!important;height:64px!important;min-width:64px!important;padding:0!important;border-radius:50%!important;display:flex!important;flex-direction:column!important;justify-content:center!important;align-items:center!important;gap:2px!important;line-height:1!important}
+body.sc-practice-catalog #grid .badge span{font-size:9px!important;font-weight:850!important;letter-spacing:.025em!important;color:inherit!important}
+body.sc-practice-catalog #grid .badge strong{font-size:16px!important;color:inherit!important;font-weight:950!important}
+body.sc-practice-catalog #grid .copy{flex:0!important}
+body.sc-practice-catalog #grid .copy span{font-size:12px!important;line-height:1.5!important}
+body.sc-practice-catalog #grid .card:focus-visible{outline:3px solid #F2584F;outline-offset:3px}
+.pending-note{font-size:11px;color:#7B7790;margin-top:8px}
+</style><style id="sc-reading-p1-compact">
+html body.sc-practice-catalog main #grid > a.card{min-height:148px!important;height:auto!important;padding:18px 20px!important;gap:0!important;justify-content:flex-start!important;cursor:pointer}
+html body.sc-practice-catalog main #grid > a.card.card-pending{cursor:default}
+html body.sc-practice-catalog main #grid .card-top{margin:0 0 12px!important}
+html body.sc-practice-catalog main #grid .badge{width:64px!important;height:64px!important;min-width:64px!important;border-radius:50%!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:3px!important;background:#FEF2EA!important;color:#F15148!important}
+html body.sc-practice-catalog main #grid .badge span{font-size:9px!important;font-weight:850!important;line-height:1!important;color:inherit!important}
+html body.sc-practice-catalog main #grid .badge strong{font-size:16px!important;font-weight:950!important;line-height:1!important;color:inherit!important}
+html body.sc-practice-catalog main #grid .copy b{margin-bottom:6px!important}
+html body.sc-practice-catalog main #grid .copy span{font-size:12px!important;line-height:1.5!important}
+html body.sc-practice-catalog main #grid :is(.start,.practice-label,.meta-row,.meta-chip){display:none!important}
+</style><link rel="stylesheet" href="../passage-catalog-v2.css?v=20261204-gradient01"></head>
+
+
+<body class="sc-practice-catalog sc-reading-blue sc-passage-catalog-v2">
+
+
+<header class="top">
+
+  <div class="wrap topin">
+
+    <a
+      class="back"
+      href="../../"
+    >
+      ← Reading
+    </a>
+
+
+    <div class="brand">
+      Reading Passage 1
+    </div>
+
+
+    <div
+      class="student"
+      id="studentInfo"
+    ></div>
+
+  </div>
+
+</header>
+
+
+
+<main class="wrap">
+
+
+  <section class="hero">
+
+    <div class="eyebrow">
+      Reading Practice
+    </div>
+
+    <h1>
+      Reading Passage 1
+    </h1>
+
+    <p>
+      Chọn một bài để bắt đầu luyện tập.
+    </p>
+
+  </section>
+
+
+
+  <div class="head">
+
+    <div>
+
+      <h2>
+        Danh sách bài luyện
+      </h2>
+
+      <p>
+        13 câu mỗi bài · Chọn trực tiếp bài muốn luyện.
+      </p>
+
+    </div>
+
+
+    <div
+      id="count"
+      class="count"
+    >
+      Đang tải...
+    </div>
+
+  </div>
+
+
+
+  <section
+    id="grid"
+    class="grid"
+  >
+
+    <a class="card" href="./01/"><div class="card-top"><div class="badge"><span>PRACTICE</span><strong>01</strong></div></div><div class="copy"><b>The History of Glass</b><span>Note Completion + TRUE/FALSE/NOT GIVEN</span></div></a>
+
+  </section>
+
+
+</main>
+
+
+
+<script>
+
+const TREE =
+  (window.TIEP_TREE_URL||(window.TIEP_TREE_URL||"https://api.github.com/repos/quangducngo0111-ops/Test/git/trees/main?recursive=1"));
+
+
+const ROOT =
+  "Practice/Reading/ReadingPassage1/";
+
+
+
+/* =========================================================
+   STUDENT
+========================================================= */
+
+function loadStudent(){
+
+  try{
+
+    const s =
+      JSON.parse(
+        localStorage.getItem(
+          "IELTS_PRACTICE_STUDENT"
+        )
+        ||
+        "null"
+      );
+
+
+    if(
+      s?.name &&
+      s?.className
+    ){
+
+      document
+        .getElementById(
+          "studentInfo"
+        )
+        .textContent =
+        `${s.name} · ${s.className}`;
+
+    }
+
+  }
+  catch(e){}
+
+}
+
+
+
+/* =========================================================
+   CLEAN TITLE
+========================================================= */
+
+function cleanTitle(
+  value
+){
+
+  let title =
+    String(
+      value || ""
+    )
+    .trim();
+
+
+  /*
+    Ví dụ:
+
+    Gifted children and learning · Reading Passage 1
+
+    sẽ trở thành:
+
+    Gifted children and learning
+  */
+
+  title =
+    title.replace(
+      /\s*[·|–—-]\s*Reading\s*Passage\s*1.*$/i,
+      ""
+    );
+
+
+  title =
+    title.replace(
+      /\s*[·|–—-]\s*Practice\s*\d+.*$/i,
+      ""
+    );
+
+
+  return title.trim();
+
+}
+
+
+
+/* =========================================================
+   EXTRACT QUESTION COUNT
+========================================================= */
+
+function getQuestionCount(
+  doc
+){
+
+  /*
+    Cách 1:
+    đếm các element data-question.
+  */
+
+  const numbered =
+    new Set();
+
+
+  doc
+    .querySelectorAll(
+      "[data-question]"
+    )
+    .forEach(
+      el => {
+
+        const value =
+          el.getAttribute(
+            "data-question"
+          );
+
+
+        if(value){
+
+          numbered.add(
+            value
+          );
+
+        }
+
+      }
+    );
+
+
+  if(
+    numbered.size
+  ){
+
+    return numbered.size;
+
+  }
+
+
+  /*
+    Cách 2:
+    cho phép mỗi bài khai báo thủ công bằng meta:
+
+    <meta
+      name="practice-questions"
+      content="13"
+    >
+  */
+
+  const meta =
+    doc.querySelector(
+      'meta[name="practice-questions"]'
+    );
+
+
+  if(
+    meta?.content
+  ){
+
+    const number =
+      Number(
+        meta.content
+      );
+
+
+    if(
+      Number.isFinite(number)
+      &&
+      number > 0
+    ){
+
+      return number;
+
+    }
+
+  }
+
+
+  return null;
+
+}
+
+
+
+/* =========================================================
+   READ PAGE METADATA
+========================================================= */
+
+async function readExerciseMeta(
+  item
+){
+
+  const fallback = {
+
+    ...item,
+
+    title:
+      `Reading Passage 1 — Bài ${
+        String(
+          item.number
+        )
+        .padStart(
+          2,
+          "0"
+        )
+      }`,
+
+    description:
+      "Full passage practice",
+
+    questions:
+      null
+
+  };
+
+
+  try{
+
+    /*
+      Fetch chính index.html của bài.
+
+      ?v=... giúp tránh GitHub Pages
+      trả metadata cũ do cache.
+    */
+
+    const response =
+      await fetch(
+        `${item.url}index.html?v=${Date.now()}`,
+        {
+          cache:
+            "no-store"
+        }
+      );
+
+
+    if(
+      !response.ok
+    ){
+
+      return fallback;
+
+    }
+
+
+    const html =
+      await response.text();
+
+
+    const parser =
+      new DOMParser();
+
+
+    const doc =
+      parser.parseFromString(
+        html,
+        "text/html"
+      );
+
+
+    /* ==============================================
+       TITLE
+
+       Ưu tiên:
+
+       1. meta practice-title
+       2. h1
+       3. title
+       4. fallback
+    ============================================== */
+
+
+    const metaTitle =
+      doc.querySelector(
+        'meta[name="practice-title"]'
+      )
+      ?.getAttribute(
+        "content"
+      );
+
+
+    const h1Title =
+      doc.querySelector(
+        "h1"
+      )
+      ?.textContent;
+
+
+    const documentTitle =
+      doc.querySelector(
+        "title"
+      )
+      ?.textContent;
+
+
+    const title =
+
+      cleanTitle(
+        metaTitle
+      )
+
+      ||
+
+      cleanTitle(
+        h1Title
+      )
+
+      ||
+
+      cleanTitle(
+        documentTitle
+      )
+
+      ||
+
+      fallback.title;
+
+
+    /* ==============================================
+       DESCRIPTION
+
+       Nếu bài có:
+
+       <meta
+         name="practice-description"
+         content="Matching Information + ..."
+       >
+
+       index sẽ tự lấy.
+    ============================================== */
+
+
+    const metaDescription =
+      doc.querySelector(
+        'meta[name="practice-description"]'
+      )
+      ?.getAttribute(
+        "content"
+      );
+
+
+    let description =
+
+      metaDescription
+      ?.trim()
+
+      ||
+
+      "Full passage practice";
+
+
+    /* ==============================================
+       QUESTION COUNT
+    ============================================== */
+
+
+    const questions =
+      getQuestionCount(
+        doc
+      );
+
+
+    return {
+
+      ...item,
+
+      title,
+
+      description,
+
+      questions
+
+    };
+
+  }
+  catch(error){
+
+    console.warn(
+      `Không đọc được metadata bài ${item.folder}`,
+      error
+    );
+
+
+    return fallback;
+
+  }
+
+}
+
+
+
+/* =========================================================
+   CARD
+========================================================= */
+
+const QUESTION_TYPES={"01":"Note Completion + TRUE/FALSE/NOT GIVEN","02":"Sentence Completion + TRUE/FALSE/NOT GIVEN","03":"TRUE/FALSE/NOT GIVEN + Matching Features + Diagram Labelling","04":"Note Completion + TRUE/FALSE/NOT GIVEN","05":"TRUE/FALSE/NOT GIVEN + Matching Features + Summary Completion","06":"TRUE/FALSE/NOT GIVEN + Note Completion","07":"Matching Information + Matching Features + Multiple Choice","08":"Matching Headings + Note Completion"};
+function renderCard(item){
+ const n=String(item.number).padStart(2,"0");
+ const pending=!!item.pending;
+ const description=QUESTION_TYPES[n]||(!/^(?:IELTS Reading Passage\s*1|Full passage practice|Reading Practice.*)$/i.test(item.description||"")?item.description:"");
+ return `<a class="card${pending?" card-pending":""}" ${pending?'aria-disabled="true" tabindex="-1"':`href="${escapeHTML(item.url)}"`}>
+ <div class="card-top"><div class="badge"><span>PRACTICE</span><strong>${n}</strong></div></div>
+ <div class="copy"><b>${escapeHTML(item.title)}</b>${description?`<span>${escapeHTML(description)}</span>`:""}</div>
+ ${pending?'<span class="pending-note">Chờ bổ sung đề gốc</span>':""}</a>`;
+}
+
+/* =========================================================
+   HTML ESCAPE
+========================================================= */
+
+function escapeHTML(
+  value
+){
+
+  return String(
+    value || ""
+  )
+
+  .replaceAll(
+    "&",
+    "&amp;"
+  )
+
+  .replaceAll(
+    "<",
+    "&lt;"
+  )
+
+  .replaceAll(
+    ">",
+    "&gt;"
+  )
+
+  .replaceAll(
+    '"',
+    "&quot;"
+  )
+
+  .replaceAll(
+    "'",
+    "&#039;"
+  );
+
+}
+
+
+
+/* =========================================================
+   LOAD EXERCISES
+========================================================= */
+
+async function loadExercises(){
+
+  const grid = document.getElementById("grid");
+  const count = document.getElementById("count");
+
+  /*
+    Bài 01 đã tồn tại trong hệ thống nên luôn hiển thị ngay.
+    Danh sách từ GitHub chỉ dùng để bổ sung các bài 02, 03... sau này.
+    Nhờ vậy trang không bị trống khi GitHub API / GitHub Pages cập nhật chậm
+    hoặc tạm thời bị rate-limit.
+  */
+  const fallback = [
+    {
+      number:1,
+      folder:"01",
+      url:"./01/",
+      title:"The History of Glass",
+      description:"Note Completion + TRUE / FALSE / NOT GIVEN",
+      questions:13
+    },
+    {number:2,folder:"02",title:"Crop-growing Skyscrapers",description:"Sentence Completion + TRUE/FALSE/NOT GIVEN",questions:13,url:"./02/",pending:false},
+    {number:3,folder:"03",title:"Raising the Mary Rose",description:"TRUE/FALSE/NOT GIVEN + Matching Features + Diagram Labelling",questions:13,url:"./03/",pending:false},
+    {number:4,folder:"04",title:"The Story of Silk",description:"Note Completion + TRUE/FALSE/NOT GIVEN",questions:13,url:"./04/",pending:false},
+    {number:5,folder:"05",title:"Research Using Twins",description:"TRUE/FALSE/NOT GIVEN + Matching Features + Summary Completion",questions:13,url:"./05/",pending:false},
+    {number:6,folder:"06",title:"Cork",description:"TRUE/FALSE/NOT GIVEN + Note Completion",questions:13,url:"./06/",pending:false},
+    {number:7,folder:"07",title:"The Risks Agriculture Faces in Developing Countries",description:"Matching Information + Matching Features + Multiple Choice",questions:13,url:"./07/",pending:false},
+    {number:8,folder:"08",title:"Flying Tortoises",description:"Matching Headings + Note Completion",questions:13,url:"./08/",pending:false}
+  ];
+
+  async function renderItems(items){
+    const unique = new Map();
+
+    for(const item of items){
+      const key = String(item.folder || item.number).padStart(2,"0");
+      if(!unique.has(key)){
+        unique.set(key,item);
+      }
+    }
+
+    const sorted = [...unique.values()]
+      .sort((a,b)=>a.number-b.number);
+
+    count.textContent = `${sorted.length} bài`;
+    grid.innerHTML = sorted.map(renderCard).join("");
+  }
+
+  /* Hiển thị Bài 01 ngay, không chờ network. */
+  await renderItems(fallback);
+
+  try{
+
+    const response = await fetch(
+      `${TREE}&v=${Date.now()}`,
+      {cache:"no-store"}
+    );
+
+    if(!response.ok){
+      throw new Error(`GitHub API ${response.status}`);
+    }
+
+    const data = await response.json();
+
+    const escapedRoot = ROOT.replace(
+      /[.*+?^${}()|[\]\\]/g,
+      "\\$&"
+    );
+
+    const regex = new RegExp(
+      "^" + escapedRoot + "(\\d+)/index\\.html$",
+      "i"
+    );
+
+    const found = [];
+
+    for(const file of (data.tree || [])){
+      if(file.type !== "blob") continue;
+
+      const match = file.path.match(regex);
+      if(!match) continue;
+
+      const folder = match[1];
+
+      found.push({
+        number:Number(folder),
+        folder,
+        url:`./${folder}/`
+      });
+    }
+
+    const discovered = await Promise.all(
+      found.map(readExerciseMeta)
+    );
+
+    /*
+      Ưu tiên metadata đọc được từ file bài.
+      Nếu Bài 01 chưa được GitHub Pages cập nhật thì fallback vẫn giữ nguyên.
+    */
+    const merged = new Map(
+      fallback.map(item => [item.folder,{...item}])
+    );
+
+    for(const item of discovered){
+      const key = String(item.folder || item.number).padStart(2,"0");
+      merged.set(key,{...(merged.get(key)||{}),...item,pending:false});
+    }
+
+    await renderItems([...merged.values()]);
+
+  }
+  catch(error){
+    console.warn("GitHub chưa trả danh sách mới, đang dùng danh sách dự phòng.",error);
+    /* Không xoá Bài 01 đã render ở trên. */
+  }
+}
+
+
+
+/* =========================================================
+   START
+========================================================= */
+
+loadStudent();
+
+loadExercises();
+
+</script>
+
+
+<script src="../../../Practice/shared/smartcom-ui.js?v=20261203-logicalback01"></script></body>
+</html>

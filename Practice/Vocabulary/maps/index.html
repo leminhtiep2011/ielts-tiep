@@ -1,0 +1,4605 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8"><script src="../../../assets/tiep-core.js?v=1"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#242151">
+
+<title>Writing Task 1 · Maps · Phase 3 · Sentence Practice</title>
+
+<style>
+:root{
+  --purple:#242151;
+  --purple2:#F25D55;
+  --purpleSoft:#FEF4ED;
+  --ink:#1E1C40;
+  --muted:#6F6A87;
+  --line:#FDEADD;
+  --good:#16867B;
+  --bg:#FEF9F6;
+}
+
+*{
+  box-sizing:border-box;
+}
+
+html{
+  scroll-behavior:smooth;
+}
+
+body{
+  margin:0;
+  background:
+    radial-gradient(
+      circle at 0 0,
+      #FEF3EB 0,
+      transparent 32%
+    ),
+    linear-gradient(
+      180deg,
+      #FFFBF8,
+      #FEF5EF
+    );
+
+  color:var(--ink);
+
+  font-family:
+    Inter,
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    Arial,
+    sans-serif;
+}
+
+button,
+textarea,
+input{
+  font:inherit;
+}
+
+button{
+  cursor:pointer;
+}
+
+button:focus-visible,
+a:focus-visible,
+textarea:focus-visible{
+  outline:3px solid #F46E67;
+  outline-offset:2px;
+}
+
+.hidden{
+  display:none !important;
+}
+
+.wrap{
+  width:min(
+    1250px,
+    calc(100% - 30px)
+  );
+
+  margin:auto;
+}
+
+/* =========================================================
+   TOP
+========================================================= */
+
+.top{
+  position:sticky;
+  top:0;
+  z-index:30;
+
+  background:#ffffffed;
+
+  border-bottom:
+    1px solid
+    var(--line);
+
+  backdrop-filter:
+    blur(13px);
+}
+
+.topin{
+  display:flex;
+
+  justify-content:
+    space-between;
+
+  align-items:center;
+
+  min-height:66px;
+
+  gap:12px;
+}
+
+.back{
+  display:inline-flex;
+
+  border:
+    1px solid
+    var(--line);
+
+  background:white;
+
+  color:#312C6D;
+
+  border-radius:11px;
+
+  padding:
+    10px 12px;
+
+  font-size:12px;
+
+  text-decoration:none;
+
+  font-weight:900;
+}
+
+.brand{
+  display:flex;
+
+  align-items:center;
+
+  gap:10px;
+
+  font-size:18px;
+
+  color:
+    var(--purple);
+
+  font-weight:950;
+}
+
+.brandIcon{
+  display:grid;
+
+  place-items:center;
+
+  background:
+    linear-gradient(
+      135deg,
+      #F14F46,
+      #F3645D
+    );
+
+  color:white;
+
+  width:39px;
+  height:39px;
+
+  border-radius:12px;
+}
+
+.student{
+  font-size:11px;
+
+  font-weight:800;
+
+  color:
+    var(--muted);
+}
+
+/* =========================================================
+   HERO
+========================================================= */
+
+.hero{
+  background:
+    linear-gradient(
+      117deg,
+      #fff,
+      #FFFAF7 58%,
+      #FEF3EC
+    );
+
+  border:
+    1px solid #fff;
+
+  border-radius:23px;
+
+  padding:26px;
+
+  margin-top:25px;
+
+  box-shadow:
+    0 15px 35px
+    #2d26600c;
+}
+
+.eyebrow{
+  font-size:10px;
+
+  font-weight:950;
+
+  letter-spacing:.14em;
+
+  text-transform:
+    uppercase;
+
+  color:#FA7941;
+}
+
+.hero h1{
+  font-size:
+    clamp(
+      27px,
+      3.4vw,
+      40px
+    );
+
+  margin:
+    6px 0;
+
+  color:
+    var(--purple);
+
+  letter-spacing:-.03em;
+}
+
+.hero p{
+  margin:
+    4px 0;
+
+  color:
+    var(--muted);
+
+  line-height:1.6;
+
+  font-size:13px;
+}
+
+/* =========================================================
+   PHASES
+========================================================= */
+
+.stagebar{
+  margin:
+    18px 0 23px;
+
+  display:grid;
+
+  grid-template-columns:
+    repeat(
+      3,
+      1fr
+    );
+
+  gap:10px;
+}
+
+.stage{
+  display:flex;
+
+  align-items:center;
+
+  gap:11px;
+
+  background:#fff;
+
+  border:
+    1px solid
+    var(--line);
+
+  padding:13px;
+
+  border-radius:14px;
+}
+
+.stage span{
+  display:grid;
+
+  place-items:center;
+
+  background:#e6ffef;
+
+  color:
+    var(--good);
+
+  width:30px;
+  height:30px;
+
+  border-radius:10px;
+
+  font-size:11px;
+
+  font-weight:950;
+
+  flex:none;
+}
+
+.stage.active{
+  border-color:#FAB5A7;
+
+  background:#FFFBF8;
+}
+
+.stage.active span{
+  background:#F25D55;
+
+  color:white;
+}
+
+.stage b{
+  display:block;
+
+  font-size:13px;
+
+  color:
+    var(--purple);
+}
+
+.stage small{
+  font-size:10px;
+
+  color:
+    var(--muted);
+}
+
+/* =========================================================
+   CATALOG
+========================================================= */
+
+.titleRow{
+  display:flex;
+
+  justify-content:
+    space-between;
+
+  align-items:end;
+
+  gap:10px;
+
+  margin-bottom:14px;
+}
+
+.titleRow h2{
+  margin:0;
+
+  font-size:25px;
+
+  color:
+    var(--purple);
+}
+
+.titleRow p{
+  margin:
+    5px 0 0;
+
+  color:
+    var(--muted);
+
+  font-size:12px;
+}
+
+.count{
+  font-size:12px;
+
+  color:#F15249;
+
+  font-weight:950;
+}
+
+.taskgrid{
+  display:grid;
+
+  grid-template-columns:
+    repeat(
+      3,
+      minmax(0,1fr)
+    );
+
+  gap:13px;
+}
+
+.taskcard{
+  display:flex;
+
+  flex-direction:column;
+
+  align-items:stretch;
+
+  text-align:left;
+
+  background:white;
+
+  border:
+    1px solid
+    var(--line);
+
+  border-radius:17px;
+
+  overflow:hidden;
+
+  padding:0;
+
+  color:inherit;
+
+  box-shadow:
+    0 9px 26px
+    #241a540a;
+
+  transition:.15s;
+}
+
+.taskcard:hover{
+  border-color:#FAB2A4;
+
+  transform:
+    translateY(-2px);
+
+  box-shadow:
+    0 15px 30px
+    #23186d19;
+}
+
+.taskcard img{
+  width:100%;
+
+  height:168px;
+
+  object-fit:contain;
+
+  background:#FEF7F2;
+
+  border-bottom:
+    1px solid
+    var(--line);
+}
+
+.taskbody{
+  padding:14px;
+
+  display:flex;
+
+  flex-direction:column;
+
+  gap:6px;
+
+  flex:1;
+}
+
+.tasknum{
+  color:#F25951;
+
+  font-size:10px;
+
+  font-weight:950;
+
+  letter-spacing:.1em;
+}
+
+.taskbody strong{
+  font-size:16px;
+
+  color:#1F1C44;
+}
+
+.taskbody small{
+  font-size:11px;
+
+  color:
+    var(--muted);
+}
+
+.cardbottom{
+  display:flex;
+
+  justify-content:
+    space-between;
+
+  align-items:center;
+
+  margin-top:auto;
+
+  padding-top:8px;
+
+  color:#F2554D;
+
+  font-size:11px;
+
+  font-weight:900;
+}
+
+.pill{
+  border-radius:99px;
+
+  background:#FEF3EC;
+
+  color:#F1534B;
+
+  padding:
+    5px 9px;
+
+  font-size:10px;
+
+  font-weight:900;
+}
+
+.pill.done{
+  color:
+    var(--good);
+
+  background:#e7f8ef;
+}
+
+/* =========================================================
+   WORKSPACE
+========================================================= */
+
+.worktop{
+  display:flex;
+
+  justify-content:
+    space-between;
+
+  align-items:center;
+
+  gap:10px;
+
+  margin:
+    25px 0 12px;
+}
+
+.worktop button{
+  border:
+    1px solid
+    var(--line);
+
+  padding:
+    10px 13px;
+
+  border-radius:10px;
+
+  background:#fff;
+
+  font-size:11px;
+
+  color:#312D6C;
+
+  font-weight:900;
+}
+
+.worktop h2{
+  font-size:22px;
+
+  color:
+    var(--purple);
+
+  margin:0;
+}
+
+.workspace{
+  display:grid;
+
+  grid-template-columns:
+    minmax(0,1fr)
+    minmax(0,1fr);
+
+  gap:15px;
+
+  align-items:start;
+}
+
+.panel{
+  background:white;
+
+  border:
+    1px solid
+    var(--line);
+
+  border-radius:18px;
+
+  padding:18px;
+
+  box-shadow:
+    0 9px 26px
+    #271b5407;
+}
+
+.panel h3{
+  color:
+    var(--purple);
+
+  margin:
+    0 0 10px;
+
+  font-size:17px;
+}
+
+.mapTitleRow{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  margin-bottom:10px;
+}
+
+.mapTitleRow h3{
+  margin:0;
+}
+
+/* =========================================================
+   MAP
+========================================================= */
+
+.mapframe{
+  position:relative;
+
+  border:
+    1px solid
+    var(--line);
+
+  background:#FEF4EE;
+
+  border-radius:13px;
+
+  overflow:hidden;
+
+  display:grid;
+
+  place-items:center;
+}
+
+.mapframe img{
+  display:block;
+
+  width:100%;
+
+  max-height:520px;
+
+  object-fit:contain;
+}
+
+.zoom{
+  position:absolute;
+
+  bottom:10px;
+
+  right:10px;
+
+  background:#ffffffed;
+
+  border:
+    1px solid
+    var(--line);
+
+  border-radius:9px;
+
+  padding:
+    8px 11px;
+
+  font-size:11px;
+
+  font-weight:850;
+
+  color:#312C6D;
+}
+
+.prompt{
+  font-size:13px;
+
+  line-height:1.6;
+
+  margin:
+    14px 0 5px;
+}
+
+.simpleTaskPrompt{
+  margin:14px 0 8px;
+  padding:13px 15px;
+  border-radius:11px;
+  background:#FEF7F2;
+  color:#2F2B6A;
+  font-size:14px;
+  font-weight:900;
+  line-height:1.5;
+}
+
+.instruction{
+  background:#FEF7F2;
+
+  border-radius:10px;
+
+  padding:
+    10px 12px;
+
+  font-size:12px;
+
+  line-height:1.55;
+
+  color:#393663;
+
+  margin:
+    10px 0;
+}
+
+.phraseBox{
+  margin-top:14px;
+
+  border-top:
+    1px solid
+    var(--line);
+
+  padding-top:13px;
+}
+
+.phraseBox h4{
+  font-size:12px;
+
+  margin:
+    0 0 8px;
+
+  color:#343069;
+}
+
+.phrases{
+  display:flex;
+
+  gap:6px;
+
+  flex-wrap:wrap;
+}
+
+
+.requiredPhrase{
+  display:inline-flex;
+  align-items:center;
+  min-height:34px;
+  padding:8px 12px;
+  border-radius:10px;
+  background:#FEF1E9;
+  border:1px solid #FDEADD;
+  color:#312C6D;
+  font-size:12px;
+  font-weight:950;
+}
+
+.constraintGrid{
+  display:grid;
+  grid-template-columns:1fr;
+  gap:12px;
+}
+
+.constraintItem{
+  min-width:0;
+}
+
+.constraintLabel{
+  display:block;
+  margin-bottom:8px;
+  color:#343069;
+  font-size:12px;
+  font-weight:900;
+}
+
+
+@media(max-width:660px){
+  .constraintGrid{
+    grid-template-columns:1fr;
+  }
+}
+
+.sentenceFeedback{
+  margin-top:14px;
+  border-radius:14px;
+  padding:14px 15px;
+  border:1px solid #FCD4CC;
+  background:#fff;
+}
+
+.sentenceFeedback.good{
+  border-color:#AFE8E2;
+  background:#f5fff9;
+}
+
+.sentenceFeedback.fix{
+  border-color:#ead7a8;
+  background:#fffaf0;
+}
+
+.sentenceFeedback strong{
+  display:block;
+  color:#242151;
+  font-size:15px;
+  margin-bottom:5px;
+}
+
+.sentenceFeedback p{
+  margin:0;
+  color:#5F5B73;
+  font-size:12px;
+  line-height:1.55;
+}
+
+.phrase{
+  background:#FEF6F1;
+
+  border:
+    1px solid
+    #FEEFE5;
+
+  color:#FA7339;
+
+  border-radius:9px;
+
+  padding:
+    7px 9px;
+
+  font-size:11px;
+}
+
+/* =========================================================
+   MAP CONTEXT + SENTENCE ACTIONS
+========================================================= */
+
+.sentenceActions{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(170px,2.2fr) minmax(0,1fr);
+  gap:9px;
+  margin-top:12px;
+}
+
+.sentenceActions .btn{
+  width:100%;
+  min-width:0;
+  white-space:nowrap;
+}
+
+.sentenceActions .btn:disabled{
+  opacity:.45;
+  cursor:not-allowed;
+}
+
+/* =========================================================
+   WRITING
+========================================================= */
+
+.writingtop{
+  display:flex;
+
+  justify-content:
+    space-between;
+
+  gap:9px;
+
+  align-items:center;
+}
+
+.writingtop h3{
+  margin:0;
+}
+
+.counter{
+  font-size:12px;
+
+  font-weight:950;
+
+  color:#F2544C;
+}
+
+textarea{
+  display:block;
+
+  width:100%;
+
+  min-height:180px;
+
+  resize:vertical;
+
+  padding:17px;
+
+  border:
+    1px solid
+    #FCD0C7;
+
+  border-radius:14px;
+
+  background:#FFFDFC;
+
+  line-height:1.7;
+
+  font-size:14px;
+
+  color:
+    var(--ink);
+
+  margin-top:14px;
+
+  outline:none;
+}
+
+textarea:focus{
+  border-color:#F36861;
+
+  box-shadow:
+    0 0 0 4px
+    #8e79e61c;
+}
+
+.status{
+  font-size:11px;
+
+  color:
+    var(--muted);
+
+  min-height:20px;
+
+  margin:
+    10px 0;
+}
+
+.btn{
+  border:
+    1px solid
+    #FCD2CA;
+
+  background:white;
+
+  color:#312C6D;
+
+  padding:
+    12px 14px;
+
+  border-radius:11px;
+
+  font-size:12px;
+
+  font-weight:900;
+}
+
+.btn.primary{
+  background:
+    linear-gradient(
+      90deg,
+      #F15048,
+      #F3645C
+    );
+
+  color:#fff;
+
+  border:0;
+
+  flex:1;
+}
+
+.btn:disabled{
+  opacity:.5;
+
+  cursor:not-allowed;
+}
+
+/* =========================================================
+   RESULT
+========================================================= */
+
+.result{
+  margin-top:15px;
+
+  border:
+    1px solid
+    #ABE7E1;
+
+  border-radius:16px;
+
+  background:#F8FFFE;
+
+  padding:17px;
+}
+
+.result.ai{
+  background:#FFFBF8;
+
+  border-color:#FCD1C8;
+}
+
+.resultStatus{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  margin:10px 0 6px;
+  font-size:24px;
+  line-height:1.25;
+  font-weight:950;
+  color:#206D65;
+}
+
+.resultStatus.plausible{
+  color:#F14D45;
+}
+
+.resultStatus.uncertain{
+  color:#8a6500;
+}
+
+.resultStatus.needs_fix{
+  color:#b23b4a;
+}
+
+.statusDetail{
+  margin:0 0 12px;
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.55;
+}
+
+.checkList{
+  margin:12px 0;
+  border:1px solid #FDEADD;
+  border-radius:12px;
+  overflow:hidden;
+  background:#fff;
+}
+
+.checkRow{
+  display:flex;
+  gap:9px;
+  align-items:flex-start;
+  padding:10px 12px;
+  border-bottom:1px solid #FEEEE4;
+  font-size:12px;
+  line-height:1.45;
+}
+
+.checkRow:last-child{
+  border-bottom:0;
+}
+
+.checkRow i{
+  font-style:normal;
+  font-weight:950;
+  width:18px;
+  flex:none;
+}
+
+.checkRow.ok i{ color:#16867B; }
+.checkRow.bad i{ color:#b23b4a; }
+.checkRow.neutral i{ color:#8a6500; }
+
+.result h3{
+  font-size:20px;
+}
+
+.resultBadge{
+  display:inline-block;
+
+  color:#1F6C64;
+
+  background:#def7e9;
+
+  border-radius:99px;
+
+  padding:
+    6px 10px;
+
+  font-size:10px;
+
+  font-weight:950;
+}
+
+.result.ai .resultBadge{
+  color:#FA7A44;
+
+  background:#FEF0E6;
+}
+
+.scorebig{
+  font-size:40px;
+
+  font-weight:950;
+
+  color:#206D65;
+
+  line-height:1.4;
+}
+
+.result.ai .scorebig{
+  color:#F14D45;
+}
+
+.scorehint{
+  color:
+    var(--muted);
+
+  font-size:11px;
+}
+
+.rubric{
+  display:grid;
+
+  grid-template-columns:
+    1fr 1fr;
+
+  gap:8px;
+
+  margin:
+    12px 0;
+}
+
+.rubric .metric{
+  padding:12px;
+
+  background:#fff;
+
+  border-radius:10px;
+
+  border:
+    1px solid
+    #FDEADD;
+}
+
+.metric span{
+  display:block;
+
+  color:
+    var(--muted);
+
+  font-size:11px;
+}
+
+.metric b{
+  display:block;
+
+  color:#2A265D;
+
+  font-size:20px;
+}
+
+.feedbacklist{
+  margin:
+    10px 0 0;
+
+  padding-left:20px;
+
+  line-height:1.6;
+
+  color:#3B395B;
+
+  font-size:12px;
+}
+
+.coverage{
+  border-top:
+    1px solid
+    #e0e8e7;
+
+  margin-top:14px;
+
+  padding-top:12px;
+}
+
+.coverage h4{
+  margin:
+    0 0 8px;
+
+  font-size:13px;
+}
+
+.fact{
+  display:flex;
+
+  gap:8px;
+
+  line-height:1.5;
+
+  padding:
+    7px 0;
+
+  border-bottom:
+    1px dashed
+    #FDEADD;
+
+  font-size:12px;
+}
+
+.fact i{
+  font-style:normal;
+
+  font-weight:950;
+
+  color:
+    var(--good);
+}
+
+.fact.missing i{
+  color:#bc8140;
+}
+
+/* =========================================================
+   GATE
+========================================================= */
+
+.gate{
+  margin:
+    25px 0;
+
+  border:
+    1px solid
+    #e5d3a4;
+
+  background:#fff9e9;
+
+  padding:25px;
+
+  border-radius:18px;
+
+  text-align:center;
+}
+
+.gate h2{
+  color:#312C6D;
+
+  margin:
+    0 0 10px;
+}
+
+.gate p{
+  color:#6b6a77;
+
+  line-height:1.7;
+
+  font-size:13px;
+}
+
+.gate a{
+  background:#F2554C;
+
+  border-radius:10px;
+
+  padding:
+    12px 18px;
+
+  color:white;
+
+  font-weight:900;
+
+  display:inline-block;
+
+  text-decoration:none;
+}
+
+/* =========================================================
+   MODAL
+========================================================= */
+
+dialog{
+  border:0;
+
+  border-radius:17px;
+
+  padding:11px;
+
+  box-shadow:
+    0 20px 90px
+    #0005;
+
+  max-width:95vw;
+
+  max-height:90vh;
+}
+
+dialog::backdrop{
+  background:#101021aa;
+}
+
+dialog img{
+  display:block;
+
+  max-width:
+    calc(
+      95vw - 24px
+    );
+
+  max-height:76vh;
+
+  object-fit:contain;
+}
+
+.modalTop{
+  display:flex;
+
+  align-items:center;
+
+  justify-content:
+    space-between;
+
+  margin:
+    2px 4px 10px;
+
+  gap:12px;
+
+  font-size:12px;
+
+  font-weight:900;
+}
+
+.modalTop button{
+  border:0;
+
+  background:#FEF2EA;
+
+  border-radius:8px;
+
+  padding:
+    5px 10px;
+}
+
+
+.secondHint{
+  margin-top:10px !important;
+  padding-top:10px;
+  border-top:1px dashed #dfc98c;
+  color:#5f4a1b !important;
+}
+
+footer{
+  text-align:center;
+
+  color:#8B87A0;
+
+  padding:
+    35px 10px;
+
+  font-size:11px;
+}
+
+.error{
+  color:#b93345;
+
+  font-weight:850;
+}
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media(max-width:980px){
+
+  .taskgrid{
+    grid-template-columns:
+      repeat(
+        2,
+        minmax(0,1fr)
+      );
+  }
+
+  .workspace{
+    grid-template-columns:1fr;
+  }
+
+  .mapframe img{
+    max-height:610px;
+  }
+
+}
+
+@media(max-width:660px){
+
+  .topin{
+    min-height:61px;
+  }
+
+  .brand{
+    font-size:14px;
+  }
+
+  .student{
+    display:none;
+  }
+
+  .stagebar{
+    grid-template-columns:1fr;
+  }
+
+  .taskgrid{
+    grid-template-columns:1fr;
+  }
+
+  .taskcard{
+    flex-direction:row;
+  }
+
+  .taskcard img{
+    width:36%;
+
+    height:144px;
+
+    border-bottom:0;
+
+    border-right:
+      1px solid
+      var(--line);
+  }
+
+  .taskbody{
+    padding:12px;
+  }
+
+  .rubric{
+    grid-template-columns:
+      1fr 1fr;
+  }
+
+  .panel{
+    padding:13px;
+  }
+
+  .hero{
+    padding:20px;
+  }
+
+  .worktop h2{
+    font-size:17px;
+  }
+
+  .sentenceActions{
+    grid-template-columns:1fr 1.5fr 1fr;
+    gap:6px;
+  }
+
+  .sentenceActions .btn{
+    padding:10px 7px;
+    font-size:10px;
+  }
+
+
+}
+
+</style>
+
+<script src="./config.js"></script>
+<script src="./tasks.js"></script>
+
+</head>
+
+<body>
+
+<header class="top">
+
+  <div class="wrap topin">
+
+    <a
+      class="back"
+      href="#"
+      data-vocab-back="1"
+    >
+      ← Bộ Maps
+    </a>
+
+
+    <div class="brand">
+
+      <span class="brandIcon">
+        M
+      </span>
+
+      <span>
+        Writing Task 1 · Maps
+      </span>
+
+    </div>
+
+
+    <span
+      class="student"
+      id="studentInfo"
+    ></span>
+
+  </div>
+
+</header>
+
+
+<main class="wrap">
+
+  <section class="hero">
+
+    <div class="eyebrow">
+      Writing Task 1 · Giai đoạn 3
+    </div>
+
+    <h1>
+      Luyện viết từng câu theo bản đồ
+    </h1>
+
+    <p>
+      Quan sát sơ đồ và luyện diễn đạt từng thông tin bằng một câu tiếng Anh.
+      Mỗi lần chỉ cần viết 1 câu; không cần viết mở bài, overview hay một bài hoàn chỉnh.
+      Hệ thống tự lưu câu nháp và nhận xét ngay sau khi nộp.
+    </p>
+
+  </section>
+
+
+  <section class="stagebar">
+
+    <div class="stage">
+
+      <span>
+        ✓
+      </span>
+
+      <div>
+
+        <b>
+          01 · Học bằng game
+        </b>
+
+        <small>
+          Hoàn thành bộ từ Maps
+        </small>
+
+      </div>
+
+    </div>
+
+
+    <div class="stage">
+
+      <span>
+        ✓
+      </span>
+
+      <div>
+
+        <b>
+          02 · Kiểm tra
+        </b>
+
+        <small>
+          Đã đạt bài kiểm tra từ vựng
+        </small>
+
+      </div>
+
+    </div>
+
+
+    <div class="stage active">
+
+      <span>
+        03
+      </span>
+
+      <div>
+
+        <b>
+          Luyện viết câu
+        </b>
+
+        <small>
+          Viết từng câu ngắn theo thông tin trên bản đồ
+        </small>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <section
+    id="gate"
+    class="gate hidden"
+  >
+
+    <h2>
+      Giai đoạn 3 chưa mở khóa
+    </h2>
+
+    <p>
+      Em hãy trở lại Vocabulary →
+      Writing Task 1 → Maps,
+      hoàn thành bộ từ bằng các trò chơi
+      và đạt ít nhất 80% ở bài kiểm tra.
+    </p>
+
+    <a
+      href="#"
+      data-vocab-back="1"
+    >
+      ← Quay về Bộ Maps
+    </a>
+
+  </section>
+
+
+  <section id="catalog">
+
+    <div class="titleRow">
+
+      <div>
+
+        <h2>
+          Chọn bản đồ để luyện câu
+        </h2>
+
+        <p>
+          Mỗi bản đồ gồm nhiều câu luyện nhỏ.
+          Hoàn thành từng câu, nhận phản hồi rồi chuyển sang câu tiếp theo.
+        </p>
+
+      </div>
+
+
+      <div
+        class="count"
+        id="progressCount"
+      >
+        0 câu đã hoàn thành
+      </div>
+
+    </div>
+
+
+    <div
+      class="taskgrid"
+      id="taskGrid"
+    ></div>
+
+  </section>
+
+
+  <section
+    id="workspaceArea"
+    class="hidden"
+  >
+
+    <div class="worktop">
+
+      <button
+        id="backCatalog"
+        type="button"
+      >
+        ← Danh sách bản đồ
+      </button>
+
+
+      <h2 id="taskTitle"></h2>
+
+
+      <span
+        class="pill"
+        id="taskNumber"
+      ></span>
+
+    </div>
+
+
+    <div class="workspace">
+
+      <section class="panel">
+
+        <div class="mapTitleRow">
+          <h3 id="mapHeading">Đề bài / Map</h3>
+          <span class="pill" id="mapYear"></span>
+        </div>
+
+
+        <div class="mapframe">
+
+          <img
+            id="taskImage"
+            alt="Sơ đồ minh họa từ tài liệu"
+            src=""
+            draggable="false"
+          >
+
+
+          <button
+            id="zoomBtn"
+            class="zoom"
+            type="button"
+          >
+            Phóng to sơ đồ ⤢
+          </button>
+
+        </div>
+
+
+        <p
+          class="simpleTaskPrompt"
+          id="taskPrompt"
+        ></p>
+
+
+        <div
+          class="instruction hidden"
+          id="taskInstruction"
+        ></div>
+
+        <div class="sentenceTarget hidden" id="sentenceTarget"></div>
+
+
+        <div class="phraseBox hidden" id="constraintBox">
+
+          <div class="constraintGrid">
+
+            <div class="constraintItem">
+              <span class="constraintLabel" id="constraintLabel">Cụm từ cần dùng</span>
+              <div class="phrases" id="phraseList"></div>
+            </div>
+
+          </div>
+
+        </div>
+
+      </section>
+
+
+      <section class="panel">
+
+        <div class="writingtop">
+
+          <h3>
+            Câu của em
+          </h3>
+
+          <span
+            class="counter"
+            id="wordCount"
+          >
+            0 từ · 0 câu
+          </span>
+
+        </div>
+
+
+        <textarea
+          id="essay"
+          placeholder="Viết 1 câu tiếng Anh. Hãy chú ý dùng thì quá khứ phù hợp..."
+          aria-label="Câu luyện viết Maps"
+        ></textarea>
+
+
+        <div
+          class="status"
+          id="saveStatus"
+        ></div>
+
+
+        <div class="sentenceActions">
+
+          <button
+            id="prevSentence"
+            class="btn"
+            type="button"
+          >
+            ← Câu trước
+          </button>
+
+
+          <button
+            id="submitBtn"
+            class="btn primary"
+            type="button"
+          >
+            Kiểm tra câu ✓
+          </button>
+
+
+          <button
+            id="nextSentence"
+            class="btn"
+            type="button"
+          >
+            Câu tiếp →
+          </button>
+
+        </div>
+
+
+        <div id="feedback"></div>
+
+      </section>
+
+    </div>
+
+  </section>
+
+</main>
+
+
+<dialog id="mapModal">
+
+  <div class="modalTop">
+
+    <span id="mapModalTitle"></span>
+
+    <button
+      type="button"
+      id="closeZoom"
+    >
+      Đóng ✕
+    </button>
+
+  </div>
+
+
+  <img
+    id="modalImage"
+    alt="Sơ đồ phóng to"
+  >
+
+</dialog>
+
+
+<footer>
+  Writing Task 1 · Maps · Luyện viết câu theo bản đồ
+</footer>
+
+
+<script>
+
+(()=>{
+
+  "use strict";
+
+
+  const tasks =
+    Array.isArray(
+      window.MAPS_WRITING_TASKS
+    )
+    ?
+    window.MAPS_WRITING_TASKS
+    :
+    [];
+
+
+  /*
+    Tên địa điểm + mốc thời gian cố định cho từng Map.
+    Dùng năm trong quá khứ để học sinh hình thành thói quen
+    miêu tả Maps bằng past simple (was / were / stood / lay...).
+  */
+  const PRACTICE_MAP_CONTEXTS = [
+    { name:"Oldi City", year:1995 },
+    { name:"Foreston District", year:1998 },
+    { name:"Rivermere City", year:1992 },
+    { name:"Westbridge Town", year:2001 },
+    { name:"Greenford Village", year:1989 },
+    { name:"Lakeview City", year:1997 },
+    { name:"Northfield Town", year:1994 },
+    { name:"Hillcrest City", year:2003 },
+    { name:"Brookdale Town", year:1990 },
+    { name:"Eastwood Village", year:1996 },
+    { name:"Meadowfield City", year:1999 },
+    { name:"Kingsford Town", year:1993 },
+    { name:"Harborview Park", year:2002 },
+    { name:"Riverside Campus", year:"2000 → 2025", fromYear:2000, toYear:2025, change:true },
+    { name:"Heritage Gardens", year:"2010 → 2020", fromYear:2010, toYear:2020, change:true },
+    { name:"Greenfield Grounds", year:"2010 → 2020", fromYear:2010, toYear:2020, change:true },
+    { name:"Meadowview Park", year:"2010 → 2020", fromYear:2010, toYear:2020, change:true },
+    { name:"Kingsley Gardens", year:"2010 → 2020", fromYear:2010, toYear:2020, change:true },
+    { name:"Lakewood Campus", year:"2010 → 2020", fromYear:2010, toYear:2020, change:true }
+  ];
+
+
+  function practiceMapContext(task){
+
+    const number =
+      Number(task?.number) || 1;
+
+    return (
+      PRACTICE_MAP_CONTEXTS[number - 1]
+      ||
+      {
+        name:"Oldi City",
+        year:1995
+      }
+    );
+
+  }
+
+
+  const $ =
+    id =>
+      document.getElementById(
+        id
+      );
+
+
+  /* =======================================================
+     TÌM ROOT CỦA VOCABULARY
+     Không phụ thuộc đang ở maps/ hay maps/maps/
+  ======================================================= */
+
+  function vocabularyRootPath(){
+
+    const marker =
+      "/Practice/Vocabulary/";
+
+
+    const path =
+      window.location.pathname;
+
+
+    const index =
+      path.indexOf(
+        marker
+      );
+
+
+    if(
+      index >= 0
+    ){
+
+      return path.slice(
+        0,
+        index + marker.length
+      );
+
+    }
+
+
+    return "/" + (window.TIEP_REPO_NAME || "ielts-tiep") + "/Practice/Vocabulary/";
+
+  }
+
+
+  const sourceUrl =
+    vocabularyRootPath()
+    +
+    "index.html?skill=writing-task-1&set=maps";
+
+
+  let current =
+    null;
+
+
+  let currentFactIndex =
+    0;
+
+
+  let submitting =
+    false;
+
+
+  const escapeHTML =
+    value =>
+      String(
+        value ?? ""
+      )
+      .replace(
+        /[&<>"']/g,
+        character =>
+          ({
+            "&":"&amp;",
+            "<":"&lt;",
+            ">":"&gt;",
+            '"':"&quot;",
+            "'":"&#39;"
+          })[character]
+      );
+
+
+  /* =======================================================
+     STUDENT
+  ======================================================= */
+
+  function studentScope(){
+
+    try{
+
+      const student =
+        JSON.parse(
+          localStorage.getItem(
+            "IELTS_PRACTICE_STUDENT"
+          )
+          ||
+          "null"
+        );
+
+
+      if(
+        student?.name
+      ){
+
+        return encodeURIComponent(
+          (
+            student.name
+            +
+            "|"
+            +
+            (
+              student.className
+              ||
+              ""
+            )
+          )
+          .toLowerCase()
+        );
+
+      }
+
+    }
+    catch(error){}
+
+
+    return "guest";
+
+  }
+
+
+  const scope =
+    studentScope();
+
+
+  const unlockKey =
+    "MAPS_PHASE3_UNLOCKED_V1_"
+    +
+    scope;
+
+
+  const saveKey =
+    id =>
+      "MAPS_SENTENCE_PRACTICE_V1_"
+      +
+      scope
+      +
+      "::"
+      +
+      id;
+
+
+  function getRecord(id){
+
+    try{
+
+      return JSON.parse(
+        localStorage.getItem(
+          saveKey(id)
+        )
+        ||
+        "null"
+      );
+
+    }
+    catch(error){
+
+      return null;
+
+    }
+
+  }
+
+
+  function setRecord(
+    id,
+    data
+  ){
+
+    localStorage.setItem(
+      saveKey(id),
+      JSON.stringify(
+        data
+      )
+    );
+
+  }
+
+
+  /* =======================================================
+     TEST / UNLOCK COMPATIBILITY
+  ======================================================= */
+
+  function readPassedFromStore(
+    storageKey
+  ){
+
+    try{
+
+      const store =
+        JSON.parse(
+          localStorage.getItem(
+            storageKey
+          )
+          ||
+          "{}"
+        );
+
+
+      return Boolean(
+        store[
+          "writing-task-1::maps"
+        ]
+        ?.passed
+      );
+
+    }
+    catch(error){
+
+      return false;
+
+    }
+
+  }
+
+
+  function testStorePassed(){
+
+    if(
+      readPassedFromStore(
+        "VOCABULARY_TESTED_V1_"
+        +
+        scope
+      )
+    ){
+
+      return true;
+
+    }
+
+
+    /*
+      Fallback cho lượt test cũ
+      được lưu khi chưa có hồ sơ học sinh.
+    */
+
+    if(
+      scope !== "guest"
+      &&
+      readPassedFromStore(
+        "VOCABULARY_TESTED_V1_guest"
+      )
+    ){
+
+      return true;
+
+    }
+
+
+    return false;
+
+  }
+
+
+  function hasPassed(){
+
+    const params =
+      new URLSearchParams(
+        window.location.search
+      );
+
+
+    const explicit =
+      params.get("unlock")
+      ===
+      "1";
+
+
+    if(
+      explicit
+    ){
+
+      try{
+
+        localStorage.setItem(
+          unlockKey,
+          "1"
+        );
+
+      }
+      catch(error){}
+
+    }
+
+
+    let persisted =
+      false;
+
+
+    try{
+
+      persisted =
+        localStorage.getItem(
+          unlockKey
+        )
+        ===
+        "1";
+
+
+      if(
+        !persisted
+        &&
+        scope !== "guest"
+      ){
+
+        persisted =
+          localStorage.getItem(
+            "MAPS_PHASE3_UNLOCKED_V1_guest"
+          )
+          ===
+          "1";
+
+      }
+
+    }
+    catch(error){}
+
+
+    const passed =
+      explicit
+      ||
+      persisted
+      ||
+      testStorePassed();
+
+
+    if(
+      passed
+    ){
+
+      try{
+
+        localStorage.setItem(
+          unlockKey,
+          "1"
+        );
+
+      }
+      catch(error){}
+
+    }
+
+
+    return passed;
+
+  }
+
+
+  /*
+    Tất cả nút quay lại dùng URL root chính xác.
+  */
+
+  document
+    .querySelectorAll(
+      "[data-vocab-back]"
+    )
+    .forEach(
+      link => {
+
+        link.href =
+          sourceUrl;
+
+      }
+    );
+
+
+  /* =======================================================
+     UTILS
+  ======================================================= */
+
+  function countWords(value){
+
+    return (
+      String(
+        value
+        ||
+        ""
+      )
+      .trim()
+      .match(
+        /\S+/g
+      )
+      ||
+      []
+    )
+    .length;
+
+  }
+
+
+  const endpoint =
+    String(
+      window.MAPS_SENTENCE_GRADER_ENDPOINT
+      ||
+      ""
+    )
+    .trim();
+
+
+  function fillStudent(){
+
+    try{
+
+      const student =
+        JSON.parse(
+          localStorage.getItem(
+            "IELTS_PRACTICE_STUDENT"
+          )
+          ||
+          "null"
+        );
+
+
+      if(
+        student?.name
+      ){
+
+        $("studentInfo")
+          .textContent =
+          student.name
+          +
+          (
+            student.className
+            ?
+            " · "
+            +
+            student.className
+            :
+            ""
+          );
+
+      }
+
+    }
+    catch(error){}
+
+  }
+
+
+  function taskFacts(task){
+
+    if(
+      Array.isArray(task?.facts)
+      &&
+      task.facts.length
+    ){
+
+      return task.facts;
+
+    }
+
+    return [
+      {
+        label:"Mô tả một thông tin nổi bật trên sơ đồ.",
+        keywords:[],
+        places:[]
+      }
+    ];
+
+  }
+
+
+  function storedAttemptIsCorrect(task, factIndex, attempt){
+
+    if(attempt?.correct === true){
+      return true;
+    }
+
+    const sentence =
+      String(attempt?.sentence || "").trim();
+
+    if(!task || !sentence){
+      return false;
+    }
+
+    const facts = taskFacts(task);
+    const fact = facts[factIndex];
+
+    if(!fact){
+      return false;
+    }
+
+    const previousCurrent = current;
+    const previousFactIndex = currentFactIndex;
+
+    try{
+      current = task;
+      currentFactIndex = factIndex;
+
+      const feedback =
+        gradeConstrainedSentence(
+          fact,
+          practiceMapContext(task),
+          sentence
+        );
+
+      return feedback?.correct === true;
+    }
+    catch(error){
+      return false;
+    }
+    finally{
+      current = previousCurrent;
+      currentFactIndex = previousFactIndex;
+    }
+
+  }
+
+
+  function submittedIndexes(record, task){
+
+    const completed = new Set(
+      Array.isArray(record?.completedSentenceIndexes)
+      ? record.completedSentenceIndexes
+          .map(Number)
+          .filter(Number.isInteger)
+      : []
+    );
+
+    const submissions =
+      record?.sentenceSubmissions
+      ||
+      {};
+
+    Object.keys(submissions)
+      .forEach(
+        key => {
+          const factIndex = Number(key);
+
+          if(!Number.isInteger(factIndex)){
+            return;
+          }
+
+          const attempts =
+            Array.isArray(submissions[key])
+            ? submissions[key]
+            : [];
+
+          /*
+            Một câu đã từng đúng thì luôn được tính là hoàn thành.
+            Đồng thời chấm lại câu cũ theo logic hiện tại để dữ liệu
+            từ các phiên bản chấm cũ không làm mất tiến độ.
+          */
+          const hasCorrectAttempt =
+            attempts.some(
+              attempt =>
+                storedAttemptIsCorrect(
+                  task,
+                  factIndex,
+                  attempt
+                )
+            );
+
+          if(hasCorrectAttempt){
+            completed.add(factIndex);
+          }
+        }
+      );
+
+    return [...completed]
+      .sort((a,b) => a - b);
+
+  }
+
+
+  function completedSentenceCount(task){
+
+    const record =
+      getRecord(task.id);
+
+    const validIndexes =
+      submittedIndexes(record, task)
+      .filter(
+        index =>
+          index >= 0
+          &&
+          index < taskFacts(task).length
+      );
+
+    /* Tự migrate dữ liệu tracking cũ sang danh sách hoàn thành bền vững. */
+    if(record){
+      const stored =
+        Array.isArray(record.completedSentenceIndexes)
+        ? record.completedSentenceIndexes
+            .map(Number)
+            .filter(Number.isInteger)
+            .sort((a,b) => a - b)
+        : [];
+
+      const next = [...validIndexes].sort((a,b) => a - b);
+
+      if(JSON.stringify(stored) !== JSON.stringify(next)){
+        setRecord(
+          task.id,
+          {
+            ...record,
+            completedSentenceIndexes: next
+          }
+        );
+      }
+    }
+
+    return validIndexes.length;
+
+  }
+
+
+  function countSentences(value){
+
+    const clean =
+      String(value || "")
+      .trim();
+
+    if(
+      !clean
+    ){
+
+      return 0;
+
+    }
+
+    const chunks =
+      clean
+      .split(
+        /(?:[.!?]+(?=\s|$)|\n+)/
+      )
+      .map(
+        item =>
+          item.trim()
+      )
+      .filter(Boolean);
+
+    return Math.max(
+      chunks.length,
+      1
+    );
+
+  }
+
+
+  function sentenceCounterText(value){
+
+    const words =
+      countWords(value);
+
+    const sentences =
+      countSentences(value);
+
+    return (
+      words
+      +
+      " từ · "
+      +
+      sentences
+      +
+      (
+        sentences === 1
+        ?
+        " câu"
+        :
+        " câu"
+      )
+    );
+
+  }
+
+
+  function currentFact(){
+
+    const facts =
+      taskFacts(current);
+
+    return facts[
+      Math.min(
+        Math.max(
+          currentFactIndex,
+          0
+        ),
+        facts.length - 1
+      )
+    ];
+
+  }
+
+
+  function factPlaces(fact){
+
+    return (
+      Array.isArray(fact?.places)
+      ?
+      fact.places
+      :
+      []
+    )
+    .map(
+      item =>
+        String(item || "").trim()
+    )
+    .filter(Boolean);
+
+  }
+
+
+  function factKeywords(fact){
+
+    return (
+      Array.isArray(fact?.keywords)
+      ?
+      fact.keywords
+      :
+      []
+    )
+    .map(
+      item =>
+        String(item || "").trim()
+    )
+    .filter(Boolean);
+
+  }
+
+
+  function relationWordSet(){
+
+    return /^(?:in|on|at|to|near|next|beside|adjacent|opposite|across|between|midway|along|alongside|around|surrounded|enclosed|bordered|north|south|east|west|northern|southern|eastern|western|north[- ]?east|north[- ]?west|south[- ]?east|south[- ]?west|located|situated|positioned|lie|lies|lay|stand|stands|stood|occupy|occupies|occupied|run|runs|ran|pass|passes|passed|through|corner|centre|center|middle|part|side|end|of|the)$/i;
+
+  }
+
+
+  function looksLikeRelation(value){
+
+    const text =
+      String(value || "")
+      .trim();
+
+    if(!text){
+      return true;
+    }
+
+    const words =
+      text
+      .toLowerCase()
+      .replace(/[^a-z-]+/g," ")
+      .trim()
+      .split(/\s+/)
+      .filter(Boolean);
+
+    return (
+      words.length > 0
+      &&
+      words.every(
+        word => relationWordSet().test(word)
+      )
+    );
+
+  }
+
+
+  function targetForFact(fact){
+
+    const label =
+      String(fact?.label || "")
+      .replace(/[.?!]+$/g,"")
+      .trim();
+
+    /* Nếu label là một câu mô tả hoàn chỉnh, lấy subject đứng trước động từ. */
+    const subjectMatch =
+      label.match(
+        /^(?:(?:the|a|an)\s+)?(.+?)\s+(?:is|are|was|were|lies|lie|lay|stands|stand|stood|occupies|occupy|occupied|runs|run|ran|passes|pass|passed)\b/i
+      );
+
+    if(subjectMatch?.[1]){
+      const subject = subjectMatch[1].trim();
+      if(subject && !looksLikeRelation(subject)){
+        return subject.charAt(0).toUpperCase() + subject.slice(1);
+      }
+    }
+
+    const candidates = [
+      ...factPlaces(fact),
+      ...factKeywords(fact)
+    ];
+
+    const found =
+      candidates.find(
+        item => !looksLikeRelation(item)
+      )
+      ||
+      "";
+
+    if(!found){
+      return "đối tượng được yêu cầu";
+    }
+
+    const clean =
+      String(found)
+      .replace(/[.?!]+$/g,"")
+      .trim();
+
+    return clean.charAt(0).toUpperCase() + clean.slice(1);
+
+  }
+
+
+  /* =======================================================
+     CỤM TỪ VỊ TRÍ ĐÃ KIỂM TRA THỦ CÔNG
+     - Không suy đoán từ keyword nữa.
+     - Thứ tự các phần tử khớp 1:1 với task.facts trong tasks.js.
+     - Mục tiêu: mỗi câu chỉ có một cụm từ rõ ràng để học sinh luyện
+       và hệ thống có thể kiểm tra chính xác hơn.
+  ======================================================= */
+
+  const REQUIRED_PHRASES_BY_TASK = {
+
+    "city-harbour": [
+      "in the southern part of",
+      "along the eastern side of",
+      "in the north-western part of",
+      "in the northern part of",
+      "to the west of",
+      "to the east of"
+    ],
+
+    "forest-district": [
+      "in the north-eastern corner of",
+      "in the north-west of",
+      "between",
+      "to the east of",
+      "along the southern edge of",
+      "in the south-eastern part of"
+    ],
+
+    "arts-centre": [
+      "in the centre of",
+      "on the eastern side of",
+      "to the north-west of",
+      "on the western side of",
+      "in the northern part of",
+      "to the south of"
+    ],
+
+    "library-plan": [
+      "in the centre of",
+      "to the north-west of",
+      "in the north-eastern part of",
+      "on the western side of",
+      "on the eastern side of",
+      "to the south of"
+    ],
+
+    "botanical-gardens": [
+      "opposite",
+      "in the centre of",
+      "in the north-eastern part of",
+      "in the north-western part of",
+      "in the south-eastern part of",
+      "at the southern end of"
+    ],
+
+    "theatre": [
+      "in the centre of",
+      "surrounded by",
+      "in the northern part of",
+      "in the north-eastern part of",
+      "in the north-western part of",
+      "at the southern end of"
+    ],
+
+    "main-road": [
+      "along",
+      "to the north-west of",
+      "on the northern side of",
+      "in the north-eastern part of",
+      "on the southern side of",
+      "to the south of"
+    ],
+
+    "public-campus": [
+      "on the northern side of",
+      "in the centre of",
+      "in the western part of",
+      "on the eastern side of",
+      "at the southern end of"
+    ],
+
+    "river-village": [
+      "through",
+      "across",
+      "along",
+      "in the north-western part of",
+      "in the north-eastern part of",
+      "to the south of",
+      "in the south-eastern part of"
+    ],
+
+    "university-city": [
+      "in the north-eastern corner of",
+      "in the north-western part of",
+      "to the south-east of",
+      "in the southern part of",
+      "on the eastern side of"
+    ],
+
+    "market-roundabout": [
+      "in the centre of",
+      "to the west of",
+      "to the north of",
+      "to the east of",
+      "in the south-eastern part of",
+      "along the eastern edge of"
+    ],
+
+    "station-district": [
+      "between",
+      "to the west of",
+      "to the east of",
+      "in the western part of",
+      "in the centre of",
+      "along the southern edge of"
+    ],
+
+    "museum-gardens": [
+      "at the centre of",
+      "in the north-western part of",
+      "in the north-eastern part of",
+      "on the eastern side of",
+      "in the south-western corner of",
+      "in the south-eastern corner of"
+    ]
+
+  };
+
+
+  /* =======================================================
+     ĐỐI TƯỢNG THAM CHIẾU ĐÃ KIỂM TRA THỦ CÔNG
+     - Mỗi phần tử khớp 1:1 với task.facts.
+     - kind:"map" = tên địa điểm của map hiện tại.
+     - groups có nhiều nhóm = phải có đủ các đối tượng (vd. between A and B).
+     - aliases là các cách gọi hợp lệ của cùng một đối tượng.
+  ======================================================= */
+
+  const REQUIRED_REFERENCES_BY_TASK = {
+
+    "city-harbour": [
+      {kind:"map", aliases:["city","town"]},
+      {kind:"map", aliases:["city","town"]},
+      {kind:"map", aliases:["city","town"]},
+      {kind:"map", aliases:["city","town"]},
+      {display:"Shopping centre", groups:[["shopping centre","shopping center"]]},
+      {display:"School", groups:[["school"]]}
+    ],
+
+    "forest-district": [
+      {kind:"map", aliases:["district","city","town"]},
+      {kind:"map", aliases:["district","city","town"]},
+      {display:"Residential area và Forest", groups:[["residential area","residential"],["forest"]]},
+      {display:"Hospital", groups:[["hospital"]]},
+      {kind:"map", aliases:["district","city","town"]},
+      {kind:"map", aliases:["district","city","town"]}
+    ],
+
+    "arts-centre": [
+      {kind:"map", aliases:["city","town","plan"]},
+      {display:"Arts centre", groups:[["arts centre","arts center"]]},
+      {display:"Arts centre", groups:[["arts centre","arts center"]]},
+      {display:"Arts centre", groups:[["arts centre","arts center"]]},
+      {kind:"map", aliases:["city","town","complex"]},
+      {display:"Arts centre", groups:[["arts centre","arts center"]]}
+    ],
+
+    "library-plan": [
+      {display:"Library", groups:[["library"]]},
+      {display:"Information desk", groups:[["information desk","desk"]]},
+      {display:"Information desk", groups:[["information desk","desk"]]},
+      {display:"Information desk", groups:[["information desk","desk"]]},
+      {display:"Information desk", groups:[["information desk","desk"]]},
+      {display:"Information desk", groups:[["information desk","desk"]]}
+    ],
+
+    "botanical-gardens": [
+      {display:"Glasshouse", groups:[["glasshouse","glass house"]]},
+      {display:"Garden", groups:[["garden","botanical garden","botanical gardens"]]},
+      {display:"Garden", groups:[["garden","botanical garden","botanical gardens"]]},
+      {display:"Garden", groups:[["garden","botanical garden","botanical gardens"]]},
+      {display:"Garden", groups:[["garden","botanical garden","botanical gardens"]]},
+      {display:"Garden", groups:[["garden","botanical garden","botanical gardens"]]}
+    ],
+
+    "theatre": [
+      {display:"Theatre", groups:[["theatre","theater"]]},
+      {display:"Seating areas", groups:[["seating areas","seating area","seats"]]},
+      {display:"Theatre", groups:[["theatre","theater"]]},
+      {display:"Theatre", groups:[["theatre","theater"]]},
+      {display:"Theatre", groups:[["theatre","theater"]]},
+      {display:"Theatre", groups:[["theatre","theater"]]}
+    ],
+
+    "main-road": [
+      {display:"Main road", groups:[["main road","road"]]},
+      {display:"Shops", groups:[["shops","shop"]]},
+      {display:"Main road", groups:[["main road","road"]]},
+      {kind:"map", aliases:["town","city"]},
+      {display:"Main road", groups:[["main road","road"]]},
+      {display:"Main road", groups:[["main road","road"]]}
+    ],
+
+    "public-campus": [
+      {display:"Campus", groups:[["campus","site"]]},
+      {display:"Campus", groups:[["campus","site"]]},
+      {display:"Campus", groups:[["campus","site"]]},
+      {display:"Campus", groups:[["campus","site"]]},
+      {display:"Campus", groups:[["campus","site"]]}
+    ],
+
+    "river-village": [
+      {kind:"map", aliases:["village","town"]},
+      {kind:"map", aliases:["village","town"]},
+      {display:"Main road", groups:[["main road","road"]]},
+      {kind:"map", aliases:["village","town"]},
+      {kind:"map", aliases:["village","town"]},
+      {display:"Main road", groups:[["main road","road"]]},
+      {kind:"map", aliases:["village","town"]}
+    ],
+
+    "university-city": [
+      {kind:"map", aliases:["city","town","village"]},
+      {kind:"map", aliases:["city","town","village"]},
+      {display:"City centre", groups:[["city centre","city center","centre","center"]]},
+      {kind:"map", aliases:["city","town","village"]},
+      {kind:"map", aliases:["city","town","village"]}
+    ],
+
+    "market-roundabout": [
+      {kind:"map", aliases:["city","town"]},
+      {display:"City centre", groups:[["city centre","city center","roundabout"]]},
+      {display:"City centre / roundabout", groups:[["city centre","city center","roundabout"]]},
+      {display:"City centre / roundabout", groups:[["city centre","city center","roundabout"]]},
+      {kind:"map", aliases:["city","town"]},
+      {kind:"map", aliases:["city","town"]}
+    ],
+
+    "station-district": [
+      {display:"University và City centre", groups:[["university"],["city centre","city center"]]},
+      {display:"Station", groups:[["station"]]},
+      {display:"Station", groups:[["station"]]},
+      {display:"Middle row", groups:[["middle row"]]},
+      {display:"Middle row", groups:[["middle row"]]},
+      {kind:"map", aliases:["district","town","city"]}
+    ],
+
+    "museum-gardens": [
+      {kind:"map", aliases:["park","garden","gardens","museum gardens","site"]},
+      {kind:"map", aliases:["park","garden","gardens","museum gardens","site"]},
+      {kind:"map", aliases:["park","garden","gardens","museum gardens","site"]},
+      {kind:"map", aliases:["park","garden","gardens","museum gardens","site"]},
+      {kind:"map", aliases:["park","garden","gardens","museum gardens","site"]},
+      {kind:"map", aliases:["park","garden","gardens","museum gardens","site"]}
+    ]
+
+  };
+
+
+  function referenceSpecForFact(fact, task = current, factIndex = currentFactIndex){
+
+    const taskId =
+      String(task?.id || "");
+
+    const list =
+      REQUIRED_REFERENCES_BY_TASK[taskId];
+
+    const raw =
+      Array.isArray(list)
+      ? list[factIndex]
+      : null;
+
+    if(!raw){
+      return {
+        display:"",
+        groups:[]
+      };
+    }
+
+    if(raw.kind === "map"){
+
+      const context =
+        practiceMapContext(task);
+
+      const mapName =
+        String(context?.name || "").trim();
+
+      const aliases = [
+        mapName,
+        ...(Array.isArray(raw.aliases) ? raw.aliases : [])
+      ]
+      .filter(Boolean);
+
+      return {
+        display:mapName,
+        groups:[aliases]
+      };
+
+    }
+
+    return {
+      display:String(raw.display || "").trim(),
+      groups:Array.isArray(raw.groups) ? raw.groups : []
+    };
+
+  }
+
+
+  function hintModeForFact(task = current, factIndex = currentFactIndex){
+
+    /* Xen kẽ cố định để học sinh không thể đoán cả hai thành phần:
+       câu lẻ theo index 0,2,4...: cho cụm từ, tự tìm đối tượng tham chiếu
+       câu lẻ theo index 1,3,5...: cho đối tượng tham chiếu, tự tìm cụm từ */
+    return (Number(factIndex) % 2 === 0)
+      ? "phrase"
+      : "reference";
+
+  }
+
+
+  function requiredPhraseForFact(fact, task = current, factIndex = currentFactIndex){
+
+    const taskId =
+      String(task?.id || "");
+
+    const curated =
+      REQUIRED_PHRASES_BY_TASK[taskId];
+
+    if(
+      Array.isArray(curated)
+      &&
+      curated[factIndex]
+    ){
+      return curated[factIndex];
+    }
+
+    /* Fallback chỉ dùng khi tasks.js có câu mới chưa được curate.
+       Không tự suy đoán hướng để tránh đưa cụm từ sai cho học sinh. */
+    return "";
+
+  }
+
+
+  function normalizeForCheck(value){
+
+    return String(value || "")
+      .toLowerCase()
+      .replace(/[’']/g,"")
+      .replace(/north\s*east/g,"north-east")
+      .replace(/north\s*west/g,"north-west")
+      .replace(/south\s*east/g,"south-east")
+      .replace(/south\s*west/g,"south-west")
+      .replace(/[^a-z0-9-]+/g," ")
+      .replace(/\s+/g," ")
+      .trim();
+
+  }
+
+
+  function hasRequiredPhrase(sentence, phrase){
+
+    return normalizeForCheck(sentence)
+      .includes(
+        normalizeForCheck(phrase)
+      );
+
+  }
+
+
+  function referenceGroupsMatchTail(tail, referenceSpec){
+
+    const cleanTail =
+      normalizeForCheck(tail);
+
+    const groups =
+      Array.isArray(referenceSpec?.groups)
+      ? referenceSpec.groups
+      : [];
+
+    if(!groups.length){
+      return true;
+    }
+
+    return groups.every(
+      group =>
+        Array.isArray(group)
+        &&
+        group.some(
+          alias => {
+            const wanted = normalizeForCheck(alias);
+            return wanted && cleanTail.includes(wanted);
+          }
+        )
+    );
+
+  }
+
+
+  function hasConstrainedRelation(sentence, target, phrase, referenceSpec){
+
+    const answer =
+      normalizeForCheck(sentence);
+
+    const wantedTarget =
+      normalizeForCheck(target)
+      .replace(/^the\s+/,"");
+
+    const wantedPhrase =
+      normalizeForCheck(phrase);
+
+    if(!wantedTarget || !wantedPhrase){
+      return false;
+    }
+
+    const targetIndex =
+      answer.indexOf(wantedTarget);
+
+    if(targetIndex < 0){
+      return false;
+    }
+
+    const phraseIndex =
+      answer.indexOf(
+        wantedPhrase,
+        targetIndex + wantedTarget.length
+      );
+
+    if(phraseIndex < 0){
+      return false;
+    }
+
+    const afterPhrase =
+      answer.slice(
+        phraseIndex + wantedPhrase.length
+      );
+
+    return referenceGroupsMatchTail(
+      afterPhrase,
+      referenceSpec
+    );
+
+  }
+
+
+  function hasTarget(sentence, target){
+
+    const wanted =
+      normalizeForCheck(target)
+      .replace(/^the\s+/,"");
+
+    const answer =
+      normalizeForCheck(sentence);
+
+    return (
+      wanted
+      &&
+      answer.includes(wanted)
+    );
+
+  }
+
+
+  function usesPastDescription(sentence){
+
+    const text =
+      " "
+      +
+      normalizeForCheck(sentence)
+      +
+      " ";
+
+    return /\b(?:was|were|stood|lay|occupied|ran|passed|had|could|used to)\b/.test(text);
+
+  }
+
+
+
+  function changePracticeForFact(fact){
+    return fact?.changePractice || null;
+  }
+
+
+  function anyAliasGroupMatches(sentence, group){
+
+    const text =
+      normalizeForCheck(sentence);
+
+    return (
+      Array.isArray(group)
+      &&
+      group.some(
+        alias => {
+          const wanted =
+            normalizeForCheck(alias);
+
+          return (
+            wanted
+            &&
+            text.includes(wanted)
+          );
+        }
+      )
+    );
+
+  }
+
+
+  function gradeChangeSentence(fact, context, sentence){
+
+    const practice =
+      changePracticeForFact(fact)
+      ||
+      {};
+
+    const groups =
+      Array.isArray(practice.requiredGroups)
+      ?
+      practice.requiredGroups
+      :
+      [];
+
+    const phrases =
+      Array.isArray(practice.acceptedPhrases)
+      ?
+      practice.acceptedPhrases
+      :
+      [];
+
+    const groupsOk =
+      groups.every(
+        group =>
+          anyAliasGroupMatches(
+            sentence,
+            group
+          )
+      );
+
+    const phraseOk =
+      !phrases.length
+      ||
+      phrases.some(
+        phrase =>
+          normalizeForCheck(sentence)
+          .includes(
+            normalizeForCheck(phrase)
+          )
+      );
+
+    const pastOk =
+      usesPastDescription(sentence)
+      ||
+      /\b(?:gave|expanded|extended)\b/i.test(
+        normalizeForCheck(sentence)
+      );
+
+    const correct =
+      groupsOk
+      &&
+      phraseOk
+      &&
+      pastOk;
+
+    const issues = [];
+
+    if(!groupsOk){
+      issues.push(
+        "Một hoặc nhiều thông tin về đối tượng hoặc sự thay đổi chưa khớp với hai bản đồ. Hãy quan sát lại feature và loại thay đổi."
+      );
+    }
+
+    if(!phraseOk){
+      issues.push(
+        "Cách diễn đạt sự thay đổi chưa đúng với yêu cầu."
+      );
+    }
+
+    if(!pastOk){
+      issues.push(
+        "Hãy dùng cấu trúc quá khứ phù hợp, ví dụ: was / were + past participle."
+      );
+    }
+
+    return {
+      correct,
+      isChange:true,
+      target:
+        targetForFact(fact),
+      phrase:
+        phrases[0]
+        ||
+        "",
+      reference:{
+        display:"",
+        groups:[]
+      },
+      hintMode:"change",
+      checks:{
+        groups:groupsOk,
+        phrase:phraseOk,
+        past:pastOk
+      },
+      issues,
+      context,
+      changePractice:practice
+    };
+
+  }
+
+
+  function gradeConstrainedSentence(fact, context, sentence){
+
+    if(changePracticeForFact(fact)){
+      return gradeChangeSentence(
+        fact,
+        context,
+        sentence
+      );
+    }
+
+    const target =
+      targetForFact(fact);
+
+    const phrase =
+      requiredPhraseForFact(fact, current, currentFactIndex);
+
+    const reference =
+      referenceSpecForFact(fact, current, currentFactIndex);
+
+    const hintMode =
+      hintModeForFact(current, currentFactIndex);
+
+    const checks = {
+      target:
+        hasTarget(sentence,target),
+
+      phrase:
+        phrase ? hasRequiredPhrase(sentence,phrase) : true,
+
+      reference:
+        reference?.groups?.length
+        ? hasConstrainedRelation(sentence,target,phrase,reference)
+        : true,
+
+      past:
+        usesPastDescription(sentence)
+    };
+
+    const correct =
+      checks.target
+      &&
+      checks.phrase
+      &&
+      checks.reference
+      &&
+      checks.past;
+
+    const issues = [];
+
+    if(!checks.target){
+      issues.push(
+        "Nhắc đúng đối tượng: " + target + "."
+      );
+    }
+
+    if(phrase && !checks.phrase){
+      issues.push(
+        hintMode === "phrase"
+        ? "Hãy dùng đúng cụm từ vị trí đã cho."
+        : "Cụm từ chỉ vị trí chưa chính xác. Hãy quan sát lại bản đồ."
+      );
+    }
+
+    if(
+      checks.target
+      &&
+      checks.phrase
+      &&
+      !checks.reference
+      &&
+      reference.display
+    ){
+      issues.push(
+        hintMode === "reference"
+        ? "Hãy dùng đúng đối tượng tham chiếu đã cho."
+        : "Đối tượng dùng để so sánh vị trí chưa chính xác. Hãy quan sát lại bản đồ."
+      );
+    }
+
+    if(!checks.past){
+      issues.push(
+        "Dùng thì quá khứ, ví dụ: was / were / stood / lay / occupied."
+      );
+    }
+
+    return {
+      correct,
+      target,
+      phrase,
+      reference,
+      hintMode,
+      checks,
+      issues,
+      context
+    };
+
+  }
+
+  function secondAttemptHint(result){
+
+    if(!result){
+      return "";
+    }
+
+    if(
+      result.isChange
+      &&
+      result.changePractice?.secondHint
+    ){
+      return result.changePractice.secondHint;
+    }
+
+    /* Sau lần sai thứ hai, hé lộ đúng phần đang bị ẩn trong đề:
+       - đề cho cụm từ -> gợi ý đối tượng so sánh
+       - đề cho đối tượng -> gợi ý cụm từ vị trí
+       Không đưa cả câu mẫu hoàn chỉnh để học sinh vẫn phải tự viết. */
+    if(
+      result.hintMode === "phrase"
+      &&
+      result.reference?.display
+    ){
+      return (
+        "Gợi ý: Hãy xác định vị trí của "
+        + result.target
+        + " so với "
+        + result.reference.display
+        + "."
+      );
+    }
+
+    if(
+      result.hintMode === "reference"
+      &&
+      result.phrase
+    ){
+      return (
+        "Gợi ý: Cụm từ vị trí phù hợp là “"
+        + result.phrase
+        + "”."
+      );
+    }
+
+    return "Gợi ý: Quan sát lại vị trí của đối tượng trên bản đồ và giữ câu ở thì quá khứ.";
+  }
+
+
+  function renderSentenceFeedback(result, attemptCount = 1){
+
+    if(!result){
+      $("feedback").innerHTML = "";
+      return;
+    }
+
+    if(result.correct){
+      $("feedback").innerHTML = `
+        <div class="sentenceFeedback good">
+          <strong>✓ Chính xác</strong>
+          <p>Câu của em đáp ứng đúng yêu cầu của bài.</p>
+        </div>
+      `;
+      return;
+    }
+
+    const extraHint =
+      Number(attemptCount) >= 2
+      ? secondAttemptHint(result)
+      : "";
+
+    $("feedback").innerHTML = `
+      <div class="sentenceFeedback fix">
+        <strong>Cần sửa một chút</strong>
+        <p>${escapeHTML(result.issues.join(" "))}</p>
+        ${
+          extraHint
+          ? `<p class="secondHint"><b>Gợi ý:</b> ${escapeHTML(extraHint.replace(/^Gợi ý:\s*/i,""))}</p>`
+          : ""
+        }
+      </div>
+    `;
+
+  }
+
+
+  function simpleSentencePrompt(
+    fact,
+    context,
+    hintMode,
+    requiredPhrase,
+    reference
+  ){
+
+    if(
+      fact?.changePractice?.prompt
+    ){
+      return fact.changePractice.prompt;
+    }
+
+    const target =
+      targetForFact(fact);
+
+    if(
+      hintMode === "reference"
+      &&
+      reference?.display
+    ){
+
+      return (
+        "Hãy miêu tả vị trí của "
+        +
+        target
+        +
+        " so với "
+        +
+        reference.display
+        +
+        " vào năm "
+        +
+        context.year
+        +
+        "."
+      );
+
+    }
+
+    if(
+      hintMode === "phrase"
+      &&
+      requiredPhrase
+    ){
+
+      return (
+        "Hãy miêu tả vị trí của "
+        +
+        target
+        +
+        " vào năm "
+        +
+        context.year
+        +
+        ", sử dụng cụm từ “"
+        +
+        requiredPhrase
+        +
+        "”."
+      );
+
+    }
+
+    return (
+      "Hãy miêu tả vị trí của "
+      +
+      target
+      +
+      " vào năm "
+      +
+      context.year
+      +
+      "."
+    );
+
+  }
+
+
+  /* =======================================================
+     CATALOG
+  ======================================================= */
+
+  function renderCatalog(){
+
+    const totalSentences =
+      tasks.reduce(
+        (sum,task) =>
+          sum
+          +
+          taskFacts(task).length,
+        0
+      );
+
+
+    const completedSentences =
+      tasks.reduce(
+        (sum,task) =>
+          sum
+          +
+          completedSentenceCount(task),
+        0
+      );
+
+
+    $("progressCount")
+      .textContent =
+      completedSentences
+      +
+      "/"
+      +
+      totalSentences
+      +
+      " câu đã hoàn thành";
+
+
+    $("taskGrid")
+      .innerHTML =
+      tasks
+      .map(
+        task => {
+
+          const total =
+            taskFacts(task).length;
+
+          const done =
+            completedSentenceCount(task);
+
+          const record =
+            getRecord(task.id);
+
+          const context =
+            practiceMapContext(task);
+
+          const complete =
+            done >= total;
+
+          return `
+            <button
+              class="taskcard"
+              type="button"
+              data-task="${escapeHTML(task.id)}"
+            >
+
+              <img
+                loading="lazy"
+                src="${escapeHTML(task.image)}"
+                alt="Sơ đồ ${escapeHTML(task.title)}"
+              >
+
+              <span class="taskbody">
+
+                <span class="tasknum">
+                  MAP ${String(task.number).padStart(2,"0")}
+                  ·
+                  ${escapeHTML(task.type || "Maps")}
+                </span>
+
+                <strong>
+                  ${escapeHTML(context.name)} · ${escapeHTML(context.year)}
+                </strong>
+
+                <small>
+                  ${
+                    complete
+                    ?
+                    "Đã hoàn thành tất cả câu luyện"
+                    :
+                    done
+                    ?
+                    `Đã hoàn thành ${done}/${total} câu`
+                    :
+                    `${total} câu luyện ngắn theo bản đồ`
+                  }
+                </small>
+
+                <span class="cardbottom">
+
+                  <span
+                    class="pill ${
+                      complete
+                      ?
+                      "done"
+                      :
+                      ""
+                    }"
+                  >
+                    ${
+                      complete
+                      ?
+                      "✓ Hoàn thành"
+                      :
+                      done
+                      ?
+                      `${done}/${total} câu`
+                      :
+                      "Chưa làm"
+                    }
+                  </span>
+
+                  <span>
+                    Luyện câu →
+                  </span>
+
+                </span>
+
+              </span>
+
+            </button>
+          `;
+
+        }
+      )
+      .join("");
+
+  }
+
+
+  function taskIndex(task){
+
+    return tasks.findIndex(
+      item => item.id === task?.id
+    );
+
+  }
+
+
+  function openTaskAtSentence(taskIndexValue, sentenceIndex){
+
+    if(
+      taskIndexValue < 0
+      ||
+      taskIndexValue >= tasks.length
+    ){
+      return;
+    }
+
+    const task = tasks[taskIndexValue];
+
+    if(!task){
+      return;
+    }
+
+    openTask(task.id);
+
+    const facts = taskFacts(task);
+
+    currentFactIndex = Math.min(
+      Math.max(sentenceIndex, 0),
+      Math.max(facts.length - 1, 0)
+    );
+
+    const old = getRecord(task.id) || {};
+
+    setRecord(
+      task.id,
+      {
+        ...old,
+        lastFactIndex: currentFactIndex
+      }
+    );
+
+    renderSentenceDrill();
+
+  }
+
+
+  /* =======================================================
+     OPEN TASK
+  ======================================================= */
+
+  function openTask(id){
+
+    const task =
+      tasks.find(
+        item =>
+          item.id === id
+      );
+
+
+    if(
+      !task
+    ){
+
+      return;
+
+    }
+
+
+    current =
+      task;
+
+
+    const record =
+      getRecord(id)
+      ||
+      {};
+
+
+    const facts =
+      taskFacts(task);
+
+
+    const completed =
+      new Set(
+        submittedIndexes(record, task)
+      );
+
+
+    const firstIncomplete =
+      facts.findIndex(
+        (_,index) =>
+          !completed.has(index)
+      );
+
+
+    currentFactIndex =
+      Number.isInteger(record.lastFactIndex)
+      &&
+      record.lastFactIndex >= 0
+      &&
+      record.lastFactIndex < facts.length
+      ?
+      record.lastFactIndex
+      :
+      firstIncomplete >= 0
+      ?
+      firstIncomplete
+      :
+      0;
+
+
+    $("catalog")
+      .classList
+      .add(
+        "hidden"
+      );
+
+
+    $("workspaceArea")
+      .classList
+      .remove(
+        "hidden"
+      );
+
+
+    const context =
+      practiceMapContext(task);
+
+
+    $("taskTitle")
+      .textContent =
+      "Map "
+      +
+      String(task.number).padStart(2,"0")
+      +
+      " · "
+      +
+      context.name;
+
+
+    $("mapHeading")
+      .textContent =
+      context.name;
+
+
+    $("mapYear")
+      .textContent =
+      context.year;
+
+
+    $("taskImage").src =
+      task.image;
+
+
+    $("taskImage").alt =
+      "Sơ đồ: "
+      +
+      task.title;
+
+
+    $("phraseList")
+      .innerHTML = "";
+
+
+    renderSentenceDrill();
+
+
+    window.scrollTo({
+      top:0,
+      behavior:"smooth"
+    });
+
+  }
+
+
+  function renderSentenceDrill(){
+
+    if(
+      !current
+    ){
+
+      return;
+
+    }
+
+
+    const facts =
+      taskFacts(current);
+
+
+    currentFactIndex =
+      Math.min(
+        Math.max(
+          currentFactIndex,
+          0
+        ),
+        facts.length - 1
+      );
+
+
+    const fact =
+      currentFact();
+
+
+    const places =
+      factPlaces(fact);
+
+
+    const record =
+      getRecord(current.id)
+      ||
+      {};
+
+
+    const submissions =
+      record?.sentenceSubmissions?.[
+        currentFactIndex
+      ]
+      ||
+      [];
+
+
+    const last =
+      submissions.at(-1);
+
+
+    const context =
+      practiceMapContext(current);
+
+
+    $("taskNumber")
+      .textContent =
+      "Map "
+      +
+      String(
+        current.number
+      )
+      .padStart(
+        2,
+        "0"
+      )
+      +
+      " · Câu "
+      +
+      (
+        currentFactIndex + 1
+      )
+      +
+      "/"
+      +
+      facts.length;
+
+
+    const requiredPhrase =
+      requiredPhraseForFact(fact, current, currentFactIndex);
+
+    const reference =
+      referenceSpecForFact(fact, current, currentFactIndex);
+
+    const hintMode =
+      hintModeForFact(current, currentFactIndex);
+
+
+    $("taskPrompt")
+      .textContent =
+      simpleSentencePrompt(
+        fact,
+        context,
+        hintMode,
+        requiredPhrase,
+        reference
+      );
+
+
+    /* Gợi ý được viết trực tiếp trong câu lệnh để học sinh dễ hiểu.
+       Không hiển thị các nhãn kỹ thuật riêng như “đối tượng tham chiếu”. */
+    const constraintBox =
+      $("constraintBox");
+
+    if(constraintBox){
+      constraintBox.classList.add("hidden");
+    }
+
+    $("phraseList")
+      .innerHTML =
+      "";
+
+
+    $("taskInstruction")
+      .textContent =
+      "";
+
+
+    $("sentenceTarget")
+      .textContent =
+      "";
+
+
+    const currentTaskIndex =
+      taskIndex(current);
+
+
+    const hasPreviousMap =
+      currentTaskIndex > 0;
+
+
+    const hasNextMap =
+      currentTaskIndex >= 0
+      &&
+      currentTaskIndex < tasks.length - 1;
+
+
+    const atFirstSentence =
+      currentFactIndex <= 0;
+
+
+    const atLastSentence =
+      currentFactIndex >= facts.length - 1;
+
+
+    $("prevSentence")
+      .disabled =
+      atFirstSentence
+      &&
+      !hasPreviousMap;
+
+
+    $("prevSentence")
+      .textContent =
+      atFirstSentence
+      &&
+      hasPreviousMap
+      ?
+      "← Map trước"
+      :
+      "← Câu trước";
+
+
+    $("nextSentence")
+      .disabled =
+      atLastSentence
+      &&
+      !hasNextMap;
+
+
+    $("nextSentence")
+      .textContent =
+      atLastSentence
+      &&
+      hasNextMap
+      ?
+      "Map tiếp →"
+      :
+      atLastSentence
+      ?
+      "Đã hết →"
+      :
+      "Câu tiếp →";
+
+
+    $("essay").value =
+      last?.sentence
+      ??
+      "";
+
+
+    $("wordCount")
+      .textContent =
+      sentenceCounterText(
+        $("essay").value
+      );
+
+
+    $("saveStatus")
+      .classList
+      .remove(
+        "error"
+      );
+
+
+    $("saveStatus")
+      .textContent =
+      "";
+
+
+    $("feedback")
+      .innerHTML =
+      "";
+
+
+    if(last?.sentence){
+      const refreshedFeedback =
+        gradeConstrainedSentence(
+          fact,
+          context,
+          last.sentence
+        );
+
+      renderSentenceFeedback(
+        refreshedFeedback,
+        submissions.length
+      );
+    }
+
+  }
+
+
+  function switchSentence(nextIndex){
+
+    if(
+      !current
+    ){
+
+      return;
+
+    }
+
+
+    const total =
+      taskFacts(current).length;
+
+
+    currentFactIndex =
+      Math.min(
+        Math.max(
+          nextIndex,
+          0
+        ),
+        total - 1
+      );
+
+
+    const old =
+      getRecord(current.id)
+      ||
+      {};
+
+
+    setRecord(
+      current.id,
+      {
+        ...old,
+        lastFactIndex:
+          currentFactIndex
+      }
+    );
+
+
+    renderSentenceDrill();
+
+
+    window.scrollTo({
+      top:
+        $("workspaceArea")
+        .offsetTop
+        -
+        75,
+      behavior:"smooth"
+    });
+
+  }
+
+
+  function backToCatalog(){
+
+    $("workspaceArea")
+      .classList
+      .add(
+        "hidden"
+      );
+
+
+    $("catalog")
+      .classList
+      .remove(
+        "hidden"
+      );
+
+
+    current =
+      null;
+
+
+    currentFactIndex =
+      0;
+
+
+    renderCatalog();
+
+
+    window.scrollTo({
+      top:0,
+      behavior:"smooth"
+    });
+
+  }
+
+
+  /* =======================================================
+     CONSTRAINED GRADING
+     Hệ thống chỉ chấm những tiêu chí có thể xác định chắc chắn:
+     đúng đối tượng, dùng đúng cụm từ vị trí đã cho và dùng thì quá khứ.
+  ======================================================= */
+
+  /* =======================================================
+     SUBMIT
+  ======================================================= */
+
+  async function submitSentence(){
+
+    if(
+      !current
+      ||
+      submitting
+    ){
+      return;
+    }
+
+    const sentence =
+      $("essay")
+      .value
+      .trim();
+
+    const words =
+      countWords(sentence);
+
+    const sentenceCount =
+      countSentences(sentence);
+
+    if(words < 3){
+      $("saveStatus").textContent =
+        "Hãy viết một câu trước khi hoàn thành.";
+      $("saveStatus").classList.add("error");
+      $("essay").focus();
+      return;
+    }
+
+    if(sentenceCount !== 1){
+      $("saveStatus").textContent =
+        "Bài này chỉ cần viết 1 câu cho yêu cầu hiện tại.";
+      $("saveStatus").classList.add("error");
+      $("essay").focus();
+      return;
+    }
+
+    $("saveStatus").classList.remove("error");
+
+    submitting = true;
+    $("submitBtn").disabled = true;
+    $("submitBtn").textContent = "Đang kiểm tra...";
+
+    const fact =
+      currentFact();
+
+    const context =
+      practiceMapContext(current);
+
+    const feedback =
+      gradeConstrainedSentence(
+        fact,
+        context,
+        sentence
+      );
+
+    const now =
+      new Date()
+      .toISOString();
+
+    const old =
+      getRecord(current.id)
+      ||
+      {};
+
+    const previousForSentence =
+      old?.sentenceSubmissions?.[currentFactIndex]
+      ||
+      [];
+
+    const sentenceSubmissions = {
+      ...(old.sentenceSubmissions || {}),
+      [currentFactIndex]: [
+        ...previousForSentence,
+        {
+          sentence,
+          submittedAt: now,
+          feedback,
+          correct: feedback.correct,
+          mode: "constrained"
+        }
+      ]
+    };
+
+    const completedSentenceIndexes =
+      new Set(
+        Array.isArray(old.completedSentenceIndexes)
+        ? old.completedSentenceIndexes
+            .map(Number)
+            .filter(Number.isInteger)
+        : []
+      );
+
+    if(feedback.correct){
+      completedSentenceIndexes.add(currentFactIndex);
+    }
+
+    setRecord(
+      current.id,
+      {
+        ...old,
+        sentenceSubmissions,
+        completedSentenceIndexes:
+          [...completedSentenceIndexes]
+          .sort((a,b) => a - b),
+        lastFactIndex: currentFactIndex,
+        savedAt: now
+      }
+    );
+
+    renderSentenceFeedback(
+      feedback,
+      previousForSentence.length + 1
+    );
+
+    $("saveStatus").textContent =
+      feedback.correct
+      ?
+      "Đã hoàn thành câu ✓"
+      :
+      "Hãy sửa câu theo gợi ý bên dưới.";
+
+    submitting = false;
+    $("submitBtn").disabled = false;
+    $("submitBtn").textContent = "Kiểm tra câu ✓";
+
+    renderCatalog();
+  }
+
+
+  /* =======================================================
+     EVENTS
+  ======================================================= */
+
+  $("taskGrid")
+    .addEventListener(
+      "click",
+      event => {
+
+        const card =
+          event.target.closest(
+            "[data-task]"
+          );
+
+
+        if(
+          card
+        ){
+
+          openTask(
+            card.dataset.task
+          );
+
+        }
+
+      }
+    );
+
+
+  $("backCatalog")
+    .addEventListener(
+      "click",
+      backToCatalog
+    );
+
+
+  $("submitBtn")
+    .addEventListener(
+      "click",
+      submitSentence
+    );
+
+
+  $("prevSentence")
+    .addEventListener(
+      "click",
+      () => {
+
+        if(!current){
+          return;
+        }
+
+        if(currentFactIndex > 0){
+          switchSentence(currentFactIndex - 1);
+          return;
+        }
+
+        const index = taskIndex(current);
+
+        if(index > 0){
+          const previousTask = tasks[index - 1];
+          const previousFacts = taskFacts(previousTask);
+          openTaskAtSentence(
+            index - 1,
+            Math.max(previousFacts.length - 1, 0)
+          );
+        }
+
+      }
+    );
+
+
+  $("nextSentence")
+    .addEventListener(
+      "click",
+      () => {
+
+        if(!current){
+          return;
+        }
+
+        const facts = taskFacts(current);
+
+        if(currentFactIndex < facts.length - 1){
+          switchSentence(currentFactIndex + 1);
+          return;
+        }
+
+        const index = taskIndex(current);
+
+        if(
+          index >= 0
+          &&
+          index < tasks.length - 1
+        ){
+          openTaskAtSentence(index + 1, 0);
+        }
+
+      }
+    );
+
+
+  $("essay")
+    .addEventListener(
+      "input",
+      () => {
+
+        $("wordCount")
+          .textContent =
+          sentenceCounterText(
+            $("essay").value
+          );
+
+
+        $("saveStatus")
+          .classList
+          .remove(
+            "error"
+          );
+
+
+        $("saveStatus")
+          .textContent =
+          "";
+
+      }
+    );
+
+
+
+  $("zoomBtn")
+    .addEventListener(
+      "click",
+      () => {
+
+        $("modalImage").src =
+          current.image;
+
+
+        const context =
+          practiceMapContext(current);
+
+
+        $("mapModalTitle")
+          .textContent =
+          context.name
+          +
+          " · "
+          +
+          context.year;
+
+
+        $("mapModal")
+          .showModal();
+
+      }
+    );
+
+
+  $("closeZoom")
+    .addEventListener(
+      "click",
+      () =>
+        $("mapModal")
+        .close()
+    );
+
+
+  $("mapModal")
+    .addEventListener(
+      "click",
+      event => {
+
+        if(
+          event.target
+          ===
+          $("mapModal")
+        ){
+
+          $("mapModal")
+            .close();
+
+        }
+
+      }
+    );
+
+
+  /* =======================================================
+     INIT
+  ======================================================= */
+
+  fillStudent();
+
+
+  /*
+    Quan trọng:
+    Vocabulary page bên ngoài vẫn quản lý điều kiện
+    Phase 1 → Phase 2 → Phase 3.
+
+    Trang luyện câu này KHÔNG tự đẩy học sinh
+    quay ra ngoài nữa nếu localStorage cũ bị lệch scope.
+
+    Nhờ vậy học sinh đã mở Phase 3
+    sẽ luôn vào đúng danh sách luyện câu.
+  */
+
+  try{
+
+    hasPassed();
+
+  }
+  catch(error){}
+
+
+  $("gate")
+    .classList
+    .add(
+      "hidden"
+    );
+
+
+  $("catalog")
+    .classList
+    .remove(
+      "hidden"
+    );
+
+
+  document
+    .querySelector(
+      ".stagebar"
+    )
+    .classList
+    .remove(
+      "hidden"
+    );
+
+
+  renderCatalog();
+
+})();
+
+</script>
+
+
+<script src="../../../Practice/shared/smartcom-ui.js?v=20261203-interior-all01"></script>
+</body>
+</html>

@@ -1,0 +1,2848 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8"><script src="../../../../assets/tiep-core.js?v=1"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+
+<title>Summary Completion 01 — Saving the Soil</title>
+
+<style>
+:root{
+  --purple:#242151;
+  --purple2:#F14B42;
+  --blue:#F2564E;
+  --ink:#212036;
+  --muted:#75708F;
+  --line:#FDEADD;
+  --bg:#FEF7F2;
+  --good:#168479;
+  --bad:#b83345;
+}
+
+*{
+  box-sizing:border-box;
+}
+
+html,body{
+  margin:0;
+  min-height:100%;
+  font-family:Inter,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+}
+
+button,input{
+  font:inherit;
+}
+
+button{
+  cursor:pointer;
+}
+
+
+/* =========================
+   HEADER
+========================= */
+
+.top{
+  position:sticky;
+  top:0;
+  z-index:30;
+  background:linear-gradient(
+    100deg,
+    #1C193E,
+    #242151,
+    #312C6D
+  );
+  color:#fff;
+  box-shadow:0 8px 22px rgba(36,33,81,.14);
+}
+
+.topin{
+  width:min(1400px,calc(100% - 18px));
+  min-height:62px;
+  margin:auto;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+}
+
+.left{
+  display:flex;
+  align-items:center;
+  gap:9px;
+  min-width:0;
+}
+
+.back{
+  color:#fff;
+  text-decoration:none;
+  border:1px solid rgba(255,255,255,.25);
+  padding:7px 10px;
+  border-radius:9px;
+  font-size:11px;
+  font-weight:900;
+  white-space:nowrap;
+}
+
+.brand{
+  font-weight:950;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+
+.student{
+  font-size:11px;
+  font-weight:800;
+  background:rgba(255,255,255,.1);
+  border:1px solid rgba(255,255,255,.18);
+  padding:7px 10px;
+  border-radius:999px;
+}
+
+.timer{
+  font-variant-numeric:tabular-nums;
+  font-size:19px;
+  font-weight:950;
+  background:rgba(255,255,255,.13);
+  padding:8px 11px;
+  border-radius:9px;
+}
+
+
+/* =========================
+   PAGE
+========================= */
+
+.page{
+  width:min(1400px,calc(100% - 18px));
+  margin:auto;
+  padding:18px 0 46px;
+}
+
+.hero{
+  display:flex;
+  align-items:end;
+  justify-content:space-between;
+  gap:18px;
+  margin-bottom:13px;
+}
+
+.hero h1{
+  margin:0;
+  color:#1F1C45;
+  font-size:27px;
+  letter-spacing:-.03em;
+}
+
+.hero p{
+  margin:4px 0 0;
+  color:var(--muted);
+  font-size:11.5px;
+}
+
+
+/* =========================
+   PROGRESS
+========================= */
+
+.progress-wrap{
+  min-width:245px;
+}
+
+.progress-row{
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  color:var(--muted);
+  font-size:10.5px;
+  font-weight:850;
+  margin-bottom:5px;
+}
+
+.progress{
+  height:7px;
+  background:#FDEADD;
+  border-radius:999px;
+  overflow:hidden;
+}
+
+.progress i{
+  display:block;
+  width:0;
+  height:100%;
+  background:linear-gradient(
+    90deg,
+    var(--purple2),
+    var(--blue)
+  );
+  transition:width .2s ease;
+}
+
+
+/* =========================
+   WORKSPACE
+========================= */
+
+.workspace{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  min-height:calc(100vh - 190px);
+  border:1px solid var(--line);
+  border-radius:18px;
+  overflow:hidden;
+  background:#fff;
+  box-shadow:0 8px 24px rgba(32,29,71,.05);
+}
+
+.pane{
+  min-width:0;
+  overflow:auto;
+  max-height:calc(100vh - 205px);
+  scroll-behavior:smooth;
+}
+
+.passage{
+  border-right:1px solid var(--line);
+  background:#fff;
+}
+
+.questions{
+  background:#FFFBF9;
+}
+
+.content{
+  padding:20px 23px;
+}
+
+.passage h2{
+  margin:0 0 15px;
+  color:#1F1C45;
+  font-size:21px;
+  text-align:center;
+}
+
+.passage p{
+  font-size:13.5px;
+  line-height:1.78;
+  margin:0 0 16px;
+  text-align:justify;
+}
+
+
+/* =========================
+   EVIDENCE
+========================= */
+
+.evidence-source{
+  border-radius:4px;
+  transition:
+    background .3s ease,
+    box-shadow .3s ease,
+    font-weight .3s ease;
+}
+
+.evidence-source.evidence-focus{
+  background:#fff1a8;
+  box-shadow:
+    0 0 0 3px rgba(245,190,35,.25),
+    0 0 18px rgba(245,190,35,.35);
+  font-weight:800;
+  padding:2px 3px;
+  margin:-2px -3px;
+  animation:evidencePulse .85s ease 2;
+}
+
+@keyframes evidencePulse{
+
+  0%{
+    box-shadow:
+      0 0 0 2px rgba(245,190,35,.15),
+      0 0 4px rgba(245,190,35,.1);
+  }
+
+  50%{
+    box-shadow:
+      0 0 0 6px rgba(245,190,35,.30),
+      0 0 24px rgba(245,190,35,.55);
+  }
+
+  100%{
+    box-shadow:
+      0 0 0 3px rgba(245,190,35,.25),
+      0 0 18px rgba(245,190,35,.35);
+  }
+
+}
+
+
+/* =========================
+   INSTRUCTIONS
+========================= */
+
+.instructions{
+  margin-bottom:13px;
+}
+
+.instructions h3{
+  margin:0 0 6px;
+  color:#1F1C45;
+  font-size:17px;
+}
+
+.instructions p{
+  margin:3px 0;
+  color:var(--muted);
+  font-size:11.5px;
+  line-height:1.55;
+}
+
+.rule{
+  display:inline-block;
+  padding:7px 10px;
+  margin:7px 0 14px;
+  border-radius:8px;
+  background:#FEF4ED;
+  color:#F15148;
+  font-size:10.5px;
+  font-weight:900;
+}
+
+
+/* =========================
+   NOTES
+========================= */
+
+.note-box{
+  background:#fff;
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:16px;
+}
+
+.note-title{
+  font-size:17px;
+  font-weight:950;
+  color:#1F1C45;
+  margin-bottom:15px;
+}
+
+.note-section{
+  margin-top:20px;
+}
+
+.note-section:first-of-type{
+  margin-top:0;
+}
+
+.note-section-title{
+  font-size:12px;
+  font-weight:950;
+  margin-bottom:10px;
+  color:#383562;
+  line-height:1.55;
+}
+
+.note-line{
+  position:relative;
+  margin:9px 0;
+  padding-left:16px;
+  font-size:12px;
+  line-height:1.8;
+}
+
+.note-line::before{
+  content:"–";
+  position:absolute;
+  left:0;
+  color:#75708F;
+}
+
+
+/* =========================
+   QUESTION NUMBER
+========================= */
+
+.qno{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-width:23px;
+  height:23px;
+  margin:0 4px;
+  padding:0 5px;
+  border-radius:6px;
+  background:#FEF2EA;
+  color:#312C6D;
+  font-size:10px;
+  font-weight:950;
+  vertical-align:middle;
+}
+
+
+/* =========================
+   ANSWER INPUT
+========================= */
+
+.answer{
+  display:inline-block;
+  width:125px;
+  vertical-align:middle;
+  margin:0 4px 0 1px;
+}
+
+.answer input{
+  width:100%;
+  padding:7px 8px;
+  border:1px solid #D3D1DB;
+  border-radius:7px;
+  outline:none;
+  background:#fff;
+  font-size:11px;
+  font-weight:800;
+}
+
+.answer input:focus{
+  border-color:#F25850;
+  box-shadow:0 0 0 3px rgba(241,75,66,.08);
+}
+
+.answer input.correct{
+  border-color:#88DCD4;
+  background:#f4fcf7;
+  color:#126B62;
+}
+
+.answer input.wrong{
+  border-color:#efb7bf;
+  background:#fff7f8;
+  color:#9b2838;
+}
+
+
+/* =========================
+   REVIEW
+========================= */
+
+.review-list{
+  margin-top:14px;
+}
+
+.inline-review{
+  margin-top:10px;
+  padding:12px;
+  border:1px solid #f0d0d5;
+  border-left:4px solid var(--bad);
+  border-radius:9px;
+  background:#fffafb;
+  font-size:11px;
+  line-height:1.55;
+}
+
+.review-title{
+  font-weight:950;
+  color:#1F1C45;
+  margin-bottom:7px;
+}
+
+.review-row{
+  display:grid;
+  grid-template-columns:105px 1fr;
+  gap:5px 8px;
+  margin:4px 0;
+}
+
+.review-label{
+  color:var(--muted);
+  font-weight:800;
+}
+
+.review-user{
+  color:var(--bad);
+  font-weight:900;
+}
+
+.review-correct{
+  color:var(--good);
+  font-weight:900;
+}
+
+.compare-box{
+  margin-top:12px;
+  padding:13px;
+  background:#FFFAF7;
+  border:1px solid #FDEADD;
+  border-radius:10px;
+}
+
+.compare-heading{
+  color:#242151;
+  font-weight:950;
+  margin-bottom:10px;
+}
+
+.compare-item{
+  margin-top:10px;
+}
+
+.compare-label{
+  margin-bottom:4px;
+  color:#75708F;
+  font-size:9.5px;
+  font-weight:950;
+  text-transform:uppercase;
+  letter-spacing:.04em;
+}
+
+.compare-text,
+.compare-analysis{
+  padding:9px 10px;
+  background:#fff;
+  border:1px solid #FDEADD;
+  border-radius:7px;
+  line-height:1.6;
+}
+
+.passage-evidence{
+  position:relative;
+  padding:10px 35px 10px 10px;
+  background:#FEF5EF;
+  border:1px solid #FDEADD;
+  border-left:3px solid #F25E56;
+  border-radius:7px;
+  color:#312C6D;
+  font-style:italic;
+  line-height:1.6;
+  cursor:pointer;
+  transition:.15s ease;
+}
+
+.passage-evidence:hover{
+  background:#FEF0E6;
+  transform:translateY(-1px);
+}
+
+.passage-evidence::after{
+  content:"↗";
+  position:absolute;
+  right:12px;
+  top:50%;
+  transform:translateY(-50%);
+  font-size:16px;
+  font-style:normal;
+  font-weight:950;
+  color:#F15249;
+}
+
+.evidence-help{
+  margin-top:5px;
+  color:#7F7B92;
+  font-size:9.5px;
+  font-style:normal;
+}
+
+.conclusion{
+  margin-top:10px;
+  padding:9px 10px;
+  border:1px solid #bde5ce;
+  background:#f2fff8;
+  border-radius:7px;
+  color:#126B62;
+  font-weight:900;
+}
+
+
+/* =========================
+   USER HIGHLIGHT / NOTE
+========================= */
+
+mark.user-highlight{
+  background:#fff29a;
+  color:inherit;
+  border-radius:3px;
+  cursor:pointer;
+}
+
+.note-anchor{
+  background:#ffe6a6;
+  border-bottom:2px dotted #e28b19;
+  border-radius:2px;
+  cursor:pointer;
+}
+
+.selection-menu{
+  position:fixed;
+  z-index:90;
+  display:none;
+  gap:5px;
+  padding:6px;
+  background:#1F1C45;
+  border-radius:10px;
+  box-shadow:0 12px 30px rgba(26,24,59,.22);
+}
+
+.selection-menu.show{
+  display:flex;
+}
+
+.selection-menu button{
+  border:0;
+  background:#fff;
+  color:#2C285E;
+  border-radius:7px;
+  padding:7px 9px;
+  font-size:10.5px;
+  font-weight:900;
+  white-space:nowrap;
+}
+
+.selection-menu button.danger{
+  color:#a31e31;
+  background:#fff1f3;
+}
+
+
+/* =========================
+   BOTTOM
+========================= */
+
+.bottom{
+  position:sticky;
+  bottom:0;
+  z-index:20;
+  width:min(1400px,calc(100% - 18px));
+  margin:auto;
+  padding:9px 0 6px;
+  background:linear-gradient(
+    to top,
+    var(--bg) 75%,
+    rgba(254,247,242,.88)
+  );
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+
+.nav{
+  display:flex;
+  gap:5px;
+  flex:1;
+}
+
+.nav button{
+  width:31px;
+  height:31px;
+  border:1px solid var(--line);
+  background:#fff;
+  border-radius:7px;
+  font-size:10px;
+  font-weight:900;
+}
+
+.nav button.answered{
+  background:#FEF1E8;
+  border-color:#FCD0C7;
+}
+
+.nav button.correct{
+  background:#dff0e7;
+  border-color:#88DCD4;
+}
+
+.nav button.wrong{
+  background:#f4ddd8;
+  border-color:#f0b5bd;
+}
+
+.submit,
+.btn{
+  border:0;
+  background:linear-gradient(
+    100deg,
+    var(--purple),
+    var(--purple2)
+  );
+  color:#fff;
+  border-radius:9px;
+  padding:10px 15px;
+  font-weight:900;
+}
+
+
+/* =========================
+   OVERLAYS
+========================= */
+
+.overlay,
+.start{
+  position:fixed;
+  inset:0;
+  z-index:100;
+  background:rgba(15,13,33,.62);
+  display:grid;
+  place-items:center;
+  padding:18px;
+}
+
+.start{
+  z-index:120;
+}
+
+.hidden{
+  display:none;
+}
+
+.result,
+.start-card{
+  width:min(590px,100%);
+  max-height:88vh;
+  overflow:auto;
+  background:#fff;
+  border-radius:18px;
+  padding:22px;
+  box-shadow:0 24px 70px rgba(20,18,45,.28);
+}
+
+.start-card{
+  width:min(460px,100%);
+}
+
+.score{
+  font-size:38px;
+  font-weight:950;
+  color:#1F1C45;
+  margin:7px 0;
+}
+
+.field{
+  margin:9px 0;
+}
+
+.field label{
+  display:block;
+  margin-bottom:5px;
+  font-size:10.5px;
+  font-weight:900;
+}
+
+.field input{
+  width:100%;
+  padding:10px;
+  border:1px solid #D9D7E0;
+  border-radius:9px;
+}
+
+.start-card .btn{
+  width:100%;
+  margin-top:10px;
+}
+
+
+/* =========================
+   MOBILE
+========================= */
+
+@media(max-width:900px){
+
+  .workspace{
+    grid-template-columns:1fr;
+  }
+
+  .passage{
+    border-right:0;
+    border-bottom:1px solid var(--line);
+  }
+
+  .pane{
+    max-height:none;
+  }
+
+  .hero{
+    flex-direction:column;
+    align-items:stretch;
+  }
+
+  .progress-wrap{
+    min-width:0;
+  }
+
+}
+</style>
+</head>
+
+<body>
+
+
+<!-- =========================
+     START
+========================= -->
+
+<div id="start" class="start">
+
+  <div class="start-card">
+
+    <div style="
+      font-size:10px;
+      font-weight:950;
+      color:#FA7A43;
+      letter-spacing:.08em
+    ">
+      READING PRACTICE
+    </div>
+
+    <h2>
+      Summary Completion 01
+    </h2>
+
+    <p style="
+      font-size:11.5px;
+      color:#75708F
+    ">
+      Saving the Soil · Questions 14–17
+    </p>
+
+    <div class="field">
+
+      <label>
+        Họ và tên
+      </label>
+
+      <input
+        id="studentName"
+        placeholder="Nguyễn Văn A"
+      >
+
+    </div>
+
+    <div class="field">
+
+      <label>
+        Lớp
+      </label>
+
+      <input
+        id="studentClass"
+        placeholder="11A1"
+      >
+
+    </div>
+
+    <button
+      class="btn"
+      onclick="startPractice()"
+    >
+      Bắt đầu luyện
+    </button>
+
+    <div
+      id="startError"
+      style="
+        font-size:10px;
+        color:#b83345;
+        margin-top:7px
+      "
+    ></div>
+
+  </div>
+
+</div>
+
+
+<!-- =========================
+     HEADER
+========================= -->
+
+<header class="top">
+
+  <div class="topin">
+
+    <div class="left">
+
+      <a
+        class="back"
+        href="../"
+      >
+        ← Summary Completion
+      </a>
+
+      <div class="brand">
+        📖 Summary Completion 01
+      </div>
+
+    </div>
+
+    <div
+      id="studentInfo"
+      class="student"
+    ></div>
+
+    <div
+      id="timer"
+      class="timer"
+    >
+      00:00
+    </div>
+
+  </div>
+
+</header>
+
+
+<!-- =========================
+     MAIN
+========================= -->
+
+<main class="page">
+
+  <section class="hero">
+
+    <div>
+
+      <h1>
+        Summary Completion 01
+      </h1>
+
+      <p>
+        Saving the Soil · Questions 14–17
+      </p>
+
+    </div>
+
+
+    <div class="progress-wrap">
+
+      <div class="progress-row">
+
+        <span>
+          Tiến độ
+        </span>
+
+        <span id="progressText">
+          0/4 câu đã trả lời
+        </span>
+
+      </div>
+
+      <div class="progress">
+        <i id="progressBar"></i>
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <section class="workspace">
+
+
+    <!-- =========================
+         PASSAGE
+    ========================= -->
+
+    <div class="pane passage">
+
+      <div
+        id="passageRoot"
+        class="content"
+      >
+
+        <h2>SAVING THE SOIL</h2>
+        <p><strong>More than a third of the Earth’s top layer is at risk. Is there hope for our planet’s most precious resource?</strong></p>
+
+        <h3>B</h3>
+        <p><span class="evidence-source" data-evidence="1">Peter Groffman, from the Cary Institute of Ecosystem Studies in New York, points out that soil scientists have been warning about the degradation of the world’s soil for decades. At the same time, our understanding of its importance to humans has grown. A single gram of healthy soil might contain 100 million bacteria, as well as other microorganisms such as viruses and fungi, living amid decomposing plants and various minerals.</span></p>
+
+        <p><span class="evidence-source" data-evidence="2">That means soils do not just grow our food, but are the source of nearly all our existing antibiotics, and could be our best hope in the fight against antibiotic-resistant bacteria. Soil is also an ally against climate change: as microorganisms within soil digest dead animals and plants, they lock in their carbon content, holding three times the amount of carbon as does the entire atmosphere.</span> <span class="evidence-source" data-evidence="3">Soils also store water, preventing flood damage: in the UK, damage to buildings, roads and bridges from floods caused by soil degradation costs £233 million every year.</span></p>
+
+        <h3>C</h3>
+        <p>If the soil loses its ability to perform these functions, the human race could be in big trouble. The danger is not that the soil will disappear completely, but that the microorganisms that give it its special properties will be lost. And once this has happened, it may take the soil thousands of years to recover.</p>
+
+        <p><span class="evidence-source" data-evidence="4">Agriculture is by far the biggest problem.</span> In the wild, when plants grow they remove nutrients from the soil, but then when the plants die and decay these nutrients are returned directly to the soil. Humans tend not to return unused parts of harvested crops directly to the soil to enrich it, meaning that the soil gradually becomes less fertile. In the past we developed strategies to get around the problem, such as regularly varying the types of crops grown, or leaving fields uncultivated for a season.</p>
+
+      </div>
+    </div>
+
+
+    <!-- =========================
+         QUESTIONS
+    ========================= -->
+
+    <div class="pane questions">
+
+      <div
+        id="questionsRoot"
+        class="content"
+      >
+
+        <div class="instructions">
+          <h3>Questions 14–17</h3>
+          <p>Complete the summary below.</p>
+          <p>Write <b>ONE WORD ONLY</b> from the passage for each answer.</p>
+          <div class="rule">ONE WORD ONLY</div>
+        </div>
+
+        <div class="note-box">
+          <div class="note-title">Why soil degradation could be a disaster for humans</div>
+
+          <p class="summary-text">Healthy soil contains a large variety of bacteria and other microorganisms, as well as plant remains and
+            <span class="qno">14</span>
+            <span class="answer"><input id="a1" type="text" autocomplete="off" oninput="saveAnswer(1,this.value)"></span>.
+            It provides us with food and also with antibiotics, and its function in storing
+            <span class="qno">15</span>
+            <span class="answer"><input id="a2" type="text" autocomplete="off" oninput="saveAnswer(2,this.value)"></span>
+            has a significant effect on the climate. In addition, it prevents damage to property and infrastructure because it holds
+            <span class="qno">16</span>
+            <span class="answer"><input id="a3" type="text" autocomplete="off" oninput="saveAnswer(3,this.value)"></span>.
+          </p>
+
+          <p class="summary-text">If these microorganisms are lost, soil may lose its special properties. The main factor contributing to soil degradation is the
+            <span class="qno">17</span>
+            <span class="answer"><input id="a4" type="text" autocomplete="off" oninput="saveAnswer(4,this.value)"></span>
+            carried out by humans.
+          </p>
+        </div>
+
+        <div id="reviewList" class="review-list"></div>
+
+      </div>
+    </div>
+
+  </section>
+
+</main>
+
+
+<!-- =========================
+     BOTTOM
+========================= -->
+
+<div class="bottom">
+
+  <div class="nav">
+
+    <button id="nav1" onclick="goQ(1)">
+      14
+    </button>
+
+    <button id="nav2" onclick="goQ(2)">
+      15
+    </button>
+
+    <button id="nav3" onclick="goQ(3)">
+      16
+    </button>
+
+    <button id="nav4" onclick="goQ(4)">
+      17
+    </button>
+
+    </div>
+
+  <button
+    class="submit"
+    onclick="submitPractice()"
+  >
+    Nộp bài
+  </button>
+
+</div>
+
+
+<!-- =========================
+     SELECTION MENU
+========================= -->
+
+<div
+  id="selectionMenu"
+  class="selection-menu"
+>
+
+  <button
+    id="menuHighlight"
+    type="button"
+  >
+    🖍 Highlight
+  </button>
+
+  <button
+    id="menuNote"
+    type="button"
+  >
+    📝 Take note
+  </button>
+
+</div>
+
+
+<!-- =========================
+     RESULT
+========================= -->
+
+<div
+  id="resultOverlay"
+  class="overlay hidden"
+>
+
+  <div class="result">
+
+    <div style="
+      font-size:10px;
+      font-weight:950;
+      color:#FA7A43;
+      letter-spacing:.08em
+    ">
+      KẾT QUẢ LUYỆN TẬP
+    </div>
+
+    <div
+      id="resultStudent"
+      style="
+        margin-top:5px;
+        font-size:12px;
+        color:#75708F
+      "
+    ></div>
+
+    <div
+      id="resultScore"
+      class="score"
+    >
+      0 / 4
+    </div>
+
+    <div id="resultPercent"></div>
+
+    <p style="
+      font-size:11px;
+      color:#75708F
+    ">
+      Các câu sai được giải thích bên dưới phần Notes.
+    </p>
+
+    <button
+      class="btn"
+      onclick="closeResult()"
+    >
+      Xem lại bài
+    </button>
+
+  </div>
+
+</div>
+
+
+<script>
+
+/* =========================================================
+   CONFIG
+========================================================= */
+
+const RESULT_ENDPOINT=
+'';
+
+
+const ATTEMPT_KEY=
+'PRACTICE_SUMMARYCOMPLETION01_SAVINGSOIL_V1';
+
+
+/* =========================================================
+   ANSWER KEY
+========================================================= */
+
+const KEYS={
+  1:['minerals'],
+  2:['carbon'],
+  3:['water'],
+  4:['agriculture']
+};
+
+const DISPLAY_NUM={1:14,2:15,3:16,4:17};
+
+const DISPLAY_KEY={
+  1:'minerals',
+  2:'carbon',
+  3:'water',
+  4:'agriculture'
+};
+
+const NOTE_TEXT={
+  1:'plant remains and ______',
+  2:'function in storing ______ has a significant effect on the climate',
+  3:'prevents damage to property and infrastructure because it holds ______',
+  4:'the main factor contributing to soil degradation is the ______ carried out by humans'
+};
+
+const EVIDENCE={
+  1:'A single gram of healthy soil might contain 100 million bacteria, as well as other microorganisms such as viruses and fungi, living amid decomposing plants and various minerals.',
+  2:'Soil is also an ally against climate change: as microorganisms within soil digest dead animals and plants, they lock in their carbon content, holding three times the amount of carbon as does the entire atmosphere.',
+  3:'Soils also store water, preventing flood damage: in the UK, damage to buildings, roads and bridges from floods caused by soil degradation costs £233 million every year.',
+  4:'Agriculture is by far the biggest problem.'
+};
+
+const ANALYSIS={
+  1:'Cụm trong summary “plant remains and …” tương ứng trực tiếp với “decomposing plants and various minerals” trong đoạn B. Từ cần lấy là <b>minerals</b>.',
+  2:'Summary diễn đạt lại ý đất giúp chống biến đổi khí hậu. Trong bài, vi sinh vật giữ lại hàm lượng carbon từ xác động, thực vật. Từ khóa là <b>carbon</b>.',
+  3:'Câu hỏi hỏi chất được đất lưu trữ để ngăn thiệt hại do lũ. Đoạn B viết rõ “Soils also store water”, vì vậy đáp án là <b>water</b>.',
+  4:'Đoạn C nêu trực tiếp rằng “Agriculture is by far the biggest problem”. Đây là yếu tố chính do con người thực hiện, nên đáp án là <b>agriculture</b>.'
+};
+
+/* =========================================================
+   STATE
+========================================================= */
+
+let startedAt=0;
+
+let submitted=false;
+
+let savedSelection=null;
+
+let savedZone=null;
+
+let menuMode='selection';
+
+let menuTarget=null;
+
+let menuZone=null;
+
+
+/* =========================================================
+   ANSWER CHECK
+========================================================= */
+
+function normalize(value){
+
+  return String(
+    value || ''
+  )
+  .trim()
+  .toLowerCase()
+  .replace(
+    /\s+/g,
+    ' '
+  );
+
+}
+
+
+function isCorrect(
+  number,
+  value
+){
+
+  const answer=
+  normalize(
+    value
+  );
+
+
+  return KEYS[number]
+  .some(
+    key =>
+    normalize(key)
+    ===
+    answer
+  );
+
+}
+
+
+/* =========================================================
+   STUDENT
+========================================================= */
+
+function readStudent(){
+
+  try{
+
+    return JSON.parse(
+
+      localStorage.getItem(
+        'IELTS_PRACTICE_STUDENT'
+      )
+
+      ||
+
+      'null'
+
+    );
+
+  }
+
+  catch(e){
+
+    return null;
+
+  }
+
+}
+
+
+function prefill(){
+
+  const student=
+  readStudent();
+
+
+  if(student){
+
+    studentName.value=
+    student.name || '';
+
+    studentClass.value=
+    student.className || '';
+
+  }
+
+}
+
+
+function startPractice(){
+
+  const name=
+  studentName.value.trim();
+
+
+  const className=
+  studentClass.value.trim();
+
+
+  if(
+    !name
+    ||
+    !className
+  ){
+
+    startError.textContent=
+    'Vui lòng nhập đầy đủ Họ tên và Lớp.';
+
+    return;
+
+  }
+
+
+  localStorage.setItem(
+
+    'IELTS_PRACTICE_STUDENT',
+
+    JSON.stringify({
+
+      name:name,
+
+      className:className
+
+    })
+
+  );
+
+
+  studentInfo.textContent=
+  `${name} · ${className}`;
+
+
+  start
+  .classList
+  .add(
+    'hidden'
+  );
+
+
+  startedAt=
+  Date.now();
+
+
+  restoreMarkup();
+
+  restoreAnswers();
+
+  updateProgress();
+
+}
+
+
+/* =========================================================
+   TIMER
+========================================================= */
+
+function fmt(sec){
+
+  sec=
+  Math.max(
+    0,
+    Math.floor(sec)
+  );
+
+
+  const hours=
+  Math.floor(
+    sec/3600
+  );
+
+
+  const minutes=
+  Math.floor(
+    (sec%3600)/60
+  );
+
+
+  const seconds=
+  sec%60;
+
+
+  return hours
+
+  ?
+
+  `${String(hours).padStart(2,'0')}:${String(minutes).padStart(2,'0')}:${String(seconds).padStart(2,'0')}`
+
+  :
+
+  `${String(minutes).padStart(2,'0')}:${String(seconds).padStart(2,'0')}`;
+
+}
+
+
+setInterval(
+
+  ()=>{
+
+    if(startedAt&&!submitted){
+
+      timer.textContent=
+      fmt(
+        (
+          Date.now()
+          -
+          startedAt
+        )
+        /
+        1000
+      );
+
+    }
+
+  },
+
+  500
+
+);
+
+
+/* =========================================================
+   ANSWERS
+========================================================= */
+
+function saveAnswer(
+  number,
+  value
+){
+
+  if(submitted){
+    return;
+  }
+
+
+  localStorage.setItem(
+
+    `${ATTEMPT_KEY}_q${number}`,
+
+    value
+
+  );
+
+
+  navState(
+    number
+  );
+
+
+  updateProgress();
+
+}
+
+
+function getAnswer(number){
+
+  return localStorage.getItem(
+
+    `${ATTEMPT_KEY}_q${number}`
+
+  )
+
+  ||
+
+  '';
+
+}
+
+
+function restoreAnswers(){
+
+  [1,2,3,4]
+  .forEach(
+
+    number => {
+
+      const input=
+      document.getElementById(
+        'a' + number
+      );
+
+
+      if(input){
+
+        input.value=
+        getAnswer(
+          number
+        );
+
+      }
+
+
+      navState(
+        number
+      );
+
+    }
+
+  );
+
+}
+
+
+function navState(number){
+
+  document
+  .getElementById(
+    'nav' + number
+  )
+  .classList
+  .toggle(
+
+    'answered',
+
+    !!normalize(
+      getAnswer(number)
+    )
+
+  );
+
+}
+
+
+function updateProgress(){
+
+  const answered=
+  [1,2,3,4]
+  .filter(
+
+    number =>
+    normalize(
+      getAnswer(number)
+    )
+
+  )
+  .length;
+
+
+  progressText.textContent=
+  `${answered}/4 câu đã trả lời`;
+
+
+  progressBar.style.width=
+  (
+    answered
+    /
+    4
+    *
+    100
+  )
+  +
+  '%';
+
+}
+
+
+function goQ(number){
+
+  const input=
+  document.getElementById(
+    'a' + number
+  );
+
+
+  if(!input){
+    return;
+  }
+
+
+  input.scrollIntoView({
+
+    behavior:'smooth',
+
+    block:'center'
+
+  });
+
+
+  setTimeout(
+
+    ()=>input.focus(),
+
+    300
+
+  );
+
+}
+
+
+/* =========================================================
+   SUBMIT
+========================================================= */
+
+async function submitPractice(){
+
+  if(submitted){
+    return;
+  }
+
+
+  submitted=
+  true;
+
+
+  let score=
+  0;
+
+
+  const answers=
+  {};
+
+
+  reviewList.innerHTML=
+  '';
+
+
+  [1,2,3,4]
+  .forEach(
+
+    number => {
+
+      const user=
+      getAnswer(
+        number
+      );
+
+
+      const ok=
+      isCorrect(
+        number,
+        user
+      );
+
+
+      answers[number]=
+      user || '';
+
+
+      if(ok){
+
+        score++;
+
+      }
+
+
+      const input=
+      document.getElementById(
+        'a' + number
+      );
+
+
+      input.disabled=
+      true;
+
+
+      input.classList.add(
+        ok
+        ?
+        'correct'
+        :
+        'wrong'
+      );
+
+
+      document
+      .getElementById(
+        'nav' + number
+      )
+      .classList
+      .add(
+        ok
+        ?
+        'correct'
+        :
+        'wrong'
+      );
+
+
+      if(!ok){
+
+        renderReview(
+          number,
+          user
+        );
+
+      }
+
+    }
+
+  );
+
+
+  const durationSeconds=
+  Math.floor(
+    (
+      Date.now()
+      -
+      startedAt
+    )
+    /
+    1000
+  );
+
+
+  const student=
+  readStudent();
+
+
+  resultStudent.textContent=
+  student
+  ?
+  `${student.name} · ${student.className}`
+  :
+  '';
+
+
+  resultScore.textContent=
+  `${score} / 4`;
+
+
+  resultPercent.textContent=
+  `${Math.round(score/4*100)}% đúng · Thời gian ${fmt(durationSeconds)}`;
+
+
+  resultOverlay
+  .classList
+  .remove(
+    'hidden'
+  );
+
+
+  const details=
+  JSON.stringify({
+
+    title:
+    'Saving the Soil - Summary Completion 01',
+
+    answers:
+    answers,
+
+    correctAnswers:
+    DISPLAY_KEY
+
+  });
+
+
+  const body=
+  new URLSearchParams({
+
+    mode:
+    'PRACTICE',
+
+    name:
+    student?.name || '',
+
+    className:
+    student?.className || '',
+
+    skill:
+    'Reading',
+
+    practiceType:
+    'Summary Completion',
+
+    practiceId:
+    '01',
+
+    score:
+    String(score),
+
+    total:
+    '4',
+
+    durationSeconds:
+    String(
+      durationSeconds
+    ),
+
+    details:
+    details,
+
+    submittedAt:
+    new Date()
+    .toISOString()
+
+  });
+
+
+  try{
+
+    await fetch(
+
+      RESULT_ENDPOINT,
+
+      {
+
+        method:
+        'POST',
+
+        mode:
+        'no-cors',
+
+        headers:{
+
+          'Content-Type':
+          'application/x-www-form-urlencoded;charset=UTF-8'
+
+        },
+
+        body:
+        body.toString()
+
+      }
+
+    );
+
+  }
+
+  catch(err){
+
+    console.warn(
+      'Không gửi được kết quả Practice:',
+      err
+    );
+
+  }
+
+}
+
+
+/* =========================================================
+   REVIEW
+========================================================= */
+
+function renderReview(
+  number,
+  user
+){
+
+  reviewList
+  .insertAdjacentHTML(
+
+    'beforeend',
+
+    `
+      <div class="inline-review">
+
+        <div class="review-title">
+          Câu ${DISPLAY_NUM[number]}
+        </div>
+
+
+        <div class="review-row">
+
+          <div class="review-label">
+            Đáp án em chọn
+          </div>
+
+          <div class="review-user">
+            ${escapeHTML(user || 'Chưa trả lời')}
+          </div>
+
+        </div>
+
+
+        <div class="review-row">
+
+          <div class="review-label">
+            Đáp án đúng
+          </div>
+
+          <div class="review-correct">
+            ${DISPLAY_KEY[number]}
+          </div>
+
+        </div>
+
+
+        <div class="compare-box">
+
+          <div class="compare-heading">
+            🔎 Đối chiếu với bài đọc
+          </div>
+
+
+          <div class="compare-item">
+
+            <div class="compare-label">
+              Notes
+            </div>
+
+            <div class="compare-text">
+              ${NOTE_TEXT[number]}
+            </div>
+
+          </div>
+
+
+          <div class="compare-item">
+
+            <div class="compare-label">
+              Passage
+            </div>
+
+            <div
+              class="passage-evidence"
+              role="button"
+              tabindex="0"
+              onclick="focusEvidence(${number})"
+              onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();focusEvidence(${number});}"
+            >
+
+              “${EVIDENCE[number]}”
+
+              <div class="evidence-help">
+                Nhấn để xem vị trí trong bài đọc
+              </div>
+
+            </div>
+
+          </div>
+
+
+          <div class="compare-item">
+
+            <div class="compare-label">
+              Phân tích
+            </div>
+
+            <div class="compare-analysis">
+              ${ANALYSIS[number]}
+            </div>
+
+          </div>
+
+
+          <div class="conclusion">
+            Điền: ${DISPLAY_KEY[number]}
+          </div>
+
+        </div>
+
+      </div>
+    `
+
+  );
+
+}
+
+
+/* =========================================================
+   CLICK EVIDENCE
+========================================================= */
+
+function focusEvidence(number){
+
+  document
+  .querySelectorAll(
+    '.evidence-source.evidence-focus'
+  )
+  .forEach(
+
+    element => {
+
+      element.classList.remove(
+        'evidence-focus'
+      );
+
+    }
+
+  );
+
+
+  const targets=
+  [
+    ...document.querySelectorAll(
+      `[data-evidence="${number}"]`
+    )
+  ];
+
+
+  if(
+    !targets.length
+  ){
+
+    return;
+
+  }
+
+
+  targets.forEach(
+
+    target => {
+
+      target.classList.add(
+        'evidence-focus'
+      );
+
+    }
+
+  );
+
+
+  targets[0]
+  .scrollIntoView({
+
+    behavior:'smooth',
+
+    block:'center'
+
+  });
+
+
+  targets.forEach(
+
+    target => {
+
+      target.style.animation=
+      'none';
+
+
+      void target.offsetWidth;
+
+
+      target.style.animation=
+      '';
+
+    }
+
+  );
+
+}
+
+
+/* =========================================================
+   RESULT
+========================================================= */
+
+function closeResult(){
+
+  resultOverlay
+  .classList
+  .add(
+    'hidden'
+  );
+
+}
+
+
+/* =========================================================
+   HIGHLIGHT / NOTE
+========================================================= */
+
+const selectionMenu=
+document.getElementById(
+  'selectionMenu'
+);
+
+
+const menuHighlight=
+document.getElementById(
+  'menuHighlight'
+);
+
+
+const menuNote=
+document.getElementById(
+  'menuNote'
+);
+
+
+function zoneRoot(zone){
+
+  return document.getElementById(
+
+    zone === 'passage'
+
+    ?
+
+    'passageRoot'
+
+    :
+
+    'questionsRoot'
+
+  );
+
+}
+
+
+function markupKey(zone){
+
+  return `${ATTEMPT_KEY}_markup_${zone}`;
+
+}
+
+
+function saveMarkup(zone){
+
+  document
+  .querySelectorAll(
+    '.evidence-source.evidence-focus'
+  )
+  .forEach(
+
+    element => {
+
+      element.classList.remove(
+        'evidence-focus'
+      );
+
+    }
+
+  );
+
+
+  localStorage.setItem(
+
+    markupKey(zone),
+
+    zoneRoot(zone)
+    .innerHTML
+
+  );
+
+}
+
+
+function restoreMarkup(){
+
+  [
+    'passage',
+    'questions'
+  ]
+  .forEach(
+
+    zone => {
+
+      const html=
+      localStorage.getItem(
+        markupKey(zone)
+      );
+
+
+      if(html){
+
+        zoneRoot(zone)
+        .innerHTML=
+        html;
+
+      }
+
+
+      bindContext(
+        zone
+      );
+
+    }
+
+  );
+
+}
+
+
+function resetMenu(){
+
+  menuMode=
+  'selection';
+
+
+  menuTarget=
+  null;
+
+
+  menuZone=
+  null;
+
+
+  menuHighlight.style.display=
+  '';
+
+
+  menuNote.style.display=
+  '';
+
+
+  menuHighlight.textContent=
+  '🖍 Highlight';
+
+
+  menuNote.textContent=
+  '📝 Take note';
+
+
+  menuHighlight
+  .classList
+  .remove(
+    'danger'
+  );
+
+
+  menuNote
+  .classList
+  .remove(
+    'danger'
+  );
+
+}
+
+
+function hideMenu(){
+
+  selectionMenu
+  .classList
+  .remove(
+    'show'
+  );
+
+
+  resetMenu();
+
+}
+
+
+function showMenu(rect){
+
+  selectionMenu
+  .classList
+  .add(
+    'show'
+  );
+
+
+  requestAnimationFrame(
+
+    ()=>{
+
+      const width=
+      selectionMenu.offsetWidth
+      ||
+      180;
+
+
+      const left=
+      Math.min(
+
+        window.innerWidth
+        -
+        width
+        -
+        10,
+
+        Math.max(
+
+          10,
+
+          rect.left
+          +
+          rect.width/2
+          -
+          width/2
+
+        )
+
+      );
+
+
+      selectionMenu.style.left=
+      left + 'px';
+
+
+      selectionMenu.style.top=
+      Math.max(
+        10,
+        rect.top - 47
+      )
+      +
+      'px';
+
+    }
+
+  );
+
+}
+
+
+function captureSelection(zone){
+
+  const selection=
+  window.getSelection();
+
+
+  if(
+    !selection
+    ||
+    selection.rangeCount===0
+    ||
+    selection.isCollapsed
+  ){
+
+    return;
+
+  }
+
+
+  const range=
+  selection.getRangeAt(0);
+
+
+  if(
+    !zoneRoot(zone)
+    .contains(
+      range.commonAncestorContainer
+    )
+  ){
+
+    return;
+
+  }
+
+
+  savedSelection=
+  range.cloneRange();
+
+
+  savedZone=
+  zone;
+
+
+  resetMenu();
+
+
+  showMenu(
+    range.getBoundingClientRect()
+  );
+
+}
+
+
+function clearSelection(){
+
+  const selection=
+  window.getSelection();
+
+
+  if(selection){
+
+    selection.removeAllRanges();
+
+  }
+
+
+  savedSelection=
+  null;
+
+
+  savedZone=
+  null;
+
+}
+
+
+function addHighlight(){
+
+  if(
+    menuMode === 'delete-highlight'
+  ){
+
+    removeMark();
+
+    return;
+
+  }
+
+
+  if(
+    !savedSelection
+    ||
+    !savedZone
+  ){
+
+    return;
+
+  }
+
+
+  try{
+
+    const range=
+    savedSelection.cloneRange();
+
+
+    const mark=
+    document.createElement(
+      'mark'
+    );
+
+
+    mark.className=
+    'user-highlight';
+
+
+    mark.appendChild(
+      range.extractContents()
+    );
+
+
+    range.insertNode(
+      mark
+    );
+
+
+    saveMarkup(
+      savedZone
+    );
+
+
+    clearSelection();
+
+
+    hideMenu();
+
+  }
+
+  catch(e){
+
+    alert(
+      'Hãy chọn một đoạn chữ ngắn hơn.'
+    );
+
+  }
+
+}
+
+
+function addNote(){
+
+  if(
+    menuMode === 'delete-note'
+  ){
+
+    removeMark();
+
+    return;
+
+  }
+
+
+  if(
+    !savedSelection
+    ||
+    !savedZone
+  ){
+
+    return;
+
+  }
+
+
+  const text=
+  prompt(
+    'Nhập ghi chú:'
+  );
+
+
+  if(
+    text === null
+    ||
+    !text.trim()
+  ){
+
+    return;
+
+  }
+
+
+  try{
+
+    const range=
+    savedSelection.cloneRange();
+
+
+    const span=
+    document.createElement(
+      'span'
+    );
+
+
+    span.className=
+    'note-anchor';
+
+
+    span.dataset.note=
+    text.trim();
+
+
+    span.appendChild(
+      range.extractContents()
+    );
+
+
+    range.insertNode(
+      span
+    );
+
+
+    saveMarkup(
+      savedZone
+    );
+
+
+    clearSelection();
+
+
+    hideMenu();
+
+  }
+
+  catch(e){
+
+    alert(
+      'Hãy chọn một đoạn chữ ngắn hơn.'
+    );
+
+  }
+
+}
+
+
+function showDeleteMenu(
+  target,
+  zone,
+  type
+){
+
+  menuTarget=
+  target;
+
+
+  menuZone=
+  zone;
+
+
+  clearSelection();
+
+
+  if(
+    type === 'highlight'
+  ){
+
+    menuMode=
+    'delete-highlight';
+
+
+    menuHighlight.textContent=
+    '✕ Xóa highlight';
+
+
+    menuHighlight
+    .classList
+    .add(
+      'danger'
+    );
+
+
+    menuNote.style.display=
+    'none';
+
+  }
+
+  else{
+
+    menuMode=
+    'delete-note';
+
+
+    menuNote.textContent=
+    '✕ Xóa note';
+
+
+    menuNote
+    .classList
+    .add(
+      'danger'
+    );
+
+
+    menuHighlight.style.display=
+    'none';
+
+  }
+
+
+  showMenu(
+    target
+    .getBoundingClientRect()
+  );
+
+}
+
+
+function removeMark(){
+
+  if(!menuTarget){
+    return;
+  }
+
+
+  const parent=
+  menuTarget.parentNode;
+
+
+  while(
+    menuTarget.firstChild
+  ){
+
+    parent.insertBefore(
+
+      menuTarget.firstChild,
+
+      menuTarget
+
+    );
+
+  }
+
+
+  menuTarget.remove();
+
+
+  parent.normalize();
+
+
+  saveMarkup(
+    menuZone
+  );
+
+
+  hideMenu();
+
+}
+
+
+function bindContext(zone){
+
+  const root=
+  zoneRoot(zone);
+
+
+  if(!root){
+    return;
+  }
+
+
+  root.addEventListener(
+
+    'mouseup',
+
+    ()=>{
+
+      setTimeout(
+
+        ()=>captureSelection(zone),
+
+        0
+
+      );
+
+    }
+
+  );
+
+
+  root.addEventListener(
+
+    'touchend',
+
+    ()=>{
+
+      setTimeout(
+
+        ()=>captureSelection(zone),
+
+        120
+
+      );
+
+    }
+
+  );
+
+
+  root.addEventListener(
+
+    'click',
+
+    event => {
+
+      const highlight=
+      event.target.closest(
+        'mark.user-highlight'
+      );
+
+
+      const note=
+      event.target.closest(
+        '.note-anchor'
+      );
+
+
+      if(highlight){
+
+        event.stopPropagation();
+
+
+        showDeleteMenu(
+          highlight,
+          zone,
+          'highlight'
+        );
+
+
+        return;
+
+      }
+
+
+      if(note){
+
+        event.stopPropagation();
+
+
+        showDeleteMenu(
+          note,
+          zone,
+          'note'
+        );
+
+      }
+
+    }
+
+  );
+
+}
+
+
+menuHighlight
+.addEventListener(
+  'click',
+  addHighlight
+);
+
+
+menuNote
+.addEventListener(
+  'click',
+  addNote
+);
+
+
+document
+.addEventListener(
+
+  'mousedown',
+
+  event => {
+
+    if(
+      !selectionMenu.contains(
+        event.target
+      )
+      &&
+      !event.target.closest(
+        '.user-highlight'
+      )
+      &&
+      !event.target.closest(
+        '.note-anchor'
+      )
+    ){
+
+      hideMenu();
+
+    }
+
+  }
+
+);
+
+
+/* =========================================================
+   ESCAPE
+========================================================= */
+
+function escapeHTML(value){
+
+  return String(
+    value
+  )
+  .replace(
+
+    /[&<>"']/g,
+
+    char => ({
+
+      '&':'&amp;',
+
+      '<':'&lt;',
+
+      '>':'&gt;',
+
+      '"':'&quot;',
+
+      "'":'&#39;'
+
+    })[char]
+
+  );
+
+}
+
+
+/* =========================================================
+   INIT
+========================================================= */
+
+prefill();
+
+</script>
+
+<script src="../../reading-standard.js?v=20261127-silk-dict-note-unified01"></script>
+<script src="../../../../assets/student-entry.js?v=20261126-results-receiver04"></script>
+
+<script src="../../../../Practice/shared/smartcom-ui.js?v=20261203-interior-all01"></script>
+</body>
+</html>

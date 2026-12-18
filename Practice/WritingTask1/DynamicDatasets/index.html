@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8"><script src="../../../assets/tiep-core.js?v=1"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+
+<title>Writing Task 1 — Dynamic Datasets</title>
+
+<style>
+:root{
+  --purple:#242151;
+  --purple2:#F15249;
+  --ink:#191733;
+  --muted:#75708F;
+  --line:#FDEADD;
+}
+
+*{
+  box-sizing:border-box;
+}
+
+html{
+  scroll-behavior:smooth;
+}
+
+body{
+  margin:0;
+  font-family:Inter,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+  color:var(--ink);
+  background:
+    radial-gradient(circle at 8% 0%,rgba(251,138,89,.10),transparent 24%),
+    radial-gradient(circle at 92% 4%,rgba(243,105,98,.08),transparent 22%),
+    linear-gradient(180deg,#FFFBF8,#FEF6F1);
+}
+
+.wrap{
+  width:min(1100px,calc(100% - 24px));
+  margin:auto;
+}
+
+/* HEADER */
+
+.top{
+  position:sticky;
+  top:0;
+  z-index:30;
+  background:rgba(255,255,255,.94);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);
+}
+
+.topin{
+  min-height:64px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+}
+
+.back{
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  color:#34315E;
+  text-decoration:none;
+  border:1px solid var(--line);
+  background:#fff;
+  border-radius:10px;
+  padding:8px 11px;
+  font-size:11px;
+  font-weight:900;
+  transition:.15s ease;
+}
+
+.back:hover{
+  background:#FFFBF9;
+  border-color:#FBC7BD;
+}
+
+.brand{
+  color:#1F1C45;
+  font-size:14px;
+  font-weight:950;
+}
+
+.student{
+  color:var(--muted);
+  font-size:11px;
+  font-weight:800;
+}
+
+/* MAIN */
+
+main{
+  padding:28px 0 55px;
+}
+
+/* HERO */
+
+.hero{
+  position:relative;
+  overflow:hidden;
+  padding:27px;
+  border:1px solid rgba(255,255,255,.95);
+  border-radius:23px;
+  background:linear-gradient(120deg,#fff 0%,#FEF9F6 55%,#FEF4EE 100%);
+  box-shadow:0 12px 30px rgba(32,29,71,.055);
+}
+
+.hero::after{
+  content:"📈";
+  position:absolute;
+  right:30px;
+  top:50%;
+  transform:translateY(-50%);
+  font-size:72px;
+  opacity:.08;
+  pointer-events:none;
+}
+
+.eyebrow{
+  color:#FA7A43;
+  font-size:10px;
+  font-weight:950;
+  letter-spacing:.11em;
+  text-transform:uppercase;
+}
+
+.hero h1{
+  margin:8px 0 7px;
+  color:#1F1C45;
+  font-size:clamp(29px,4vw,38px);
+  line-height:1.08;
+  letter-spacing:-.04em;
+}
+
+.hero p{
+  max-width:680px;
+  margin:0;
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.65;
+}
+
+/* SECTION */
+
+.section-head{
+  display:flex;
+  align-items:end;
+  justify-content:space-between;
+  gap:14px;
+  margin:24px 0 12px;
+}
+
+.section-head h2{
+  margin:0;
+  color:#1F1C45;
+  font-size:22px;
+  letter-spacing:-.02em;
+}
+
+.section-head p{
+  margin:4px 0 0;
+  color:var(--muted);
+  font-size:11px;
+}
+
+.count{
+  color:#706C83;
+  font-size:11px;
+  font-weight:900;
+  white-space:nowrap;
+}
+
+/* GRID */
+
+.grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:11px;
+}
+
+/* CARD */
+
+.card{
+  display:flex;
+  align-items:center;
+  gap:14px;
+  min-height:92px;
+  padding:15px;
+  color:inherit;
+  text-decoration:none;
+  border:1px solid var(--line);
+  border-radius:16px;
+  background:#fff;
+  box-shadow:0 5px 15px rgba(32,29,71,.035);
+  transition:
+    transform .16s ease,
+    border-color .16s ease,
+    box-shadow .16s ease;
+}
+
+.card:hover{
+  transform:translateY(-2px);
+  border-color:#FBC4B9;
+  box-shadow:0 11px 25px rgba(32,29,71,.08);
+}
+
+.badge{
+  flex:0 0 52px;
+  width:52px;
+  height:52px;
+  display:grid;
+  place-items:center;
+  border-radius:15px;
+  background:linear-gradient(145deg,#FEF2EA,#FEF1E9);
+  color:#F15249;
+  font-size:13px;
+  font-weight:950;
+}
+
+.copy{
+  flex:1;
+  min-width:0;
+}
+
+.copy b{
+  display:block;
+  margin-bottom:4px;
+  color:#1F1C45;
+  font-size:13.5px;
+  font-weight:950;
+}
+
+.copy span{
+  display:block;
+  color:var(--muted);
+  font-size:10.5px;
+  line-height:1.45;
+}
+
+
+
+/* EMPTY */
+
+.loading,
+.empty{
+  grid-column:1/-1;
+  padding:34px 20px;
+  text-align:center;
+  border:1px dashed #DBDAE2;
+  border-radius:16px;
+  background:rgba(255,255,255,.8);
+  color:#7F7B92;
+  font-size:11.5px;
+}
+
+@media(max-width:760px){
+
+  .grid{
+    grid-template-columns:1fr;
+  }
+
+  .student{
+    display:none;
+  }
+
+  .hero{
+    padding:23px 20px;
+  }
+
+  .section-head{
+    flex-direction:column;
+    align-items:flex-start;
+    gap:5px;
+  }
+}
+ .chart-filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 15px}.chart-filters .filter{border:1px solid #FCDDC6;background:#fff;color:#312C6D;border-radius:9px;padding:9px 13px;font:800 12px Inter,system-ui;cursor:pointer}.chart-filters .filter.active{background:#312C6D;color:white} </style>
+<link data-sc-site-theme="1" rel="stylesheet" href="../../../assets/site-electric-blue.css?v=20261118-blue02"><link rel="stylesheet" href="../../../assets/practice-catalog-v1.css?v=20261203-practice01"></head>
+
+<body class="sc-practice-catalog">
+
+<header class="top">
+
+  <div class="wrap topin">
+
+    <a class="back" href="../">
+       Writing Task 1
+    </a>
+
+    <div class="brand">
+      📈 Dynamic Datasets
+    </div>
+
+    <div class="student" id="studentInfo"></div>
+
+  </div>
+
+</header>
+
+
+<main class="wrap">
+
+  <section class="hero">
+
+    <div class="eyebrow">
+      IELTS Writing Task 1
+    </div>
+
+    <h1>
+      Dynamic Datasets
+    </h1>
+
+    <p>
+      Luyện mô tả các dạng biểu đồ có sự thay đổi theo thời gian.
+      Tập trung vào xu hướng, biến động, điểm nổi bật và so sánh dữ liệu.
+    </p>
+
+  </section>
+
+
+  <div class="section-head">
+
+    <div>
+
+      <h2>
+        Danh sách bài luyện
+      </h2>
+
+      <p>
+        Chọn một đề để bắt đầu viết.
+      </p>
+
+    </div>
+
+    <div class="count" id="count">
+      Đang tải...
+    </div>
+
+  </div>
+
+
+  <div class="chart-filters" role="group" aria-label="Lọc loại biểu đồ"><button type="button" class="filter active" data-filter="All">Tất cả</button><button type="button" class="filter" data-filter="Line Graph">Line Graph</button><button type="button" class="filter" data-filter="Pie Chart">Pie Chart</button><button type="button" class="filter" data-filter="Bar Chart">Bar Chart</button></div><section class="grid" id="grid">
+
+    <div class="loading">
+      Đang tải danh sách bài...
+    </div>
+
+  </section>
+
+</main>
+
+
+<script>
+
+/* =========================================================
+   CONFIG
+========================================================= */
+
+const TREE_URL=
+(window.TIEP_TREE_URL||(window.TIEP_TREE_URL||'https://api.github.com/repos/quangducngo0111-ops/Test/git/trees/main?recursive=1'));
+
+
+const ROOT=
+'Practice/WritingTask1/DynamicDatasets/';
+
+
+/* =========================================================
+   EXERCISE INFO
+========================================================= */
+
+const EXERCISE_INFO={
+
+  1:{title:'International conferences in three cities',description:'Line Graph · Dynamic',chartType:'Line Graph'},
+  2:{title:'Music sales by method (2011–2018)',description:'Line Graph · Dynamic',chartType:'Line Graph'},
+  3:{title:'Main sources of energy in the USA (1980 & 1990)',description:'Pie Chart · Dynamic · Tỷ trọng năng lượng qua 2 năm',chartType:'Pie Chart'},
+  4:{title:'Online shopping by retail sector in New Zealand (2003 and 2013)',description:'Pie Chart · Dynamic · Bài tham khảo',chartType:'Pie Chart'},
+  5:{title:'Qualifications of staff in an engineering company (1980 and 2008)',description:'Pie Chart · Dynamic · Bài tham khảo',chartType:'Pie Chart'},
+  6:{title:'Household energy sources (2000 and 2020)',description:'Pie Chart · Dynamic · Bài tham khảo',chartType:'Pie Chart'},
+  7:{title:'How commuters travel to work (2005 and 2025)',description:'Pie Chart · Dynamic · Bài mô phỏng',chartType:'Pie Chart'},
+  8:{title:'Payment methods used for retail purchases (2010 and 2025)',description:'Pie Chart · Dynamic · Bài mô phỏng',chartType:'Pie Chart'},
+  9:{title:'Methods of managing municipal waste (2000 and 2020)',description:'Pie Chart · Dynamic · Bài mô phỏng',chartType:'Pie Chart'},
+  10:{title:'Entertainment preferences among young adults (2005 and 2025)',description:'Pie Chart · Dynamic · Bài mô phỏng',chartType:'Pie Chart'},
+  11:{title:'University enrolment by field of study (2000 and 2020)',description:'Pie Chart · Dynamic · Bài mô phỏng',chartType:'Pie Chart'},
+  12:{title:'Working arrangements in a company (2015 and 2025)',description:'Pie Chart · Dynamic · Bài mô phỏng',chartType:'Pie Chart'},
+  13:{title:'Commuting by car, bus and bicycle (1990–2020)',description:'Line Graph · Dynamic · Tham khảo từ IELTS Prep Hub',chartType:'Line Graph'},
+  14:{title:'Visitors to three museums (2015–2025)',description:'Line Graph · Dynamic · Tham khảo từ Compass IELTS',chartType:'Line Graph'},
+  15:{title:'Household internet access (2000–2020)',description:'Line Graph · Dynamic · Tham khảo từ IELTS Asaba',chartType:'Line Graph'},
+  16:{title:'Visits to three museums (2010–2020)',description:'Line Graph · Dynamic · Tham khảo từ IELTS Studio',chartType:'Line Graph'},
+  17:{title:'Public transport ridership in three cities',description:'Line Graph · Dynamic · Bài mô phỏng',chartType:'Line Graph'},
+  18:{title:'Renewable electricity production',description:'Line Graph · Dynamic · Bài mô phỏng',chartType:'Line Graph'},
+  19:{title:'Monthly café drinks sales',description:'Line Graph · Dynamic · Bài mô phỏng',chartType:'Line Graph'},
+  20:{title:'Membership in school clubs',description:'Line Graph · Dynamic · Bài mô phỏng',chartType:'Line Graph'},
+  21:{title:"Public transport journeys in three cities (2000–2020)",description:'Bar Chart · Dynamic · Bài mô phỏng',chartType:'Bar Chart'},
+  22:{title:"Electricity generation by energy source (2005–2025)",description:'Bar Chart · Dynamic · Bài mô phỏng',chartType:'Bar Chart'},
+  23:{title:"Graduate employment sectors (2010–2020)",description:'Bar Chart · Dynamic · Bài mô phỏng',chartType:'Bar Chart'},
+  24:{title:"Waste treatment in one town (2000–2020)",description:'Bar Chart · Dynamic · Bài mô phỏng',chartType:'Bar Chart'},
+  25:{title:"Tourist spending in three destinations (2012–2022)",description:'Bar Chart · Dynamic · Bài mô phỏng',chartType:'Bar Chart'},
+  26:{title:"Use of three digital devices (2010–2025)",description:'Bar Chart · Dynamic · Bài mô phỏng',chartType:'Bar Chart'},
+  27:{title:"University enrolment across subject areas (2010–2020)",description:'Bar Chart · Dynamic · Bài mô phỏng',chartType:'Bar Chart'},
+  28:{title:"Annual sales of healthy snacks (2015–2025)",description:'Bar Chart · Dynamic · Bài mô phỏng',chartType:'Bar Chart'},
+  29:{title:"Library visits by age group (2010–2020)",description:'Bar Chart · Dynamic · Bài mô phỏng',chartType:'Bar Chart'},
+  30:{title:"Types of new homes built (2000–2020)",description:'Bar Chart · Dynamic · Bài mô phỏng',chartType:'Bar Chart'}
+};
+
+
+/* =========================================================
+   STUDENT
+========================================================= */
+
+function loadStudent(){
+
+  try{
+
+    const student=
+    JSON.parse(
+      localStorage.getItem('IELTS_PRACTICE_STUDENT')
+      ||
+      'null'
+    );
+
+
+    if(
+      student?.name
+      &&
+      student?.className
+    ){
+
+      studentInfo.textContent=
+      `${student.name} · ${student.className}`;
+
+    }
+
+  }
+
+  catch(error){
+
+    console.warn(
+      'Không đọc được thông tin học sinh.',
+      error
+    );
+
+  }
+
+}
+
+
+/* =========================================================
+   LOAD
+========================================================= */
+
+async function loadExercises(){
+
+  try{
+
+    const response=
+    await fetch(
+      TREE_URL,
+      {
+        cache:'no-store'
+      }
+    );
+
+
+    if(!response.ok){
+
+      throw new Error(
+        `GitHub API ${response.status}`
+      );
+
+    }
+
+
+    const data=
+    await response.json();
+
+
+    const escapedRoot=
+    ROOT.replace(
+      /[.*+?^${}()|[\]\\]/g,
+      '\\$&'
+    );
+
+
+    /*
+     * Match:
+     *
+     * Practice/WritingTask1/DynamicDatasets/01/index.html
+     * Practice/WritingTask1/DynamicDatasets/02/index.html
+     */
+
+    const pattern=
+    new RegExp(
+      '^'
+      +
+      escapedRoot
+      +
+      '(\\d+)/index\\.html$',
+      'i'
+    );
+
+
+    const items=
+    data.tree
+
+    .filter(
+      item=>
+        item.type==='blob'
+        &&
+        pattern.test(item.path)
+    )
+
+    .map(
+      item=>{
+
+        const match=
+        item.path.match(pattern);
+
+
+        return{
+          number:Number(match[1]),
+          folder:match[1]
+        };
+
+      }
+    )
+
+    .sort(
+      (a,b)=>
+      a.number-b.number
+    );
+
+
+    renderExercises(
+      items
+    );
+
+  }
+
+  catch(error){
+
+    console.warn(
+      'Không tải được danh sách Dynamic Datasets:',
+      error
+    );
+
+
+    count.textContent=
+    '0 bài';
+
+
+    grid.innerHTML=
+    `
+      <div class="empty">
+        Không tải được danh sách bài.
+      </div>
+    `;
+
+  }
+
+}
+
+
+/* =========================================================
+   RENDER
+========================================================= */
+
+let selectedChartType='All',allExercises=[];
+document.querySelectorAll('[data-filter]').forEach(b=>b.addEventListener('click',()=>{selectedChartType=b.dataset.filter;document.querySelectorAll('[data-filter]').forEach(x=>x.classList.toggle('active',x===b));renderExercises(allExercises)}));
+function renderExercises(items){
+  allExercises=items;
+  items=items.filter(item=>selectedChartType==='All'||(EXERCISE_INFO[item.number]?.chartType||'Other')===selectedChartType);
+
+  count.textContent=
+  `${items.length} bài`;
+
+
+  if(!items.length){
+
+    grid.innerHTML=
+    `
+      <div class="empty">
+        Chưa có bài Dynamic Datasets nào.
+      </div>
+    `;
+
+    return;
+
+  }
+
+
+  grid.innerHTML=
+  items.map(
+    item=>{
+
+      const number=
+      String(item.number)
+      .padStart(2,'0');
+
+
+      const info=
+      EXERCISE_INFO[item.number]
+      ||
+      {
+        title:
+        `Dynamic Datasets ${number}`,
+
+        description:
+        'IELTS Writing Task 1 practice'
+      };
+
+
+      return`
+        <a
+          class="card"
+          href="./${item.folder}/"
+        >
+
+          <div class="badge">
+            ${number}
+          </div>
+
+          <div class="copy">
+
+            <b>
+              ${escapeHTML(info.title)}
+            </b>
+
+            <span>
+              ${escapeHTML(info.description)}
+            </span>
+
+          </div>
+
+          
+
+        </a>
+      `;
+
+    }
+  )
+  .join('');
+
+}
+
+
+/* =========================================================
+   ESCAPE
+========================================================= */
+
+function escapeHTML(value){
+
+  return String(value)
+  .replace(
+    /[&<>"']/g,
+    char=>({
+      '&':'&amp;',
+      '<':'&lt;',
+      '>':'&gt;',
+      '"':'&quot;',
+      "'":'&#39;'
+    })[char]
+  );
+
+}
+
+
+/* =========================================================
+   INIT
+========================================================= */
+
+loadStudent();
+
+loadExercises();
+
+</script>
+
+<script src="../../../Practice/shared/smartcom-ui.js?v=20261203-logicalback01"></script>
+</body>
+</html>

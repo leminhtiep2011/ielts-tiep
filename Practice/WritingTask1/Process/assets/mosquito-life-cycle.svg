@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+ <svg xmlns="http://www.w3.org/2000/svg" width="1280" height="860" viewBox="0 0 1280 860" role="img" aria-label="The Mosquito Life Cycle diagram">
+ <defs>
+ <linearGradient id="bg" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#FFFDFC"/><stop offset="1" stop-color="#effaf1"/></linearGradient>
+ <filter id="shadow" x="-15%" y="-20%" width="130%" height="150%"><feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#1F1C46" flood-opacity=".10"/></filter>
+ <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#43a46e"/></marker>
+ </defs>
+ <rect width="1280" height="860" rx="26" fill="url(#bg)"/>
+ <circle cx="0" cy="0" r="210" fill="#218050" opacity=".035"/><circle cx="1280" cy="860" r="260" fill="#218050" opacity=".035"/>
+ <text x="640" y="60" text-anchor="middle" font-size="34" font-weight="900" fill="#23204B">The Mosquito Life Cycle</text>
+ <text x="640" y="99" text-anchor="middle" font-size="16" font-weight="700" letter-spacing="2.6" fill="#218050">LIFE CYCLE · 7 STAGES</text>
+ <path d="M746.3,188.4 L 850.4,223.0" fill="none" stroke="#43a46e" stroke-width="4" stroke-dasharray="none" opacity="0.9" marker-end="url(#arrow)"/><path d="M991.8,364.8 L 999.7,389.0" fill="none" stroke="#43a46e" stroke-width="4" stroke-dasharray="none" opacity="0.9" marker-end="url(#arrow)"/><path d="M950.2,568.7 L 900.3,611.9" fill="none" stroke="#43a46e" stroke-width="4" stroke-dasharray="none" opacity="0.9" marker-end="url(#arrow)"/><path d="M703.7,685.3 L 576.3,685.3" fill="none" stroke="#43a46e" stroke-width="4" stroke-dasharray="none" opacity="0.9" marker-end="url(#arrow)"/><path d="M379.7,611.9 L 329.8,568.7" fill="none" stroke="#43a46e" stroke-width="4" stroke-dasharray="none" opacity="0.9" marker-end="url(#arrow)"/><path d="M280.3,389.0 L 288.2,364.8" fill="none" stroke="#43a46e" stroke-width="4" stroke-dasharray="none" opacity="0.9" marker-end="url(#arrow)"/><path d="M429.6,223.0 L 533.7,188.4" fill="none" stroke="#43a46e" stroke-width="4" stroke-dasharray="none" opacity="0.9" marker-end="url(#arrow)"/>
+ <g filter="url(#shadow)"><rect x="535.0" y="82.0" rx="17" width="210" height="142" fill="#fff" stroke="#218050" stroke-opacity=".34" stroke-width="1.7"/></g>
+ <circle cx="562.0" cy="109.0" r="17" fill="#effaf1" stroke="#218050" stroke-width="1.2"/>
+ <text x="562.0" y="115.0" font-size="16" font-weight="900" text-anchor="middle" fill="#218050">1</text>
+ <text x="640.0" y="139.0" text-anchor="middle" font-size="17" font-weight="800" fill="#201D46">Egg laying</text>
+ <text x="640.0" y="171.0" text-anchor="middle" font-size="12.9" fill="#5E5A72">A female mosquito deposits</text><text x="640.0" y="188.0" text-anchor="middle" font-size="12.9" fill="#5E5A72">eggs on or near water.</text><g filter="url(#shadow)"><rect x="851.6" y="187.4" rx="17" width="210" height="142" fill="#fff" stroke="#218050" stroke-opacity=".34" stroke-width="1.7"/></g>
+ <circle cx="878.6" cy="214.4" r="17" fill="#effaf1" stroke="#218050" stroke-width="1.2"/>
+ <text x="878.6" y="220.4" font-size="16" font-weight="900" text-anchor="middle" fill="#218050">2</text>
+ <text x="956.6" y="244.4" text-anchor="middle" font-size="17" font-weight="800" fill="#201D46">Hatching</text>
+ <text x="956.6" y="276.4" text-anchor="middle" font-size="12.9" fill="#5E5A72">Suitable water conditions</text><text x="956.6" y="293.4" text-anchor="middle" font-size="12.9" fill="#5E5A72">trigger the eggs to hatch.</text><g filter="url(#shadow)"><rect x="929.8" y="424.3" rx="17" width="210" height="142" fill="#fff" stroke="#218050" stroke-opacity=".34" stroke-width="1.7"/></g>
+ <circle cx="956.8" cy="451.3" r="17" fill="#effaf1" stroke="#218050" stroke-width="1.2"/>
+ <text x="956.8" y="457.3" font-size="16" font-weight="900" text-anchor="middle" fill="#218050">3</text>
+ <text x="1034.8" y="481.3" text-anchor="middle" font-size="17" font-weight="800" fill="#201D46">Aquatic larvae</text>
+ <text x="1034.8" y="513.3" text-anchor="middle" font-size="12.9" fill="#5E5A72">The larvae live and feed</text><text x="1034.8" y="530.3" text-anchor="middle" font-size="12.9" fill="#5E5A72">in water.</text><g filter="url(#shadow)"><rect x="710.7" y="614.3" rx="17" width="210" height="142" fill="#fff" stroke="#218050" stroke-opacity=".34" stroke-width="1.7"/></g>
+ <circle cx="737.7" cy="641.3" r="17" fill="#effaf1" stroke="#218050" stroke-width="1.2"/>
+ <text x="737.7" y="647.3" font-size="16" font-weight="900" text-anchor="middle" fill="#218050">4</text>
+ <text x="815.7" y="671.3" text-anchor="middle" font-size="17" font-weight="800" fill="#201D46">Larval moulting</text>
+ <text x="815.7" y="703.3" text-anchor="middle" font-size="12.9" fill="#5E5A72">Growing larvae moult</text><text x="815.7" y="720.3" text-anchor="middle" font-size="12.9" fill="#5E5A72">several times.</text><g filter="url(#shadow)"><rect x="359.3" y="614.3" rx="17" width="210" height="142" fill="#fff" stroke="#218050" stroke-opacity=".34" stroke-width="1.7"/></g>
+ <circle cx="386.3" cy="641.3" r="17" fill="#effaf1" stroke="#218050" stroke-width="1.2"/>
+ <text x="386.3" y="647.3" font-size="16" font-weight="900" text-anchor="middle" fill="#218050">5</text>
+ <text x="464.3" y="671.3" text-anchor="middle" font-size="17" font-weight="800" fill="#201D46">Pupae</text>
+ <text x="464.3" y="703.3" text-anchor="middle" font-size="12.9" fill="#5E5A72">The larvae develop into</text><text x="464.3" y="720.3" text-anchor="middle" font-size="12.9" fill="#5E5A72">aquatic pupae.</text><g filter="url(#shadow)"><rect x="140.2" y="424.3" rx="17" width="210" height="142" fill="#fff" stroke="#218050" stroke-opacity=".34" stroke-width="1.7"/></g>
+ <circle cx="167.2" cy="451.3" r="17" fill="#effaf1" stroke="#218050" stroke-width="1.2"/>
+ <text x="167.2" y="457.3" font-size="16" font-weight="900" text-anchor="middle" fill="#218050">6</text>
+ <text x="245.2" y="481.3" text-anchor="middle" font-size="17" font-weight="800" fill="#201D46">Adult emergence</text>
+ <text x="245.2" y="513.3" text-anchor="middle" font-size="12.9" fill="#5E5A72">Winged adults emerge from</text><text x="245.2" y="530.3" text-anchor="middle" font-size="12.9" fill="#5E5A72">the pupal stage.</text><g filter="url(#shadow)"><rect x="218.4" y="187.4" rx="17" width="210" height="142" fill="#fff" stroke="#218050" stroke-opacity=".34" stroke-width="1.7"/></g>
+ <circle cx="245.4" cy="214.4" r="17" fill="#effaf1" stroke="#218050" stroke-width="1.2"/>
+ <text x="245.4" y="220.4" font-size="16" font-weight="900" text-anchor="middle" fill="#218050">7</text>
+ <text x="323.4" y="244.4" text-anchor="middle" font-size="17" font-weight="800" fill="#201D46">Reproduction</text>
+ <text x="323.4" y="276.4" text-anchor="middle" font-size="12.9" fill="#5E5A72">Adult females reproduce</text><text x="323.4" y="293.4" text-anchor="middle" font-size="12.9" fill="#5E5A72">and deposit another batch</text><text x="323.4" y="310.4" text-anchor="middle" font-size="12.9" fill="#5E5A72">of eggs.</text><circle cx="640" cy="433" r="145" fill="#effaf1" stroke="#43a46e" stroke-opacity=".35" stroke-width="2"/>
+  <text x="640" y="408" text-anchor="middle" font-size="75">🦟</text>
+  <text x="640" y="452" text-anchor="middle" font-size="26" font-weight="900" fill="#218050">LIFE CYCLE</text>
+  <text x="640" y="486" text-anchor="middle" font-size="17" fill="#37345C">Next generation begins again</text>
+ <text x="640" y="827" font-size="15" text-anchor="middle" fill="#6D6884">Original Tiep IELTS practice diagram · simplified for learning · references listed with the exercise</text>
+ </svg>

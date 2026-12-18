@@ -1,0 +1,9 @@
+/* Minimal selection tools; dictionary popup comes from shared Reading Library word-tools. */
+.sc-learning-menu-compact{position:fixed;z-index:12000;display:flex;align-items:center;gap:5px;max-width:calc(100vw - 16px);padding:5px;background:#242151;border:1px solid rgba(255,255,255,.16);border-radius:11px;box-shadow:0 9px 22px rgba(24,22,53,.18);font:600 12px/1.2 Inter,system-ui,sans-serif}
+.sc-learning-menu-compact[hidden]{display:none!important}
+.sc-learning-menu-compact button{border:0;border-radius:7px;background:#fff;color:#242151;padding:8px 10px;font:inherit;white-space:nowrap;cursor:pointer}
+.sc-learning-menu-compact button:hover{background:#FEF1E9}
+.sc-learning-menu-compact button[data-action="close"]{font-size:18px;line-height:1;padding:6px 9px;background:transparent;color:#fff}
+.sc-annotation-highlight{background:#ffe78c;color:inherit;border-radius:2px;cursor:pointer}
+.sc-annotation-note{background:#FEEDE2;border-bottom:2px dashed #F14F46;cursor:pointer}
+@media(max-width:420px){.sc-learning-menu-compact{gap:3px}.sc-learning-menu-compact button{padding:7px}}

@@ -1,0 +1,1000 @@
+<!doctype html><html lang="vi"><head><meta charset="UTF-8"><script src="../assets/tiep-core.js?v=1"></script><meta name="viewport" content="width=device-width,initial-scale=1"><title>Guided Listening | IELTS Practice</title>
+<style>
+:root{--blue:#168277;--purple:#168277;--ink:#103532;--muted:#687e75;--line:#d9eae0;--bg:#F1FBFA;--gl-accent:#168277;--gl-accent-soft:#E5F8F6}*{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#F1FBFA,#e9f6ef);color:var(--ink);font:15px/1.55 system-ui,Segoe UI,Arial,sans-serif}header{position:sticky;top:0;background:#ffffffed;backdrop-filter:blur(12px);border-bottom:1px solid var(--line);z-index:2;padding:12px max(16px,calc((100vw - 1050px)/2))}header a{color:var(--blue);text-decoration:none;font-weight:700}main{max-width:1050px;margin:25px auto 70px;padding:0 15px}.hero,.panel,.tile{background:#fff;border:1px solid var(--line);border-radius:21px;box-shadow:0 10px 35px #233c6810}.hero{padding:28px;margin-bottom:15px}.hero h1{margin:7px 0;font-size:28px}.pill{display:inline-block;background:#FEF3EB;color:#FA773F;border-radius:40px;padding:5px 12px;font-size:12px;font-weight:800}.muted{color:var(--muted)}.lessonbar,.steps,.actions{display:flex;gap:9px;flex-wrap:wrap;margin:15px 0}.lessonbar button,.steps button,button{border:1px solid #FDEADD;background:#fff;color:#2C2861;border-radius:11px;padding:10px 14px;font-weight:700;cursor:pointer}.lessonbar .active,.steps .active,button.primary{background:#F14E46;color:#fff;border-color:#F14E46}.steps button.done{border-color:#a3d9bc;color:#167545}.panel{padding:24px}.panel h2{margin:0 0 6px;font-size:23px}.tile{padding:15px;box-shadow:none;margin:10px 0}.tile p{margin:6px 0}.small{font-size:12px}.question{font-weight:700;font-size:16px}.options{display:grid;gap:8px;margin-top:10px}.options label{display:block;padding:10px 12px;border:1px solid var(--line);border-radius:12px;cursor:pointer}.options label:has(input:checked){background:#FEF4EE;border-color:#F36A63}input[type=text],select{width:100%;max-width:540px;min-height:42px;border:1px solid #FCD1C8;border-radius:10px;padding:8px 11px;font:inherit;background:white}input[type=radio]{accent-color:#F14E46}.note{padding:12px 14px;background:#FEF7F2;border-radius:11px;color:#373465}.ok{color:#117c46}.bad{color:#b44244}.hide{display:none}.grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}@media(max-width:720px){.grid{grid-template-columns:1fr}.panel{padding:16px}.hero{padding:20px}}audio{width:100%;margin:10px 0}.summary{font-size:28px;font-weight:850;color:#F14E46}.dot{width:10px;height:10px;border-radius:50%;display:inline-block;background:#FBBDB1;margin-right:4px}button:disabled{opacity:.5;cursor:not-allowed} .foot{margin-top:24px;color:var(--muted);font-size:12px}
+
+/* Vocabulary Game: balanced word and answer columns */
+.vocab-row{display:grid;grid-template-columns:minmax(125px,180px) minmax(0,520px);align-items:center;column-gap:22px;row-gap:10px;padding:18px 22px}
+.vocab-word{font-size:19px;font-weight:800;color:#1F1C45;line-height:1.35;overflow-wrap:anywhere}
+.vocab-select{display:block;width:100%;max-width:520px;min-height:48px;border:1px solid #FCD1C8;border-radius:13px;padding:10px 14px;font:inherit;background:#fff}
+@media(max-width:720px){.vocab-row{grid-template-columns:minmax(0,1fr);gap:10px;padding:16px}.vocab-word{font-size:18px}.vocab-select{max-width:100%}}
+
+/* Practice-style inline feedback instead of browser alerts. */
+.practice-feedback{margin:14px 0;padding:15px 18px;border:1px solid #f0c3c3;border-left:4px solid #d94b55;border-radius:13px;background:#fff5f5;color:#89313b;font-size:14px;line-height:1.55;box-shadow:0 4px 15px #622c2c0b}
+.practice-feedback strong{display:block;font-size:15px;margin-bottom:3px}.practice-feedback[hidden]{display:none!important}
+.tile.practice-incorrect{border-color:#e8a0a9!important;background:#fffafa!important}
+.tile.practice-incorrect .vocab-select{border-color:#d94b55!important}
+
+/* Compact multiple-choice rows: prompt at left, three options use the right side. */
+#content .choice-row{display:grid;grid-template-columns:minmax(200px,38%) minmax(0,1fr);align-items:center;gap:16px;padding:15px 18px}
+#content .choice-row .question{margin:0;font-size:15px;line-height:1.45}
+#content .choice-row .options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0}
+#content .choice-row .options label{display:flex;align-items:center;gap:7px;min-width:0;min-height:44px;padding:9px 11px;font-size:14px;line-height:1.35}
+#content .choice-row .options input{margin:0;flex-shrink:0}
+#content .tile.practice-correct{border-color:#8bcfa7!important;background:#f4fcf7!important}
+#content .tile.practice-incorrect{border-color:#eda0a6!important;background:#fff7f7!important}
+#content .choice-row .options label.answer-correct{border-color:#59b984!important;background:#def5e7!important;color:#12645C!important;font-weight:750}
+#content .choice-row .options label.answer-wrong{border-color:#e78491!important;background:#ffe6e8!important;color:#9a2436!important;font-weight:750}
+#content .choice-row .options label.answer-correct input{accent-color:#198177}
+#content .choice-row .options label.answer-wrong input{accent-color:#c93f4f}
+@media(max-width:900px){#content .choice-row{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){#content .choice-row .options{grid-template-columns:1fr;gap:7px}#content .choice-row{padding:13px}}
+
+/* Feedback highlights the whole question, not individual answer choices. */
+#content .choice-row .options label.answer-correct,
+#content .choice-row .options label.answer-wrong{background:#fff!important;border-color:var(--line)!important;color:inherit!important;font-weight:normal!important}
+#content .choice-row .options label:has(input:checked){background:#FEF4EE!important;border-color:#F36A63!important;color:inherit!important;font-weight:500!important}
+#content .tile.practice-correct{border-color:#70c798!important;background:#f0faf4!important}
+#content .tile.practice-incorrect{border-color:#f09aa7!important;background:#fff2f3!important}
+#content .tile.practice-unanswered{border-color:#e5bf78!important;background:#fffbf0!important}
+/* Vocabulary cards take both sides of the page; one compact card per word. */
+#content .vocab-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:18px}
+#content .vocab-grid .vocab-row{display:flex;flex-direction:column;align-items:stretch;gap:13px;min-width:0;margin:0;padding:18px 20px;border-radius:17px}
+#content .vocab-top{display:flex;align-items:center;gap:11px;min-height:30px}
+#content .vocab-index{display:inline-grid;place-items:center;flex:none;width:32px;height:32px;border-radius:9px;background:#FEF3EC;color:#F15047;font-size:12px;font-weight:800}
+#content .vocab-word{font-size:18px;font-weight:800;line-height:1.3;color:#201D48}
+#content .vocab-grid .vocab-select{width:100%;max-width:none;min-width:0;min-height:47px;border-radius:12px;background:#fff;font-size:14px}
+#content .vocab-grid .practice-correct .vocab-index{background:#d9f3e4;color:#28734a}
+#content .vocab-grid .practice-incorrect .vocab-index{background:#ffe0e4;color:#ab3646}
+#content .vocab-grid .practice-incorrect .vocab-select{border-color:#f09aa7!important}
+@media(max-width:680px){#content .vocab-grid{grid-template-columns:minmax(0,1fr);gap:10px}#content .vocab-grid .vocab-row{padding:14px 15px}}
+
+#content .real-question{padding:16px 18px}
+#content .real-question .question{font-size:15px;line-height:2.4;font-weight:600}
+#content .real-answer-input{display:inline-block!important;vertical-align:middle!important;width:clamp(120px,18vw,190px)!important;max-width:100%!important;min-height:40px;margin:0 5px;font-weight:650;text-align:center}
+@media(max-width:600px){#content .real-question{padding:12px}#content .real-answer-input{width:135px!important}}
+
+/* Two-phase vocabulary: study first, then accessible drag/tap matching. */
+#content .study-progress{display:inline-block;background:#FEF4EE;color:#312C6D;border-radius:12px;padding:9px 13px;margin:10px 0;font-weight:750;font-size:13px}
+#content .study-grid,#content .match-targets{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0}
+#content .study-card{display:flex;align-items:center;gap:12px;border:1px solid #FDEADD;border-radius:16px;padding:15px;background:#fff;min-width:0}
+#content .study-number{font-size:12px;min-width:30px;text-align:center;color:#716C8A;font-weight:800}
+#content .study-text{display:flex;flex-direction:column;gap:4px;min-width:0;flex:1}
+#content .study-text strong{font-size:17px;color:#201D48;overflow-wrap:anywhere}
+#content .study-text span{font-size:13px;color:#6F6A86}#content .study-example{font-size:12px;line-height:1.5;color:#7D7895;font-style:italic}
+#content .study-sound{border-radius:50%;min-width:40px;padding:8px;background:#FEF6F1}
+#content .match-targets .match-card{min-width:0;margin:0;padding:16px;border-radius:16px}
+#content .match-word{display:flex;gap:10px;align-items:center;margin-bottom:12px;font-size:17px}
+#content .match-slot{display:block;width:100%;min-height:50px;text-align:left;border:2px dashed #FBC5BA;background:#FFFAF7;border-radius:11px;padding:10px 13px;font-size:14px;color:#746F8D;white-space:normal}
+#content .match-slot.has-value{border:1px solid #F9A493;background:#FEF3EB;color:#312C6D;font-weight:750;cursor:grab}
+#content .match-slot.has-value:active{cursor:grabbing}
+#content .match-placement{display:flex;align-items:stretch;gap:7px}
+#content .match-placement .match-slot{flex:1;min-width:0}
+#content .match-remove{flex:0 0 auto;min-width:76px;border:1px solid #FCC9BE;background:#FEF5EF;color:#5E5A72;border-radius:11px;padding:0 10px;font-size:12px;font-weight:750;line-height:1.3}
+#content .match-remove:hover,#content .match-remove:focus-visible{background:#FDEBDF;border-color:#F36962;color:#343159}
+#content .match-bank-title{font-weight:850;color:#262355;font-size:17px;margin:16px 0 10px}
+#content .match-bank{display:flex;gap:9px;flex-wrap:wrap;padding:13px;background:#FEF8F4;border:1px solid #FDEADD;border-radius:16px;min-height:75px;max-height:185px;overflow-y:auto;position:sticky;top:60px;z-index:4;box-shadow:0 8px 20px #203d7514}
+#content .match-token{border:1px solid #F99986;border-radius:11px;background:#fff;padding:11px 14px;color:#2D2966;cursor:grab;max-width:100%;white-space:normal;touch-action:manipulation}
+#content .match-token.selected{background:#312C6D;color:#fff;outline:3px solid #FBBEB2}
+#content .match-targets .practice-correct{background:#ecfaf2!important}
+#content .match-targets .practice-incorrect{background:#fff2f3!important}
+@media(max-width:680px){#content .study-grid,#content .match-targets{grid-template-columns:1fr}}
+
+/* Navigation: visited steps are clickable, future steps are truly disabled. */
+.steps button.step-available{cursor:pointer}
+.steps button.step-available:hover{border-color:#F36D66;background:#FEF8F4}
+.steps button.step-locked,.steps button:disabled{opacity:.46;cursor:not-allowed;background:#FEF3EB;color:#938FA7;border-color:#FDEADD}
+.steps button.active{opacity:1;cursor:default}
+
+.gap-wrap{display:grid;grid-template-columns:minmax(0,1fr) 240px;gap:15px;align-items:start}
+.gap-lines{padding:8px 18px;border:1px solid #FDEADD;border-radius:16px}
+.gap-line{display:grid;grid-template-columns:68px minmax(0,1fr);gap:10px;padding:13px 0;border-bottom:1px solid #FDEADD;line-height:2.1}
+.gap-line:last-child{border:0}.gap-role{font-size:10px;color:#FA7A43;font-weight:800}
+.gap-word{width:142px!important;max-width:min(100%,180px)!important;display:inline-block!important;margin:3px 6px!important;vertical-align:middle!important;min-height:43px!important;padding:8px 12px!important;border:1px solid #FBCEAB!important;border-bottom:2px solid #FA824F!important;border-radius:13px!important;background:#fff!important;font-size:14px!important;line-height:1.35!important;box-shadow:0 2px 8px rgba(49,44,109,.05);transition:border-color .15s,box-shadow .15s}
+.gap-word:focus{outline:none!important;border-color:#FA824F!important;box-shadow:0 0 0 3px rgba(250,130,79,.14)!important}.gap-word.correct{background:#ebfaf0!important;border-color:#52ae77!important}
+.gap-word.incorrect{background:#fff2f4!important;border-color:#d66974!important}
+.gap-player{position:sticky;top:65px;background:#fff;border:1px solid #FDEADD;border-radius:15px;padding:13px;display:grid;gap:9px}
+.gap-player audio{margin:0}.gap-player input{max-width:100%}
+.gap-actions{display:flex;gap:5px;flex-wrap:wrap}.gap-actions button{font-size:12px;padding:7px}
+.gap-upload{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:14px 0}
+@media(max-width:760px){.gap-word{width:118px!important;padding:7px 9px!important}.gap-wrap{grid-template-columns:1fr}.gap-player{grid-row:1;position:static}.gap-line{grid-template-columns:56px minmax(0,1fr)}}
+
+.selection-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:14px 0}
+.selection-option{display:flex;align-items:center;gap:10px;padding:12px;border:1px solid #FDEADD;border-radius:12px;background:#fff;cursor:pointer}
+.selection-option input{flex:none;width:17px;height:17px;accent-color:#F15048}
+.selection-option span{display:flex;flex-direction:column;gap:2px}
+.selection-option small{color:#7B7694}.selected-count{font-weight:800;color:#312C6D}
+.chosen-words{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0}
+.chosen-word{display:inline-flex;align-items:center;gap:7px;border-radius:9px;background:#FEF0E7;color:#312C6D;padding:5px 9px;font-weight:700}
+.chosen-word button{padding:3px 6px;font-size:11px;color:#645F7A}
+.manual-vocab,.word-popup{display:flex;gap:7px;flex-wrap:wrap;padding:11px;border:1px solid #FCD6CF;border-radius:12px;background:#FFFAF7}
+.manual-vocab input,.word-popup input{flex:1 1 160px;max-width:none}
+.word-popup[hidden]{display:none!important}
+@media(max-width:690px){.selection-grid{grid-template-columns:1fr}}
+.pending-list{display:grid;gap:9px;margin:10px 0}.pending-item{display:flex;align-items:center;gap:8px;border:1px solid #FDEADD;border-radius:10px;padding:9px;background:#fff}.pending-item b{min-width:90px;overflow-wrap:anywhere}.pending-item input{flex:1;min-width:0;max-width:none}.pending-item button{font-size:12px;white-space:nowrap}@media(max-width:700px){.pending-item{flex-wrap:wrap}.pending-item input{flex-basis:100%}}
+
+.gap-lexeme{display:inline;position:relative;border:1px solid transparent;border-radius:6px;padding:0 2px;margin:0;cursor:help;user-select:text;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.gap-lexeme:hover,.gap-lexeme:focus-visible{background:#FDEADD;border-color:#F9C094;outline:none}
+
+.gap-lexeme.picked{background:#FDEADD;border-color:#FAC9A3}
+.gap-instructions{padding:10px 13px;border:1px solid #FDEBDF;border-radius:12px;background:#FEF9F5;color:#383564;font-size:13px;margin:10px 0 16px}
+.gap-vocab{border-top:1px solid #FDEADD;padding-top:12px;display:grid;gap:9px}
+.gap-drop-zone{border:1px dashed #FB8C5D;border-radius:12px;padding:10px;background:#FFFBF9;min-height:70px}
+.gap-drop-zone.drag-over{background:#FEF0E6;border-color:#FA7E49}
+.gap-vocab-item{display:flex;gap:5px;align-items:center;flex-wrap:wrap;margin:8px 0;padding:7px;background:white;border:1px solid #FDEADD;border-radius:9px}
+.gap-vocab-item b{flex:1;font-size:12px;overflow-wrap:anywhere}
+.gap-vocab-item input{width:100%!important;max-width:none!important;min-height:34px!important;font-size:12px!important}
+.gap-vocab-item button{font-size:12px;padding:5px 8px}
+.gap-vocab-chips{display:flex;gap:5px;flex-wrap:wrap}
+.gap-vocab-chips span{font-size:12px;font-weight:700;padding:4px 8px;border-radius:8px;color:#1E6961;background:#e7f5eb}
+@media(min-width:980px){.gap-wrap{grid-template-columns:minmax(0,1fr) 280px}}
+
+#gapFullResult{display:block;line-height:1.5;color:#322E6B}
+#gapFullResult:empty{display:none}
+#next:disabled{opacity:.5;cursor:not-allowed}
+
+/* Listening Practice audio controls — same hierarchy, Part 4 theme accent. */
+.gap-player{--gl-accent:#168277;--gl-accent-soft:#E5F8F6;border:1px solid #FDEADD;border-radius:16px;padding:14px;box-shadow:0 6px 18px #23194b0a;gap:10px}
+.gl-audio-head{display:flex;align-items:center;gap:9px}
+.gl-audio-head .gl-audio-icon{display:grid;place-items:center;flex:0 0 35px;width:35px;height:35px;border-radius:10px;background:var(--gl-accent-soft);font-size:17px}
+.gl-audio-head strong{display:block;color:#1F1C45;font-size:13px}
+.gl-audio-head span:not(.gl-audio-icon){display:block;color:var(--muted);font-size:11px}
+.gap-player audio{display:none}
+.gl-audio-controls{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr) minmax(0,1fr);gap:7px}
+.gl-audio-controls button{min-width:0;min-height:41px;padding:7px 4px;border:1px solid #FCD1C9;border-radius:10px;background:#fff;color:#34315D;font-size:12px;font-weight:800;white-space:nowrap}
+.gl-audio-controls .gl-audio-play{background:var(--gl-accent);border-color:var(--gl-accent);color:#fff}
+.gl-audio-btn:hover{background:var(--gl-accent-soft)}
+.gl-audio-seek{display:block;width:100%;margin:1px 0;accent-color:var(--gl-accent);cursor:pointer}
+.gl-audio-meta{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:11px;font-weight:800;color:#2A275B;font-variant-numeric:tabular-nums}
+.gl-audio-meta label{display:flex;align-items:center;gap:6px;white-space:nowrap;font-size:10px;color:#706B89}
+.gl-audio-meta select{min-height:34px;width:70px;max-width:70px;padding:4px 6px;font-size:12px;font-weight:800;border-radius:8px}
+.gl-audio-volume{display:flex;align-items:center;gap:10px;color:#706B89;font-size:11px;font-weight:700}
+.gl-audio-volume input{width:100%;min-width:0;accent-color:var(--gl-accent)}
+.gl-audio-submit{width:100%;min-height:44px;background:var(--gl-accent)!important;border-color:var(--gl-accent)!important;color:#fff!important;border-radius:11px!important;font-weight:850!important;font-size:15px!important}
+.gl-audio-submit:hover,.gl-audio-play:hover{filter:brightness(1.07)}
+.gap-player .gap-vocab{margin-top:6px}
+@media(max-width:760px){.gap-player{position:static}.gl-audio-controls{gap:8px}}
+
+/* One-time focused onboarding, with an accessible replay control. */
+.gap-guide-overlay[hidden]{display:none!important}
+.gap-guide-overlay{position:fixed;inset:0;z-index:2147482000;background:rgba(16,15,36,.68);display:grid;place-items:center;padding:20px}
+.gap-guide-dialog{width:min(530px,100%);max-height:calc(100dvh - 40px);overflow:auto;background:#fff;border-radius:22px;padding:27px 30px;box-shadow:0 25px 85px rgba(18,16,40,.32);color:#1F1C45}
+.gap-guide-eyebrow{font-size:11px;letter-spacing:.09em;color:#168277;font-weight:850}
+.gap-guide-dialog h2{font-size:25px;line-height:1.25;margin:10px 0 14px;color:#201D46}
+.gap-guide-dialog p{font-size:14px;line-height:1.65;margin:0 0 12px}
+.gap-guide-dialog ol{padding-left:22px;margin:13px 0 17px;font-size:14px;line-height:1.65}
+.gap-guide-dialog li{padding:3px 0}
+.gap-guide-dialog .gap-guide-tip{font-size:13px;color:#65607B;padding:12px 13px;background:#FEF6F1;border-radius:11px}
+.gap-guide-start{display:block;width:100%;margin-top:19px;min-height:49px;border:0!important;border-radius:12px!important;background:#168277!important;color:white!important;font-weight:850!important;font-size:15px!important}
+.gap-guide-start:hover{background:#136A61!important}
+.gap-guide-replay{font-size:12px!important;padding:5px 10px!important;color:#F14D45!important;background:#FEF6F1!important;border:1px solid #FCE0CB!important}
+.gap-guide-heading{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.gap-guide-heading h2{margin:0}
+body.gap-guide-open{overflow:hidden}
+@media(max-width:520px){.gap-guide-dialog{padding:23px 20px;border-radius:18px}.gap-guide-dialog h2{font-size:22px}}
+
+.step-guide-toolbar{display:flex;justify-content:flex-end;margin:-7px 0 8px}
+.step-guide-replay{background:#FEF6F1!important;border:1px solid #FCE0CB!important;color:#F14D45!important;border-radius:9px!important;font-size:12px!important;font-weight:750!important;padding:6px 11px!important}
+.step-guide-replay:hover{background:#FEEEE4!important}
+.selection-transcript{margin:16px 0 20px}.selection-transcript h3{margin:0 0 10px;font-size:17px}.selection-word-panel{top:65px}.selection-transcript .gap-lines{max-height:680px;overflow:auto}.selection-transcript .gap-vocab{border-top:0;padding-top:0}
+
+.vocab-step-intro{display:grid;gap:4px;border:1px solid #b7dfcb;background:#f3faf6;padding:12px 15px;border-radius:12px;margin:12px 0 16px;color:#1D645D;font-size:13px}
+.vocab-step-intro strong{font-size:15px}.vocab-step-total{font-weight:800;color:#168277}
+.vocab-pick-sidebar{display:grid;gap:11px}.vocab-pick-sidebar h3{margin:0;font-size:17px;color:#155C55}
+.vocab-pick-sidebar p{margin:0}.vocab-saved-count{font-weight:850;color:#168277}
+.vocab-empty{display:block;font-size:12px;color:#706B88;line-height:1.6;padding:8px}
+.vocab-saved-list{display:grid;gap:7px;max-height:340px;overflow-y:auto}
+.vocab-saved-row{display:grid;grid-template-columns:1fr auto;gap:4px;align-items:center;border:1px solid #d8e9dd;border-radius:9px;padding:7px;background:#f7fcf9;font-size:12px}
+.vocab-saved-row b{color:#1B5F58}.vocab-saved-row span{grid-column:1;color:#74708A}.vocab-saved-row button{grid-column:2;grid-row:1/span 2;padding:5px 8px;font-size:11px}
+.vocab-manual-toggle{font-size:12px!important;padding:7px 9px!important}
+#vocabManualPanel[hidden]{display:none!important}#vocabManualPanel{display:grid;gap:7px}
+#vocabManualPanel input{width:100%;min-width:0;max-width:none}
+.selection-transcript .gap-player{align-self:start}
+.guided-exam-card{padding:17px!important}.guided-q-heading{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:10px}.guided-q-heading strong{color:#17665E}.guided-q-heading span{font-size:11px;color:#716C89}.guided-exam-options{display:grid;gap:8px;margin-top:12px}.guided-exam-options label{display:flex;align-items:center;gap:10px;padding:10px;border:1px solid #dbe9e1;border-radius:10px;cursor:pointer}.guided-exam-options input{accent-color:#168277}.guided-exam-options label:has(input:checked){border-color:#60D1C6;background:#effaf3}.guided-match-select{margin:10px 0 0;width:100%;max-width:100%;min-height:44px;border-radius:10px}.guided-exam-card .real-answer-input{max-width:260px;min-height:42px;border-radius:11px}
+
+/* Guided Gap-fill submission is below the complete transcript, never inside the audio player. */
+.gap-submit-footer{display:flex;align-items:center;flex-wrap:wrap;gap:14px;margin:19px 0 7px;padding:14px 0 0;border-top:1px solid var(--line)}
+.gap-submit-footer .gl-audio-submit{width:auto;min-width:190px;min-height:46px;padding:10px 23px}
+.gap-submit-footer #gapFullResult{font-size:13px;line-height:1.55;color:var(--gl-accent,#168277)}
+.gap-audio-count{display:block;margin-top:8px;color:#322E6B;font-size:13px}
+@media(max-width:520px){.gap-submit-footer{align-items:stretch;flex-direction:column}.gap-submit-footer .gl-audio-submit{width:100%}}
+</style><link data-sc-area-theme="foundations" rel="stylesheet" href="../assets/area-theme.css?v=20261120-foundations-no-flash01"></head><body class="sc-area-foundations"><header><a id="guidedBack" href="../Practice/Listening/Intensive%20Listening/Part4/">← Part 4</a>　 /　 Guided Listening</header><main>
+<section class="hero"><span class="pill" id="guidedAreaPill">PRE-IELTS · LISTENING SECTION 4</span><h1>Guided Listening</h1><div class="muted">Bắt đầu bằng Gap-fill, sau đó tự chọn từ mới để học, luyện game và làm IELTS Listening Test. Mỗi bước hoàn thành sẽ mở bước tiếp theo.</div><div id="lessonName" class="muted" style="margin-top:16px;font-weight:750;color:#2F2B68"></div></section>
+<div class="steps" id="steps"></div><section class="panel" id="content"></section><div id="practiceFeedback" class="practice-feedback" role="alert" aria-live="polite" hidden></div><div class="actions"><button id="prev" onclick="change(-1)">← Quay lại</button><button class="primary" id="next" onclick="change(1)">Tiếp tục →</button></div>
+
+</main>
+<div id="gapGuideOverlay" class="gap-guide-overlay" hidden>
+ <section class="gap-guide-dialog" role="dialog" aria-modal="true" aria-labelledby="gapGuideTitle" aria-describedby="gapGuideDescription">
+  <div class="gap-guide-eyebrow" id="gapGuideEyebrow"></div>
+  <h2 id="gapGuideTitle"></h2>
+  <p id="gapGuideDescription"></p>
+  <ol id="gapGuideTasks"></ol>
+  <p id="gapGuideTip" class="gap-guide-tip"></p>
+  <button id="gapGuideStart" class="gap-guide-start" type="button" onclick="closeGapGuide()">Đã hiểu – Bắt đầu làm bài</button>
+ </section>
+</div><script src="../Practice/shared/attempt-history.js?v=20261121-sheet-receipt13"></script><script src="./additional-lessons.js?v=20261127-restore-audio04"></script><script>
+const lessons=[
+{id:'01',title:'Invasive Species',audio:'part4.mp3',
+vocab:[['invasive','xâm lấn'],['native','bản địa'],['introduce','đưa vào môi trường mới'],['harmful','gây hại'],['threaten','đe dọa'],['survive','sống sót'],['spread','lan rộng'],['breed','sinh sản'],['destroy','phá hủy'],['monitor','theo dõi'],['species','loài sinh vật'],['habitat','môi trường sống'],['pest','sinh vật gây hại'],['cargo','hàng hóa vận chuyển'],['plantation','đồn điền'],['impact','tác động'],['native plants','thực vật bản địa'],['pest control','kiểm soát sinh vật gây hại']],
+quiz:[['Which word means bản địa?',['monitor','native','invasive'],'native'],['Which word means sinh sản?',['breed','threaten','spread'],'breed'],['Which word means gây hại?',['survive','harmful','native'],'harmful'],['Which word means theo dõi?',['introduce','monitor','destroy'],'monitor'],['Which word means phá hủy?',['spread','destroy','breed'],'destroy']],
+keywords:[['introduces a new ...',['noun','verb','adjective'],'noun'],['threatens an entire ...',['noun','verb','adjective'],'noun'],['Asking the public to ...',['noun','verb','adjective'],'verb'],['Setting up a national ...',['noun','verb','adjective'],'noun']],
+para:[["introduces a new","may bring a"],["threatens an entire","putting its survival at risk"],["returning","come back"],["intentionally","deliberately"],["damaging","destroying"],["prevent ... from reaching","block out"],["kills","deadly to"],["understand","learning about"],["setting up","create"],["track","keep track of"]],
+practice:[['Some animals can ____ quickly when conditions are suitable.','breed'],['People should not ____ unfamiliar plants before identifying them.','destroy'],['Researchers ____ changes in wildlife populations.','monitor']],
+questions:["Introduces a new [[BLANK]]","Threatens an entire [[BLANK]]","Accidentally, e.g. via people returning from their [[BLANK]], or on cargo ships","Intentionally, e.g. for pest control, or as [[BLANK]]","Toads were introduced to Australia to eat an insect damaging the [[BLANK]] plantations","Rhododendron plants prevent [[BLANK]] from reaching native plants","Grey squirrels spread a [[BLANK]] that kills native red squirrels","Monitoring helps us understand the [[BLANK]] of invasive species and their impact","Setting up a national [[BLANK]] makes invasive species easier to track","Asking the public to [[BLANK]] and report harmful species helps monitoring"],
+answer:[['disease'],['ecosystem'],['holiday'],['pets'],['sugar'],['light'],['virus'],['behaviour','behavior'],['database'],['photograph']],
+evidence:['they may bring a disease with them','putting its survival at risk in an ecosystem','people who’ve been on holiday','to be pets','crops of sugar','block out so much light','carry a type of virus','learning about the behaviour of new species','create a database for the whole country','encouraged to photograph harmful species']},
+{id:'02',title:'Self-regulatory Focus Theory and Leadership',audio:'Cam10-Test3-Section4.mp3',
+vocab:[['regulatory','liên quan đến điều chỉnh'],['motivation','động lực'],['emphasise','nhấn mạnh'],['avoid','tránh'],['punishment','sự trừng phạt'],['tendency','xu hướng'],['context','bối cảnh'],['obligation','nghĩa vụ'],['cautiously','một cách thận trọng'],['consequence','hậu quả'],['leadership','sự lãnh đạo'],['promotion focus','định hướng hướng tới thành tựu'],['prevention focus','định hướng phòng tránh rủi ro'],['transformational','mang tính chuyển đổi'],['transactional','mang tính giao dịch'],['followers','những người được lãnh đạo'],['motivate','tạo động lực'],['expectations','những điều được kỳ vọng']],
+quiz:[['Which word means động lực?',['motivation','context','punishment'],'motivation'],['Which word means tránh?',['avoid','emphasise','tendency'],'avoid'],['Which word means nghĩa vụ?',['consequence','obligation','context'],'obligation'],['Which word means thận trọng?',['cautiously','regulatory','motivation'],'cautiously'],['Which word means nhấn mạnh?',['punishment','avoid','emphasise'],'emphasise']],
+keywords:[["Promotion goals focus on ...",["noun","verb","adjective"],"noun"],["comes from one’s ...",["noun","verb","adjective"],"noun"],["The ... Factor",["noun","verb","adjective"],"adjective"],["Leadership behaviour and ... affects people’s focus",["noun","verb","adjective"],"noun"],["good for jobs requiring ...",["noun","verb","adjective"],"noun"]],
+para:[["focus on","emphasise"],["comes from","is connected to"],["when with","spending time with"],["ideal version of themselves","ideal self"],["leadership behaviour","the way leaders behave"],["pay special attention to","focus on"],["passionately communicate","speech is passionate and conveys"],["make expectations clear","tell followers exactly what is expected"],["emphasise the results of a mistake","emphasise the consequences of making a mistake"],["jobs requiring","is needed"]],
+practice:[['People often try to ____ uncomfortable situations.','avoid'],['A good explanation can ____ the most important details.','emphasise'],['Workers should consider the ____ of their actions.','consequences']],
+questions:["Promotion goals focus on [[BLANK]]","The Chronic Factor comes from one’s [[BLANK]]","The [[BLANK]] Factor depends on context","We are more likely to focus on promotion goals when with a [[BLANK]]","People think about their ideal self, their [[BLANK]] and their gains","Leadership behaviour and [[BLANK]] affect people’s focus","Transformational leaders pay special attention to the [[BLANK]] of their followers","Transformational leaders passionately communicate a clear [[BLANK]]","Transactional leaders create [[BLANK]] to make expectations clear","Promotion Focus is good for jobs requiring [[BLANK]]"],
+answer:[['achievement','achievements'],['personality','character'],['situational'],['friend'],['aspirations','ambitions'],['style'],['development'],['vision'],['structures'],['innovation','innovations']],
+evidence:['emphasise achievement','connected to a person’s personality','a situational factor','spending time with a friend','their aspirations and gains','their style of leading','focus on their development','conveys a definitive vision','developing clear structures','a lot of innovation is needed']}
+,...(window.GUIDED_EXTRA_LESSONS||[])];
+// Exact answer-cue timestamps extracted from the user-supplied SRT files (Q31-Q40).
+const answerCues={
+ '01':[[121.523,130.015],[147.290,158.440],[171.447,177.624],[205.007,206.600],[236.049,247.600],[346.005,356.040],[383.865,393.080],[410.076,419.000],[430.945,438.720],[453.400,461.040]],
+ '02':[[124.783,130.846],[160.523,178.940],[179.655,192.260],[193.242,202.340],[227.567,238.080],[281.466,296.880],[306.082,313.440],[319.973,325.480],[339.497,352.000],[395.931,405.400]]
+};
+function cueTime(seconds){const m=Math.floor(seconds/60);return String(m).padStart(2,'0')+':'+String(Math.floor(seconds%60)).padStart(2,'0')}
+function playAnswerCue(i){
+ const l=lessons[lid],question=guidedExamQuestions(l)[i];
+ const t=question?.cue?.start!=null?[question.cue.start,question.cue.end]:answerCues[l.id]?.[i];
+ if(!t)return;
+ const player=document.getElementById('audio');
+ if(!player){alert('Mở bước Real Test để nghe audio của bài trước.');return}
+ const start=Math.max(0,t[0]-.6),end=t[1]+.7;
+ player.currentTime=start;player.play().catch(()=>alert('Hãy chọn đúng file MP3 gốc của bài trong phần Real Test.'));
+ const stop=()=>{if(player.currentTime>=end){player.pause();player.removeEventListener('timeupdate',stop)}};
+ player.addEventListener('timeupdate',stop);
+}
+function getGuidedAudioSrc(lesson){return /^https?:\/\//i.test(lesson.audio)?lesson.audio:'./'+encodeURIComponent(lesson.audio)}
+const stepNames=['Chọn từ cần học','Học từ đã chọn','Kéo thả từ vựng','Vocabulary Check','Keywords','Paraphrase Matching','Real Test','Review'];
+let lid=0,stage=-1,store={},submitted=false,realAudio=null;
+const $=id=>document.getElementById(id);
+const key=()=> 'sc_guided_lesson_'+lessons[lid].id;
+const safe=s=>String(s||'').trim().toLowerCase().replace(/\s+/g,' ');
+const escapeHtml=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function getStore(){
+ try{store=JSON.parse(sessionStorage.getItem(key())||'{}')}catch(e){store={}}
+ if(!store.startedAt)store.startedAt=Date.now();
+ // Old synonym sets have different answers at the same indexes. Reset only
+ // the affected preparation steps, keeping test submissions and notes intact.
+ if(store.contentVersion!=='20261119-vocab-game03'){
+  delete store.match;
+  delete store.para;
+  if(lessons[lid].id==='01'){delete store.match;delete store.quiz}
+  if(lessons[lid].id==='02')delete store.keyword;
+  store.contentVersion='20261119-vocab-game03';
+  try{sessionStorage.setItem(key(),JSON.stringify(store))}catch(e){}
+ }
+ // New custom-vocabulary flow: migrate previously unlocked content without resetting test submissions.
+ if(store.flowVersion!=='self-select-20261119'){
+  const old=Number(store.maxUnlocked);
+  const remap={ '-1':-1,'0':2,'1':3,'2':4,'3':5,'4':5,'5':6,'6':7 };
+  store.maxUnlocked=Number.isInteger(old)?(remap[String(old)]??-1):-1;
+  store.selectedVocab=Array.isArray(store.selectedVocab)?store.selectedVocab:[];
+  delete store.match;delete store.quiz;
+  store.flowVersion='self-select-20261119';
+  try{sessionStorage.setItem(key(),JSON.stringify(store))}catch(e){}
+ }
+ submitted=!!store.submitted;
+ // Persist the furthest unlocked step, separately from the step being viewed.
+ // A previously submitted test always unlocks Review.
+ const saved=Number(store.maxUnlocked);
+ store.maxUnlocked=submitted?7:(Number.isInteger(saved)?Math.min(6,Math.max(-1,saved)):-1);
+ // A revised gap layout must invalidate old answers by index, otherwise
+ // a previously filled blank can be graded against a completely different word.
+ if(store.gapRevision!==GUIDED_GAP_REVISION){
+  store.gapTranscriptAnswers={};
+  store.gapPassed=false;store.maxUnlocked=-1;
+  store.gapRevision=GUIDED_GAP_REVISION;
+ }
+ // Earlier versions allowed skipping Gap-fill. In the new flow, old progress
+ // cannot unlock vocabulary until the learner currently has a perfect warm-up.
+ const gap=fullGapResult();
+ if(!gap||!gap.total||gap.correct!==gap.total){
+  store.gapPassed=false;
+  store.maxUnlocked=-1;
+ }else{
+  store.gapPassed=true;
+ }
+ try{sessionStorage.setItem(key(),JSON.stringify(store))}catch(e){}
+}
+function save(){sessionStorage.setItem(key(),JSON.stringify(store))}
+function markPracticeAnswers(){
+ const lesson=lessons[lid];
+ const group=stage===2?'match':stage===3?'quiz':stage===4?'keyword':stage===5?'para':null;
+ if(!group)return;
+ const entries=stage===2?activeVocab(lesson):stage===3?quizItems(lesson):stage===4?lesson.keywords:lesson.para;
+ document.querySelectorAll('#content .tile').forEach((tile,i)=>{
+  const entry=entries[i];if(!entry)return;
+  const expected=stage===3||stage===4?entry[2]:entry[1];
+  const selected=item(group,i);
+  tile.classList.toggle('practice-correct',!!selected&&selected===expected);
+  tile.classList.toggle('practice-incorrect',!!selected&&selected!==expected);
+  tile.classList.toggle('practice-unanswered',!selected);
+  // Never reveal the correct option; show feedback on the overall card only.
+  tile.querySelectorAll('.options label').forEach(label=>label.classList.remove('answer-correct','answer-wrong'));
+ });
+}
+function showPracticeFeedback(message,wrongIndexes){
+ const notice=$('practiceFeedback');if(!notice)return;
+ notice.replaceChildren();
+ const title=document.createElement('strong');title.textContent='Chưa hoàn thành bước này';
+ const body=document.createElement('span');body.textContent=message;
+ notice.append(title,body);notice.hidden=false;
+ markPracticeAnswers();
+ if(Array.isArray(wrongIndexes)&&stage===6)
+  document.querySelectorAll('#content .tile').forEach((tile,i)=>tile.classList.toggle('practice-incorrect',wrongIndexes.includes(i)));
+ notice.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+function clearPracticeFeedback(){
+ const notice=$('practiceFeedback');if(notice){notice.hidden=true;notice.replaceChildren()}
+ document.querySelectorAll('#content .practice-correct,#content .practice-incorrect,#content .practice-unanswered').forEach(el=>el.classList.remove('practice-correct','practice-incorrect','practice-unanswered'));
+ document.querySelectorAll('#content .answer-correct,#content .answer-wrong').forEach(el=>el.classList.remove('answer-correct','answer-wrong'));
+}
+function put(section,i,value){
+ if(!store[section])store[section]={};store[section][i]=value;save();
+ const notice=$('practiceFeedback');
+ if(notice&&!notice.hidden&&['match','quiz','keyword','para'].includes(section)){
+  markPracticeAnswers();
+  return;
+ }
+ clearPracticeFeedback();
+}
+function item(section,i){return store[section]?.[i]||''}
+function inputCard(label,group,i,opts){return '<div class="tile choice-row"><div class="question">'+label+'</div><div class="options">'+opts.map(o=>'<label><input type="radio" name="'+group+i+'" value="'+escapeHtml(o)+'" '+(item(group,i)===o?'checked':'')+' onchange="put(\''+group+'\','+i+',this.value)"> '+escapeHtml(o)+'</label>').join('')+'</div></div>'}
+function textCard(label,group,i){
+ const entry='<input class="real-answer-input" type="text" autocomplete="off" data-group="'+group+'" data-index="'+i+'" aria-label="Đáp án câu '+(i+31)+'" value="'+escapeHtml(item(group,i))+'" oninput="put(this.dataset.group,Number(this.dataset.index),this.value)" placeholder="ONE WORD">';
+ return '<div class="tile real-question"><div class="question">'+(label.includes('[[BLANK]]')?label.replace('[[BLANK]]',entry):label+' '+entry)+'</div></div>';
+}
+// Stable pseudo-shuffle: different ordering per lesson, never original question order.
+function shuffledParaphraseChoices(lesson){
+ const options=lesson.para.map(pair=>pair[1]);
+ let seed=(String(lesson.id).split('').reduce((h,c)=>Math.imul(h,33)+c.charCodeAt(0),2654435761)+options.length*97)>>>0;
+ for(let i=options.length-1;i>0;i--){
+  seed=(Math.imul(seed,1664525)+1013904223)>>>0;
+  const j=seed%i;
+  [options[i],options[j]]=[options[j],options[i]];
+ }
+ return options;
+}
+
+function activeVocab(l){
+ const picked=Array.isArray(store.selectedVocab)?store.selectedVocab:[];
+ return picked.filter(x=>x&&typeof x.word==='string'&&String(x.meaning||'').trim()).map(x=>[x.word.trim(),x.meaning.trim()]);
+}
+function quizItems(l){
+ const v=activeVocab(l), n=Math.min(v.length,5);
+ return v.slice(0,n).map((pair,i)=>{
+  const opts=[pair[0],v[(i+1)%v.length][0],v[(i+2)%v.length][0]];
+  return ['Which word means '+pair[1]+'?',opts.sort((a,b)=>((a.length+i*3)%7)-((b.length+i*3)%7)),pair[0]];
+ });
+}
+function chooseVocab(word,meaning){
+ const name=String(word||'').trim().replace(/\s+/g,' ').slice(0,60);
+ const def=String(meaning||'').trim().slice(0,160);
+ if(!name||!def)return false;
+ if((store.selectedVocab||[]).some(v=>v.word.toLowerCase()!==name.toLowerCase()&&v.meaning.toLowerCase()===def.toLowerCase()))return false;
+ if(!Array.isArray(store.selectedVocab))store.selectedVocab=[];
+ const original=store.selectedVocab.find(v=>v.word.toLowerCase()===name.toLowerCase());
+ if(original){original.meaning=def}else store.selectedVocab.push({word:name,meaning:def});
+ delete store.match;delete store.quiz;
+ save();return true;
+}
+function removeChosenVocab(i){
+ if(!Array.isArray(store.selectedVocab))return;
+ store.selectedVocab.splice(i,1);delete store.match;delete store.quiz;save();if(stage===0)refreshGapSidebar();else render();
+}
+function toggleSuggestedVocab(i){
+ const lesson=lessons[lid],word=lesson.vocab[i];if(!word)return;
+ if(!Array.isArray(store.selectedVocab))store.selectedVocab=[];
+ const at=store.selectedVocab.findIndex(v=>v.word.toLowerCase()===word[0].toLowerCase());
+ if(at>=0)store.selectedVocab.splice(at,1);else store.selectedVocab.push({word:word[0],meaning:word[1]});
+ delete store.match;delete store.quiz;save();render();
+}
+function addManualVocab(){
+ if(chooseVocab($('manualWord')?.value,$('manualMeaning')?.value)){if(stage===0)refreshGapSidebar();else render();}
+ else {const node=$('manualVocabStatus');if(node)node.textContent='Cần từ, nghĩa và mỗi nghĩa chỉ dùng một lần.'; $('manualMeaning')?.focus()}
+}
+function chooseSelectedTranscriptWord(){
+ const selected=String(window.getSelection?.()?.toString()||'').trim().replace(/\s+/g,' ');
+ if(!selected||selected.length>65||!/^[A-Za-z][A-Za-z' -]*$/.test(selected))return;
+ const found=lessons[lid].vocab.find(v=>v[0].toLowerCase()===selected.toLowerCase());
+ if(!Array.isArray(store.pendingWords))store.pendingWords=[];
+ if(!store.pendingWords.some(v=>v.word.toLowerCase()===selected.toLowerCase())&&!activeVocab(lessons[lid]).some(v=>v[0].toLowerCase()===selected.toLowerCase())){
+  store.pendingWords.push({word:selected,meaning:found?.[1]||''});save();
+ }
+ const note=$('gapAddedWord');if(note)note.textContent='Đã đánh dấu: '+selected;
+ // Don't intercept the existing global double-click dictionary.
+}
+function updatePendingMeaning(i,value){
+ if(!store.pendingWords?.[i])return;
+ store.pendingWords[i].meaning=value;save();
+}
+function savePendingWord(i){
+ const word=store.pendingWords?.[i];if(!word)return;
+ if(!chooseVocab(word.word,word.meaning)){
+  const status=$('pendingVocabStatus');if(status)status.textContent='Hãy nhập nghĩa tiếng Việt khác với các nghĩa đã chọn.';return;
+ }
+ store.pendingWords.splice(i,1);save();render();
+}
+function removePendingWord(i){
+ store.pendingWords?.splice(i,1);save();render();
+}
+function selectionTranscriptHTML(){
+ const data=transcriptData();if(!data)return '';
+ const lines=data.turns.map(t=>'<div class="gap-line"><b class="gap-role">'+escapeHtml(t.speaker)+'</b><div>'+interactiveGapText(t.text)+'</div></div>').join('');
+ return '<div class="selection-transcript"><h3>Chọn từ ngay trong transcript đã hoàn thành</h3><div class="gap-wrap"><div class="gap-lines">'+lines+'</div><aside class="gap-player selection-word-panel"><div id="gapSidebar">'+gapSidebarHTML()+'</div></aside></div></div>';
+}
+function selectionStageHTML(l){
+ const count=activeVocab(l).length;
+ return '<h2>02. Chọn từ cần học</h2>'+
+ '<div class="vocab-step-intro"><strong>Chọn đúng những từ em chưa biết</strong><span>Đọc lại transcript bên dưới. Nhấp một lần vào từ muốn học, nhập nghĩa nếu cần rồi bấm “Lưu”. Nhấp đúp để tra từ.</span><span class="vocab-step-total">'+count+' từ đã lưu · Cần ít nhất 3 từ để tiếp tục</span></div>'+
+ selectionTranscriptHTML();
+}
+function shuffledMeanings(l){
+ const list=activeVocab(l).map(v=>v[1]);
+ let seed=(String(l.id).split('').reduce((h,c)=>Math.imul(h,31)+c.charCodeAt(0),7919)+9277)>>>0;
+ for(let i=list.length-1;i>0;i--){seed=(seed*1664525+1013904223)>>>0;const j=seed%(i+1);[list[i],list[j]]=[list[j],list[i]]}
+ if(list.length>1&&list.every((v,i)=>v===activeVocab(l)[i][1]))list.reverse();
+ return list;
+}
+let activeMeaning='',dragMeaning='';
+function vocabBank(l){const used=new Set(Object.values(store.match||{}));return shuffledMeanings(l).filter(v=>!used.has(v))}
+const vocabExamples={
+ '01':{
+ invasive:'Invasive plants can spread rapidly.',native:'Native species belong to a particular area.',introduce:'People sometimes introduce species to new habitats.',harmful:'Some plants can be harmful to wildlife.',threaten:'New species may threaten local wildlife.',survive:'Some animals survive in difficult environments.',spread:'Insects can spread across an island.',breed:'These animals breed in spring.',destroy:'Removing plants can destroy a habitat.',monitor:'Researchers monitor changes over time.',species:'The island has many different species.',habitat:'A forest is a habitat for birds.',pest:'A pest can damage crops.',cargo:'Ships carry cargo between countries.',plantation:'The plantation grows crops.',impact:'The change has an impact on local wildlife.','native plants':'Native plants support local ecosystems.','pest control':'Pest control helps protect crops.'
+ },
+ '02':{
+ regulatory:'Regulatory focus relates to motivation.',motivation:'Motivation affects how people work.',emphasise:'Teachers emphasise important ideas.',avoid:'Some people avoid unnecessary risks.',punishment:'Punishment can influence behaviour.',tendency:'A tendency is a pattern of behaviour.',context:'The context can change a decision.',obligation:'An obligation is something you must do.',cautiously:'She responded cautiously.',consequence:'Every decision can have a consequence.',leadership:'Leadership can shape team behaviour.','promotion focus':'Promotion focus concerns goals and progress.','prevention focus':'Prevention focus concerns safety and responsibility.',transformational:'Transformational leaders aim to inspire others.',transactional:'Transactional leadership uses clear expectations.',followers:'Followers respond to a leader’s behaviour.',motivate:'Good leaders motivate their teams.',expectations:'Clear expectations help people plan.'
+ }};
+function vocabExample(word){return vocabExamples[lessons[lid].id]?.[word]||''}
+function speakVocab(i){
+ if(!window.speechSynthesis)return;
+ const word=activeVocab(lessons[lid])[i]?.[0];if(!word)return;
+ speechSynthesis.cancel();const utterance=new SpeechSynthesisUtterance(word);utterance.lang='en-GB';utterance.rate=.88;speechSynthesis.speak(utterance);
+}
+function dragVocab(event){dragMeaning=event.currentTarget.dataset.meaning;event.dataTransfer.setData('text/plain',dragMeaning);event.dataTransfer.effectAllowed='move'}
+function allowVocabDrop(event){event.preventDefault();event.dataTransfer.dropEffect='move'}
+function dropVocab(event,i){event.preventDefault();event.stopPropagation();const word=event.dataTransfer.getData('text/plain')||dragMeaning;dragMeaning='';assignVocab(i,word)}
+function dragAssignedVocab(event,i){
+ const meaning=item('match',i);if(!meaning){event.preventDefault();return}
+ dragMeaning=meaning;event.dataTransfer.setData('text/plain',meaning);event.dataTransfer.effectAllowed='move';
+}
+function returnVocabToBank(event){
+ event.preventDefault();
+ const meaning=event.dataTransfer.getData('text/plain')||dragMeaning;
+ dragMeaning='';if(!meaning||!store.match)return;
+ for(const i of Object.keys(store.match))if(store.match[i]===meaning)delete store.match[i];
+ activeMeaning='';save();refreshVocabGame();
+}
+function removeVocabAssignment(i){if(!store.match||!store.match[i])return;delete store.match[i];activeMeaning='';save();refreshVocabGame()}
+function selectVocabToken(el){activeMeaning=el.dataset.meaning;document.querySelectorAll('.match-token').forEach(x=>x.classList.toggle('selected',x===el));}
+function useVocabSlot(i){if(activeMeaning){assignVocab(i,activeMeaning);activeMeaning=''}else if(item('match',i)){delete store.match[i];save();refreshVocabGame()}}
+function assignVocab(i,meaning){
+ if(!activeVocab(lessons[lid]).some(v=>v[1]===meaning))return;
+ if(!store.match)store.match={};
+ for(const k in store.match){if(store.match[k]===meaning)delete store.match[k]}
+ store.match[i]=meaning;save();activeMeaning='';refreshVocabGame();
+}
+function refreshVocabGame(){
+ if(stage!==2)return;
+ const y=window.scrollY;
+ $('content').innerHTML=stageHTML(lessons[lid]);
+ const notification=$('practiceFeedback');
+ if(notification&&!notification.hidden){notification.hidden=true;notification.replaceChildren()}
+ // Do not reveal correctness during placement.
+ window.scrollTo({top:y,behavior:'instant'});
+}
+
+
+const GUIDED_TRANSCRIPTS={ '01':"Today I’m going to talk about invasive species. Let me start by saying what an invasive species is and what it’s not. Invasive species are any animal or plant that is introduced into an environment by humans, and which is then harmful to that environment. It’s important to be clear that not all introduced species are invasive. Many introduced – or non-native – species thrive in new areas without posing any threat.\n\nIn some cases, invasive species have changed the natural world beyond recognition, so let’s look at the different ways they can be problematic. First of all, invasive species may eat native species, or sometimes they may bring a disease with them, which native species have never faced before and therefore have no defences against. Often the invasive species breed very quickly – which further adds to the problem of native species losing their sources of food. Species invasions are one of the biggest causes of damage in an ecosystem, actually putting its survival at risk.\n\nSo, how do invasive species spread? Without a doubt, the biggest cause is human activity. This could be intentional, or it could be accidental, such as when people who’ve been on holiday in another country come back with, say, the seeds of plants on their clothes or shoes. Plants and animals, especially insects, arrive in or on the cargo of ships, and then escape into their new ‘home’. But sometimes humans deliberately move animals and plants around the world, for example to use them to control pests on farms, or to be pets. This can go very wrong if those animals and plants move into wild settings and start breeding or begin growing in ways that weren’t predicted.\n\nLet’s now look at an example of an invasive species here in Australia: Rhinella marina is a species of toad that was deliberately introduced from Hawaii in 1935 as a form of biological control. It was hoped that the toads would eat the grey-backed beetles responsible for destroying crops of sugar on many of the plantations. At first, just a handful of toads were released by scientists into Queensland, but this number soon grew as other states followed suit. Within two years, 62,000 young toads had been released into the wild. The toads did nothing to protect the plantations, but they did reproduce rapidly and could soon be found all over the northern half of the country. The toads are poisonous at every stage of their life cycle, and anything that eats them will die.\n\nMy second example regarding invasive species is the United Kingdom. Actually, there are more than three-thousand invasive species there, including some that are extremely common. Some invasive plants, such as Japanese knotweed, have had a devastating impact on parts of the UK. Gardeners in the nineteenth century considered it a beautiful ornamental plant – which it is, when it’s kept under control – but it soon spread into the countryside and remains a problem even to this day as it’s so hard to eradicate. Another invasive plant is rhododendrons, which can be found in UK parks and woodlands. Their introduction dates back to 1763, but they’re now seen as harmful because they block out so much light that native wild flowers can’t grow beneath them.\n\nAnd then there are grey squirrels, which are one invasive species almost everyone in the UK will have come across. They were brought to the UK from North America and introduced to private estates around the 1870s but are now found everywhere, from forests to city squares. Grey squirrels have outcompeted the smaller, native red squirrels. They both eat the same food, and the grey squirrels carry a type of virus that is deadly to the red squirrels. Red squirrel populations have collapsed, and there are only a handful of sites left in the UK where they’re found.\n\nAn important question for ecologists worldwide is, what can we do to tackle the problem of invasive species? The first step in controlling invasive species is learning about the behaviour of new species coming into the country. Monitoring is an important part of this, so that we can know if the new species begins to have a negative impact in its new environment. One effective way to keep track of invasive species is to create a database for the whole country. That way, all relevant authorities and agencies can share important information and take whatever action’s needed. But the public also have a vital role to play in this process. They should be encouraged to photograph harmful species – because this helps with identification – and then to report when and where these were observed. But it’s important to tell people not to destroy or even touch what they’ve found.\n\nNow, I’m going to move on to ...", '02':"Today, I want to talk about self-regulatory focus theory and how the actions of leaders can affect the way followers approach different situations. Self-regulatory focus theory is a theory developed by Tori Higgins. He says that a person’ focus at any given time is to either approach pleasure or avoid pain. These are two basic motivations that each and every one of us has, and they cause us to have different kinds of goals. Promotion goals in different life situations emphasise achievement. Prevention goals are oriented towards the avoidance of punishment.\n\nIn a specific situation, our thoughts might focus more on promotion goals or more on prevention goals. The theory suggests that two factors affect which goals we are focusing on. First, there is a chronic factor. This factor is connected to a person’s personality and says that each person has a basic tendency to either focus more on promotion goals or focus more on prevention goals as part of his or her personality. Second, there is a situational factor which means that the context we are in can make us more likely to focus on one set of goals or the other. For example, we are more likely to be thinking about pleasure and to have promotion goals when we are spending time with a friend. In contrast, if we are working on an important project for our boss, we are more likely to try to avoid making mistakes and therefore have more prevention goals in our mind.\n\nResearch has shown that the goals we are focusing on at a given time affect the way we think. For example, when focusing on promotion goals, people consider their ideal self, their aspirations and gains. They don’t think about what they can lose, so they think in a happier mode. They feel more inspired to change.\n\nWhen people are focusing on prevention goals, they think about their “ought” self. What are they supposed to be? What are people expecting from them? They consider their obligations to others. As a result, they experience more anxiety and try to avoid situations where they could lose.\n\nNow that I have talked about the two focuses and how they affect people, I want to look at the idea that the way leaders behave, or their style of leading, can affect the focus that followers adopt in a specific situation. In talking about leadership, we often mention transformational leaders and transactional leaders. Transformational leaders, when interacting with their followers, focus on their development. In their words and actions transformational leaders highlight change. Their speech is passionate and conveys a definitive vision. All of these things can encourage followers to think about what could be. In other words, they inspire a promotion focus in their followers.\n\nIn contrast, transactional leaders focus on developing clear structures that tell their followers exactly what is expected of them. While they do explain the rewards people will get for following orders, they emphasise more how a follower will be punished or that a follower won’t get rewarded if his or her behaviour doesn’t change. In short, they emphasise the consequences of making a mistake. This emphasis will clearly lead followers to focus on avoiding punishment and problems. This is clearly a prevention focus.\n\nIn conclusion, it is important to understand that one focus is not necessarily better than the other one. For a designer who works in a field where a lot of innovation is needed, a promotion focus is probably better. In contrast, a prevention focus which causes people to work more cautiously and produce higher quality work might be very appropriate for a job like a surgeon, for example. The main point of the research, though, is that the actions of leaders can greatly influence whether people approach a situation with more of a promotion focus or more of a prevention focus." };
+function fullTranscriptKey(){return 'sc-guided-transcript-'+lessons[lid].id}
+function transcriptData(){
+ const selected=lessons[lid];
+ if(Array.isArray(selected.transcriptTurns)&&selected.transcriptTurns.length)return {name:selected.title,turns:selected.transcriptTurns};
+ const raw=GUIDED_TRANSCRIPTS[selected.id];
+ if(raw){
+  // Separate complete lecture paragraphs into short readable turns, without rewriting their words.
+  const turns=raw.split(/\n\s*\n/).flatMap(paragraph=>
+   paragraph.trim().split(/(?<=[.!?])\s+(?=[A-Z“])/).filter(Boolean).map(text=>({speaker:'LECTURER',text}))
+  );
+  return {name:'Transcript bài '+lessons[lid].id,turns};
+ }
+ try{return JSON.parse(sessionStorage.getItem(fullTranscriptKey())||'null')}catch(e){return null}
+}
+function parseSRT(text){
+ const raw=String(text||'').replaceAll('\r','').trim();
+ let segments=raw.split('\n\n').filter(Boolean);
+ const parsed=[];
+ for(const part of segments){
+  const lines=part.split('\n').map(x=>x.trim()).filter(Boolean);
+  const time=lines.findIndex(x=>x.includes('-->'));
+  let content=(time<0?lines:lines.slice(time+1)).join(' ').replace(/<[^>]*>/g,'').trim();
+  if(content)parsed.push({speaker:'LECTURER',text:content});
+ }
+ if(parsed.length<=1){
+  return raw.split(/(?<=[.!?])\s+(?=[A-Z])/).map(text=>({speaker:'LECTURER',text:text.trim()})).filter(x=>x.text);
+ }
+ return parsed.filter((x,i)=>i===0||x.text!==parsed[i-1].text);
+}
+async function importFullTranscript(el){
+ const f=el.files?.[0];if(!f)return;
+ if(f.size>250000){alert('Chọn transcript dưới 250 KB.');return}
+ const turns=parseSRT(await f.text());
+ if(turns.length<10){alert('Transcript cần bao gồm đầy đủ nội dung bài nghe.');return}
+ try{sessionStorage.setItem(fullTranscriptKey(),JSON.stringify({name:f.name,turns}))}
+ catch(e){alert('Không thể lưu transcript trên trình duyệt.');return}
+ store.gapTranscriptAnswers={};save();render();
+}
+const GUIDED_GAP_REVISION='common-words-no-capitals-v5';
+const GUIDED_GAP_TARGET=52;
+function gapWordKeyValue(word){
+ const w=String(word).toLowerCase().replace(/[’‘]/g,"'").replace(/[^a-z']/g,'');
+ return w.endsWith('ies')?w.slice(0,-3)+'y':w.endsWith('es')&&w.length>6?w.slice(0,-2):w.endsWith('s')&&!w.endsWith('ss')&&w.length>5?w.slice(0,-1):w;
+}
+const GUIDED_GAP_EXCLUSIONS=new Set((
+ 'rhododendron rhododendrons queensland hawaii rhinella marina british britain united kingdom australia australian japanese '+
+ 'west england north america london paxton burnham barford offord charlesworth summer pool '+
+ 'squirrels squirrel toads toad beetles beetle grey-backed knotweed '+
+ 'ecologists outcompeted plantations non-native invasions three-thousand '+
+ 'self-regulatory transformational transactional chronic ought '+
+ 'industriousness behaviour consequences definitive '+
+ 'recognition biological ornamental'
+ ).split(/\s+/));
+const GUIDED_GAP_PREFER=new Set((
+ 'introduce introduced harmful threat survive spread breed destroy monitor grow environment '+
+ 'native control damage food disease plants animals quick rapidly important different activity '+
+ 'accidental deliberate deliberately intentionally problem problems source sources '+
+ 'safe protect prevent change changes learn learning discover explain '+
+ 'possible impossible example impact count contain contain use used purpose '+
+ 'species follow followed followings release released reproduce survival '+
+ 'government local world country learn share information public '+
+ 'society develop developed development future responsible help '+
+ 'leader leaders follower followers influence goals promotion prevention achievement '+
+ 'punishment personality context focus motivation motivations '+
+ 'concentrate happy inspired encourage rewards expected avoid '+
+ 'decisions decisions solutions innovate innovation '+
+ 'campaign company study research identify report photograph'
+ ).split(/\s+/));
+function guidedGapEligible(m,turn){
+ const raw=m[0],word=raw.toLowerCase(),key=gapWordKeyValue(word);
+ // Do not remove place/person/organisation names, scientific names, or rare taxonomy.
+ if(GUIDED_GAP_EXCLUSIONS.has(word)||GUIDED_GAP_EXCLUSIONS.has(key))return false;
+ // Single words only, avoid scientific hyphenations, unfamiliar long terminology,
+ // and capitalized names even if they occur at the beginning of a sentence.
+ if(/[-'’]/.test(raw)||raw.length>11)return false;
+ // Conservative by design: leave every originally capitalized token visible.
+ // This also protects names that happen to start a sentence (e.g. World Tours).
+ if(/[A-Z]/.test(raw))return false;
+ return true;
+}
+function fullGapExercise(){
+ const source=transcriptData();if(!source||!source.turns?.length)return null;
+ const ignored=new Set(('there these those which would could their where today people about after before because should through really other every whose what when more much this that have been will were then them they from into with both your good also many some first second third well just very only once under over right around across again being doing going thing things actually currently local same time years later place places number country species').split(' '));
+ const forbidden=new Set((lessons[lid].answer||[]).flat().map(gapWordKeyValue));
+ const used=new Set(),blanks=[],lookup=new Map();
+ const turns=source.turns,total=turns.length;
+ // All lines get coverage first; longer lines get a second unique word.
+ const candidates=turns.map((turn,line)=>{
+  const words=[...turn.text.matchAll(/\b[A-Za-z][A-Za-z'-]{4,}\b/g)]
+   .filter(m=>!ignored.has(m[0].toLowerCase())&&!forbidden.has(gapWordKeyValue(m[0]))&&guidedGapEligible(m,turn))
+   .filter(m=>!(m.index>0&&/[’']/u.test(turn.text[m.index-1])));
+  return words.map(m=>{
+   const word=m[0].toLowerCase(),vocab=lessons[lid].vocab.some(v=>v[0].toLowerCase()===word);
+   return {m,score:(GUIDED_GAP_PREFER.has(word)?8:0)+(vocab?1:0)+Math.min(word.length,9)*.12+(m.index/Math.max(1,turn.text.length))};
+  }).sort((a,b)=>b.score-a.score||a.m.index-b.m.index);
+ });
+ const choice=Array.from({length:total},()=>[]);
+ const target=Math.min(GUIDED_GAP_TARGET,candidates.reduce((n,x)=>n+Math.min(2,x.length),0));
+ for(let pass=0;pass<2;pass++){
+  for(let line=0;line<total;line++){
+   if(choice.flat().length>=target)break;
+   const words=candidates[line],turn=turns[line];
+   // Second blank only for a long enough sentence, not in very short lines.
+   if(pass===1&&turn.text.length<105)continue;
+   const selected=words.find(({m})=>{
+    const k=gapWordKeyValue(m[0]);
+    return !used.has(k)&&choice[line].every(prev=>Math.abs(prev.m.index-m.index)>19);
+   });
+   if(selected){used.add(gapWordKeyValue(selected.m[0]));choice[line].push(selected)}
+  }
+ }
+ for(let line=0;line<total;line++){
+  const hits=choice[line].sort((a,b)=>a.m.index-b.m.index);
+  if(hits.length){
+   lookup.set(line,hits.map(hit=>({index:blanks.length+hits.indexOf(hit),start:hit.m.index,word:hit.m[0]})));
+   hits.forEach(hit=>blanks.push(hit.m[0]));
+  }
+ }
+ return {source,blanks,lookup};
+}
+function gapInput(i,value){
+ if(!store.gapTranscriptAnswers)store.gapTranscriptAnswers={};
+ store.gapTranscriptAnswers[i]=value;
+ // Changing a blank invalidates the warm-up until every answer is correct again.
+ const result=fullGapResult();
+ store.gapPassed=!!(result&&result.total>0&&result.correct===result.total);
+ if(!store.gapPassed)store.maxUnlocked=-1;
+ save();
+ const el=document.querySelector('[data-full-gap="'+i+'"]');
+ el?.classList.remove('correct','incorrect');
+ const score=$('gapFullResult');
+ if(score)score.textContent='Đã trả lời '+Object.values(store.gapTranscriptAnswers).filter(x=>String(x).trim()).length+'/'+(result?.total||0);
+}
+function fullGapResult(){
+ const task=fullGapExercise();if(!task)return null;
+ const responses=store.gapTranscriptAnswers||{};
+ const normalize=x=>String(x||'').trim().toLowerCase().replaceAll('’',"'");
+ return {total:task.blanks.length,correct:task.blanks.filter((word,i)=>normalize(word)===normalize(responses[i])).length};
+}
+function checkFullTranscript(){
+ const task=fullGapExercise();if(!task||!task.blanks.length)return;
+ const responses=store.gapTranscriptAnswers||{};
+ task.blanks.forEach((word,i)=>{
+  const node=document.querySelector('[data-full-gap="'+i+'"]');
+  if(!node)return;
+  const correct=String(responses[i]||'').trim().toLowerCase()===word.toLowerCase();
+  node.classList.toggle('correct',correct);node.classList.toggle('incorrect',!correct);
+ });
+ const result=fullGapResult(),score=Math.round(100*result.correct/result.total);
+ const perfect=result.total>0&&result.correct===result.total;
+ store.gapPassed=perfect;
+ if(!perfect)store.maxUnlocked=-1;
+ save();
+ const el=document.getElementById('gapFullResult');
+ if(el)el.textContent=result.correct+'/'+result.total+' · '+score+'% — '+(perfect?'Hoàn thành! Có thể tiếp tục chọn từ học.':'Còn '+(result.total-result.correct)+' ô chưa đúng. Hãy nghe lại và sửa các ô được đánh dấu.');
+ const next=$('next');
+ if(next){next.disabled=!perfect;next.title=perfect?'Chuyển đến bước chọn từ cần học':'Đạt 100% để mở bước tiếp theo'}
+}
+function gapSeek(n){
+ const a=$('gapAudio');if(!a)return;
+ a.currentTime=Math.min(Number.isFinite(a.duration)?a.duration:Infinity,Math.max(0,(a.currentTime||0)+n));
+ syncGuidedAudio();
+}
+function gapToggle(){
+ const a=$('gapAudio');if(!a)return;
+ if(a.paused)a.play().catch(()=>gapAudioMissing());else a.pause();
+ syncGuidedAudio();
+}
+function gapSpeed(v){const a=$('gapAudio');if(a)a.playbackRate=Number(v)||1}
+function gapSetVolume(v){const a=$('gapAudio');if(a)a.volume=Math.max(0,Math.min(1,Number(v)))}
+function gapSeekPercent(v){
+ const a=$('gapAudio');if(!a||!Number.isFinite(a.duration)||a.duration<=0)return;
+ a.currentTime=a.duration*Math.max(0,Math.min(100,Number(v)))/100;
+ syncGuidedAudio();
+}
+function formatGuidedTime(t){
+ const n=Math.max(0,Math.floor(Number.isFinite(t)?t:0));
+ return Math.floor(n/60)+':'+String(n%60).padStart(2,'0');
+}
+function syncGuidedAudio(){
+ const a=$('gapAudio');if(!a)return;
+ const play=$('gapPlayPause'),seek=$('gapAudioSeek'),time=$('gapAudioTime');
+ if(play){play.textContent=a.paused?'▶ Phát':'Ⅱ Dừng';play.setAttribute('aria-label',a.paused?'Phát audio':'Dừng audio')}
+ if(seek){seek.value=Number.isFinite(a.duration)&&a.duration>0?String(100*a.currentTime/a.duration):'0'}
+ if(time)time.textContent=formatGuidedTime(a.currentTime)+' / '+formatGuidedTime(a.duration);
+}
+function gapAudioMissing(){const n=document.getElementById('gapAudioStatus');if(n)n.textContent='Không tải được audio. Hãy tải lại trang.'}
+function gapAudioReady(){const n=document.getElementById('gapAudioStatus');if(n)n.textContent=''}
+function gapAudioFile(el){const f=el.files?.[0];if(!f)return;if(realAudio)URL.revokeObjectURL(realAudio);realAudio=URL.createObjectURL(f);const a=document.getElementById('gapAudio');if(a){a.src=realAudio;a.load()}gapAudioReady()}
+
+function interactiveGapText(text){
+ return text.split(/(\b[A-Za-z][A-Za-z'-]*\b)/g).map(p=>{
+  if(!/^[A-Za-z][A-Za-z'-]*$/.test(p))return escapeHtml(p);
+  const canPick=stage===0;
+  const picked=canPick&&((store.pendingWords||[]).some(x=>x.word.toLowerCase()===p.toLowerCase())||activeVocab(lessons[lid]).some(x=>x[0].toLowerCase()===p.toLowerCase()));
+  return '<span class="gap-lexeme'+(picked?' picked':'')+'" tabindex="0" draggable="'+canPick+'" data-word="'+escapeHtml(p)+'" title="'+(canPick?'Nhấp một lần để chọn học; nhấp đúp để tra từ':'Nhấp đúp để tra từ')+'" '+(canPick?'onclick="gapWordClick(event,this)" onkeydown="gapWordKey(event,this)" ondragstart="gapWordDrag(event,this)"':'')+' ondblclick="gapSelectForDictionary(event,this)">'+escapeHtml(p)+'</span>';
+ }).join('');
+}
+let gapSingleClickTimer=null;
+function gapWordClick(event,el){
+ if(event.detail!==1)return;
+ clearTimeout(gapSingleClickTimer);
+ const word=el.dataset.word;
+ gapSingleClickTimer=setTimeout(()=>{selectGapLexeme(word);gapSingleClickTimer=null},350);
+}
+function gapSelectForDictionary(event,el){
+ clearTimeout(gapSingleClickTimer);gapSingleClickTimer=null;
+ // Populate a real browser text selection before the existing shared dictionary's
+ // document-level double-click listener receives this same event.
+ const selection=window.getSelection?.();if(!selection)return;
+ const range=document.createRange();range.selectNodeContents(el);
+ selection.removeAllRanges();selection.addRange(range);
+}
+function gapWordKey(e,el){if(e.key==='Enter')selectGapLexeme(el.dataset.word)}
+function gapWordDrag(e,el){if(stage!==0){e.preventDefault();return}e.dataTransfer.setData('text/plain',el.dataset.word)}
+function selectGapLexeme(word){
+ if(stage!==0)return;
+ const w=String(word||'').trim();if(!w||!/^[A-Za-z][A-Za-z'-]*$/.test(w))return;
+ if(!Array.isArray(store.pendingWords))store.pendingWords=[];
+ const found=lessons[lid].vocab.find(x=>x[0].toLowerCase()===w.toLowerCase());
+ if(!store.pendingWords.some(x=>x.word.toLowerCase()===w.toLowerCase())&&!activeVocab(lessons[lid]).some(x=>x[0].toLowerCase()===w.toLowerCase())){
+  store.pendingWords.push({word:w,meaning:found?.[1]||''});save();
+ }
+ refreshGapSidebar();
+}
+function gapDropOver(e){e.preventDefault();e.currentTarget.classList.add('drag-over')}
+function gapDropLeave(e){e.currentTarget.classList.remove('drag-over')}
+function dropGapLexeme(e){e.preventDefault();e.currentTarget.classList.remove('drag-over');if(stage===0)selectGapLexeme(e.dataTransfer.getData('text/plain'))}
+function saveGapCandidate(i){
+ const x=store.pendingWords?.[i];if(!x)return;
+ if(!chooseVocab(x.word,x.meaning)){const p=$('gapVocabMessage');if(p)p.textContent='Hãy nhập nghĩa tiếng Việt chưa bị trùng.';return}
+ store.pendingWords.splice(i,1);save();refreshGapSidebar();
+}
+function discardGapCandidate(i){store.pendingWords?.splice(i,1);save();refreshGapSidebar()}
+function gapSidebarHTML(){
+ const pending=store.pendingWords||[],selected=activeVocab(lessons[lid]);
+ return '<div class="vocab-pick-sidebar"><h3>Danh sách từ cần học</h3><p class="small muted">Chỉ lưu từ em chưa biết. Kéo từ vào đây hoặc nhấp vào từ trong bài.</p>'+
+ '<div class="vocab-saved-count">'+selected.length+' từ đã lưu</div>'+
+ '<div class="gap-drop-zone" ondragover="gapDropOver(event)" ondragleave="gapDropLeave(event)" ondrop="dropGapLexeme(event)">'+
+ (pending.length?pending.map((p,i)=>'<div class="gap-vocab-item"><b>'+escapeHtml(p.word)+'</b><input aria-label="Nghĩa từ '+escapeHtml(p.word)+'" placeholder="Nhập nghĩa tiếng Việt" value="'+escapeHtml(p.meaning||'')+'" oninput="updatePendingMeaning('+i+',this.value)"><button type="button" onclick="saveGapCandidate('+i+')">Lưu từ</button><button type="button" onclick="discardGapCandidate('+i+')">Bỏ</button></div>').join(''):'<span class="vocab-empty">Kéo từ hoặc nhấp vào từ trong transcript để thêm vào đây.</span>')+
+ '</div><div class="small muted" id="gapVocabMessage" role="status"></div>'+
+ (selected.length?'<div class="vocab-saved-list">'+selected.map((v,i)=>'<div class="vocab-saved-row"><b>'+escapeHtml(v[0])+'</b><span>'+escapeHtml(v[1])+'</span><button type="button" onclick="removeChosenVocab('+i+')" aria-label="Bỏ từ '+escapeHtml(v[0])+'">Bỏ</button></div>').join('')+'</div>':'')+
+ '<button type="button" class="vocab-manual-toggle" onclick="toggleManualWord()">+ Thêm từ/cụm từ khác</button>'+
+ '<div id="vocabManualPanel" hidden><input id="manualWord" placeholder="Từ tiếng Anh"><input id="manualMeaning" placeholder="Nghĩa tiếng Việt"><button type="button" onclick="addManualVocab()">Lưu từ</button><span id="manualVocabStatus" role="status"></span></div></div>';
+}
+function toggleManualWord(){const p=$('vocabManualPanel');if(p){p.hidden=!p.hidden;if(!p.hidden)$('manualWord')?.focus()}}
+function refreshGapSidebar(){
+ const holder=$('gapSidebar');if(holder)holder.innerHTML=gapSidebarHTML();
+ document.querySelectorAll('.gap-lexeme').forEach(el=>{
+  const w=el.dataset.word.toLowerCase();
+  el.classList.toggle('picked',(store.pendingWords||[]).some(x=>x.word.toLowerCase()===w)||activeVocab(lessons[lid]).some(x=>x[0].toLowerCase()===w));
+ });
+ const total=document.querySelector('.vocab-step-total');if(total)total.textContent=activeVocab(lessons[lid]).length+' từ đã lưu · Cần ít nhất 3 từ để tiếp tục';
+}
+function fullGapHTML(){
+ const task=fullGapExercise();
+ const upload='';
+ if(!task)return '<h2>01. Listening Gap-fill</h2><p class="muted">Không thể tải transcript của bài này. Vui lòng kiểm tra lại dữ liệu bài học.</p>';
+ const rows=task.source.turns.map((turn,line)=>{
+  const gaps=task.lookup.get(line)||[];
+  let words='',cursor=0;
+  for(const blank of gaps){
+   words+=interactiveGapText(turn.text.slice(cursor,blank.start))+'<input class="gap-word" data-full-gap="'+blank.index+'" aria-label="Từ số '+(blank.index+1)+'" placeholder="Điền từ" value="'+escapeHtml(store.gapTranscriptAnswers?.[blank.index]||'')+'" oninput="gapInput('+blank.index+',this.value)">';
+   cursor=blank.start+blank.word.length;
+  }
+  words+=interactiveGapText(turn.text.slice(cursor));
+  return '<div class="gap-line"><b class="gap-role">'+escapeHtml(turn.speaker)+'</b><div>'+words+'</div></div>';
+ }).join('');
+ return '<h2>01. Listening Gap-fill</h2>'+(lessons[lid].transcriptScope==='selected-excerpts'?'<p class="muted small">Transcript: các đoạn lời thoại đã có trong bài học.</p>':'')+upload+'<div class="gap-wrap"><div class="gap-lines">'+rows+'</div><aside class="gap-player"><div class="gl-audio-head"><span class="gl-audio-icon" aria-hidden="true">🎧</span><div><strong>Audio luyện tập</strong><span>Nghe lại, tua và đổi tốc độ</span></div></div><audio id="gapAudio" preload="metadata" onerror="gapAudioMissing()" oncanplay="gapAudioReady()" onloadedmetadata="syncGuidedAudio()" ontimeupdate="syncGuidedAudio()" onplay="syncGuidedAudio()" onpause="syncGuidedAudio()" onended="syncGuidedAudio()" src="'+(realAudio||(getGuidedAudioSrc(lessons[lid])))+'"></audio><div class="gl-audio-controls"><button type="button" class="gl-audio-btn" onclick="gapSeek(-10)" aria-label="Tua lùi 10 giây">↶ 10s</button><button type="button" class="gl-audio-play" id="gapPlayPause" onclick="gapToggle()" aria-label="Phát audio">▶ Phát</button><button type="button" class="gl-audio-btn" onclick="gapSeek(10)" aria-label="Tua tới 10 giây">10s ↷</button></div><input id="gapAudioSeek" class="gl-audio-seek" aria-label="Thanh tiến trình audio" type="range" min="0" max="100" step="0.1" value="0" oninput="gapSeekPercent(this.value)"><div class="gl-audio-meta"><span id="gapAudioTime">0:00 / 0:00</span><label>Tốc độ <select id="gapAudioSpeed" aria-label="Tốc độ phát" onchange="gapSpeed(this.value)"><option value="0.5">0.5×</option><option value="0.75">0.75×</option><option value="1" selected>1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option><option value="2">2×</option></select></label></div><div class="gl-audio-volume"><label for="gapVolume">Âm lượng</label><input type="range" id="gapVolume" aria-label="Âm lượng" min="0" max="1" step="0.05" value="1" oninput="gapSetVolume(this.value)"></div><span id="gapAudioStatus" class="small muted" role="status"></span><strong class="gap-audio-count">'+task.blanks.length+' chỗ trống</strong></aside></div><div class="gap-submit-footer"><button type="button" class="gl-audio-submit" onclick="checkFullTranscript()">Nộp bài</button><strong id="gapFullResult" role="status" aria-live="polite"></strong></div>';
+}
+function stageHTML(l){
+if(stage===0)return selectionStageHTML(l);
+if(stage===1)return '<h2>03. Học từ vựng đã chọn</h2><p class="muted">Đọc nghĩa, ngữ cảnh và bấm nút loa để nghe phát âm. Đây là nhóm từ nền tảng giúp hiểu chủ đề; các đáp án cần điền trong bài nghe vẫn được giữ kín.</p><div class="study-progress">'+activeVocab(l).length+' từ và cụm từ · '+(l.id==='01'?'Sinh vật xâm lấn, tác động và kiểm soát':l.id==='02'?'Động lực, định hướng mục tiêu và phong cách lãnh đạo':l.title)+'</div><div class="study-grid">'+activeVocab(l).map((v,i)=>'<article class="study-card"><span class="study-number">'+String(i+1).padStart(2,'0')+'</span><div class="study-text"><strong>'+escapeHtml(v[0])+'</strong><span>'+escapeHtml(v[1])+'</span><small class="study-example">'+escapeHtml(vocabExample(v[0]))+'</small></div><button type="button" class="study-sound" aria-label="Phát âm '+escapeHtml(v[0])+'" onclick="speakVocab('+i+')">🔊</button></article>').join('')+'</div>';
+if(stage===2)return '<h2>04. Vocabulary Match Challenge</h2><p class="muted">Kéo hoặc chạm thẻ nghĩa để ghép với từ. Có thể kéo lại hoặc bấm “Bỏ ghép” để sửa.</p><div class="match-status" id="matchStatus" aria-live="polite"></div><div class="match-bank-title">Ngân hàng thẻ nghĩa <span id="matchBankCount"></span></div><div class="match-bank" id="matchBank" ondragover="allowVocabDrop(event)" ondrop="returnVocabToBank(event)" aria-label="Ngân hàng thẻ nghĩa: kéo thẻ đã ghép vào đây để trả lại">'+vocabBank(l).map(v=>'<button type="button" draggable="true" class="match-token" data-meaning="'+escapeHtml(v)+'" ondragstart="dragVocab(event)" onclick="selectVocabToken(this)">'+escapeHtml(v)+'</button>').join('')+'</div><div class="match-targets">'+activeVocab(l).map((v,i)=>'<div class="tile match-card"><div class="match-word"><span class="vocab-index">'+String(i+1).padStart(2,'0')+'</span><strong>'+escapeHtml(v[0])+'</strong></div><div class="match-placement"><button class="match-slot'+(item('match',i)?' has-value':'')+'" type="button" draggable="'+(item('match',i)?'true':'false')+'" data-match-index="'+i+'" ondragstart="dragAssignedVocab(event,'+i+')" ondragover="allowVocabDrop(event)" ondrop="dropVocab(event,'+i+')" onclick="useVocabSlot('+i+')" aria-label="'+(item('match',i)?'Kéo để chuyển, hoặc chạm để bỏ ghép: ':'Ghép nghĩa cho ')+escapeHtml(v[0])+'">'+(item('match',i)?escapeHtml(item('match',i)):'Thả hoặc chạm thẻ nghĩa vào đây')+'</button>'+(item('match',i)?'<button type="button" class="match-remove" aria-label="Bỏ ghép nghĩa cho '+escapeHtml(v[0])+'" title="Đưa thẻ về ngân hàng" onclick="removeVocabAssignment('+i+')">Bỏ ghép</button>':'')+'</div></div>').join('')+'</div><p class="muted small">Các thẻ đã ghép sẽ biến mất khỏi ngân hàng. Đáp án chỉ được chấm khi bấm “Tiếp tục”; không hiện gợi ý đáp án đúng.</p>';
+
+if(stage===3)return '<h2>05. Vocabulary Check</h2><p class="muted">Đạt ít nhất 80% để tiếp tục.</p>'+quizItems(l).map((q,i)=>inputCard((i+1)+'. '+q[0],'quiz',i,q[1])).join('');
+if(stage===4)return '<h2>06. Keyword Recognition</h2><p class="muted">Dự đoán loại từ cần điền. Không dự đoán đáp án cụ thể.</p>'+l.keywords.map((q,i)=>inputCard((i+1)+'. '+escapeHtml(q[0])+' ______','keyword',i,q[1])).join('');
+if(stage===5)return '<h2>07. Paraphrase Matching</h2><p class="muted">Ghép cách diễn đạt trong đề bài (bên trái) với cách nói thực tế trong transcript (ô chọn). Các cụm được đối chiếu theo nội dung bài nghe và không tiết lộ từ cần điền.</p><div class="vocab-grid">'+l.para.map((p,i)=>'<div class="tile vocab-row"><div class="vocab-top"><span class="vocab-index">'+String(i+1).padStart(2,'0')+'</span><label class="vocab-word" for="paraChoice'+i+'">'+escapeHtml(p[0])+'</label></div><select class="vocab-select" id="paraChoice'+i+'" onchange="put(\'para\','+i+',this.value)"><option value="">Chọn cụm tương đương...</option>'+shuffledParaphraseChoices(l).map(meaning=>'<option value="'+escapeHtml(meaning)+'" '+(item('para',i)===meaning?'selected':'')+'>'+escapeHtml(meaning)+'</option>').join('')+'</select></div>').join('')+'</div>';
+if(stage===-1)return fullGapHTML();
+if(stage===6)return renderGuidedRealTest(l);
+return renderGuidedReview(l);
+}
+function guidedExamQuestions(l){
+ if(Array.isArray(l.exam)&&l.exam.length)return l.exam;
+ return l.questions.map((q,i)=>({n:i+31,type:'blank',text:q,answers:l.answer[i],evidence:l.evidence[i],cue:{start:answerCues[l.id]?.[i]?.[0]||0,end:answerCues[l.id]?.[i]?.[1]||0}}));
+}
+function guidedExamCount(l){return guidedExamQuestions(l).reduce((n,q)=>n+(q.type==='two'?2:1),0)}
+function guidedExamAnswer(q,i){
+ const entry=String(item('real',i)||'').trim();
+ if(q.type==='two')return entry.split(',').filter(x=>q.answers.includes(x)).length;
+ return q.answers.some(x=>safe(x)===safe(entry))?1:0;
+}
+function guidedExamScore(l){return guidedExamQuestions(l).reduce((n,q,i)=>n+guidedExamAnswer(q,i),0)}
+function guidedPutReal(i,value){put('real',Number(i),value)}
+function guidedUpdateTwo(i,value,checked){
+ let choices=String(item('real',i)||'').split(',').filter(Boolean);
+ if(checked){if(!choices.includes(value)&&choices.length<2)choices.push(value)}
+ else choices=choices.filter(x=>x!==value);
+ put('real',i,choices.join(','));
+ document.querySelectorAll('[data-two="'+i+'"]').forEach(x=>{
+  x.checked=choices.includes(x.value);
+  x.disabled=!!submitted||(!x.checked&&choices.length>=2);
+ });
+}
+function guidedQuestionHTML(q,i){
+ const value=String(item('real',i)||'');
+ const disabled=submitted?' disabled':'';
+ const title='<div class="guided-q-heading"><strong>Question '+q.n+(q.type==='two'?'–'+(q.n+1):'')+'</strong><span>'+escapeHtml(q.type==='match'?'Matching':q.type==='two'?'Choose TWO':q.type==='mc'?'Choose A, B or C':'ONE WORD ONLY')+'</span></div>';
+ let field='';
+ if(q.type==='blank'){
+  const input='<input class="real-answer-input" type="text" autocomplete="off" data-index="'+i+'" value="'+escapeHtml(value)+'" placeholder="Điền đáp án" '+disabled+' oninput="guidedPutReal(this.dataset.index,this.value)">';
+  const prompt=escapeHtml(q.text);
+  field='<div class="question">'+(prompt.includes('[[BLANK]]')?prompt.replace('[[BLANK]]',input):prompt.includes('_____')?prompt.replace('_____',input):prompt+' '+input)+'</div>';
+ }else if(q.type==='mc'||q.type==='two'){
+  const choices=q.type==='two'?value.split(','):null;
+  field='<div class="question">'+escapeHtml(q.text)+'</div><div class="guided-exam-options">'+(q.options||[]).map((option,j)=>{
+   const letter=String.fromCharCode(65+j),checked=q.type==='two'?choices.includes(letter):value===letter;
+   const attr=q.type==='two'?'onchange="guidedUpdateTwo('+i+',this.value,this.checked)" data-two="'+i+'"':'onchange="guidedPutReal('+i+',this.value)"';
+   return '<label><input type="'+(q.type==='two'?'checkbox':'radio')+'" name="real'+i+'" value="'+letter+'" '+(checked?'checked':'')+' '+attr+disabled+'><span>'+letter+'. '+escapeHtml(option)+'</span></label>';
+  }).join('')+'</div>';
+ }else if(q.type==='match'){
+  field='<div class="question">'+escapeHtml(q.text)+'</div><select class="guided-match-select" '+disabled+' onchange="guidedPutReal('+i+',this.value)"><option value="">Chọn đáp án A–G</option>'+(lessons[lid].matchOptions||[]).map((op,j)=>{const letter=String.fromCharCode(65+j);return '<option value="'+letter+'" '+(value===letter?'selected':'')+'>'+letter+'. '+escapeHtml(op)+'</option>'}).join('')+'</select>';
+ }
+ return '<div class="tile guided-exam-card">'+title+field+'</div>';
+}
+function renderGuidedRealTest(l){
+ const qs=guidedExamQuestions(l);
+ const prefix=l.part?'SECTION '+l.part+' · Questions '+qs[0].n+'–'+(qs.at(-1).n+(qs.at(-1).type==='two'?1:0)):'SECTION 4 · Questions 31–40';
+ return '<h2>08. Real Listening Test</h2><p class="muted">'+prefix+' · Đáp án chỉ hiện sau khi nộp bài.</p>'+
+ '<audio controls preload="metadata" id="audio" src="'+escapeHtml(realAudio||getGuidedAudioSrc(l))+'" onerror="audioError(this)"></audio><div id="audioNotice" class="muted small"></div>'+
+ qs.map((q,i)=>guidedQuestionHTML(q,i)).join('')+(submitted?'<p class="ok">Đã nộp bài · '+guidedExamScore(l)+'/'+guidedExamCount(l)+' câu đúng. Chọn Review để xem chi tiết.</p>':'');
+}
+function renderGuidedReview(l){
+ const qs=guidedExamQuestions(l),score=guidedExamScore(l),total=guidedExamCount(l);
+ return '<h2>09. Personalized Review</h2><p class="muted">Xem đáp án và nghe lại đoạn tương ứng.</p>'+
+ '<audio controls preload="metadata" id="audio" src="'+escapeHtml(realAudio||getGuidedAudioSrc(l))+'"></audio>'+
+ '<div class="summary">'+score+'/'+total+' câu đúng</div>'+
+ qs.map((q,i)=>{
+  const count=guidedExamAnswer(q,i),needed=q.type==='two'?2:1,correct=count===needed;
+  const start=q.cue?.start,stop=q.cue?.end;
+  const cue=Number.isFinite(start)?'<p class="muted small">Mốc SRT: '+cueTime(start)+'–'+cueTime(stop||start)+'</p>':'';
+  return '<div class="tile"><b class="'+(correct?'ok':'bad')+'">Q'+q.n+' · '+(correct?'Đúng':'Chưa đúng')+'</b>'+
+   '<p>Em đã chọn: '+escapeHtml(item('real',i)||'—')+'</p><p>Đáp án: <b>'+escapeHtml(q.answers.join(' / '))+'</b></p>'+
+   '<p class="muted small">Transcript: '+escapeHtml(q.evidence||'')+'</p>'+cue+
+   (q.explanation?'<p class="muted small">'+escapeHtml(q.explanation)+'</p>':'')+
+   '<button type="button" onclick="playAnswerCue('+i+')">▶ Nghe đoạn Q'+q.n+'</button></div>';
+ }).join('')+'<button onclick="restart()">Làm lại bài</button>';
+}
+function speakPractice(i){if(!window.speechSynthesis){alert('Trình duyệt không hỗ trợ đọc câu.');return}let txt=lessons[lid].practice[i][0].replace('____',lessons[lid].practice[i][1]);speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(txt);u.lang='en-GB';u.rate=.85;speechSynthesis.speak(u)}
+function audioError(node){const msg=document.getElementById('audioNotice');if(msg)msg.insertAdjacentHTML('afterbegin','<span class="bad">Không tải được audio. Hãy tải lại trang. </span>')}
+function loadAudio(node){let f=node.files?.[0];if(!f)return;if(realAudio)URL.revokeObjectURL(realAudio);realAudio=URL.createObjectURL(f);$('audio').src=realAudio;$('audio').load();}
+const GUIDED_RESULT_ENDPOINT='';
+async function reportGuidedResult(lesson,score){
+ if(store.reportedAt)return;
+ let student={};try{student=JSON.parse(localStorage.getItem('IELTS_PRACTICE_STUDENT')||'{}')}catch(e){}
+ if(!student.name||!student.className)return;
+ const all=guidedExamQuestions(lesson),total=guidedExamCount(lesson);
+ const details=JSON.stringify({title:lesson.title,part:lesson.part,exercise:'Guided IELTS Listening',flow:'Gap-fill → Chọn từ → Học từ → Kéo thả → Vocabulary Check → Keywords → Paraphrase → Real Test → Review',gapScore:fullGapResult(),answers:all.map((q,i)=>({question:q.n,answer:item('real',i),correct:guidedExamAnswer(q,i),key:q.answers}))});
+ const payload={attemptId:'guided-'+lesson.id+'-'+String(store.submittedAt||Date.now()),kind:'Practice',skill:'Listening',title:'Guided Listening '+lesson.id+' – '+lesson.title,exerciseId:lesson.id,path:location.pathname,score,total,
+   durationSeconds:Math.max(0,Math.round((Date.now()-(store.startedAt||Date.now()))/1000)),
+   submittedAt:store.submittedAt||new Date().toISOString(),details:JSON.parse(details)};
+ if(window.SmartcomHistory?.report){
+   const record=window.SmartcomHistory.report(payload);
+   if(record){store.reportedAt=new Date().toISOString();save()}
+   return;
+ }
+ // Legacy fallback when the shared history script has not loaded yet.
+ const body=new URLSearchParams({mode:'PRACTICE',name:student.name,className:student.className,skill:'Listening',practiceType:'Guided IELTS Listening · Part '+(lesson.part||4),practiceId:lesson.id,score:String(score),total:String(total),durationSeconds:String(payload.durationSeconds),details,attemptId:'guided-'+lesson.id+'-'+String(store.submittedAt||Date.now())});
+ try{
+  await fetch(GUIDED_RESULT_ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/x-www-form-urlencoded;charset=UTF-8'},body:body.toString()});
+  store.reportedAt=new Date().toISOString();save();
+ }catch(e){console.warn('Chưa gửi được kết quả Guided Listening',e)}
+}
+function change(dir){
+ clearPracticeFeedback();
+ if(dir<0){stage=Math.max(-1,stage-1);render();return}
+ if(stage>=7)return;
+ // Check the warm-up gate BEFORE the historical unlocked-step shortcut.
+ if(stage===-1){
+  const score=fullGapResult();
+  if(!score||!score.total||score.correct!==score.total){
+   checkFullTranscript();
+   const notice=$('gapFullResult');
+   notice?.scrollIntoView?.({behavior:'smooth',block:'nearest'});
+   return;
+  }
+  store.gapPassed=true;
+  store.maxUnlocked=Math.max(0,store.maxUnlocked);
+  stage=0;save();render();window.scrollTo({top:0,behavior:'smooth'});return;
+ }
+ const warmup=fullGapResult();
+ if(!warmup||!warmup.total||warmup.correct!==warmup.total){
+  store.gapPassed=false;store.maxUnlocked=-1;stage=-1;save();render();return;
+ }
+ if(stage+1<=store.maxUnlocked){stage++;render();window.scrollTo({top:0,behavior:'smooth'});return}
+ const l=lessons[lid];
+ if(stage===0 && activeVocab(l).length<3){showPracticeFeedback('Chọn ít nhất 3 từ hoặc cụm từ cần học.');return}
+ if(stage===2){
+  const v=activeVocab(l);
+  if(v.some((pair,i)=>!item('match',i))){showPracticeFeedback('Hãy ghép đủ các thẻ nghĩa trước khi tiếp tục.');return}
+  const wrong=v.filter((pair,i)=>item('match',i)!==pair[1]).length;
+  if(wrong){showPracticeFeedback('Có '+wrong+' cặp chưa đúng. Hãy thử lại.');return}
+ }
+ if(stage===3){
+  const quiz=quizItems(l),answers=quiz.filter((q,i)=>!!item('quiz',i));
+  if(answers.length!==quiz.length){showPracticeFeedback('Hãy trả lời đầy đủ câu hỏi trước khi tiếp tục.');return}
+  const right=quiz.filter((q,i)=>item('quiz',i)===q[2]).length;
+  if(right/quiz.length<0.8){showPracticeFeedback('Cần đạt ít nhất 80% câu đúng để tiếp tục.');return}
+ }
+ if(stage===4){
+  if(l.keywords.some((q,i)=>!item('keyword',i))){showPracticeFeedback('Hãy hoàn thành tất cả câu hỏi.');return}
+  if(l.keywords.some((q,i)=>item('keyword',i)!==q[2])){showPracticeFeedback('Một số câu chưa đúng. Hãy kiểm tra lại.');return}
+ }
+ if(stage===5){
+  if(l.para.some((p,i)=>!item('para',i))){showPracticeFeedback('Hãy ghép đủ các cặp.');return}
+  if(l.para.some((p,i)=>item('para',i)!==p[1])){showPracticeFeedback('Một số cặp chưa đúng. Hãy thử lại.');return}
+ }
+ if(stage===6&&!submitted){
+  if(!confirm('Nộp bài? Sau bước này, đáp án và transcript sẽ được mở khóa.'))return;
+  submitted=true;store.submitted=true;store.submittedAt=new Date().toISOString();
+  let score=guidedExamScore(l);
+  // Unified attempt history records the result and handles offline delivery.
+  reportGuidedResult(l,score);
+ }
+ stage=Math.min(7,stage+1);store.maxUnlocked=Math.max(store.maxUnlocked,stage);
+ save();render();window.scrollTo({top:0,behavior:'smooth'});
+}
+function restart(){if(!confirm('Xóa câu trả lời hiện tại để luyện lại?'))return;sessionStorage.removeItem(key());stage=-1;getStore();render()}
+
+const guidedStepGuide=[
+ {title:'Khởi động với Gap-fill',description:'Nghe toàn bộ audio và hoàn thành những từ còn thiếu trong transcript.',tasks:['Điền tất cả ô trống từ đầu đến cuối transcript.','Bấm “Nộp bài” để kiểm tra; ô đỏ cần nghe và sửa lại.','Đạt đúng 100% để mở bước chọn từ mới.'],tip:'Ở bước khởi động, nhấp đúp để tra nghĩa. Việc chọn và lưu từ vựng sẽ thực hiện ở bước 2.'},
+ {title:'Tự chọn từ cần học',description:'Chỉ chọn từ hoặc cụm từ em chưa biết trong transcript vừa luyện.',tasks:['Đọc lại transcript vừa hoàn thành; nhấp vào từ cần học hoặc kéo sang danh sách bên phải.','Tra nghĩa bằng cách nhấp đúp, sau đó lưu từ muốn học.','Chọn ít nhất 3 từ để tiếp tục.'],tip:'Không cần học lại những từ em đã biết. Các từ em chọn sẽ tạo thành bộ từ cá nhân.'},
+ {title:'Học bộ từ của em',description:'Ôn đúng những từ em đã tự chọn ở bước trước.',tasks:['Đọc từ tiếng Anh và nghĩa tiếng Việt.','Xem ví dụ theo ngữ cảnh nếu có; bấm biểu tượng loa để nghe phát âm.','Sau khi đã sẵn sàng, bấm “Tiếp tục” để chơi game.'],tip:'Em có thể quay lại bước chọn từ nếu cần điều chỉnh danh sách.'},
+ {title:'Ghép thẻ từ vựng',description:'Ghép từng từ tiếng Anh với đúng nghĩa tiếng Việt.',tasks:['Kéo thẻ nghĩa vào từ tương ứng; trên điện thoại có thể chạm chọn.','Kéo thẻ đã ghép sang ô khác, về ngân hàng hoặc bấm “Bỏ ghép” để sửa.','Ghép đúng toàn bộ các cặp để tiếp tục.'],tip:'Khi kiểm tra, ô xanh là đúng, ô đỏ cần sửa. Hệ thống không hiện đáp án thay em.'},
+ {title:'Vocabulary Check',description:'Kiểm tra xem em đã nhớ nghĩa của các từ vừa học chưa.',tasks:['Đọc từng câu hỏi và chọn một phương án.','Hoàn thành mọi câu rồi bấm “Tiếp tục”.','Đạt ít nhất 80% số câu đúng để mở bước tiếp.'],tip:'Nếu chưa đạt, xem lại các câu sai và thử lại.'},
+ {title:'Nhận diện Keywords',description:'Dự đoán loại từ phù hợp với chỗ trống trong câu hỏi nghe.',tasks:['Đọc ngữ cảnh trước và sau chỗ trống.','Chọn noun, verb hoặc adjective cho từng câu.','Trả lời đúng tất cả để tiếp tục.'],tip:'Dựa vào cấu trúc câu, không cần biết trước đáp án nghe.'},
+ {title:'Paraphrase Matching',description:'Ghép cách diễn đạt trong câu hỏi với cách nói tương ứng trong bài nghe.',tasks:['Đọc cụm ở bên trái.','Chọn cách diễn đạt tương đương trong danh sách đã xáo trộn.','Ghép đúng tất cả các cặp để tiếp tục.'],tip:'Đừng chỉ tìm từ giống hệt: bài nghe có thể diễn đạt cùng ý bằng từ khác.'},
+ {title:'Real Listening Test',description:'Làm 10 câu nghe theo dạng đề IELTS thực tế.',tasks:['Đọc kỹ yêu cầu từng nhóm câu hỏi và nghe audio.','Trả lời theo đúng dạng: điền từ, trắc nghiệm hoặc matching.','Bấm “Nộp bài” để lưu kết quả và mở phần Review.'],tip:'Đáp án và phần giải thích chỉ được hiển thị sau khi nộp bài.'},
+ {title:'Review bài nghe',description:'Xem những câu đã làm đúng hoặc cần cải thiện.',tasks:['Xem kết quả và đáp án của 10 câu.','Đọc dẫn chứng transcript ở từng câu.','Nghe lại những đoạn liên quan và ghi nhớ lỗi cần tránh.'],tip:'Em có thể bấm các bước đã mở ở thanh điều hướng để ôn lại.'}
+];
+function currentGuideIndex(){return Math.min(8,Math.max(0,stage+1))}
+function gapGuideKey(){return 'SC_GUIDED_STEP_GUIDE_SEEN_V3_'+lessons[lid].id+'_'+currentGuideIndex()}
+function showGapGuide(force=false){
+ if(!force){try{if(localStorage.getItem(gapGuideKey())==='1')return}catch(e){}}
+ const overlay=$('gapGuideOverlay');if(!overlay)return;
+ const index=currentGuideIndex(),baseGuide=guidedStepGuide[index];
+ const guide={...baseGuide,tasks:[...baseGuide.tasks]};
+ if(index===7&&!lessons[lid].part){
+  guide.tasks[1]='SECTION 4: điền một từ vào mỗi câu, đúng theo yêu cầu đề.';
+ }
+ if(index===0&&lessons[lid].transcriptScope==='selected-excerpts'){
+  guide.description='Nghe và hoàn thành các ô từ còn thiếu trong những đoạn transcript hiện có của bài.';
+ }
+ $('gapGuideEyebrow').textContent='BƯỚC '+String(index+1).padStart(2,'0')+' · HƯỚNG DẪN';
+ $('gapGuideTitle').textContent=guide.title;
+ $('gapGuideDescription').textContent=guide.description;
+ $('gapGuideTasks').replaceChildren(...guide.tasks.map(t=>{const li=document.createElement('li');li.textContent=t;return li}));
+ $('gapGuideTip').textContent=guide.tip;
+ overlay.hidden=false;document.body.classList.add('gap-guide-open');
+ $('gapGuideStart')?.focus();
+}
+function closeGapGuide(){
+ const overlay=$('gapGuideOverlay');if(!overlay)return;
+ overlay.hidden=true;document.body.classList.remove('gap-guide-open');
+ try{localStorage.setItem(gapGuideKey(),'1')}catch(e){}
+ document.querySelector('.step-guide-replay')?.focus();
+}
+function render(){
+ clearPracticeFeedback();
+ const l=lessons[lid];$('lessonName').textContent=(l.part?'Part '+l.part+' · ':'Part 4 · ')+'Bài '+(l.part?l.id.split('-')[1]:l.id)+' · '+l.title;
+ const part=l.part||4;
+ $('guidedBack').textContent='← Part '+part;
+ $('guidedBack').href='../Practice/Listening/Intensive%20Listening/Part'+part+'/';
+ $('guidedAreaPill').textContent='FOUNDATIONS · GUIDED IELTS LISTENING · PART '+part;
+ const labels=['Gap-fill',...stepNames];
+ const result=fullGapResult();
+ const gapPerfect=!!(result&&result.total>0&&result.correct===result.total);
+ $('steps').innerHTML=labels.map((label,i)=>{
+  const dest=i-1,locked=dest>(store.maxUnlocked??-1)||(dest>=0&&!gapPerfect),active=dest===stage;
+  return '<button type="button" class="'+(active?'active':locked?'step-locked':'step-available')+'" '+(locked?'disabled aria-disabled="true"':'onclick="goto('+dest+')"')+' aria-current="'+(active?'step':'false')+'">'+(i+1)+'. '+label+'</button>';
+ }).join('');
+ $('content').innerHTML=stageHTML(l);
+ $('content').insertAdjacentHTML('afterbegin','<div class="step-guide-toolbar"><button type="button" class="step-guide-replay" onclick="showGapGuide(true)">ⓘ Hướng dẫn bước này</button></div>');
+ $('prev').style.visibility=stage===-1?'hidden':'visible';
+ $('next').textContent=stage===-1?'Chọn từ cần học →':stage===0?'Học từ đã chọn →':stage===6?(submitted?'Xem Review →':'Nộp bài →'):'Tiếp tục →';
+ $('next').style.display=stage===7?'none':'inline-block';
+ $('next').disabled=stage===-1&&!gapPerfect;
+ $('next').title=stage===-1&&!gapPerfect?'Hoàn thành đúng 100% Gap-fill để mở bước tiếp theo':'';
+ if(stage===-1)$('next').textContent=gapPerfect?'Chọn từ cần học →':'Đạt 100% để tiếp tục';
+ showGapGuide();
+}
+function goto(i){
+ if(!Number.isInteger(i)||i< -1||i>7||i>(store.maxUnlocked??-1))return;
+ if(i>=0){
+  const gap=fullGapResult();
+  if(!gap||!gap.total||gap.correct!==gap.total)return;
+ }
+ stage=i;render();window.scrollTo({top:0,behavior:'smooth'});
+}
+// Show an accurate answer-cue guide while the uploaded MP3 is selected by the learner.
+window.GuidedListeningAnswerCues=answerCues;
+const requestedLesson=new URLSearchParams(location.search).get('lesson');
+const selectedLesson=lessons.findIndex(lesson=>lesson.id===requestedLesson);
+if(selectedLesson>=0)lid=selectedLesson;
+getStore();render();
+</script><script src="../Practice/shared/smartcom-ui.js?v=20261121-stack-levels06"></script></body></html>

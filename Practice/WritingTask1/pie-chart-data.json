@@ -1,0 +1,897 @@
+{
+  "energy-us-1980-1990": {
+    "title": "Main sources of energy in the USA (1980 & 1990)",
+    "chartType": "Pie Chart",
+    "dataType": "Dynamic",
+    "prompt": "The given graph shows the main sources of energy for USA in 1980 and 1990.\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+    "labels": [
+      "Oil",
+      "Natural gas",
+      "Coal",
+      "Hydroelectric power",
+      "Nuclear power"
+    ],
+    "groups": [
+      {
+        "name": "1980",
+        "values": [
+          42,
+          26,
+          22,
+          5,
+          5
+        ]
+      },
+      {
+        "name": "1990",
+        "values": [
+          33,
+          25,
+          27,
+          5,
+          10
+        ]
+      }
+    ],
+    "overview": "Oil remained the largest energy source in both years, although its share fell. Coal and nuclear power increased, while natural gas decreased slightly and hydroelectric power was unchanged.",
+    "guide": [
+      "Compare the relative importance of the five energy sources in 1980 and 1990.",
+      "Oil and natural gas: describe their initial dominance and changes over time.",
+      "Coal, nuclear power and hydroelectric power: compare increases and stability."
+    ]
+  },
+  "water-use-regions": {
+    "title": "Water usage in San Diego, California and worldwide",
+    "chartType": "Pie Chart",
+    "dataType": "Static",
+    "prompt": "The pie charts below compare water usage in San Diego, California and the rest of the world.\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+    "labels": [
+      "Residential",
+      "Industry",
+      "Agriculture"
+    ],
+    "groups": [
+      {
+        "name": "San Diego County",
+        "values": [
+          60,
+          23,
+          17
+        ]
+      },
+      {
+        "name": "California",
+        "values": [
+          39,
+          33,
+          28
+        ]
+      },
+      {
+        "name": "Worldwide",
+        "values": [
+          8,
+          23,
+          69
+        ]
+      }
+    ],
+    "overview": "Domestic consumption made up the highest share in San Diego County and California, whereas agriculture dominated worldwide. Industrial water use represented 23% both in San Diego and globally.",
+    "guide": [
+      "Compare the main use of water in each location.",
+      "Group San Diego and California because residential use is highest in both.",
+      "Contrast worldwide agricultural dominance with the residential patterns in the two US locations."
+    ]
+  },
+  "social-media-age-groups": {
+    "title": "Age distribution of users on Facebook, YouTube and Twitter",
+    "chartType": "Pie Chart",
+    "dataType": "Static",
+    "prompt": "The pie charts show the proportion of users across different age groups on three apps: Twitter, Facebook and YouTube.\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+    "labels": [
+      "10–17",
+      "18–34",
+      "35–49",
+      "50–64",
+      "65+"
+    ],
+    "groups": [
+      {
+        "name": "Facebook",
+        "values": [
+          14,
+          29,
+          30,
+          19,
+          8
+        ]
+      },
+      {
+        "name": "YouTube",
+        "values": [
+          15,
+          26,
+          29,
+          20,
+          10
+        ]
+      },
+      {
+        "name": "Twitter",
+        "values": [
+          8,
+          40,
+          29,
+          18,
+          5
+        ]
+      }
+    ],
+    "overview": "Adults aged 18–49 made up the largest combined proportion of users across all three platforms. Twitter was particularly popular with the 18–34 age group, while older adults formed smaller shares everywhere.",
+    "guide": [
+      "Identify the largest and smallest age segments on each platform.",
+      "Compare Facebook and YouTube, which have relatively similar age profiles.",
+      "Discuss Twitter's comparatively high percentage of 18–34-year-olds and the smaller shares of the youngest and oldest users."
+    ]
+  },
+  "online-retail-nz": {
+    "title": "Online shopping by retail sector in New Zealand (2003 and 2013)",
+    "chartType": "Pie Chart",
+    "dataType": "Dynamic",
+    "prompt": "The pie charts compare the shares of online retail sales in four sectors in New Zealand in 2003 and 2013.\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+    "labels": [
+      "Travel",
+      "Film and music",
+      "Books",
+      "Clothes"
+    ],
+    "groups": [
+      {
+        "name": "2003",
+        "values": [
+          36,
+          21,
+          19,
+          24
+        ]
+      },
+      {
+        "name": "2013",
+        "values": [
+          29,
+          33,
+          22,
+          16
+        ]
+      }
+    ],
+    "overview": "Overall, Travel was the largest category initially, but Film and music led in the final year. Film and music recorded the largest increase (12 percentage points), while Clothes saw the greatest decline (8 percentage points).",
+    "guide": [
+      "Identify the dominant and smallest categories in 2003 and 2013.",
+      "Body 1: compare the categories that lost share or remained broadly stable across the period.",
+      "Body 2: compare the categories that gained share and any changes in ranking."
+    ],
+    "sourceType": "source",
+    "sourceUrl": "https://ieltsinsider.com/wp-content/uploads/2022/08/IELTS-Writing-Task-1-Explained.pdf"
+  },
+  "engineering-qualifications": {
+    "title": "Qualifications of staff in an engineering company (1980 and 2008)",
+    "chartType": "Pie Chart",
+    "dataType": "Dynamic",
+    "prompt": "The pie charts compare the proportions of employees holding first degrees, master's degrees and PhDs at an engineering company in 1980 and 2008. The figures are aggregated from a more detailed source chart.\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+    "labels": [
+      "First degree",
+      "Master's degree",
+      "PhD"
+    ],
+    "groups": [
+      {
+        "name": "1980",
+        "values": [
+          44,
+          41,
+          15
+        ]
+      },
+      {
+        "name": "2008",
+        "values": [
+          21,
+          42,
+          37
+        ]
+      }
+    ],
+    "overview": "Overall, First degree was the largest category initially, but Master's degree led in the final year. PhD recorded the largest increase (22 percentage points), while First degree saw the greatest decline (23 percentage points).",
+    "guide": [
+      "Identify the dominant and smallest categories in 1980 and 2008.",
+      "Body 1: compare the categories that lost share or remained broadly stable across the period.",
+      "Body 2: compare the categories that gained share and any changes in ranking."
+    ],
+    "sourceType": "adapted",
+    "sourceUrl": "https://ieltsmaterial.com/material/writing_task1_ebook_sample.pdf"
+  },
+  "household-energy-transition": {
+    "title": "Household energy sources (2000 and 2020)",
+    "chartType": "Pie Chart",
+    "dataType": "Dynamic",
+    "prompt": "The pie charts illustrate how the distribution of household energy sources changed from 2000 to 2020. The figures were originally devised as an illustrative example, not as real-world statistics.\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+    "labels": [
+      "Coal",
+      "Gas",
+      "Renewable energy",
+      "Nuclear power",
+      "Oil"
+    ],
+    "groups": [
+      {
+        "name": "2000",
+        "values": [
+          40,
+          25,
+          10,
+          15,
+          10
+        ]
+      },
+      {
+        "name": "2020",
+        "values": [
+          25,
+          25,
+          30,
+          15,
+          5
+        ]
+      }
+    ],
+    "overview": "Overall, Coal was the largest category initially, but Renewable energy led in the final year. Renewable energy recorded the largest increase (20 percentage points), while Coal saw the greatest decline (15 percentage points).",
+    "guide": [
+      "Identify the dominant and smallest categories in 2000 and 2020.",
+      "Body 1: compare the categories that lost share or remained broadly stable across the period.",
+      "Body 2: compare the categories that gained share and any changes in ranking."
+    ],
+    "sourceType": "source-simulation",
+    "sourceUrl": "https://orangeenglishielts.github.io/linegraphs/guides/how-to-describe-pie-charts-in-ielts-writing-task-1-sentence-structures-and-comparisons/"
+  },
+  "urban-commuting": {
+    "title": "How commuters travel to work (2005 and 2025)",
+    "chartType": "Pie Chart",
+    "dataType": "Dynamic",
+    "prompt": "The pie charts compare the methods used by commuters travelling to work in a fictional city in 2005 and 2025.\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+    "labels": [
+      "Private car",
+      "Public bus",
+      "Train or metro",
+      "Cycling or walking"
+    ],
+    "groups": [
+      {
+        "name": "2005",
+        "values": [
+          45,
+          30,
+          15,
+          10
+        ]
+      },
+      {
+        "name": "2025",
+        "values": [
+          24,
+          34,
+          26,
+          16
+        ]
+      }
+    ],
+    "overview": "Overall, Private car was the largest category initially, but Public bus led in the final year. Train or metro recorded the largest increase (11 percentage points), while Private car saw the greatest decline (21 percentage points).",
+    "guide": [
+      "Identify the dominant and smallest categories in 2005 and 2025.",
+      "Body 1: compare the categories that lost share or remained broadly stable across the period.",
+      "Body 2: compare the categories that gained share and any changes in ranking."
+    ],
+    "sourceType": "original"
+  },
+  "payment-methods": {
+    "title": "Payment methods used for retail purchases (2010 and 2025)",
+    "chartType": "Pie Chart",
+    "dataType": "Dynamic",
+    "prompt": "The pie charts compare the proportions of retail purchases made using four payment methods in two hypothetical years, 2010 and 2025.\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+    "labels": [
+      "Cash",
+      "Debit cards",
+      "Mobile payments",
+      "Credit cards"
+    ],
+    "groups": [
+      {
+        "name": "2010",
+        "values": [
+          55,
+          25,
+          5,
+          15
+        ]
+      },
+      {
+        "name": "2025",
+        "values": [
+          20,
+          34,
+          31,
+          15
+        ]
+      }
+    ],
+    "overview": "Overall, Cash was the largest category initially, but Debit cards led in the final year. Mobile payments recorded the largest increase (26 percentage points), while Cash saw the greatest decline (35 percentage points).",
+    "guide": [
+      "Identify the dominant and smallest categories in 2010 and 2025.",
+      "Body 1: compare the categories that lost share or remained broadly stable across the period.",
+      "Body 2: compare the categories that gained share and any changes in ranking."
+    ],
+    "sourceType": "original"
+  },
+  "municipal-waste": {
+    "title": "Methods of managing municipal waste (2000 and 2020)",
+    "chartType": "Pie Chart",
+    "dataType": "Dynamic",
+    "prompt": "The pie charts show how municipal waste was managed in a hypothetical town in 2000 and 2020.\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+    "labels": [
+      "Landfill",
+      "Recycling",
+      "Composting",
+      "Incineration"
+    ],
+    "groups": [
+      {
+        "name": "2000",
+        "values": [
+          55,
+          20,
+          15,
+          10
+        ]
+      },
+      {
+        "name": "2020",
+        "values": [
+          28,
+          37,
+          25,
+          10
+        ]
+      }
+    ],
+    "overview": "Overall, Landfill was the largest category initially, but Recycling led in the final year. Recycling recorded the largest increase (17 percentage points), while Landfill saw the greatest decline (27 percentage points).",
+    "guide": [
+      "Identify the dominant and smallest categories in 2000 and 2020.",
+      "Body 1: compare the categories that lost share or remained broadly stable across the period.",
+      "Body 2: compare the categories that gained share and any changes in ranking."
+    ],
+    "sourceType": "original"
+  },
+  "youth-entertainment": {
+    "title": "Entertainment preferences among young adults (2005 and 2025)",
+    "chartType": "Pie Chart",
+    "dataType": "Dynamic",
+    "prompt": "The pie charts compare the preferred leisure activities of young adults in a fictional survey conducted in 2005 and 2025.\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+    "labels": [
+      "Television",
+      "Cinema",
+      "Online streaming",
+      "Gaming"
+    ],
+    "groups": [
+      {
+        "name": "2005",
+        "values": [
+          52,
+          24,
+          14,
+          10
+        ]
+      },
+      {
+        "name": "2025",
+        "values": [
+          18,
+          33,
+          39,
+          10
+        ]
+      }
+    ],
+    "overview": "Overall, Television was the largest category initially, but Online streaming led in the final year. Online streaming recorded the largest increase (25 percentage points), while Television saw the greatest decline (34 percentage points).",
+    "guide": [
+      "Identify the dominant and smallest categories in 2005 and 2025.",
+      "Body 1: compare the categories that lost share or remained broadly stable across the period.",
+      "Body 2: compare the categories that gained share and any changes in ranking."
+    ],
+    "sourceType": "original"
+  },
+  "university-subjects": {
+    "title": "University enrolment by field of study (2000 and 2020)",
+    "chartType": "Pie Chart",
+    "dataType": "Dynamic",
+    "prompt": "The pie charts compare the distribution of university students across four fields of study in a hypothetical university in 2000 and 2020.\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+    "labels": [
+      "Humanities",
+      "Business",
+      "STEM",
+      "Health sciences"
+    ],
+    "groups": [
+      {
+        "name": "2000",
+        "values": [
+          32,
+          28,
+          23,
+          17
+        ]
+      },
+      {
+        "name": "2020",
+        "values": [
+          24,
+          31,
+          29,
+          16
+        ]
+      }
+    ],
+    "overview": "Overall, Humanities was the largest category initially, but Business led in the final year. STEM recorded the largest increase (6 percentage points), while Humanities saw the greatest decline (8 percentage points).",
+    "guide": [
+      "Identify the dominant and smallest categories in 2000 and 2020.",
+      "Body 1: compare the categories that lost share or remained broadly stable across the period.",
+      "Body 2: compare the categories that gained share and any changes in ranking."
+    ],
+    "sourceType": "original"
+  },
+  "working-arrangements": {
+    "title": "Working arrangements in a company (2015 and 2025)",
+    "chartType": "Pie Chart",
+    "dataType": "Dynamic",
+    "prompt": "The pie charts show the proportions of employees following different work arrangements at a fictional company in 2015 and 2025.\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+    "labels": [
+      "On-site",
+      "Hybrid",
+      "Fully remote"
+    ],
+    "groups": [
+      {
+        "name": "2015",
+        "values": [
+          81,
+          9,
+          10
+        ]
+      },
+      {
+        "name": "2025",
+        "values": [
+          49,
+          34,
+          17
+        ]
+      }
+    ],
+    "overview": "Overall, On-site retained the largest share in both years. Hybrid recorded the largest increase (25 percentage points), while On-site saw the greatest decline (32 percentage points).",
+    "guide": [
+      "Identify the dominant and smallest categories in 2015 and 2025.",
+      "Body 1: compare the categories that lost share or remained broadly stable across the period.",
+      "Body 2: compare the categories that gained share and any changes in ranking."
+    ],
+    "sourceType": "original"
+  },
+  "nutrients-us-meals": {
+    "title": "Sodium, saturated fat and added sugar in US meals",
+    "chartType": "Pie Chart",
+    "dataType": "Static",
+    "prompt": "The charts show the average proportions of sodium, saturated fat and added sugar accounted for by four typical meals in the USA.\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+    "labels": [
+      "Breakfast",
+      "Lunch",
+      "Dinner",
+      "Snacks"
+    ],
+    "groups": [
+      {
+        "name": "Sodium",
+        "values": [
+          14,
+          29,
+          43,
+          14
+        ]
+      },
+      {
+        "name": "Saturated fat",
+        "values": [
+          16,
+          26,
+          37,
+          21
+        ]
+      },
+      {
+        "name": "Added sugar",
+        "values": [
+          16,
+          19,
+          23,
+          42
+        ]
+      }
+    ],
+    "overview": "Overall, dinner led Sodium, whereas dinner led Saturated fat, whereas snacks led Added sugar. In Sodium, breakfast made up the smallest share.",
+    "guide": [
+      "Identify the largest and smallest categories in each pie chart.",
+      "Body 1: compare the leading segments and similarities across Sodium and Saturated fat.",
+      "Body 2: focus on contrasting categories and the remaining chart(s)."
+    ],
+    "sourceType": "source",
+    "sourceUrl": "https://ieltsresources.org/Cambridges/Cambridge%2014/Cambridge%2014.pdf"
+  },
+  "transport-three-cities": {
+    "title": "Transport modes used in three cities",
+    "chartType": "Pie Chart",
+    "dataType": "Static",
+    "prompt": "The pie charts compare how residents travelled around three fictional cities, showing the shares of five transport modes.\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+    "labels": [
+      "Car",
+      "Bus",
+      "Metro",
+      "Walking",
+      "Cycling"
+    ],
+    "groups": [
+      {
+        "name": "City A",
+        "values": [
+          46,
+          20,
+          18,
+          11,
+          5
+        ]
+      },
+      {
+        "name": "City B",
+        "values": [
+          29,
+          24,
+          30,
+          12,
+          5
+        ]
+      },
+      {
+        "name": "City C",
+        "values": [
+          24,
+          32,
+          15,
+          19,
+          10
+        ]
+      }
+    ],
+    "overview": "Overall, car led City A, whereas metro led City B, whereas bus led City C. In City A, cycling made up the smallest share.",
+    "guide": [
+      "Identify the largest and smallest categories in each pie chart.",
+      "Body 1: compare the leading segments and similarities across City A and City B.",
+      "Body 2: focus on contrasting categories and the remaining chart(s)."
+    ],
+    "sourceType": "original"
+  },
+  "household-expenditure": {
+    "title": "Monthly household spending across three regions",
+    "chartType": "Pie Chart",
+    "dataType": "Static",
+    "prompt": "The pie charts compare how households in three hypothetical regions allocated their monthly expenditure across five categories.\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+    "labels": [
+      "Housing",
+      "Food",
+      "Transport",
+      "Education",
+      "Other"
+    ],
+    "groups": [
+      {
+        "name": "Coastal region",
+        "values": [
+          35,
+          27,
+          15,
+          12,
+          11
+        ]
+      },
+      {
+        "name": "Highland region",
+        "values": [
+          25,
+          34,
+          12,
+          16,
+          13
+        ]
+      },
+      {
+        "name": "Capital region",
+        "values": [
+          41,
+          21,
+          17,
+          11,
+          10
+        ]
+      }
+    ],
+    "overview": "Overall, housing led Coastal region, whereas food led Highland region, whereas housing led Capital region. In Coastal region, other made up the smallest share.",
+    "guide": [
+      "Identify the largest and smallest categories in each pie chart.",
+      "Body 1: compare the leading segments and similarities across Coastal region and Highland region.",
+      "Body 2: focus on contrasting categories and the remaining chart(s)."
+    ],
+    "sourceType": "original"
+  },
+  "school-subject-preferences": {
+    "title": "Most popular school subjects at three schools",
+    "chartType": "Pie Chart",
+    "dataType": "Static",
+    "prompt": "The pie charts compare pupils' favourite school subjects at three fictional schools.\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+    "labels": [
+      "Science",
+      "Languages",
+      "Mathematics",
+      "Arts",
+      "Sports"
+    ],
+    "groups": [
+      {
+        "name": "School A",
+        "values": [
+          28,
+          23,
+          22,
+          17,
+          10
+        ]
+      },
+      {
+        "name": "School B",
+        "values": [
+          19,
+          32,
+          18,
+          21,
+          10
+        ]
+      },
+      {
+        "name": "School C",
+        "values": [
+          25,
+          16,
+          28,
+          14,
+          17
+        ]
+      }
+    ],
+    "overview": "Overall, science led School A, whereas languages led School B, whereas mathematics led School C. In School A, sports made up the smallest share.",
+    "guide": [
+      "Identify the largest and smallest categories in each pie chart.",
+      "Body 1: compare the leading segments and similarities across School A and School B.",
+      "Body 2: focus on contrasting categories and the remaining chart(s)."
+    ],
+    "sourceType": "original"
+  },
+  "recycling-composition": {
+    "title": "Composition of recyclable materials collected in three neighbourhoods",
+    "chartType": "Pie Chart",
+    "dataType": "Static",
+    "prompt": "The pie charts illustrate the percentages of five recyclable materials collected in three hypothetical neighbourhoods.\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+    "labels": [
+      "Paper",
+      "Plastic",
+      "Glass",
+      "Metal",
+      "Textiles"
+    ],
+    "groups": [
+      {
+        "name": "North",
+        "values": [
+          35,
+          29,
+          16,
+          12,
+          8
+        ]
+      },
+      {
+        "name": "Central",
+        "values": [
+          26,
+          35,
+          18,
+          14,
+          7
+        ]
+      },
+      {
+        "name": "South",
+        "values": [
+          31,
+          25,
+          24,
+          11,
+          9
+        ]
+      }
+    ],
+    "overview": "Overall, paper led North, whereas plastic led Central, whereas paper led South. In North, textiles made up the smallest share.",
+    "guide": [
+      "Identify the largest and smallest categories in each pie chart.",
+      "Body 1: compare the leading segments and similarities across North and Central.",
+      "Body 2: focus on contrasting categories and the remaining chart(s)."
+    ],
+    "sourceType": "original"
+  },
+  "library-book-genres": {
+    "title": "Book genres borrowed from three public libraries",
+    "chartType": "Pie Chart",
+    "dataType": "Static",
+    "prompt": "The pie charts show the distribution of book genres borrowed from three fictional public libraries.\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+    "labels": [
+      "Fiction",
+      "Science",
+      "History",
+      "Children's books",
+      "Other"
+    ],
+    "groups": [
+      {
+        "name": "Library A",
+        "values": [
+          39,
+          14,
+          12,
+          25,
+          10
+        ]
+      },
+      {
+        "name": "Library B",
+        "values": [
+          28,
+          19,
+          19,
+          24,
+          10
+        ]
+      },
+      {
+        "name": "Library C",
+        "values": [
+          32,
+          25,
+          11,
+          22,
+          10
+        ]
+      }
+    ],
+    "overview": "Overall, fiction led Library A, whereas fiction led Library B, whereas fiction led Library C. In Library A, other made up the smallest share.",
+    "guide": [
+      "Identify the largest and smallest categories in each pie chart.",
+      "Body 1: compare the leading segments and similarities across Library A and Library B.",
+      "Body 2: focus on contrasting categories and the remaining chart(s)."
+    ],
+    "sourceType": "original"
+  },
+  "community-energy": {
+    "title": "Primary household energy sources in three communities",
+    "chartType": "Pie Chart",
+    "dataType": "Static",
+    "prompt": "The pie charts compare the main household energy sources used in three hypothetical communities.\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+    "labels": [
+      "Electricity",
+      "Gas",
+      "Solar",
+      "Wood",
+      "Other"
+    ],
+    "groups": [
+      {
+        "name": "Urban",
+        "values": [
+          62,
+          22,
+          9,
+          3,
+          4
+        ]
+      },
+      {
+        "name": "Suburban",
+        "values": [
+          48,
+          25,
+          18,
+          4,
+          5
+        ]
+      },
+      {
+        "name": "Rural",
+        "values": [
+          29,
+          16,
+          17,
+          33,
+          5
+        ]
+      }
+    ],
+    "overview": "Overall, electricity led Urban, whereas electricity led Suburban, whereas wood led Rural. In Urban, wood made up the smallest share.",
+    "guide": [
+      "Identify the largest and smallest categories in each pie chart.",
+      "Body 1: compare the leading segments and similarities across Urban and Suburban.",
+      "Body 2: focus on contrasting categories and the remaining chart(s)."
+    ],
+    "sourceType": "original"
+  },
+  "festival-ticket-sales": {
+    "title": "Ticket sales by category at three cultural festivals",
+    "chartType": "Pie Chart",
+    "dataType": "Static",
+    "prompt": "The pie charts compare the proportions of ticket sales across four categories at three fictional festivals.\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+    "labels": [
+      "General admission",
+      "Student",
+      "Family",
+      "VIP"
+    ],
+    "groups": [
+      {
+        "name": "Festival A",
+        "values": [
+          46,
+          25,
+          19,
+          10
+        ]
+      },
+      {
+        "name": "Festival B",
+        "values": [
+          34,
+          22,
+          34,
+          10
+        ]
+      },
+      {
+        "name": "Festival C",
+        "values": [
+          39,
+          31,
+          16,
+          14
+        ]
+      }
+    ],
+    "overview": "Overall, general admission led Festival A, whereas general admission led Festival B, whereas general admission led Festival C. In Festival A, vip made up the smallest share.",
+    "guide": [
+      "Identify the largest and smallest categories in each pie chart.",
+      "Body 1: compare the leading segments and similarities across Festival A and Festival B.",
+      "Body 2: focus on contrasting categories and the remaining chart(s)."
+    ],
+    "sourceType": "original"
+  }
+}

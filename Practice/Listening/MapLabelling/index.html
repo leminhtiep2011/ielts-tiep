@@ -1,0 +1,14 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><script src="../../../assets/tiep-core.js?v=1"></script><meta name="viewport" content="width=device-width,initial-scale=1"><title>Map Labelling · Listening Practice</title><link rel="stylesheet" href="../../../assets/site-electric-blue.css?v=20261118-blue02"><link rel="stylesheet" href="../../../Practice/shared/smartcom-ui.css?v=20261121-center-nav22"><link rel="stylesheet" href="../../../assets/practice-catalog-v1.css?v=20261203-practice01"><link rel="stylesheet" href="./shared/style.css?v=20261217-maplab03"></head><body class="sc-electric-blue sc-practice-catalog"><header class="sc-unified-header"><div class="sc-unified-inner"><a class="sc-unified-home" href="../../../">Trang chủ</a><div class="sc-unified-brand"><span class="sc-unified-brand-mark">I</span><span class="sc-unified-brand-copy"><strong>TIEP</strong><small>Listening · Map Labelling</small></span></div><div class="sc-unified-user" id="student"></div></div></header><main class="ml-wrap"><div class="ml-top"><a class="ml-link" href="../">← Listening</a><span class="ml-brand">🎧 MAP LABELLING</span></div><section class="ml-hero"><div class="ml-eyebrow">IELTS LISTENING · MAP / PLAN</div><h1>Map Labelling</h1><p class="ml-muted">Ba bài nghe độc lập. Trong mỗi bài, học sinh hoàn thành lần lượt 4 phase: Vocabulary → Check A → Check B → Map Labelling.</p></section><section class="ml-card"><h2>Chọn bài nghe</h2><div class="ml-cardgrid" id="lessons"></div></section></main><script>
+(function(){
+const ids=['01','02','03'],names={'01':'Melby Coal Mine','02':'Bidcaster Archaeological Dig','03':'Farley House'};
+function identity(){try{const u=JSON.parse(localStorage.getItem('IELTS_PRACTICE_STUDENT')||'null');const t=((u?.name||'guest')+'_'+(u?.className||'')).toLowerCase();return t.replace(/[^a-z0-9_-]+/g,'_')}catch(e){return 'guest'}}
+const key='SC_MAP_LABELLING_V1_'+identity();
+let p={};try{p=JSON.parse(localStorage.getItem(key)||'{}')}catch(e){}
+const who=document.getElementById('student');try{const u=JSON.parse(localStorage.getItem('IELTS_PRACTICE_STUDENT')||'null');if(u?.name)who.textContent=u.name}catch(e){}
+document.getElementById('lessons').innerHTML=ids.map(id=>{
+ const done=!!p[id]?.complete;
+ const counts={'01':'15 từ vựng · 8 câu A · 6 câu B','02':'19 từ vựng · 8 câu A · 6 câu B','03':'20 từ vựng · 8 câu A · 6 câu B'};
+ return '<article class="ml-lesson-card"><span class="ml-lesson-tag">LISTENING TEST '+id+'</span><h3>Bài '+id+' · '+names[id]+'</h3><p>'+counts[id]+'</p><p style="font-weight:850;color:'+(done?'#167A70':'#F14F46')+'">'+(done?'✓ Đã hoàn thành':'Sẵn sàng luyện tập')+'</p><a href="./'+id+'/">'+(done?'Ôn tập lại':'Bắt đầu bài '+id)+'</a></article>';
+}).join('');
+})();
+</script><script src="../../../Practice/shared/smartcom-ui.js?v=20261203-logicalback01"></script></body></html>

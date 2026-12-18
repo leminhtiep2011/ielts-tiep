@@ -1,0 +1,183 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><script src="../../../assets/tiep-core.js?v=1"></script><meta name="viewport" content="width=device-width,initial-scale=1"><title>Penalty Words · Lexi Cup</title><link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700;800&display=swap" rel="stylesheet"><style>
+:root{--ink:#1C1A3F;--navy:#1E1B41;--green:#0E786D;--gold:#ffe38a;--white:#F8FFFE}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:"Baloo 2",system-ui,sans-serif;color:var(--white);background:#131128}button{font:inherit;cursor:pointer;touch-action:manipulation}button:focus-visible{outline:3px solid #ffe38a;outline-offset:3px}
+.screen{min-height:100vh;background:radial-gradient(ellipse at 50% 12%,#239388 0,#242150 38%,#131128 100%);padding:17px max(15px,calc((100vw - 1040px)/2)) 30px}
+header{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+a{color:#fff;text-decoration:none;border:1px solid #ffffff55;border-radius:14px;padding:8px 12px}
+h1{font-size:clamp(30px,5vw,55px);line-height:1.12;margin:10px 0 3px;text-align:center;text-shadow:0 4px #13112B}
+.sub{text-align:center;color:#B8EEE9;margin:0 0 15px}
+#scoreboard{display:flex;justify-content:center;align-items:center;gap:18px;background:#062140bd;border:1px solid #7fd9cc55;border-radius:19px;padding:10px;margin:12px auto;max-width:780px}
+.team{flex:1;text-align:center;font-weight:800}.score{font-size:39px;color:var(--gold)}.turn{font-size:12px;color:#AEE8E2}
+.stadium{position:relative;isolation:isolate;margin:10px auto 14px;width:min(100%,900px);aspect-ratio:1.72;border-radius:24px;overflow:hidden;background:linear-gradient(#1A183B 0 28%,#23204D 28% 37%,#0B766B 37%,#258D83 100%);border:3px solid #9EE3DC;box-shadow:0 14px 35px #00132680}
+.stadium:before{content:"";position:absolute;inset:3% 0 52%;background:repeating-linear-gradient(90deg,#7ED9D0 0 4px,#302C6C 4px 10px,#c2ddc8 10px 12px,#221F4C 12px 17px);opacity:.18;pointer-events:none}
+.goal{position:absolute;left:17%;top:13%;width:66%;height:56%;border:8px solid #fff;border-bottom-width:11px;border-radius:6px 6px 0 0;box-shadow:0 0 18px #fff8,inset 0 0 60px #fff2;background:repeating-linear-gradient(0deg,#eaffff25 0 2px,transparent 2px 26px),repeating-linear-gradient(90deg,#eaffff2a 0 2px,transparent 2px 32px);display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(2,1fr)}
+.zone{border:1px dashed #ffffff2e;background:#ffffff03;color:#ffefd1;font-weight:800;transition:.18s;position:relative}.zone span{position:absolute;bottom:5px;right:8px;font-size:11px;opacity:.75}.zone:hover:not(:disabled),.zone:focus-visible{background:#ffdc6966;box-shadow:inset 0 0 25px #fff8;transform:scale(1.025)}.zone.selected{background:#f5c453a6;box-shadow:inset 0 0 22px #fff}
+.keeper{position:absolute;left:49%;top:51%;font-size:clamp(40px,7vw,86px);transform:translate(-50%,-50%);pointer-events:none;filter:drop-shadow(0 6px 4px #0018);transition:transform .5s,left .5s,top .5s}
+.ball{position:absolute;left:48%;bottom:8%;font-size:clamp(38px,6vw,76px);filter:drop-shadow(0 7px 5px #0017);transition:transform .6s cubic-bezier(.13,.78,.23,1),left .6s,top .6s}
+.ball.fly{transform:translate(-50%,-50%) scale(.45) rotate(620deg)}
+.crowd{position:absolute;left:0;right:0;bottom:0;height:15%;background:repeating-linear-gradient(90deg,#17554F 0 45px,#1C625B 45px 90px);opacity:.3;pointer-events:none}
+.board{max-width:900px;margin:auto;background:linear-gradient(135deg,#f7fff8,#DDF5F3);border-radius:22px;padding:20px;color:#221F4B;box-shadow:0 9px 20px #0019;min-height:162px}
+.board h2{margin:0 0 8px;font-size:24px}.board p{margin:5px 0 12px}
+.choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.choice,.primary,.secondary{border-radius:13px;padding:11px 14px;font-weight:800;border:2px solid #257F76;background:#fff;color:#242150}
+.choice:hover:not(:disabled){background:#D8FBF8}.choice:disabled{opacity:.65;cursor:default}.primary{background:linear-gradient(#ffe791,#eec15b);border-color:#c18732;color:#543d16}.secondary{background:#FEF2EA;border-color:#F3665E}
+.controls{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:12px}.controls button{min-width:150px}
+.power{height:12px;background:#FBC5BB;border-radius:100px;overflow:hidden;margin:8px 0}.power>i{display:block;height:100%;background:linear-gradient(90deg,#38BFB2,#f6d25b);width:100%;transition:width .1s}
+.notice{min-height:26px;text-align:center;font-weight:800;color:#e4f9c9}
+.overlay{position:fixed;z-index:20;inset:0;display:grid;place-items:center;padding:18px;background:#071a37da;backdrop-filter:blur(5px)}.overlay[hidden]{display:none}
+.dialog{background:#fafff5;color:#221F4B;border:3px solid #f5c453;border-radius:25px;padding:clamp(18px,4vw,32px);max-width:620px;width:100%;max-height:92vh;overflow:auto;box-shadow:0 25px 70px #0008}
+.dialog h2{font-size:32px;margin:0}.dialog li{margin:8px 0}.dialog p{margin:7px 0 12px}.dialog .controls{margin-top:20px}
+.pills{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}.pill{padding:9px 12px;border-radius:50px;background:#D9F4F1;color:#0E5B53;border:1px solid #57CEC2}
+#modeLabel{text-align:center;font-weight:800;color:#f7d780;margin:2px}
+[hidden]{display:none!important}
+@media(max-width:600px){.stadium{aspect-ratio:1.32}.goal{width:80%;left:10%}.board{padding:13px}.choice{font-size:13px;padding:8px}.keeper{font-size:45px}.ball{font-size:47px}.controls button{min-width:100px;flex:1}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important}}
+
+/* Penalty Words v2: illustrated players and connected kick/save states */
+.athlete{position:absolute;pointer-events:none;z-index:5;transform-origin:50% 90%;will-change:transform,left,top}
+.athlete svg{width:100%;height:100%;display:block;filter:drop-shadow(0 8px 4px #001b2b88)}
+.keeper.athlete{width:clamp(63px,11%,116px);height:39%;left:50%;top:36%;transform:translate(-50%,-35%);transition:left .53s ease,top .53s ease,transform .53s ease;z-index:4}
+.striker{left:33%;bottom:3%;height:39%;width:clamp(65px,12%,116px);transform:translateX(-50%);transition:left .37s ease,bottom .37s ease,transform .37s ease}
+.striker.runup{left:42%;bottom:8%;transform:translateX(-50%) rotate(-8deg)}
+.striker.kick{left:43%;bottom:8%;transform:translateX(-50%) rotate(10deg)}
+.striker.kick .legs{transform-origin:54px 118px;animation:penaltyLeg .37s ease-in-out both}
+.keeper.dive-left{transform:translate(-50%,-35%) rotate(-67deg) scale(1.12)}
+.keeper.dive-right{transform:translate(-50%,-35%) rotate(67deg) scale(1.12)}
+.keeper.dive-center{transform:translate(-50%,-55%) scale(1.12)}
+.keeper.celebrate{animation:penaltyCheer .48s ease-in-out 2 alternate}
+.striker.celebrate{animation:penaltyCheer .48s ease-in-out 2 alternate}
+.ball{z-index:7;pointer-events:none}
+.stadium-effect{z-index:9;position:absolute;top:26%;left:0;right:0;text-align:center;color:#fff0a1;font-size:clamp(25px,5vw,57px);font-weight:900;text-shadow:0 4px 15px #100F24;opacity:0;pointer-events:none;transform:scale(.7)}
+.stadium-effect.show{animation:penaltyFlash 1s ease both}
+.stadium.playing .zone{pointer-events:none}
+@keyframes penaltyLeg{0%{transform:rotate(0)}45%{transform:rotate(-37deg)}100%{transform:rotate(38deg)}}
+@keyframes penaltyCheer{from{transform:translateX(-50%) translateY(0)}to{transform:translateX(-50%) translateY(-16px)}}
+@keyframes penaltyFlash{0%{opacity:0;transform:scale(.7)}25%{opacity:1;transform:scale(1.05)}80%{opacity:1}100%{opacity:0;transform:scale(1.2)}}
+@media(max-width:600px){.striker{height:36%;width:17%}.keeper.athlete{height:36%;width:18%}}
+@media(prefers-reduced-motion:reduce){.striker.kick .legs,.keeper.celebrate,.striker.celebrate,.stadium-effect.show{animation:none!important}}
+</style><style id="original-game-audio-controls">.music-toggle{border:1px solid #F9BC8E;border-radius:12px;background:#282559;color:white;padding:8px 12px;font:inherit;font-size:13px;cursor:pointer}.music-toggle[aria-pressed="false"]{opacity:.65}</style></head><body><main class="screen"><header><a href="../">← Vocabulary</a><div>🏆 LEXI CUP · <b id="coins">⭐ 0</b></div><button class="secondary" id="help">? Cách chơi</button></header><h1>⚽ PENALTY WORDS</h1><p class="sub">Mỗi câu trả lời là một cơ hội ghi bàn · English vocabulary tournament</p><div class="pills"><span class="pill" id="modeLabel">Luân lưu 11m</span><span class="pill" id="roundLabel">Lượt 1 / 5</span><span class="pill" id="phaseLabel">Sút bóng</span></div>
+<div id="scoreboard"><div class="team">🔴 PHƯỢNG HOÀNG LỬA<div class="score" id="you">0</div><div class="turn" id="youMarks">○ ○ ○ ○ ○</div></div><div style="font-size:31px">VS</div><div class="team">🔵 SÓNG NGẦM<div class="score" id="ai">0</div><div class="turn" id="aiMarks">○ ○ ○ ○ ○</div></div></div>
+<section class="stadium" id="stadium" aria-label="Sân đá penalty"><div class="goal" id="goal"><button class="zone" data-z="0" aria-label="Góc cao trái">↖<span>cao</span></button><button class="zone" data-z="1" aria-label="Góc cao giữa">↑<span>cao</span></button><button class="zone" data-z="2" aria-label="Góc cao phải">↗<span>cao</span></button><button class="zone" data-z="3" aria-label="Góc thấp trái">↙<span>thấp</span></button><button class="zone" data-z="4" aria-label="Góc thấp giữa">↓<span>thấp</span></button><button class="zone" data-z="5" aria-label="Góc thấp phải">↘<span>thấp</span></button></div><div class="keeper athlete" id="keeper"><svg viewBox="0 0 120 180" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><ellipse cx="60" cy="172" rx="36" ry="6" fill="#093531" opacity=".45"/><path d="M48 111L39 163M72 111L84 163" stroke="#252252" stroke-width="17" stroke-linecap="round"/><path d="M34 163h22M73 163h23" stroke="#FEF9F5" stroke-width="12" stroke-linecap="round"/><path d="M37 56L14 91M84 56L106 88" stroke="#f4b885" stroke-width="17" stroke-linecap="round"/><ellipse cx="13" cy="96" rx="13" ry="15" fill="#e9efef"/><ellipse cx="107" cy="92" rx="13" ry="15" fill="#e9efef"/><path d="M39 48Q60 40 82 48L91 116H30Z" fill="#ffbf3c" stroke="#fff3c2" stroke-width="4"/><path d="M39 52L60 75L81 52" fill="none" stroke="#bc6e23" stroke-width="5"/><rect x="51" y="32" width="18" height="19" rx="7" fill="#e6a571"/><ellipse cx="60" cy="24" rx="22" ry="25" fill="#f4b885"/><path d="M38 20Q40-5 66 1Q87 5 82 25Q66 15 38 20" fill="#18534D"/><circle cx="52" cy="27" r="2" fill="#1D1B38"/><circle cx="68" cy="27" r="2" fill="#1D1B38"/></svg></div><div class="striker athlete" id="striker"><svg viewBox="0 0 120 190" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><ellipse cx="59" cy="183" rx="40" ry="6" fill="#072D29" opacity=".4"/><g class="legs"><path d="M48 118L38 171M72 118L85 173" stroke="#262356" stroke-width="18" stroke-linecap="round"/><path d="M23 173h31M73 177h30" stroke="#FEF8F4" stroke-width="12" stroke-linecap="round"/></g><path d="M41 65L22 105M80 64L99 100" stroke="#db996e" stroke-width="16" stroke-linecap="round"/><path d="M43 53Q60 45 79 53L86 121H33Z" fill="#f25d56" stroke="#ffbd9b" stroke-width="4"/><path d="M57 54h9v42h-9" fill="#ffe1be"/><rect x="53" y="38" width="17" height="20" rx="7" fill="#e6ac82"/><ellipse cx="61" cy="27" rx="22" ry="25" fill="#e7b083"/><path d="M39 24Q35 2 57 3Q78 0 83 20L79 28Q66 17 39 24" fill="#211F3B"/><circle cx="54" cy="30" r="2" fill="#1E1D30"/><circle cx="70" cy="30" r="2" fill="#1E1D30"/></svg></div><div class="ball" id="ball">⚽</div><div class="stadium-effect" id="stadiumEffect" aria-live="polite"></div><div class="crowd"></div></section>
+<section class="board"><h2 id="questionTitle">Chuẩn bị vào giải!</h2><p id="question">Đọc hướng dẫn rồi chọn chế độ chơi.</p><div class="power"><i id="power"></i></div><div class="choices" id="answers"></div><p id="feedback" class="notice" style="color:#22736B"></p><div class="controls" id="controls"><button id="shoot" class="primary" hidden>⚽ Sút ngay!</button><button id="continue" class="secondary" hidden>Tiếp tục →</button></div></section>
+<div class="overlay" id="intro"><div class="dialog"><h2>🏆 Chào mừng Lexi Cup!</h2><p>Đấu luân lưu bằng vốn từ vựng trong bộ từ bạn đã chọn.</p><ol><li><b>Đọc câu hỏi</b> và chọn nghĩa đúng. Càng nhanh, lực sút càng mạnh.</li><li><b>Chọn 1 trong 6 góc</b> khung thành rồi nhấn Sút. Góc cao khó cản nhưng cần lực tốt.</li><li><b>Đến lượt phòng thủ</b>, trả lời đúng để thủ môn cản cú sút.</li><li><b>5 lượt mỗi đội</b>; nếu hòa sẽ đá luân lưu lượt phụ. Từ sai sẽ quay lại để luyện.</li></ol><p><b>Chế độ:</b> Luân lưu 11m hoặc Giải đấu Lexi Cup (3 trận liên tiếp với cúp vô địch).</p><div class="controls"><button class="secondary" id="quick">⚽ Luân lưu 11m</button><button class="primary" id="cup">🏆 Giải đấu Lexi Cup</button></div></div></div>
+<div class="overlay" id="result" hidden><div class="dialog"><h2 id="resultTitle">Kết quả</h2><p id="resultText"></p><p id="missed"></p><div class="controls"><button class="primary" id="again">Chơi lại →</button><button class="secondary" onclick="location.href='../'">← Vocabulary</button></div></div></div></main>
+<script>
+(()=>{"use strict";
+const $=id=>document.getElementById(id),fallback=[["protect","bảo vệ"],["environment","môi trường"],["knowledge","kiến thức"],["progress","tiến bộ"],["develop","phát triển"],["improve","cải thiện"],["benefit","lợi ích"],["education","giáo dục"]];
+let words=[];try{words=JSON.parse(sessionStorage.getItem("PENALTY_WORDS_WORDS")||"[]")}catch(e){};words=(Array.isArray(words)?words:[]).filter(w=>w?.word&&w?.meaning);if(words.length<4)words=fallback.map(([word,meaning])=>({word,meaning}));
+const unique=new Map(words.map(w=>[String(w.word).toLowerCase(),w]));words=[...unique.values()];
+const st={mode:"quick",matches:1,match:1,turn:0,phase:"offense",score:[0,0],marks:[[],[]],queue:[],misses:[],start:0,answerOK:false,answered:false,zone:null,locked:false,animating:false,stars:0,keeperZone:0,power:1};
+const rand=a=>a[Math.floor(Math.random()*a.length)],shuffle=a=>[...a].sort(()=>Math.random()-.5);
+function view(){ $("you").textContent=st.score[0];$("ai").textContent=st.score[1];$("youMarks").textContent=st.marks[0].map(x=>x?"⚽":"✕").join(" ")+" "+Array(Math.max(0,5-st.marks[0].length)).fill("○").join(" ");$("aiMarks").textContent=st.marks[1].map(x=>x?"⚽":"✕").join(" ")+" "+Array(Math.max(0,5-st.marks[1].length)).fill("○").join(" ");$("roundLabel").textContent="Lượt "+Math.ceil((st.turn+1)/2)+"/5";$("modeLabel").textContent=st.mode==="cup"?"🏆 Lexi Cup · Trận "+st.match+"/3":"⚽ Luân lưu 11m";$("phaseLabel").textContent=st.phase==="offense"?"Tấn công":"Cản phá";$("coins").textContent="⭐ "+st.stars}
+function msg(t){$("feedback").textContent=t}
+function showAnswers(show){$("answers").hidden=!show}
+function choices(w){const distractors=shuffle(words.filter(x=>x.word!==w.word&&x.meaning!==w.meaning)).slice(0,3);return shuffle([w,...distractors])}
+function nextWord(){if(st.misses.length&&Math.random()<.45)return rand(st.misses);return rand(words)}
+function round(){
+ st.locked=false;st.animating=false;st.answered=false;st.answerOK=false;st.zone=null;st.phase=st.turn%2?"defense":"offense";st.start=performance.now();st.keeperZone=Math.floor(Math.random()*6);st.power=1;
+ $("stadiumEffect").classList.remove("show");$("stadium").classList.remove("playing");$("stadiumEffect").textContent="";$("striker").className="striker athlete";$("keeper").className="keeper athlete";
+ $("ball").classList.remove("fly");$("ball").style.left="48%";$("ball").style.top="";$("ball").style.bottom="8%";$("keeper").style.left="50%";$("keeper").style.top="36%";
+ document.querySelectorAll(".zone").forEach(el=>{el.classList.remove("selected");el.disabled=st.phase!=="offense"});
+ $("shoot").hidden=true;$("continue").hidden=true;msg("");
+ const w=nextWord();st.word=w;
+ $("questionTitle").textContent=st.phase==="offense"?"🥅 SÚT PHẠT ĐỀN · Chọn nghĩa đúng":"🧤 CẢN PHÁ · Đọc từ và cứu thua";
+ $("question").textContent="Nghĩa của “"+w.word+"” là gì?";
+ $("answers").innerHTML="";
+ choices(w).forEach(x=>{const b=document.createElement("button");b.className="choice";b.textContent=x.meaning;b.onclick=()=>answer(x.word===w.word);$("answers").appendChild(b)});
+ $("power").style.width="100%";showAnswers(true);view();
+}
+
+const pause=ms=>new Promise(resolve=>setTimeout(resolve,window.matchMedia("(prefers-reduced-motion: reduce)").matches?0:ms));
+async function animateShot(zone,scored,saved){
+ st.animating=true;$("stadium").classList.add("playing");$("shoot").hidden=true;
+ document.querySelectorAll(".zone").forEach(b=>b.disabled=true);
+ const keeper=$("keeper"),striker=$("striker"),ball=$("ball");
+ striker.classList.add("runup");await pause(340);
+ striker.classList.remove("runup");striker.classList.add("kick");
+ await pause(250);
+ const column=zone%3,row=zone<3?0:1;
+ ball.classList.add("fly");ball.style.left=(29+column*21)+"%";ball.style.top=(row===0?25:49)+"%";ball.style.bottom="auto";
+ const target=saved?zone:st.keeperZone;
+ keeper.style.left=(29+(target%3)*21)+"%";keeper.style.top=target<3?"25%":"47%";
+ keeper.classList.add(target%3===0?"dive-left":target%3===2?"dive-right":"dive-center");
+ await pause(670);
+ $("stadiumEffect").textContent=scored?"GOOOAL!":saved?"SAVED!":"MISSED!";
+ $("stadiumEffect").classList.remove("show");void $("stadiumEffect").offsetWidth;$("stadiumEffect").classList.add("show");
+ if(scored)striker.classList.add("celebrate");else keeper.classList.add("celebrate");
+ await pause(480);
+ st.animating=false;$("stadium").classList.remove("playing");
+}
+async function scoreTurn(goal,zone=st.zone??4,saved=!goal){
+ if(st.locked||st.animating)return;
+ st.locked=true;await animateShot(zone,goal,saved);
+ const ours=st.phase==="offense"?0:1;st.marks[ours].push(goal);if(goal)st.score[ours]++;
+ st.stars+=st.answerOK?3:0;view();$("shoot").hidden=true;
+ msg(st.phase==="offense"?(goal?"⚽ GOOOOAL! KHÁN ĐÀI BÙNG NỔ!":"🧤 Thủ môn đã cản phá / bóng ra ngoài!"):(goal?"⚽ Đối thủ đã ghi bàn!":"🧤 CẢN PHÁ XUẤT SẮC!"));
+ $("continue").hidden=false;$("continue").textContent="Tiếp tục →";
+}
+function answer(good){
+ if(st.answered||st.locked)return;st.answered=true;st.answerOK=good;st.power=Math.max(.12,1-(performance.now()-st.start)/14000);
+ $("power").style.width=Math.round(st.power*100)+"%";
+ $("answers").querySelectorAll("button").forEach(b=>b.disabled=true);
+ if(!good)st.misses.push(st.word);
+ if(st.phase==="offense"){
+   if(good){msg("✅ Chính xác! Chọn một góc sút trong khung thành rồi nhấn Sút.");$("shoot").hidden=false}
+   else{msg("Từ này có nghĩa: "+st.word.meaning+". Bóng sút trượt!");scoreTurn(false,Math.floor(Math.random()*6),false)}
+ }else{
+   const saved=good&&Math.random()<(.7+st.power*.25);
+   const zone=Math.floor(Math.random()*6);
+   msg(good?"🧤 Thủ môn đang lao tới!":"Đáp án đúng: "+st.word.meaning);
+   scoreTurn(!saved,zone,saved);
+ }
+}
+function decideShot(){
+ if(st.locked||st.animating||!st.answered||!st.answerOK||st.zone===null){msg("Hãy chọn một góc sút trước!");return}
+ const high=st.zone<3,center=st.zone%3===1;
+ const accuracy=st.power*.55+(high?.10:.33)+(center?-.08:.08);const saved=st.keeperZone===st.zone&&Math.random()<.75;
+ const goal=accuracy>Math.random()*.84&&!saved;
+ scoreTurn(goal,st.zone,saved);
+}
+function continueRound(){
+ if(!st.locked)return;st.turn++;
+ if(st.turn>=10&&st.turn%2===0&&st.score[0]!==st.score[1]){finish();return}
+ // Early finish only once minimum 5 turns completed, no unbounded draws.
+ if(st.turn>=20){finish();return}
+ round();
+}
+function finish(){
+ $("result").hidden=false;const won=st.score[0]>st.score[1];$("resultTitle").textContent=won?"🏆 CHIẾN THẮNG!":"⚽ TRẬN ĐẤU KẾT THÚC";
+ $("resultText").textContent="Tỉ số: "+st.score[0]+" - "+st.score[1]+" · Bạn nhận "+st.stars+" sao!";
+ $("missed").textContent=st.misses.length?"Ôn lại: "+[...new Set(st.misses.map(w=>w.word))].join(", "):"Tuyệt vời! Không có từ cần ôn thêm.";
+ try{localStorage.setItem("PENALTY_WORDS_PROGRESS",JSON.stringify({stars:st.stars,lastResult:st.score,missed:st.misses.map(w=>w.word)}))}catch(e){}
+ if(st.mode==="cup"&&won&&st.match<3){$("again").textContent="🏟️ Vào trận "+(st.match+1);$("again").onclick=()=>{st.match++;$("result").hidden=true;reset(false)}}
+ else{$("again").textContent="🔁 Chơi lại";$("again").onclick=()=>{$("result").hidden=true;reset(true)}}
+}
+function reset(resetCup){if(resetCup){st.match=1;st.stars=0;st.misses=[]}st.turn=0;st.score=[0,0];st.marks=[[],[]];st.locked=false;round()}
+document.querySelectorAll(".zone").forEach(button=>button.addEventListener("click",()=>{if(st.phase!=="offense"||!st.answered||st.locked)return;st.zone=Number(button.dataset.z);document.querySelectorAll(".zone").forEach(el=>el.classList.toggle("selected",el===button));msg("🎯 Đã chọn góc "+(st.zone+1)+". Nhấn Sút ngay!")}));
+$("shoot").onclick=decideShot;$("continue").onclick=continueRound;
+$("quick").onclick=()=>{$("intro").hidden=true;st.mode="quick";st.matches=1;reset(true)};
+$("cup").onclick=()=>{$("intro").hidden=true;st.mode="cup";st.matches=3;reset(true)};
+$("help").onclick=()=>{$("intro").hidden=false};
+$("again").onclick=()=>{$("result").hidden=true;reset(true)};
+view();
+})();
+</script><script src="../audio/original-game-music.js?v=20261203-music02"></script>
+<script src="../audio/standalone-game-audio.js?v=20261203-music02" data-game="penalty"></script>
+
+<script>
+(function(){
+ const music=window.OriginalGameMusic;
+ if(!music)return;
+ const button=document.createElement("button");
+ button.type="button";button.className="music-toggle";
+ function render(){button.textContent=music.isEnabled()?"🎵 Nhạc: Bật":"🔇 Nhạc: Tắt";button.setAttribute("aria-pressed",String(music.isEnabled()));}
+ render();
+ button.addEventListener("click",()=>{music.setEnabled(!music.isEnabled());if(music.isEnabled())music.start("penalty");render()});
+ const host=document.querySelector("header")||document.querySelector("aside")||document.body;
+ host.appendChild(button);
+ document.addEventListener("pointerdown",function init(e){
+  if(e.target.closest("button, [data-move]")&&!e.target.closest(".music-toggle"))music.start("penalty");
+ },{once:true,capture:true});
+})();
+</script><script src="../../../Practice/shared/smartcom-ui.js?v=20261203-interior-all01"></script>
+</body></html>

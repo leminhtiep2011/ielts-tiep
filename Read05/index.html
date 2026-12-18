@@ -1,0 +1,780 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><script src="../assets/tiep-core.js?v=1"></script><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>IELTS Reading - Western Immigration / Sleep / Symbols</title><style>
+:root{--navy:#211E48;--navy2:#171533;--blue:#312C6D;--paper:#f4f4f2;--line:#D7D6DE;--text:#22212A;--muted:#68647B;--accent:#e9784e;--good:#26857B;--bad:#b5442e}*{box-sizing:border-box}html,body{margin:0;height:100%;font-family:Arial,Helvetica,sans-serif;color:var(--text);background:#fff}.hidden{display:none!important}button,input,select{font:inherit}.start{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;background:linear-gradient(145deg,var(--navy2),var(--navy))}.start-card{width:min(620px,100%);background:#fff;border-radius:16px;padding:32px;box-shadow:0 24px 60px rgba(0,0,0,.22)}.eyebrow{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--blue);font-weight:700}.start-card h1{margin:8px 0 6px;color:var(--navy)}.start-card p{margin:0 0 22px;color:var(--muted)}.field{margin:14px 0}.field label{display:block;font-weight:700;margin-bottom:6px}.field input{width:100%;padding:12px;border:1px solid var(--line);border-radius:8px}.btn{border:0;background:var(--navy);color:#fff;padding:12px 18px;border-radius:8px;font-weight:700;cursor:pointer}.exam{height:100vh;display:grid;grid-template-rows:auto auto 1fr auto}.top{background:var(--navy2);color:#fff;padding:11px 16px;display:flex;justify-content:space-between;gap:16px;align-items:center}.timer{font-family:ui-monospace,monospace;font-weight:700;background:rgba(255,255,255,.1);padding:8px 11px;border-radius:6px}.timer.danger{background:#912f25}.tabs{display:flex;gap:8px;padding:9px 12px;border-bottom:1px solid var(--line);background:#FDFAF7}.tab{border:1px solid var(--line);background:#fff;border-radius:6px;padding:8px 13px;font-weight:700;cursor:pointer}.tab.active{background:var(--navy);color:#fff}.workspace{display:grid;grid-template-columns:1fr 1fr;min-height:0}.passage,.questions{overflow:auto;padding:24px 26px}.passage{border-right:1px solid var(--line)}.questions{background:#FDFAF7}.passage h2{font-size:1.35rem;color:var(--navy);margin:0 0 18px;text-align:center}.copy{font-size:15px;line-height:1.72}.copy p{margin:0 0 16px;text-align:justify;text-align-last:left;line-height:1.78;hyphens:auto}.group{margin-bottom:26px}.group h3{color:var(--navy);margin:0 0 5px}.inst{font-size:.92rem;color:var(--muted);margin-bottom:12px}.bank{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;background:#FEF0E6;border:1px solid var(--line);padding:12px;border-radius:8px;margin:10px 0;font-size:.92rem}.card{background:#fff;border:1px solid var(--line);border-radius:9px;padding:14px 15px;margin:10px 0}.qhead{display:flex;gap:10px;align-items:flex-start}.qnum{min-width:30px;height:30px;border-radius:50%;background:var(--navy);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:13px}.qtext{flex:1}.option{display:block;border:1px solid var(--line);border-radius:7px;padding:8px 10px;margin:7px 0;cursor:pointer}.option.correct{border-color:var(--good);background:rgba(38,133,123,.08)}.option.wrong{border-color:var(--bad);background:rgba(181,68,46,.08)}.ans{width:100%;margin-top:9px;padding:10px;border:1px solid var(--line);border-radius:7px}.ans.correct{border-color:var(--good);background:rgba(38,133,123,.06)}.ans.wrong{border-color:var(--bad);background:rgba(181,68,46,.06)}.feedback{font-size:.88rem;margin-top:6px}.feedback.good{color:var(--good)}.feedback.bad{color:var(--bad)}.bottom{border-top:1px solid var(--line);padding:9px 12px;display:flex;gap:10px;align-items:center}.nav{display:flex;gap:4px;overflow-x:auto;flex:1}.nq{min-width:30px;height:30px;border:1px solid var(--line);background:#fff;border-radius:5px;font-size:12px;font-weight:700}.nq.answered{background:#FDEADD}.nq.correct{background:#dcefe5;border-color:var(--good)}.nq.wrong{background:#f3ddd8;border-color:var(--bad)}.submit{background:var(--accent);color:#fff;border:0;padding:10px 16px;border-radius:7px;font-weight:700;white-space:nowrap;cursor:pointer}.overlay{position:fixed;inset:0;background:rgba(12,11,27,.7);display:flex;align-items:center;justify-content:center;padding:20px;z-index:20}.result{background:#fff;width:min(620px,100%);border-radius:14px;padding:28px}.score{font-size:2.5rem;font-weight:800;color:var(--navy);margin:8px 0}.break{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0}.break div{background:#FEF3EB;padding:12px;border-radius:8px;text-align:center}
+
+.result{max-height:90vh;overflow:auto}
+.review-wrap{margin-top:22px;border-top:1px solid var(--line);padding-top:18px}
+.review-title{font-size:1.08rem;color:var(--navy);margin:0 0 6px}
+.review-sub{font-size:.9rem;color:var(--muted);margin-bottom:12px}
+.wrong-review{border:1px solid #e2c8c2;background:#fffaf8;border-radius:9px;padding:14px 15px;margin:11px 0}
+.wrong-review .review-q{font-weight:700;color:var(--navy);margin-bottom:8px;line-height:1.45}
+.answer-row{display:grid;grid-template-columns:120px 1fr;gap:6px 10px;font-size:.92rem;margin:4px 0}
+.answer-label{color:var(--muted);font-weight:700}
+.student-wrong{color:var(--bad);font-weight:700}
+.correct-answer{color:var(--good);font-weight:700}
+.explain-box{margin-top:10px;padding:10px 11px;background:#fff;border-left:3px solid var(--blue);border-radius:4px;font-size:.92rem;line-height:1.5}
+.evidence-box{margin-top:9px;padding:10px 11px;background:#FEF5EF;border:1px solid #FCCEC5;border-radius:7px;font-size:.9rem;line-height:1.5}
+.evidence-label{font-size:.78rem;text-transform:uppercase;letter-spacing:.05em;color:var(--blue);font-weight:700;margin-bottom:4px}
+.evidence-quote{font-style:italic}
+.goto-evidence{margin-top:9px;border:1px solid var(--line);background:#fff;color:var(--navy);border-radius:6px;padding:7px 10px;font-size:.84rem;font-weight:700;cursor:pointer}
+.goto-evidence:hover{background:#FEF5EF}
+.evidence-pulse{outline:3px solid rgba(233,120,78,.45);background:#fff8e8;border-radius:5px;transition:background .2s}
+.perfect-review{padding:14px;border-radius:8px;background:#edf7f1;color:#1D635C;font-weight:700}
+
+
+.completion-box{background:#fff;border:1px solid var(--line);border-radius:9px;padding:18px 20px;margin-top:12px;line-height:1.8}
+.completion-box h4{margin:0 0 12px;color:var(--navy);font-size:1.05rem}
+.completion-text{font-size:15px;line-height:2.05;margin:0}
+.inline-blank{display:inline-flex;align-items:center;gap:5px;margin:2px 4px;vertical-align:middle;scroll-margin:100px}
+.blank-num{display:inline-flex;align-items:center;justify-content:center;min-width:25px;height:25px;border-radius:50%;background:var(--navy);color:#fff;font-size:11px;font-weight:700}
+.inline-answer{width:auto!important;min-width:145px;max-width:245px;margin:0!important;padding:7px 9px!important;display:inline-block;vertical-align:middle;background:#fff}
+.inline-answer.short{min-width:115px;max-width:180px}
+.inline-answer.select-wide{min-width:190px;max-width:270px}
+.flowchart{display:flex;flex-direction:column;align-items:stretch;gap:4px;margin-top:10px}
+.flow-step{background:#fbfcfc;border:1px solid var(--line);border-radius:8px;padding:12px 14px;line-height:1.75}
+.flow-arrow{text-align:center;color:var(--blue);font-size:20px;font-weight:700;line-height:1}
+.notes-list{margin:8px 0 0;padding-left:20px}
+.notes-list li{margin:9px 0;line-height:1.8}
+.completion-box .bank{margin-top:14px;margin-bottom:16px}
+.inline-answer.correct{border-color:var(--good)!important;background:rgba(38,133,123,.06)!important}
+.inline-answer.wrong{border-color:var(--bad)!important;background:rgba(181,68,46,.06)!important}
+@media(max-width:600px){
+  .inline-answer,.inline-answer.select-wide{min-width:130px;max-width:100%;font-size:16px}
+  .completion-box{padding:15px}
+}
+
+
+.questions-pane 
+/* ===== INLINE REVIEW AFTER SUBMISSION ===== */
+.inline-review{
+  margin:12px 0 4px;
+  padding:13px 14px;
+  border:1px solid #e3c8c1;
+  border-left:4px solid var(--bad);
+  border-radius:8px;
+  background:#fffaf8;
+  color:var(--text);
+  line-height:1.5;
+  font-size:.92rem;
+}
+.inline-review.integrated{
+  width:100%;
+  margin-top:10px;
+}
+.inline-review-title{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  margin-bottom:8px;
+  color:var(--navy);
+  font-weight:800;
+}
+.inline-review-badge{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-width:27px;
+  height:27px;
+  padding:0 7px;
+  border-radius:999px;
+  background:var(--bad);
+  color:#fff;
+  font-size:11px;
+  font-weight:800;
+}
+.inline-review-row{
+  display:grid;
+  grid-template-columns:110px 1fr;
+  gap:5px 9px;
+  margin:4px 0;
+}
+.inline-review-label{
+  color:var(--muted);
+  font-weight:700;
+}
+.inline-review-student{
+  color:var(--bad);
+  font-weight:700;
+}
+.inline-review-correct{
+  color:var(--good);
+  font-weight:800;
+}
+.inline-review-explain{
+  margin-top:9px;
+  padding:9px 10px;
+  background:#fff;
+  border-left:3px solid var(--blue);
+  border-radius:4px;
+}
+.inline-review-evidence{
+  margin-top:8px;
+  padding:9px 10px;
+  background:#FEF4EE;
+  border:1px solid #FCCEC5;
+  border-radius:7px;
+}
+.inline-review-evidence-label{
+  margin-bottom:4px;
+  color:var(--blue);
+  font-size:.77rem;
+  font-weight:800;
+  letter-spacing:.05em;
+  text-transform:uppercase;
+}
+.inline-review-quote{
+  font-style:italic;
+}
+.inline-review-btn{
+  margin-top:9px;
+  border:1px solid var(--line);
+  background:#fff;
+  color:var(--navy);
+  border-radius:6px;
+  padding:7px 10px;
+  font-size:.84rem;
+  font-weight:700;
+  cursor:pointer;
+}
+.inline-review-btn:hover{background:#FEF5EF}
+.review-mode-note{
+  margin:10px 0 0;
+  padding:10px 12px;
+  border-radius:7px;
+  background:#FEF1E9;
+  color:var(--navy);
+  font-size:.9rem;
+  font-weight:700;
+}
+#questionsCopy input:disabled,
+#questionsCopy select:disabled{
+  opacity:1;
+  color:inherit;
+  cursor:not-allowed;
+}
+
+
+.match-row{display:flex;align-items:flex-start;gap:10px;flex-wrap:wrap;background:#fff;border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin:8px 0}
+.match-row .match-label{flex:1;min-width:240px;line-height:1.5}
+.match-row .inline-review{flex-basis:100%}
+.footnote{font-size:.88rem!important;color:var(--muted);border-top:1px solid var(--line);padding-top:10px}
+
+
+.given-heading{
+  margin:0 auto 16px;
+  width:max-content;
+  max-width:100%;
+  padding:7px 11px;
+  border-radius:7px;
+  background:#FEF0E6;
+  color:var(--navy);
+  text-align:center;
+  font-size:.9rem;
+}
+.match-row{display:flex;align-items:flex-start;gap:10px;flex-wrap:wrap;background:#fff;border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin:8px 0}
+.match-row .match-label{flex:1;min-width:220px;line-height:1.5}
+.match-row .inline-review{flex-basis:100%}
+
+.annotation-bar{background:#fbfbfa}
+.annotation-zone-label{font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--blue);margin-right:2px}
+
+.annotation-bar{position:sticky;top:-24px;z-index:8;display:flex;align-items:center;gap:7px;flex-wrap:wrap;background:#fff;border-bottom:1px solid var(--line);margin:-24px -26px 18px;padding:10px 14px}
+.annotation-btn{border:1px solid var(--line);background:#fff;color:var(--navy);padding:7px 10px;border-radius:6px;font-size:13px;font-weight:700;cursor:pointer}
+.annotation-btn:hover{background:#FEF5EF}
+.annotation-tip{font-size:12px;color:var(--muted);margin-left:auto}
+mark.user-highlight{background:#fff29a;color:inherit;padding:1px 0;border-radius:2px}
+.note-anchor{background:#FDEADD;border-bottom:2px dotted var(--blue);cursor:pointer;border-radius:2px}
+.notes-panel{display:none;background:#FEF7F3;border:1px solid var(--line);border-radius:9px;padding:12px 14px;margin-bottom:16px}
+.notes-panel.open{display:block}
+.note-item{background:#fff;border:1px solid var(--line);border-radius:7px;padding:10px 11px;margin:8px 0}
+.note-quote{font-size:12px;color:var(--muted);font-style:italic;margin-bottom:5px}
+.note-text{font-size:14px;margin-bottom:7px}
+.note-actions{display:flex;gap:6px}
+.note-actions button{border:1px solid var(--line);background:#fff;border-radius:5px;padding:5px 8px;font-size:12px;cursor:pointer}
+.timer.warning{background:#8b651d}
+@media(max-width:850px){.workspace{grid-template-columns:1fr}.passage,.questions{height:48vh}.passage{border-right:0;border-bottom:1px solid var(--line)}}
+</style><link rel="stylesheet" href="../assets/reading-test-pilot.css?v=20261203-reading-space04"></head><body class="sc-reading-pilot">
+<div id="start" class="start"><div class="start-card"><div class="eyebrow">IELTS Reading Test</div><h1>Computer-Based Reading Test</h1><p>3 passages · 40 questions · 60 minutes</p><div class="field"><label>Họ và tên học sinh</label><input id="studentName" placeholder="Ví dụ: Nguyễn Văn An"></div><div class="field"><label>Lớp</label><input id="studentClass" placeholder="Ví dụ: 8A1"></div><button class="btn" onclick="startExam()">Bắt đầu làm bài</button><div id="startError" style="color:var(--bad);margin-top:10px"></div></div></div>
+<div id="exam" class="exam hidden"><div class="top"><div>Student: <b id="topName"></b> &nbsp; | &nbsp; Class: <b id="topClass"></b></div><div id="timer" class="timer">60:00</div></div><div class="tabs"><button class="tab active" data-p="1" onclick="showPassage(1)">Passage 1</button><button class="tab" data-p="2" onclick="showPassage(2)">Passage 2</button><button class="tab" data-p="3" onclick="showPassage(3)">Passage 3</button></div><div class="workspace"><div id="passage" class="passage"></div><div id="questions" class="questions"></div></div><div class="bottom"><div id="nav" class="nav"></div><button class="submit" onclick="submitExam(false)">Nộp bài</button></div></div>
+<div id="overlay" class="overlay hidden"><div class="result"><div class="eyebrow">Kết quả</div><div id="rstudent"></div><div id="rscore" class="score">0 / 40</div><div id="rpercent"></div><div class="break"><div><b>Passage 1</b><br><span id="p1s"></span></div><div><b>Passage 2</b><br><span id="p2s"></span></div><div><b>Passage 3</b><br><span id="p3s"></span></div></div><div id="status" style="color:var(--muted);font-size:.92rem"></div><div id="wrongReview" class="review-wrap"></div><div style="display:flex;gap:10px;margin-top:18px;flex-wrap:wrap"><button class="btn" onclick="closeResult()">Xem lại toàn bài</button><button class="btn" style="background:#67627D" onclick="location.reload()">Làm lại từ đầu</button></div></div></div>
+<script>const GOOGLE_SCRIPT_URL="";
+const passages={"1": {"title": "Western Immigration of Canada", "text": "<div class=\"given-heading\"><b>Example — Paragraph A:</b> ix Demand of western immigration</div><p><b>A</b> By the mid-1870s Canada wanted an immigrant population of agricultural settlers established in the West. No urban centres existed on the prairies in the 1870s, and rural settlement was the focus of the federal government’s attention. The western rural settlement was desired, as it would provide homesteads for the sons and daughters of eastern farmers, as eastern agricultural land filled to capacity. As well, eastern farmers and politicians viewed western Canada, with its broad expanses of unpopulated land, as a prime location for expanding Canada’s agricultural output, especially in terms of wheat production to serve the markets of eastern Canada.</p><p><b>B</b> ____________ To bolster Canada’s population and agricultural output, the federal government took steps to secure western land. The Dominion of Canada purchased Rupert’s Land from the Hudson’s Bay Company in 1870. In 1872, the federal government enacted the Dominion Lands Act. This act enabled settlers to acquire 160 acres of free land, as long as settlers remained on their land for a period of three years, made certain minor improvements to the land, and paid a $10.00 registration fee. The Canadian government also created a Mounted Police Force in 1873. The Mounties journeyed west to secure the area for future settlers. By 1876 the NWMP had established themselves in the West. The major posts included Swan River, Fort Saskatchewan, Fort Calgary, Fort Walsh and Fort Macleod. All of these initiatives attracted a number of Eastern-Canadian settlers, as well as European and American immigrants, to Canada’s West, and particularly to the area of Manitoba.</p><p><b>C</b> ____________ The surest way to protect Canadian territory, and to achieve the secondary goal for joining British Columbia to the rest of the country, was to import large numbers of Eastern Canadian and British settlers. Settling the West also made imperative the building of a transcontinental railway. The railway would work to create an east-west economy, in which western Canada would feed the growing urban industrial population of the east, and in return become a market for eastern Canadian manufactured goods.</p><p><b>D</b> ____________ Winnipeg became the metropolis of the West during this period. Winnipeg’s growth before 1900 was the result of a combination of land speculation, growth of housing starts, and the federal government’s solution in 1881 of Winnipeg as a major stop along the CPR. This decision culminated in a land boom between 1881 and 1883 which resulted in the transformation of hamlets like Portage la Prairie and Brandon into towns, and a large increase in Manitoba’s population. Soon, Winnipeg stood at the junction of three transcontinental railway lines which employed thousands in rail yards. Winnipeg also became the major processor of agricultural products for the surrounding hinterland.</p><p><b>E</b> ____________ The majority of settlers to Winnipeg, and the surrounding countryside, during this early period, were primarily Protestant English-speaking settlers from Ontario and the British Isles. These settlers established Winnipeg upon a British-Ontarian ethos which came to dominate the society’s social, political, and economic spirit. This British-Ontarian ethnic homogeneity, however, did not last very long. Increasing numbers of foreign immigrants, especially from Austria-Hungary and Ukraine soon added a new ethnic element to the recent British, the older First Nation Métis, and Selkirk’s settler population base. Settling the West with (in particular) Eastern Canadians and British immigrant offered the advantage of safeguarding the 49th parallel from the threat of American take-over, had not the Minnesota legislature passed a resolution which provided for the annexation of the Red River district. The Red River in 1870 was the most important settlement on the Canadian prairies. It contained 11,963 inhabitants of whom 9,700 were Métis and First Nations. But neighbouring Minnesota already had a population of over 100,000.</p><p><b>F</b> ____________ Not all of the settlers who came to western Canada in the 1880s, however, desired to remain there. In the 1870s and 1880s, economic depression kept the value of Canada’s staple exports low, which discouraged many from permanent settlement in the West. Countries including Brazil, Argentina, Australia, New Zealand and the United States competed with Canada for immigrants. Many immigrants and thousands of Canadians chose to settle in the accessible and attractive American frontier. Canada before 1891 has been called “a huge demographic railway station” where thousands of men, women, and children were constantly going and coming, and where the number of departures invariably exceeded that of arrivals.”</p><p><b>G</b> ____________ By 1891 Eastern Canada had its share of both large urban centres and problems associated with city life. While the booming economic centres of Toronto and Montreal were complete with electricity and telephones in the cities’ wealthiest areas by the turn of the century, slum conditions characterised the poorest areas like the district known as ‘the Ward’ in Toronto. Chickens and pigs ran through the streets; privy buckets spilled onto backyards and lanes creating cesspools in urban slums. These same social reformers believed that rural living, in stark contrast to urban, would lead to a healthy, moral, and charitable way of life. Social reformers praised the ability of fresh air, hard work, and open spaces for ‘Canadianizing’ immigrants. Agricultural pursuits were seen as especially fitting for attaining this ‘moral’ and family-oriented way of life, in opposition to the single male-dominated atmosphere of the cities. Certainly, agriculture played an important part in the Canadian economy in 1891. One-third of the workforce worked on farms.</p><p><b>H</b> ____________ The Canadian government presented Canada’s attractions to potential overseas migrants in several ways. The government offered free or cheap land to potential agriculturists. As well, the government established agents and/or agencies for the purpose of attracting emigrants overseas. Assisted passage schemes, bonuses and commissions to agents and settlers and pamphlets also attracted some immigrants to Canada. The most influential form of attracting others to Canada, however, remained the letters home written by emigrants already in Canada. Letters from trusted friends and family members. Letters home often contained exaggerations of the ‘wonder of the new world.’ Migrant workers and settlers already in Canada did not want to disappoint, or worry, their family and friends at home. Embellished tales of good fortune and happiness often succeeded in encouraging others to come.</p>"}, "2": {"title": "Why don't we sleep?", "text": "<p><b>A</b> Fifty-six million prescriptions for sleeping medication were handed out by doctors in America last year. Yet remarkably little is being done to understand insomnia's root causes. Socially and economically, the undertreatment of sleeplessness is hugely expensive. The Institute of Medicine, an independent scientific advisory group, estimates nearly 20 percent of all major accidents on the road are associated with driver sleepiness. The loss in terms of productivity within the workplace is even higher, costing billions. Then there are the softer costs which remain unmeasured but still exist; for example, the damaged relationships with others. If other medical problems were causing such widespread harm, governments would act, but US authorities contribute only about $230 million a year for the funding of sleep research, comparable to the amount that the manufacturers of popular sleeping pills spent in three months on advertising. Currently most medical school students get no more than four hours of training on sleep disorders; some get none.</p><p><b>B</b> If we don't know why we can't sleep, it's in part because we don't really know why we need to sleep in the first place. We know that we divide it between periods of deep-wave sleep and rapid eye movement (REM) sleep, when the brain is as active as when we're awake, but our voluntary muscles are paralyzed. We know that all mammals sleep, and that there are some insects and reptiles that only half sleep, in order to remain aware of their environment and predators.</p><p><b>C</b> The predominant theory of sleep is that the brain demands it. Recently, researchers at Harvard, led by Robert Stickgold, tested undergraduates on various aptitude tests, allowed them to nap, then tested them again. They found that those who had engaged in REM sleep subsequently performed better in pattern recognition tasks, such as grammar, while those who slept deeply were better at memorization.</p><p><b>D</b> Such studies suggest that memory consolidation may be one function of sleep. Giulio Tononi, a sleep researcher at the University of Wisconsin, published an interesting twist on this theory a few years ago. His study showed that the sleeping brain seems to delete redundant or unnecessary synapses or connections. So the purpose of sleep may be to help us remember what's important, by letting us forget what's not.</p><p><b>E</b> Sleep is likely to have physiological purposes too. Some researchers have found that sleep deprivation impedes wound healing in rats, and others have suggested that sleep helps boost the immune system and control infection. But these studies are not conclusive. At Stanford University, William Dement, co-founder of the Stanford Sleep Medicine Center, explains what he knows after 50 years of research, about the reason we sleep. 'As far as I know,' he said, 'the only reason we need to sleep that is really, really solid is because we get sleepy.'</p><p><b>F</b> The Stanford clinic does more than 3,000 overnight sleep studies a year. Their main diagnostic tool is the polysomnogram, the main element of which is the electroencephalograph (EEG), which captures the electrical output from a patient's brain. As the EEG records a person's sleep patterns, the polysomnogram technicians also measure body temperature, muscle activity, eye movement, and breathing. Then they look over the data for signs of abnormal sleep. When a person has narcolepsy, for instance, they plunge from wakefulness into REM sleep without any intermediate steps. However, Clete Kushida, the clinic director, told me he can spot most people's sleep problems right at the intake interview. 'There are those who cannot keep their eyes open, and those who just speak of their exhaustion but don't actually fall asleep. The former often have sleep apnea where they stop breathing. The latter have true insomnia.'</p><p><b>G</b> In sleep apnea, muscle relaxation allows the soft tissue of the throat to close, shutting off the sleeper's air passage. When the brain realizes it is not getting oxygen, it sends a signal to the body to wake up. The sleeper awakes, inhales, and sleep returns. Apnea is a serious problem but only indirectly a sleep disease. True insomniacs are people who either can't get to, or can't stay asleep for any evident reason.</p><p><b>H</b> While apnea can be treated with a device that forces air down the sleeper's throat to keep the airways open, the treatment of classic insomnia is not so clear cut. Acupuncture may help. It has long had this role in Asian medicine and is being studied at the University of Pittsburgh sleep center now. Typically in the US, insomnia is treated in two ways. First come the sleeping pills. Though safer than they once were, they can still lead to psychological addiction. 'Many users complain that their sleeping-pill sleep seems different, and they feel unfocussed on waking. Sleeping pills are not a natural way to sleep,' points out Charles Czeisler, director of the Harvard Health and Safety Group.</p><p><b>I</b> The second step in treating insomniacs is usually cognitive behavioral therapy (CBT). In CBT, a psychologist teaches insomniacs to think about sleep problems as manageable, and to practice good 'sleep hygiene': sleep in a dark room, go to bed only when you are sleepy, don't exercise beforehand. Studies have shown that CBT is more effective than sleeping pills at treating long-term insomnia, but many sufferers aren't convinced. 'Some people continue in my experience to struggle,' says John Winkelman, another sleep center director. 'They' re not super-satisfied with their sleep.'</p>"}, "3": {"title": "Understanding symbols", "text": "<p><b>A</b> About 20 years ago I had one of those wonderful moments when research takes an unexpected but fruitful turn. I had been studying toddler memory and was beginning a new experiment with two-and-a-half- and three-year-olds. For the project, I had built a model of a room that was in my laboratory. The real space contained basic furniture such as a couch and table. The miniature version was as similar as possible to its larger counterpart: the furniture was the same shape and material and was arranged in the same position. For the study, a child watched as we hid a miniature toy – a plastic dog we called Little Snoopy\\ – in the model. We then encouraged the child to find 'Big Snoopy, a large version of the toy 'hiding in the same place in his big room.'</p><p><b>B</b> The three-year-olds were very successful. After they observed the small toy being placed behind the miniature couch, they ran into the room and found the large toy behind the real couch. But the two-and-a-half-year-olds failed abysmally. They cheerfully ran into the room to retrieve the large toy, but most had no idea where to look, even though they remembered where the tiny toy was hidden in the miniature room and could readily find it there.</p><p><b>C</b> Their failure to use what they knew about the model to draw an inference about the real room indicated that they did not appreciate the relation between the model and the room. I realised my memory study was instead a study of symbolic understanding and that the children's failure might be telling us something about how and when children acquire the ability to understand that one object stands for another.</p><p><b>D</b> The first type of symbolic object that infants and young children master is the picture. No symbols seem simpler to adults, but infants initially find pictures perplexing. The problem stems from the duality inherent in all symbolic objects: they are real in themselves and also representations of something else. A few years ago I became intrigued by anecdotes suggesting that infants do not appreciate this duality-stories of a baby trying to pick up a depicted toy or fit a foot into a photograph of a shoe. We assumed such behaviour would be rare and therefore difficult to study.</p><p><b>E</b> Fortunately we were wrong. We began testing infants' understanding of pictures by putting a book of highly realistic colour photographs of individual objects in front of nine-month-olds. To our surprise, every child in the study reached out to feel or scratch the pictures. The confusion seems to be conceptual not perceptual. Infants can perfectly well perceive the difference between objects and pictures and given the choice they will choose the real thing. But they do not yet fully understand what pictures are and how they differ from real objects. However, when depicted objects bear little resemblance to the real thing – as in a black and white drawing – infants rarely explore them. By 18 months, babies have come to appreciate that a picture merely represents an object; instead of manipulating the paper, they point to pictures and name objects. Nevertheless, it takes several years for the nature of pictures to be completely understood.</p><p><b>F</b> Studies have shown that, until the age of four, many children think that turning a picture of a bowl of popcorn upside down will result in the depicted popcorn falling out of the bowl.</p><p><b>G</b> Pictures are not the only source of confusion for very young children. In a 11 third experiment, we brought a group of toddlers (18-to 30-month-old children) Into a room containing a child's slide, a chair, and a toddler-sized car. The children played with these for a while. Then we secretly replaced each object with an identical miniature version. Most children attempted to perform the same actions with the miniature items that they had with the larger ones. Some tried to sit on the chair, others attempted to climb into the car. Interestingly, most of the children showed little or no reaction to their failed attempts. We think this probably reflects the fact that toddlers' daily lives are full of unsuccessful attempts to do one thing or another. This confusion has implications for educational practice. Teachers everywhere use blocks or other objects to represent numerical quantity. However, if young children do not understand the relation between an object and what it represents, this could be counterproductive. To demonstrate this, we taught six-and seven-year-olds a difficult subtraction problem using blocks.</p><p><b>H</b> We taught an identical comparison group the same concept, but using pencil and paper. Both groups learned to solve the problems equally well, but the group using blocks took three times as long to do so.</p><p><b>I</b> Dual representation also comes into play in many children's books. Modern children's books are often 3D, with features that encourage children to interact directly with the book itself, for example flaps that can be lifted to reveal pictures. Graduate student Cynthia Chong and I reasoned that these features might distract children from the information. Accordingly, we used different types of books to teach letters to 30-month-old children. One was a simple old-fashioned alphabet book with each letter accompanied by an appropriate picture. The other was a 3-D version. The children using the traditional book subsequently recognised more letters than those using the 3-D book.</p><p><b>J</b> Presumably, the children could concentrate more easily with the plain 2-D book, whereas with the other one they were distracted by the 3-D activities. Less may be more when it comes to educational books for young children.</p>"}};
+const questions=[{"n": 1, "p": 1, "type": "select", "text": "Paragraph B", "opts": ["i — Not all would stay in Canada forever", "ii — Government’s safeguard in the West", "iii — Eastern Canada is full", "iv — Built-up to the new infrastructure", "v — An exclusive British domination in Ontario established ever since", "vi — Ethnics and language make-up", "vii — Pursuing a pure life", "viii — Police recruited from mid-class families", "ix — Demand of western immigration", "x — Early major urban development of the West", "xi — Attracting urban environment", "xii — Advertising of Western Canada"], "ans": "ii"}, {"n": 2, "p": 1, "type": "select", "text": "Paragraph C", "opts": ["i — Not all would stay in Canada forever", "ii — Government’s safeguard in the West", "iii — Eastern Canada is full", "iv — Built-up to the new infrastructure", "v — An exclusive British domination in Ontario established ever since", "vi — Ethnics and language make-up", "vii — Pursuing a pure life", "viii — Police recruited from mid-class families", "ix — Demand of western immigration", "x — Early major urban development of the West", "xi — Attracting urban environment", "xii — Advertising of Western Canada"], "ans": "iv"}, {"n": 3, "p": 1, "type": "select", "text": "Paragraph D", "opts": ["i — Not all would stay in Canada forever", "ii — Government’s safeguard in the West", "iii — Eastern Canada is full", "iv — Built-up to the new infrastructure", "v — An exclusive British domination in Ontario established ever since", "vi — Ethnics and language make-up", "vii — Pursuing a pure life", "viii — Police recruited from mid-class families", "ix — Demand of western immigration", "x — Early major urban development of the West", "xi — Attracting urban environment", "xii — Advertising of Western Canada"], "ans": "x"}, {"n": 4, "p": 1, "type": "select", "text": "Paragraph E", "opts": ["i — Not all would stay in Canada forever", "ii — Government’s safeguard in the West", "iii — Eastern Canada is full", "iv — Built-up to the new infrastructure", "v — An exclusive British domination in Ontario established ever since", "vi — Ethnics and language make-up", "vii — Pursuing a pure life", "viii — Police recruited from mid-class families", "ix — Demand of western immigration", "x — Early major urban development of the West", "xi — Attracting urban environment", "xii — Advertising of Western Canada"], "ans": "vi"}, {"n": 5, "p": 1, "type": "select", "text": "Paragraph F", "opts": ["i — Not all would stay in Canada forever", "ii — Government’s safeguard in the West", "iii — Eastern Canada is full", "iv — Built-up to the new infrastructure", "v — An exclusive British domination in Ontario established ever since", "vi — Ethnics and language make-up", "vii — Pursuing a pure life", "viii — Police recruited from mid-class families", "ix — Demand of western immigration", "x — Early major urban development of the West", "xi — Attracting urban environment", "xii — Advertising of Western Canada"], "ans": "i"}, {"n": 6, "p": 1, "type": "select", "text": "Paragraph G", "opts": ["i — Not all would stay in Canada forever", "ii — Government’s safeguard in the West", "iii — Eastern Canada is full", "iv — Built-up to the new infrastructure", "v — An exclusive British domination in Ontario established ever since", "vi — Ethnics and language make-up", "vii — Pursuing a pure life", "viii — Police recruited from mid-class families", "ix — Demand of western immigration", "x — Early major urban development of the West", "xi — Attracting urban environment", "xii — Advertising of Western Canada"], "ans": "vii"}, {"n": 7, "p": 1, "type": "select", "text": "Paragraph H", "opts": ["i — Not all would stay in Canada forever", "ii — Government’s safeguard in the West", "iii — Eastern Canada is full", "iv — Built-up to the new infrastructure", "v — An exclusive British domination in Ontario established ever since", "vi — Ethnics and language make-up", "vii — Pursuing a pure life", "viii — Police recruited from mid-class families", "ix — Demand of western immigration", "x — Early major urban development of the West", "xi — Attracting urban environment", "xii — Advertising of Western Canada"], "ans": "xii"}, {"n": 8, "p": 1, "type": "text", "text": "supply ... for descendants of easterners", "ans": ["homesteads"]}, {"n": 9, "p": 1, "type": "text", "text": "increase ... of Canada", "ans": ["agricultural output"]}, {"n": 10, "p": 1, "type": "text", "text": "... crop consumed in the East", "ans": ["wheat"]}, {"n": 11, "p": 1, "type": "text", "text": "bought land from a private ...", "ans": ["company"]}, {"n": 12, "p": 1, "type": "text", "text": "mounted ... was formed to secure the land", "ans": ["police force"]}, {"n": 13, "p": 1, "type": "text", "text": "build a ... between West and East", "ans": ["transcontinental railway"]}, {"n": 14, "p": 2, "type": "text", "text": "high number of ... doctors gave patients", "ans": ["prescriptions"]}, {"n": 15, "p": 2, "type": "text", "text": "serious traffic ...", "ans": ["accidents"]}, {"n": 16, "p": 2, "type": "text", "text": "effect on company ...", "ans": ["productivity"]}, {"n": 17, "p": 2, "type": "text", "text": "... given at medical school", "ans": ["training"]}, {"n": 18, "p": 2, "type": "select", "text": "a mention of different cultural approaches to dealing with insomnia", "opts": ["A — Paragraph A", "B — Paragraph B", "C — Paragraph C", "D — Paragraph D", "E — Paragraph E", "F — Paragraph F", "G — Paragraph G", "H — Paragraph H", "I — Paragraph I"], "ans": "H"}, {"n": 19, "p": 2, "type": "select", "text": "indications that sleep has a positive effect on health", "opts": ["A — Paragraph A", "B — Paragraph B", "C — Paragraph C", "D — Paragraph D", "E — Paragraph E", "F — Paragraph F", "G — Paragraph G", "H — Paragraph H", "I — Paragraph I"], "ans": "E"}, {"n": 20, "p": 2, "type": "select", "text": "the effects of different kinds of sleep on mental performance", "opts": ["A — Paragraph A", "B — Paragraph B", "C — Paragraph C", "D — Paragraph D", "E — Paragraph E", "F — Paragraph F", "G — Paragraph G", "H — Paragraph H", "I — Paragraph I"], "ans": "C"}, {"n": 21, "p": 2, "type": "select", "text": "reasons why various species of animal sleep in different ways", "opts": ["A — Paragraph A", "B — Paragraph B", "C — Paragraph C", "D — Paragraph D", "E — Paragraph E", "F — Paragraph F", "G — Paragraph G", "H — Paragraph H", "I — Paragraph I"], "ans": "B"}, {"n": 22, "p": 2, "type": "select", "text": "the suggestion that sleep allows us to get rid of insignificant information", "opts": ["A — Paragraph A", "B — Paragraph B", "C — Paragraph C", "D — Paragraph D", "E — Paragraph E", "F — Paragraph F", "G — Paragraph G", "H — Paragraph H", "I — Paragraph I"], "ans": "D"}, {"n": 23, "p": 2, "type": "select", "text": "a description of how the brain responds when a person stops breathing", "opts": ["A — Paragraph A", "B — Paragraph B", "C — Paragraph C", "D — Paragraph D", "E — Paragraph E", "F — Paragraph F", "G — Paragraph G", "H — Paragraph H", "I — Paragraph I"], "ans": "G"}, {"n": 24, "p": 2, "type": "select", "text": "Research tells us that we sleep as reaction to our body's signals.", "opts": ["A — Giulio Tononi", "B — William Dement", "C — Clete Kushida", "D — Charles Czeisler", "E — John Winkelman"], "ans": "B"}, {"n": 25, "p": 2, "type": "select", "text": "People suffering from insomnia are easily recognizable.", "opts": ["A — Giulio Tononi", "B — William Dement", "C — Clete Kushida", "D — Charles Czeisler", "E — John Winkelman"], "ans": "C"}, {"n": 26, "p": 2, "type": "select", "text": "Therapy does not always enable people to achieve good quality sleep.", "opts": ["A — Giulio Tononi", "B — William Dement", "C — Clete Kushida", "D — Charles Czeisler", "E — John Winkelman"], "ans": "E"}, {"n": 27, "p": 3, "type": "choice", "text": "In the first paragraph, what did the children in the experiment have to do?", "opts": ["A — spot the differences between a real room and a smaller version", "B — make a copy of a life-sized room using small furniture", "C — hide a large toy in a tiny room", "D — locate a toy in a life-sized room"], "ans": "D"}, {"n": 28, "p": 3, "type": "choice", "text": "What was the result of the first experiment?", "opts": ["A — Both two-and-a-half- and three-year-olds completed the task successfully.", "B — Three-year-olds could mentally relate the two rooms they had been shown.", "C — Two-and-a-half-year-olds could relate more closely to the toys as symbols.", "D — Two-and-a-half-year-olds had poorer memory than three-year-olds."], "ans": "B"}, {"n": 29, "p": 3, "type": "choice", "text": "In the fourth paragraph, what does the writer say about children and pictures?", "opts": ["A — Infants are unable to understand that pictures serve a double purpose.", "B — Young children may understand pictures more readily than adults.", "C — Infants can understand that a picture of food cannot be eaten.", "D — Adults should encourage children to look at pictures from an early age."], "ans": "A"}, {"n": 30, "p": 3, "type": "choice", "text": "In the third experiment, what did the writer notice about the reactions of the toddlers?", "opts": ["A — They often behaved in an unpredictable way.", "B — They were only comfortable performing very familiar tasks.", "C — They became frustrated when they could not achieve a task.", "D — They behaved the same whether they were successful or not."], "ans": "D"}, {"n": 31, "p": 3, "type": "choice", "text": "What did the experiment involving a mathematical problem suggest about children's learning?", "opts": ["A — Children are able to understand complex concepts at an early age.", "B — Children younger than seven cannot learn using pencil and paper alone.", "C — Using blocks can make it harder for children to learn new concepts.", "D — Teachers should try using blocks to teach mathematics to lower level students."], "ans": "C"}, {"n": 32, "p": 3, "type": "choice", "text": "What does DeLoache conclude about the results of her and Chong's experiment?", "opts": ["A — Children's books should be more interactive.", "B — 2-D books should contain realistic images.", "C — Simpler books may be better learning tools.", "D — 3-D books help weaker students to progress."], "ans": "C"}, {"n": 33, "p": 3, "type": "select", "text": "The test involving 9-month-old babies attempted to find out", "opts": ["A — that a three-year-old may still expect an image to perform a real task.", "B — how quickly children can learn the alphabet.", "C — the best age for children to begin school.", "D — the effectiveness of symbolic objects as teaching tools.", "E — whether young children are puzzled by pictures.", "F — that young children expect tiny objects to function in the same way as life-sized ones."], "ans": "E"}, {"n": 34, "p": 3, "type": "select", "text": "The third experiment revealed", "opts": ["A — that a three-year-old may still expect an image to perform a real task.", "B — how quickly children can learn the alphabet.", "C — the best age for children to begin school.", "D — the effectiveness of symbolic objects as teaching tools.", "E — whether young children are puzzled by pictures.", "F — that young children expect tiny objects to function in the same way as life-sized ones."], "ans": "F"}, {"n": 35, "p": 3, "type": "select", "text": "The maths experiment was designed to access", "opts": ["A — that a three-year-old may still expect an image to perform a real task.", "B — how quickly children can learn the alphabet.", "C — the best age for children to begin school.", "D — the effectiveness of symbolic objects as teaching tools.", "E — whether young children are puzzled by pictures.", "F — that young children expect tiny objects to function in the same way as life-sized ones."], "ans": "D"}, {"n": 36, "p": 3, "type": "choice", "text": "The results of the first experiment revealed unexpected information.", "opts": ["YES", "NO", "NOT GIVEN"], "ans": "YES"}, {"n": 37, "p": 3, "type": "choice", "text": "Infants react the same way to both drawings and photographs.", "opts": ["YES", "NO", "NOT GIVEN"], "ans": "NO"}, {"n": 38, "p": 3, "type": "choice", "text": "Toddlers are used to failing in many of the tasks they try to perform.", "opts": ["YES", "NO", "NOT GIVEN"], "ans": "YES"}, {"n": 39, "p": 3, "type": "choice", "text": "The confusion of symbols and real objects has little significance for educational practice.", "opts": ["YES", "NO", "NOT GIVEN"], "ans": "NO"}, {"n": 40, "p": 3, "type": "choice", "text": "Children enjoy reading 3-D books more than 2-D books.", "opts": ["YES", "NO", "NOT GIVEN"], "ans": "NOT GIVEN"}];
+const answerReview={"1": {"para": 2, "explain": "Heading ii fits because the paragraph describes government measures to secure western land: purchasing Rupert’s Land, passing the Dominion Lands Act and creating a Mounted Police Force.", "evidence": "the federal government took steps to secure western land"}, "2": {"para": 3, "explain": "Heading iv fits because this paragraph focuses on the need to build a transcontinental railway linking western and eastern Canada.", "evidence": "made imperative the building of a transcontinental railway"}, "3": {"para": 4, "explain": "Heading x fits because the paragraph describes Winnipeg's rapid growth into the major urban centre of the West.", "evidence": "Winnipeg became the metropolis of the West during this period"}, "4": {"para": 5, "explain": "Heading vi fits because the paragraph focuses on the settlers' ethnic and linguistic composition and how it changed.", "evidence": "primarily Protestant English-speaking settlers ... Increasing numbers of foreign immigrants"}, "5": {"para": 6, "explain": "Heading i fits because the paragraph explicitly says many settlers did not want to remain in western Canada permanently.", "evidence": "Not all of the settlers ... desired to remain there"}, "6": {"para": 7, "explain": "Heading vii fits because reformers contrasted unhealthy city life with a healthy, moral and family-oriented rural life.", "evidence": "rural living ... would lead to a healthy, moral, and charitable way of life"}, "7": {"para": 8, "explain": "Heading xii fits because the paragraph lists ways the Canadian government promoted Canada to overseas migrants.", "evidence": "presented Canada’s attractions to potential overseas migrants in several ways"}, "8": {"para": 1, "explain": "The answer is homesteads: western rural settlement would provide homesteads for the children of eastern farmers.", "evidence": "it would provide homesteads for the sons and daughters of eastern farmers"}, "9": {"para": 1, "explain": "The answer is agricultural output: western Canada was seen as a place to expand Canada's agricultural production.", "evidence": "expanding Canada’s agricultural output"}, "10": {"para": 1, "explain": "The answer is wheat: wheat production was intended to serve markets in eastern Canada.", "evidence": "especially in terms of wheat production"}, "11": {"para": 2, "explain": "The answer is company: the Dominion of Canada purchased Rupert’s Land from the Hudson’s Bay Company.", "evidence": "purchased Rupert’s Land from the Hudson’s Bay Company"}, "12": {"para": 2, "explain": "The answer is police force: the government created a Mounted Police Force to secure the area.", "evidence": "created a Mounted Police Force"}, "13": {"para": 3, "explain": "The answer is transcontinental railway: the railway was needed to link the West with the rest of Canada and move goods.", "evidence": "the building of a transcontinental railway"}, "14": {"para": 1, "explain": "The answer is prescriptions: the passage opens by saying 56 million prescriptions for sleeping medication were given out.", "evidence": "Fifty-six million prescriptions for sleeping medication were handed out"}, "15": {"para": 1, "explain": "The answer is accidents: driver sleepiness is associated with a large proportion of major road accidents.", "evidence": "nearly 20 percent of all major accidents on the road"}, "16": {"para": 1, "explain": "The answer is productivity: sleeplessness causes a major loss of productivity in the workplace.", "evidence": "The loss in terms of productivity within the workplace is even higher"}, "17": {"para": 1, "explain": "The answer is training: medical students receive very little training on sleep disorders.", "evidence": "no more than four hours of training on sleep disorders"}, "18": {"para": 8, "explain": "Paragraph H contrasts acupuncture in Asian medicine with the typical approaches used in the US.", "evidence": "Acupuncture may help. It has long had this role in Asian medicine ... Typically in the US"}, "19": {"para": 5, "explain": "Paragraph E discusses possible physiological benefits of sleep, including wound healing, immune function and infection control.", "evidence": "sleep helps boost the immune system and control infection"}, "20": {"para": 3, "explain": "Paragraph C compares the effects of REM sleep and deep sleep on different mental tasks.", "evidence": "REM sleep ... better in pattern recognition ... slept deeply were better at memorization"}, "21": {"para": 2, "explain": "Paragraph B explains that some animals only half sleep so they can remain aware of their environment and predators.", "evidence": "some insects and reptiles that only half sleep, in order to remain aware of their environment and predators"}, "22": {"para": 4, "explain": "Paragraph D suggests sleep may remove unnecessary neural connections, helping us forget information that is not important.", "evidence": "delete redundant or unnecessary synapses or connections"}, "23": {"para": 7, "explain": "Paragraph G explains that when oxygen is cut off, the brain signals the body to wake up.", "evidence": "the brain realizes it is not getting oxygen, it sends a signal to the body to wake up"}, "24": {"para": 5, "explain": "B — William Dement says the only solid reason we need sleep is that we become sleepy, i.e. the body signals a need for sleep.", "evidence": "the only reason we need to sleep ... is because we get sleepy"}, "25": {"para": 6, "explain": "C — Clete Kushida says he can identify most people's sleep problems during the intake interview.", "evidence": "he can spot most people's sleep problems right at the intake interview"}, "26": {"para": 9, "explain": "E — John Winkelman says some patients continue to struggle and are not fully satisfied with their sleep after treatment.", "evidence": "Some people continue ... to struggle ... They're not super-satisfied with their sleep"}, "27": {"para": 1, "explain": "D is correct. The child had to use the miniature room as a symbol and locate the large Snoopy in the corresponding place in the real room.", "evidence": "find 'Big Snoopy' ... hiding in the same place in his big room"}, "28": {"para": 2, "explain": "B is correct. Three-year-olds successfully used the model to infer where the toy was in the real room; the younger children could not.", "evidence": "The three-year-olds were very successful"}, "29": {"para": 4, "explain": "A is correct. The paragraph explains that symbolic objects have a dual nature: they are real objects themselves and also representations.", "evidence": "they are real in themselves and also representations of something else"}, "30": {"para": 7, "explain": "D is correct. Most toddlers showed little or no reaction when their attempts with miniature objects failed.", "evidence": "most of the children showed little or no reaction to their failed attempts"}, "31": {"para": 8, "explain": "C is correct. Both groups eventually learned the concept, but children using blocks took three times as long.", "evidence": "the group using blocks took three times as long to do so"}, "32": {"para": 10, "explain": "C is correct. The conclusion is that simpler 2-D books may allow children to concentrate better.", "evidence": "Less may be more when it comes to educational books for young children"}, "33": {"para": 5, "explain": "E is correct. The study with nine-month-olds was designed to examine whether infants were confused by pictures and their symbolic status.", "evidence": "We began testing infants' understanding of pictures"}, "34": {"para": 7, "explain": "F is correct. Toddlers tried to sit on miniature chairs and climb into miniature cars as if the small objects functioned like full-size ones.", "evidence": "attempted to perform the same actions with the miniature items that they had with the larger ones"}, "35": {"para": 7, "explain": "D is correct. The maths experiment tested whether symbolic objects such as blocks are effective teaching tools.", "evidence": "Teachers everywhere use blocks or other objects to represent numerical quantity ... To demonstrate this"}, "36": {"para": 1, "explain": "YES: DeLoache says the research took an unexpected but fruitful turn when the younger children failed in an informative way.", "evidence": "research takes an unexpected but fruitful turn"}, "37": {"para": 5, "explain": "NO: infants explored realistic photographs, but they rarely explored black-and-white drawings that looked less like real objects.", "evidence": "when depicted objects bear little resemblance to the real thing ... infants rarely explore them"}, "38": {"para": 7, "explain": "YES: the writer says toddlers' daily lives contain many unsuccessful attempts to do things.", "evidence": "toddlers' daily lives are full of unsuccessful attempts"}, "39": {"para": 7, "explain": "NO: the writer explicitly says this confusion has implications for educational practice, so it is not of little significance.", "evidence": "This confusion has implications for educational practice"}, "40": {"para": 9, "explain": "NOT GIVEN: the experiment reports that children learned more letters from the traditional 2-D book, but it does not compare how much they enjoyed the two types of books.", "evidence": "The children using the traditional book subsequently recognised more letters"}};
+
+let current=1,startedAt=0,endAt=0,remaining=3600,timerHandle=null,submitted=false,savedSelection=null,savedSelectionZone=null,activeHighlight=null,activeHighlightZone=null;
+const STORAGE_PREFIX="READ_CANADA_SLEEP_SYMBOLS_";
+function ssGet(k){return sessionStorage.getItem(STORAGE_PREFIX+k)}
+function ssSet(k,v){sessionStorage.setItem(STORAGE_PREFIX+k,v)}
+function clearAttempt(){const a=[];for(let i=0;i<sessionStorage.length;i++){const k=sessionStorage.key(i);if(k&&k.startsWith(STORAGE_PREFIX))a.push(k)}a.forEach(k=>sessionStorage.removeItem(k))}
+const norm=v=>String(v??'').normalize('NFKC').trim().toLowerCase().replace(/\s+/g,' ');
+function startExam(){const n=document.getElementById('studentName').value.trim(),c=document.getElementById('studentClass').value.trim();if(!n||!c){document.getElementById('startError').textContent='Vui lòng nhập đầy đủ Họ tên và Lớp.';return}clearAttempt();document.getElementById('topName').textContent=n;document.getElementById('topClass').textContent=c;document.getElementById('start').classList.add('hidden');document.getElementById('exam').classList.remove('hidden');startedAt=Date.now();endAt=startedAt+60*60*1000;buildNav();showPassage(1);tickTimer();timerHandle=setInterval(tickTimer,250)}
+function tickTimer(){remaining=Math.max(0,Math.ceil((endAt-Date.now())/1000));updateTimer();if(remaining<=0&&!submitted){clearInterval(timerHandle);submitExam(true)}}function updateTimer(){const e=document.getElementById('timer'),m=Math.floor(Math.max(remaining,0)/60),s=Math.max(remaining,0)%60;e.textContent=`${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;e.classList.toggle('warning',remaining<=600&&remaining>300);e.classList.toggle('danger',remaining<=300)}
+function groupMeta(n,p){if(p===1){if(n<=7)return['Questions 1–7','Choose TRUE, FALSE or NOT GIVEN.'];if(n<=10)return['Questions 8–10','Complete the flow-chart. Choose NO MORE THAN TWO WORDS from the passage.'];return['Questions 11–13','Complete the notes. Choose ONE WORD ONLY from the passage.']}if(p===2){if(n<=19)return['Questions 14–19','Complete the summary using the list A–J.'];if(n<=23)return['Questions 20–23','Choose YES, NO or NOT GIVEN.'];return['Questions 24–26','Choose the correct letter A, B, C or D.']}if(n<=32)return['Questions 27–32','Complete the summary using the list A–J.'];if(n<=36)return['Questions 33–36','Choose YES, NO or NOT GIVEN.'];return['Questions 37–40','Choose the correct letter A, B, C or D.']}
+
+function zoneRoot(zone){
+  return document.getElementById(zone==='questions'?'questionsCopy':'passageCopy');
+}
+function zoneMarkupKey(zone,p=current){
+  return (zone==='questions'?'questionsMarkup':'passageMarkup')+p;
+}
+function noteStoreKey(zone,p=current){
+  return 'notes_'+zone+'_'+p;
+}
+function notesPanelId(zone){
+  return zone==='questions'?'notesPanelQuestions':'notesPanelPassage';
+}
+function notesCountId(zone){
+  return zone==='questions'?'notesCountQuestions':'notesCountPassage';
+}
+function saveZoneMarkup(zone){
+  const root=zoneRoot(zone);
+  if(root)ssSet(zoneMarkupKey(zone),root.innerHTML);
+}
+function saveCurrentMarkups(){
+  saveZoneMarkup('passage');
+  saveZoneMarkup('questions');
+}
+function captureSelection(zone){
+  if(submitted)return;
+  const sel=window.getSelection();
+  const root=zoneRoot(zone);
+  if(!sel||!root||sel.rangeCount===0||sel.isCollapsed)return;
+  const r=sel.getRangeAt(0);
+  if(root.contains(r.commonAncestorContainer)){
+    savedSelection=r.cloneRange();
+    savedSelectionZone=zone;
+  }
+}
+function annotationBlock(node){
+  const el=node&&node.nodeType===3?node.parentElement:node;
+  if(!el)return null;
+  return el.closest('p,.completion-text,.flow-step,li,.card,.option,.inst,.bank div,h3,h4,.qtext');
+}
+function getUsableSelection(zone){
+  const root=zoneRoot(zone);
+  if(!savedSelection||savedSelectionZone!==zone||!root||!root.contains(savedSelection.commonAncestorContainer)){
+    alert(zone==='questions'
+      ?'Hãy bôi đen phần chữ ở bên câu hỏi trước.'
+      :'Hãy bôi đen phần chữ trong bài đọc trước.');
+    return null;
+  }
+  if(savedSelection.collapsed||!savedSelection.toString().trim()){
+    alert('Hãy bôi đen một đoạn chữ trước.');
+    return null;
+  }
+
+  const a=annotationBlock(savedSelection.startContainer);
+  const b=annotationBlock(savedSelection.endContainer);
+  if(!a||!b||a!==b){
+    alert('Để highlight/ghi chú ổn định, hãy chọn chữ trong cùng một câu hoặc cùng một khối nội dung.');
+    return null;
+  }
+
+  const cloned=savedSelection.cloneContents();
+  if(cloned.querySelector && cloned.querySelector('input,select,button,textarea')){
+    alert('Không thể highlight xuyên qua ô trả lời. Hãy chỉ chọn phần chữ.');
+    return null;
+  }
+  return savedSelection.cloneRange();
+}
+function clearBrowserSelection(){
+  const sel=window.getSelection();
+  if(sel)sel.removeAllRanges();
+  savedSelection=null;
+  savedSelectionZone=null;
+}
+function addHighlight(zone){
+  if(submitted)return;
+  const r=getUsableSelection(zone);if(!r)return;
+  try{
+    const mark=document.createElement('mark');
+    mark.className='user-highlight';
+    mark.dataset.annotationZone=zone;
+    const frag=r.extractContents();
+    mark.appendChild(frag);
+    r.insertNode(mark);
+    activeHighlight=mark;
+    activeHighlightZone=zone;
+    saveZoneMarkup(zone);
+    clearBrowserSelection();
+  }catch(e){
+    alert('Không thể highlight vùng chọn này. Hãy chọn lại một đoạn chữ ngắn hơn.');
+  }
+}
+function clearHighlight(zone){
+  if(submitted)return;
+  let targets=[];
+  if(activeHighlight&&activeHighlightZone===zone&&document.body.contains(activeHighlight)){
+    targets=[activeHighlight];
+  }else if(savedSelection&&savedSelectionZone===zone){
+    const root=zoneRoot(zone);
+    if(root)targets=[...root.querySelectorAll('mark.user-highlight')].filter(m=>{
+      try{return savedSelection.intersectsNode(m)}catch(e){return false}
+    });
+  }
+  if(!targets.length){
+    alert('Hãy bấm vào phần đã highlight rồi chọn “Xóa HL”.');
+    return;
+  }
+  targets.forEach(m=>{
+    const p=m.parentNode;
+    while(m.firstChild)p.insertBefore(m.firstChild,m);
+    m.remove();
+    p.normalize();
+  });
+  activeHighlight=null;
+  activeHighlightZone=null;
+  saveZoneMarkup(zone);
+  clearBrowserSelection();
+}
+function loadNotes(zone,p=current){
+  try{return JSON.parse(ssGet(noteStoreKey(zone,p))||'[]')}catch(e){return[]}
+}
+function saveNotes(zone,notes,p=current){
+  ssSet(noteStoreKey(zone,p),JSON.stringify(notes));
+}
+function esc(s){
+  return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+function addNote(zone){
+  if(submitted)return;
+  const r=getUsableSelection(zone);if(!r)return;
+  const quote=r.toString().trim();
+  const text=prompt('Nhập ghi chú cho đoạn đã chọn:');
+  if(text===null||!text.trim())return;
+  const id='note_'+zone+'_'+Date.now()+'_'+Math.random().toString(36).slice(2,7);
+  try{
+    const span=document.createElement('span');
+    span.className='note-anchor';
+    span.dataset.noteId=id;
+    span.dataset.annotationZone=zone;
+    span.title='Bấm để xem/sửa ghi chú';
+    const frag=r.extractContents();
+    span.appendChild(frag);
+    r.insertNode(span);
+
+    const notes=loadNotes(zone);
+    notes.push({id,quote,text:text.trim()});
+    saveNotes(zone,notes);
+    saveZoneMarkup(zone);
+    clearBrowserSelection();
+    renderNotesPanel(zone,current,true);
+  }catch(e){
+    alert('Không thể tạo ghi chú cho vùng chọn này. Hãy chọn lại một đoạn chữ ngắn hơn.');
+  }
+}
+function toggleNotes(zone){
+  const panel=document.getElementById(notesPanelId(zone));
+  if(panel)panel.classList.toggle('open');
+}
+function renderNotesPanel(zone,p=current,forceOpen=false){
+  const panel=document.getElementById(notesPanelId(zone));
+  const count=document.getElementById(notesCountId(zone));
+  if(!panel)return;
+  const notes=loadNotes(zone,p);
+  if(count)count.textContent=notes.length;
+  panel.innerHTML=notes.length
+    ?notes.map(n=>`<div class="note-item">
+        <div class="note-quote">“${esc(n.quote)}”</div>
+        <div class="note-text">${esc(n.text)}</div>
+        <div class="note-actions">
+          <button type="button" onclick="editNote('${zone}','${n.id}')">Sửa</button>
+          <button type="button" onclick="deleteNote('${zone}','${n.id}')">Xóa</button>
+        </div>
+      </div>`).join('')
+    :'<div style="font-size:13px;color:var(--muted)">Chưa có ghi chú ở phần này.</div>';
+  if(forceOpen)panel.classList.add('open');
+}
+function editNote(zone,id){
+  const notes=loadNotes(zone);
+  const n=notes.find(x=>x.id===id);if(!n)return;
+  const t=prompt('Sửa ghi chú:',n.text);if(t===null)return;
+  if(!t.trim()){deleteNote(zone,id);return}
+  n.text=t.trim();
+  saveNotes(zone,notes);
+  renderNotesPanel(zone,current,true);
+}
+function deleteNote(zone,id){
+  const notes=loadNotes(zone).filter(x=>x.id!==id);
+  saveNotes(zone,notes);
+  const root=zoneRoot(zone);
+  if(root)root.querySelectorAll(`[data-note-id="${id}"]`).forEach(s=>{
+    const p=s.parentNode;
+    while(s.firstChild)p.insertBefore(s.firstChild,s);
+    s.remove();
+    p.normalize();
+  });
+  saveZoneMarkup(zone);
+  renderNotesPanel(zone,current,true);
+}
+function openNote(zone,id){
+  const notes=loadNotes(zone);
+  const n=notes.find(x=>x.id===id);if(!n)return;
+  const t=prompt(`Đoạn đã ghi chú:\n“${n.quote}”\n\nGhi chú:`,n.text);
+  if(t===null)return;
+  if(!t.trim()){deleteNote(zone,id);return}
+  n.text=t.trim();
+  saveNotes(zone,notes);
+  renderNotesPanel(zone,current,true);
+}
+function bindAnnotations(zone){
+  const root=zoneRoot(zone);if(!root)return;
+  root.addEventListener('mouseup',()=>captureSelection(zone));
+  root.addEventListener('keyup',()=>captureSelection(zone));
+  root.addEventListener('click',e=>{
+    const note=e.target.closest('.note-anchor');
+    if(note){openNote(zone,note.dataset.noteId);return}
+    const mark=e.target.closest('mark.user-highlight');
+    if(mark){
+      activeHighlight=mark;
+      activeHighlightZone=zone;
+    }else if(zone===activeHighlightZone){
+      activeHighlight=null;
+      activeHighlightZone=null;
+    }
+  });
+}
+function annotationToolbar(zone){
+  const isQ=zone==='questions';
+  const label=isQ?'Câu hỏi':'Bài đọc';
+  const countId=isQ?'notesCountQuestions':'notesCountPassage';
+  return `<div class="annotation-bar">
+    <span class="annotation-zone-label">${label}</span>
+    <button type="button" class="annotation-btn" onclick="addHighlight('${zone}')">🖍 Highlight</button><button type="button" class="annotation-btn reading-bold-btn" onclick="boldReadingSelection('${zone}')">𝐁 Bôi đậm</button>
+    <button type="button" class="annotation-btn" onclick="clearHighlight('${zone}')">Xóa HL</button>
+    
+    
+    <span class="annotation-tip">Bôi đen phần chữ rồi chọn công cụ.</span>
+  </div>`;
+}
+
+function showPassage(p){
+  saveCurrentMarkups();
+  current=p;
+  activeHighlight=null;
+  activeHighlightZone=null;
+  savedSelection=null;
+  savedSelectionZone=null;
+  document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',+b.dataset.p===p));
+
+  const passageMarkup=ssGet(zoneMarkupKey('passage',p))||passages[p].text;
+  document.getElementById('passage').innerHTML=
+    ''+
+    `<div id="notesPanelPassage" class="notes-panel"></div>
+     <h2>${passages[p].title}</h2>
+     <div class="copy" id="passageCopy">${passageMarkup}</div>`;
+
+  bindAnnotations('passage');
+  renderNotesPanel('passage',p,false);
+  buildQuestions(p);
+
+  document.getElementById('passage').scrollTop=0;
+  document.getElementById('questions').scrollTop=0;
+}
+function optionValue(x){
+  const t=String(x);
+  const i=t.indexOf(' — ');
+  return i>=0?t.slice(0,i):t;
+}
+function optionValue(x){
+  const t=String(x);
+  const i=t.indexOf(' — ');
+  return i>=0?t.slice(0,i):t;
+}
+function renderQ(q){
+  let body='';
+  if(q.type==='text'){
+    body=`<input class="ans" id="q${q.n}" data-q="${q.n}" type="text" autocomplete="off" placeholder="Type your answer">`;
+  }else if(q.type==='select'){
+    body=`<select class="ans" id="q${q.n}" data-q="${q.n}"><option value="">-- Choose --</option>${q.opts.map(x=>`<option value="${optionValue(x)}">${x}</option>`).join('')}</select>`;
+  }else{
+    body=q.opts.map(x=>{
+      const v=optionValue(x);
+      return `<label class="option" data-q="${q.n}" data-val="${v}"><input type="radio" name="q${q.n}" value="${v}"> ${x}</label>`;
+    }).join('');
+  }
+  return `<div class="card" id="card${q.n}"><div class="qhead"><span class="qnum">${q.n}</span><div class="qtext">${q.text}</div></div>${body}<div class="feedback" id="fb${q.n}"></div></div>`;
+}
+function inlineText(n,placeholder='answer'){
+  return `<span class="inline-blank" id="card${n}"><span class="blank-num">${n}</span><input class="ans inline-answer short" id="q${n}" data-q="${n}" type="text" autocomplete="off" placeholder="${placeholder}"></span>`;
+}
+function inlineSelect(n,opts){
+  return `<span class="inline-blank" id="card${n}"><span class="blank-num">${n}</span><select class="ans inline-answer select-wide" id="q${n}" data-q="${n}"><option value="">-- choose --</option>${opts.map(x=>`<option value="${optionValue(x)}">${x}</option>`).join('')}</select></span>`;
+}
+function renderMatchRows(start,end,title,inst,showBank=true){
+  const rows=questions.filter(q=>q.n>=start&&q.n<=end);
+  const opts=rows[0].opts;
+  return `<div class="group"><h3>${title}</h3><div class="inst">${inst}</div>
+    ${showBank?`<div class="bank">${opts.map(x=>`<div>${x}</div>`).join('')}</div>`:''}
+    ${rows.map(q=>`<div class="match-row completion-text" id="card${q.n}">
+      <div class="match-label"><span class="blank-num">${q.n}</span> ${q.text}</div>
+      ${inlineSelect(q.n,opts).replace(`id="card${q.n}"`,'')}
+    </div>`).join('')}
+  </div>`;
+}
+function renderP1Summary(){
+  return `<div class="group"><h3>Questions 8–13</h3>
+    <div class="inst">Complete the summary below. Write <b>NO MORE THAN TWO WORDS</b> from the passage for each answer.</div>
+    <div class="completion-box">
+      <p class="completion-text">
+        With the saturation of Eastern Canada, the Western rural area would supply ${inlineText(8)} for the descendants of easterners.
+        Politicians also declared that Western Canada had the potential to increase ${inlineText(9)} of Canada according to ${inlineText(10)} crop that was consumed in the East.
+        The federal government started to prepare and make it happen.
+        First, the government bought land from a private ${inlineText(11)}, and legally offered a certain area to people who stayed for a qualifying period of time.
+        Then, mounted ${inlineText(12)} was formed to secure the land.
+        However, the best way to protect citizens was to build a ${inlineText(13)} to transport the migrants and goods between the West and the East.
+      </p>
+    </div>
+  </div>`;
+}
+function renderP2Summary(){
+  return `<div class="group"><h3>Questions 14–17</h3>
+    <div class="inst">Complete the summary below. Write <b>ONE WORD ONLY</b> from the passage for each answer.</div>
+    <div class="completion-box">
+      <h4>Insomnia in the USA</h4>
+      <p class="completion-text">
+        Last year the high number of ${inlineText(14)} doctors gave their patients highlights the fact that insomnia is a serious issue in the USA.
+        It is evidently responsible for a number of serious traffic ${inlineText(15)} and has a considerable effect on company ${inlineText(16)}.
+        A lack of sleep can also have a harmful effect on different relationships, although there are no statistics on this.
+      </p>
+      <p class="completion-text">
+        Unfortunately, there is insufficient official funding given to research into sleep problems, and the ${inlineText(17)} given at medical school is also insufficient to deal with insomnia.
+      </p>
+    </div>
+  </div>`;
+}
+function renderSentenceEndings(){
+  const rows=questions.filter(q=>q.n>=33&&q.n<=35);
+  const opts=rows[0].opts;
+  return `<div class="group"><h3>Questions 33–35</h3>
+    <div class="inst">Complete each sentence with the correct ending, <b>A–F</b>, below.</div>
+    <div class="bank">${opts.map(x=>`<div>${x}</div>`).join('')}</div>
+    ${rows.map(q=>`<div class="match-row completion-text" id="card${q.n}">
+      <div class="match-label"><span class="blank-num">${q.n}</span> ${q.text}</div>
+      ${inlineSelect(q.n,opts).replace(`id="card${q.n}"`,'')}
+    </div>`).join('')}
+  </div>`;
+}
+function renderStandardGroup(qs,title,inst){
+  return `<div class="group"><h3>${title}</h3><div class="inst">${inst}</div>${qs.map(renderQ).join('')}</div>`;
+}
+function buildQuestions(p){
+  let h='';
+  if(p===1){
+    h+=renderMatchRows(1,7,'Questions 1–7','Paragraph A has the example heading <b>ix — Demand of western immigration</b>. Choose the correct heading, i–xii, for Paragraphs B–H.');
+    h+=renderP1Summary();
+  }else if(p===2){
+    h+=renderP2Summary();
+    h+=renderMatchRows(18,23,'Questions 18–23','Which paragraph contains the following information? Choose A–I.',false);
+    h+=renderMatchRows(24,26,'Questions 24–26','Match each statement with the correct person, A–E.');
+  }else{
+    h+=renderStandardGroup(questions.filter(q=>q.n>=27&&q.n<=32),'Questions 27–32','Choose the correct answer.');
+    h+=renderSentenceEndings();
+    h+=renderStandardGroup(questions.filter(q=>q.n>=36&&q.n<=40),'Questions 36–40','Choose YES, NO or NOT GIVEN.');
+  }
+
+  const savedQuestionMarkup=ssGet(zoneMarkupKey('questions',p));
+  const questionMarkup=savedQuestionMarkup||h;
+  document.getElementById('questions').innerHTML=
+    ''+
+    `<div id="notesPanelQuestions" class="notes-panel"></div><div id="questionsCopy">${questionMarkup}</div>`;
+
+  restore(p);
+  bindTrack();
+  bindAnnotations('questions');
+  renderNotesPanel('questions',p,false);
+
+  if(submitted){
+    const copy=document.getElementById('questionsCopy');
+    if(copy&&!copy.querySelector('.review-mode-note.top-review-note')){
+      copy.insertAdjacentHTML('afterbegin','<div class="review-mode-note top-review-note">Review mode: câu sai có giải thích và evidence ngay bên dưới. Bấm “Đối chiếu trong bài đọc” để đưa đoạn bằng chứng ở cột trái vào vị trí xem.</div>');
+    }
+    markPassage(p);
+  }
+}
+function restore(p){
+  for(const q of questions.filter(x=>x.p===p)){
+    const v=ssGet('q'+q.n)||'';
+    if(q.type==='text'||q.type==='select'){
+      const e=document.getElementById('q'+q.n);
+      if(e)e.value=v;
+    }else if(v){
+      const e=[...document.querySelectorAll(`input[name="q${q.n}"]`)].find(x=>x.value===v);
+      if(e)e.checked=true;
+    }
+  }
+}
+function bindTrack(){
+  document.querySelectorAll('.ans').forEach(e=>{
+    e.oninput=e.onchange=()=>save(+e.dataset.q,e.value);
+  });
+  document.querySelectorAll('input[type=radio]').forEach(e=>{
+    e.onchange=()=>save(+e.closest('.option').dataset.q,e.value);
+  });
+}
+function save(n,v){
+  ssSet('q'+n,v);
+  const e=document.getElementById('nav'+n);
+  if(e)e.classList.toggle('answered',String(v).trim()!=='');
+}
+function buildNav(){
+  document.getElementById('nav').innerHTML=questions.map(q=>`<button class="nq" id="nav${q.n}" onclick="goQ(${q.n})">${q.n}</button>`).join('');
+}
+function goQ(n){
+  const q=questions.find(x=>x.n===n);
+  if(q.p!==current)showPassage(q.p);
+  setTimeout(()=>{
+    const target=document.getElementById('card'+n);
+    target?.scrollIntoView({behavior:'smooth',block:'center'});
+    const control=document.getElementById('q'+n);
+    if(control&&(control.tagName==='SELECT'||control.type==='text'))control.focus({preventScroll:true});
+  },60);
+}
+function correct(q,u){
+  return q.type==='text'?q.ans.map(norm).includes(norm(u)):norm(u)===norm(q.ans);
+}
+
+function inlineReviewHTML(q,user){
+  const r=answerReview[q.n];
+  return `<div class="inline-review${q.type==='text'||q.type==='select'?' integrated':''}" data-inline-review="${q.n}">
+    <div class="inline-review-title">
+      <span class="inline-review-badge">Q${q.n}</span>
+      <span>Giải thích và đối chiếu đáp án</span>
+    </div>
+    <div class="inline-review-row">
+      <div class="inline-review-label">Bạn trả lời</div>
+      <div class="inline-review-student">${esc(displayAnswer(q,user))}</div>
+    </div>
+    <div class="inline-review-row">
+      <div class="inline-review-label">Đáp án đúng</div>
+      <div class="inline-review-correct">${esc(displayKey(q))}</div>
+    </div>
+    <div class="inline-review-explain"><b>Vì sao?</b> ${esc(r.explain)}</div>
+    <div class="inline-review-evidence">
+      <div class="inline-review-evidence-label">Evidence · Passage ${q.p}, đoạn ${r.para}</div>
+      <div class="inline-review-quote">“${esc(r.evidence)}”</div>
+    </div>
+    <button type="button" class="inline-review-btn" onclick="focusEvidence(${q.n})">↗ Đối chiếu trong bài đọc</button>
+  </div>`;
+}
+
+function removeInlineReview(n){
+  document.querySelectorAll(`[data-inline-review="${n}"]`).forEach(e=>e.remove());
+}
+
+function renderInlineReview(q,user,ok){
+  removeInlineReview(q.n);
+  
+
+  const card=document.getElementById('card'+q.n);
+  if(!card)return;
+
+  // Standard IELTS question cards: explanation sits directly under the options.
+  if(card.classList.contains('card')){
+    card.insertAdjacentHTML('beforeend',inlineReviewHTML(q,user));
+    return;
+  }
+
+  // Completion tasks: place review under the sentence/step/note containing the blank.
+  const host=card.closest('.flow-step,li,.completion-text') || card.parentElement;
+  if(!host)return;
+
+  // Several blanks may live in the same summary paragraph; keep each explanation labelled by Q number.
+  host.insertAdjacentHTML('beforeend',inlineReviewHTML(q,user));
+}
+
+function lockSubmittedAnswers(){
+  if(!submitted)return;
+  document.querySelectorAll('#questionsCopy input,#questionsCopy select').forEach(e=>e.disabled=true);
+}
+
+function focusEvidence(n){
+  const q=questions.find(x=>x.n===n);
+  const r=answerReview[n];
+  if(!q||!r)return;
+
+  const reveal=()=>{
+    const copy=document.getElementById('passageCopy');
+    const ps=copy?[...copy.querySelectorAll('p')]:[];
+    const target=ps[r.para-1];
+    if(!target)return;
+    target.scrollIntoView({behavior:'smooth',block:'center'});
+    target.classList.add('evidence-pulse');
+    setTimeout(()=>target.classList.remove('evidence-pulse'),3200);
+  };
+
+  if(q.p!==current){
+    showPassage(q.p);
+    setTimeout(reveal,150);
+  }else{
+    reveal();
+  }
+}
+
+function markPassage(p){
+  for(const q of questions.filter(x=>x.p===p)){
+    const u=ssGet('q'+q.n)||'';
+    const ok=correct(q,u);
+    const fb=document.getElementById('fb'+q.n);
+
+    if(q.type==='text'||q.type==='select'){
+      const e=document.getElementById('q'+q.n);
+      if(e){
+        e.classList.remove('correct','wrong');
+        e.classList.add(ok?'correct':'wrong');
+      }
+    }else{
+      document.querySelectorAll(`label[data-q="${q.n}"]`).forEach(l=>{
+        l.classList.remove('correct','wrong');
+        if(norm(l.dataset.val)===norm(q.ans))l.classList.add('correct');
+        else if(u&&norm(l.dataset.val)===norm(u))l.classList.add('wrong');
+      });
+    }
+
+    if(fb){
+      const key=Array.isArray(q.ans)?q.ans.join(' / '):q.ans;
+      fb.className='feedback '+(ok?'good':'bad');
+      fb.textContent=ok?'✓ Correct':'Correct answer: '+key;
+    }
+
+    if(submitted)renderInlineReview(q,u,ok);
+  }
+
+  lockSubmittedAnswers();
+}
+
+function displayAnswer(q,user){
+  if(!String(user).trim())return 'Không trả lời';
+  if(q.type==='select'||q.type==='choice'){
+    const found=(q.opts||[]).find(x=>optionValue(x)===String(user));
+    return found||user;
+  }
+  return user;
+}
+function displayKey(q){
+  const key=Array.isArray(q.ans)?q.ans.join(' / '):q.ans;
+  if(q.type==='select'||q.type==='choice'){
+    const found=(q.opts||[]).find(x=>optionValue(x)===String(key));
+    return found||key;
+  }
+  return key;
+}
+function renderWrongReview(details){
+  const box=document.getElementById('wrongReview');
+  const wrong=details.filter(x=>!x.correct);
+  if(!wrong.length){
+    box.innerHTML='<h3 class="review-title">Review đáp án</h3><div class="perfect-review">🎉 Không có câu sai. Bạn đã trả lời đúng cả 40 câu!</div>';
+    return;
+  }
+  box.innerHTML=`<h3 class="review-title">${wrong.length} câu cần xem lại</h3>
+    <div class="review-mode-note">Đóng bảng điểm để xem <b>giải thích và trích dẫn được hiển thị dưới từng câu</b>. Khi chuyển Passage, phần giải thích vẫn còn để bạn đối chiếu với bài đọc.</div>`;
+}
+function gotoEvidence(n){
+  document.getElementById('overlay').classList.add('hidden');
+  focusEvidence(n);
+}
+
+async function submitExam(auto=false){if(submitted)return;saveCurrentMarkups();const unanswered=questions.filter(q=>!(ssGet('q'+q.n)||'').trim()).length;if(!auto&&unanswered&& !confirm(`Bạn còn ${unanswered} câu chưa trả lời. Vẫn nộp bài?`))return;submitted=true;clearInterval(timerHandle);let total=0,s=[0,0,0,0],details=[];for(const q of questions){const u=ssGet('q'+q.n)||'',ok=correct(q,u);if(ok){total++;s[q.p]++}details.push({q:q.n,answer:u,correct:ok,key:Array.isArray(q.ans)?q.ans.join(' / '):q.ans});const ne=document.getElementById('nav'+q.n);if(ne){ne.classList.remove('answered');ne.classList.add(ok?'correct':'wrong')}}markPassage(current);saveZoneMarkup('questions');const name=document.getElementById('studentName').value.trim(),cls=document.getElementById('studentClass').value.trim(),dur=Math.round((Date.now()-startedAt)/1000);document.getElementById('rstudent').textContent=`${name} — ${cls}`;document.getElementById('rscore').textContent=`${total} / 40`;document.getElementById('rpercent').textContent=`${Math.round(total/40*100)}% correct`;document.getElementById('p1s').textContent=`${s[1]} / 13`;document.getElementById('p2s').textContent=`${s[2]} / 13`;document.getElementById('p3s').textContent=`${s[3]} / 14`;renderWrongReview(details);document.getElementById('overlay').classList.remove('hidden');document.getElementById('status').textContent='Đã chấm xong.';const p=new URLSearchParams({name,className:cls,total:String(total),maxScore:'40',durationSeconds:String(dur),activity:'IELTS Reading - Western Immigration / Sleep / Symbols',reading:String(s[1]),grammar:String(s[2]),ing:String(s[3]),writingA:JSON.stringify(details),submittedAt:new Date().toISOString()});try{await fetch(GOOGLE_SCRIPT_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:p.toString()});document.getElementById('status').textContent='✓ Đã chấm xong.'}catch(e){document.getElementById('status').textContent='✓ Đã chấm xong.'}}
+function closeResult(){document.getElementById('overlay').classList.add('hidden');markPassage(current);saveZoneMarkup('questions')}
+</script><script src="../Practice/Reading/reading-test-standard.js?v=20261110-v7"></script><script src="../assets/student-entry.js?v=20261109-v1"></script><script src="../Practice/shared/smartcom-ui.js?v=20261203-logicalback01"></script>
+<script src="../assets/ielts-test-band.js?v=20261118-premium02"></script></body></html>

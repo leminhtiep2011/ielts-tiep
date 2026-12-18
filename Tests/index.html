@@ -1,0 +1,3572 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<base href="../">
+<meta charset="UTF-8"><script src="assets/tiep-core.js?v=1"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+
+<link rel="manifest" href="./manifest.webmanifest?v=20261114-png">
+<meta name="theme-color" content="#F1524A">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="IELTS Test">
+<link rel="apple-touch-icon" href="./assets/pwa/icon-192.png">
+<meta name="application-name" content="Tiep">
+<title>IELTS TEST · Tiep</title>
+
+<style>
+
+:root{
+  --ink:#1E1B43;
+  --muted:#6C6784;
+  --line:#FDEADD;
+  --bg:#FEF5EF;
+
+  --purple:#F36159;
+  --purple2:#FB8B5B;
+
+  --blue:#F2564D;
+  --green:#22a55a;
+  --orange:#f28a2c;
+  --pink:#ef5ca3;
+
+  --practice:#F25A52;
+  --progress:#F1534B;
+
+  --shadow:
+    0 18px 42px
+    rgba(54,51,102,.13);
+}
+
+*{
+  box-sizing:border-box;
+}
+
+html{
+  scroll-behavior:smooth;
+}
+
+body{
+  margin:0;
+
+  min-height:100vh;
+
+  color:var(--ink);
+
+  font-family:
+    Inter,
+    ui-sans-serif,
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    Arial,
+    sans-serif;
+
+  background:
+    radial-gradient(
+      circle at 4% 4%,
+      rgba(250,202,165,.28),
+      transparent 27%
+    ),
+    radial-gradient(
+      circle at 94% 4%,
+      rgba(244,110,103,.28),
+      transparent 30%
+    ),
+    linear-gradient(
+      135deg,
+      #FEF6F1 0%,
+      #FEF5EF 52%,
+      #FEF8F4 100%
+    );
+}
+
+button,
+input{
+  font:inherit;
+}
+
+button{
+  cursor:pointer;
+}
+
+.hidden{
+  display:none !important;
+}
+
+
+/* =========================================================
+   TOP BAR
+========================================================= */
+
+.topbar{
+  position:sticky;
+
+  top:0;
+
+  z-index:60;
+
+  background:
+    rgba(255,255,255,.78);
+
+  backdrop-filter:
+    blur(16px);
+
+  border-bottom:
+    1px solid
+    rgba(255,255,255,.82);
+}
+
+.topbar-inner{
+  width:
+    min(
+      1500px,
+      calc(100% - 28px)
+    );
+
+  min-height:58px;
+
+  margin:auto;
+
+  display:flex;
+
+  align-items:center;
+
+  justify-content:
+    space-between;
+
+  gap:16px;
+}
+
+.brand{
+  display:flex;
+
+  align-items:center;
+
+  gap:10px;
+}
+
+.brand-mark{
+  width:38px;
+
+  height:38px;
+
+  border-radius:13px;
+
+  background:
+    linear-gradient(
+      135deg,
+      #F3665F,
+      #F9BC8D
+    );
+
+  color:#fff;
+
+  display:grid;
+
+  place-items:center;
+
+  font-weight:950;
+
+  box-shadow:
+    0 8px 18px
+    rgba(250,124,70,.22);
+}
+
+.brand strong{
+  display:block;
+
+  font-size:14px;
+
+  letter-spacing:.04em;
+}
+
+.brand small{
+  display:block;
+
+  margin-top:2px;
+
+  color:#807C96;
+
+  font-size:10.5px;
+}
+
+.student-mini{
+  display:flex;
+
+  align-items:center;
+
+  gap:10px;
+
+  font-size:12px;
+
+  font-weight:800;
+
+  color:#504D61;
+}
+
+.student-mini button{
+  border:
+    1px solid
+    #FDEADD;
+
+  background:#fff;
+
+  color:#29264F;
+
+  border-radius:11px;
+
+  padding:
+    8px 11px;
+
+  font-weight:800;
+}
+
+
+/* =========================================================
+   MAIN
+========================================================= */
+
+main{
+  width:
+    min(
+      1500px,
+      calc(100% - 28px)
+    );
+
+  margin:auto;
+
+  padding:
+    24px 0 54px;
+}
+
+
+/* =========================================================
+   LOGIN
+========================================================= */
+
+.login-wrap{
+  min-height:
+    calc(100vh - 100px);
+
+  display:grid;
+
+  place-items:center;
+
+  padding:
+    26px 0;
+}
+
+.login-shell{
+  width:
+    min(
+      1000px,
+      100%
+    );
+
+  display:grid;
+
+  grid-template-columns:
+    1.08fr .92fr;
+
+  overflow:hidden;
+
+  border:
+    1px solid
+    rgba(255,255,255,.85);
+
+  border-radius:34px;
+
+  background:
+    rgba(255,255,255,.9);
+
+  box-shadow:
+    var(--shadow);
+}
+
+.login-copy{
+  padding:
+    48px 46px;
+
+  background:
+    linear-gradient(
+      145deg,
+      #fff,
+      #FFFBF9
+    );
+}
+
+.eyebrow{
+  display:inline-flex;
+
+  align-items:center;
+
+  gap:8px;
+
+  padding:
+    8px 13px;
+
+  border-radius:999px;
+
+  background:
+    linear-gradient(
+      135deg,
+      #FB8959,
+      #FB8E60
+    );
+
+  color:#fff;
+
+  font-size:11px;
+
+  font-weight:900;
+
+  letter-spacing:.08em;
+
+  text-transform:uppercase;
+
+  box-shadow:
+    0 7px 18px
+    rgba(250,124,70,.2);
+}
+
+.login-copy h1{
+  margin:
+    16px 0 10px;
+
+  font-size:44px;
+
+  line-height:1.08;
+
+  letter-spacing:-.04em;
+
+  color:#1F1C44;
+}
+
+.login-copy p{
+  margin:0;
+
+  color:var(--muted);
+
+  font-size:14px;
+
+  line-height:1.65;
+}
+
+.form-grid{
+  display:grid;
+
+  grid-template-columns:
+    1.5fr .75fr;
+
+  gap:12px;
+
+  margin-top:28px;
+}
+
+.field label{
+  display:block;
+
+  margin-bottom:7px;
+
+  font-size:12px;
+
+  font-weight:850;
+
+  color:#3C395F;
+}
+
+.field input{
+  width:100%;
+
+  height:52px;
+
+  padding:
+    0 14px;
+
+  border:
+    1px solid
+    #FDEADD;
+
+  border-radius:12px;
+
+  background:#fff;
+
+  outline:none;
+}
+
+.field input:focus{
+  border-color:#FB8C5D;
+
+  box-shadow:
+    0 0 0 4px
+    rgba(251,137,88,.1);
+}
+
+.start-btn{
+  width:100%;
+
+  margin-top:14px;
+
+  padding:
+    14px 18px;
+
+  border:0;
+
+  border-radius:13px;
+
+  background:
+    linear-gradient(
+      135deg,
+      #F3625B,
+      #FB8B5B
+    );
+
+  color:#fff;
+
+  font-weight:900;
+
+  box-shadow:
+    0 12px 25px
+    rgba(250,124,70,.25);
+}
+
+.error{
+  min-height:20px;
+
+  margin-top:8px;
+
+  font-size:12px;
+
+  color:#b43e48;
+}
+
+.login-art{
+  position:relative;
+
+  min-height:520px;
+
+  display:flex;
+
+  align-items:flex-end;
+
+  justify-content:center;
+
+  overflow:hidden;
+
+  background:
+    radial-gradient(
+      circle at 55% 35%,
+      #fff 0%,
+      #FEF6F0 48%,
+      #FEF1E8 100%
+    );
+
+  padding:24px;
+}
+
+.login-art:before{
+  content:"";
+
+  position:absolute;
+
+  inset:34px;
+
+  border:
+    1px solid
+    rgba(255,255,255,.9);
+
+  border-radius:28px;
+
+  background:
+    rgba(255,255,255,.22);
+}
+
+.login-art img{
+  position:relative;
+
+  z-index:2;
+
+  max-width:80%;
+
+  max-height:470px;
+
+  object-fit:contain;
+
+  filter:
+    drop-shadow(
+      0 22px 28px
+      rgba(41,37,92,.17)
+    );
+}
+
+
+/* =========================================================
+   HERO
+========================================================= */
+
+.hero{
+  position:relative;
+
+  overflow:hidden;
+
+  margin-bottom:26px;
+
+  padding:
+    30px 34px;
+
+  border:
+    1px solid
+    rgba(255,255,255,.92);
+
+  border-radius:34px;
+
+  background:
+    linear-gradient(
+      112deg,
+      rgba(255,255,255,.93),
+      rgba(255,250,246,.91) 48%,
+      rgba(254,244,238,.94)
+    );
+
+  box-shadow:
+    var(--shadow);
+
+  display:grid;
+
+  grid-template-columns:
+    minmax(0,1fr)
+    290px;
+
+  gap:28px;
+
+  align-items:center;
+}
+
+.hero-main{
+  position:relative;
+
+  z-index:2;
+
+  min-height:250px;
+
+  display:flex;
+
+  flex-direction:column;
+
+  justify-content:center;
+}
+
+.hero h1{
+  margin:
+    14px 0 7px;
+
+  font-size:
+    clamp(
+      48px,
+      5.4vw,
+      76px
+    );
+
+  line-height:.98;
+
+  letter-spacing:-.055em;
+
+  color:#1F1C44;
+}
+
+.hero-sub{
+  margin:0;
+
+  max-width:760px;
+
+  color:#535065;
+
+  font-size:17px;
+
+  line-height:1.5;
+}
+
+.hero-bottom{
+  display:flex;
+
+  flex-wrap:wrap;
+
+  align-items:center;
+
+  gap:10px;
+
+  margin-top:22px;
+}
+
+.hero-chip{
+  display:inline-flex;
+
+  align-items:center;
+
+  gap:8px;
+
+  padding:
+    11px 14px;
+
+  border:
+    1px solid
+    rgba(253,234,221,.95);
+
+  border-radius:16px;
+
+  background:
+    rgba(255,255,255,.94);
+
+  color:#28264A;
+
+  font-size:12px;
+
+  font-weight:800;
+
+  box-shadow:
+    0 8px 18px
+    rgba(58,55,98,.08);
+}
+
+.hero-side{
+  display:flex;
+
+  flex-direction:column;
+
+  gap:12px;
+
+  align-items:center;
+}
+
+.hero-art-card{
+  width:100%;
+
+  max-width:240px;
+
+  padding:12px;
+
+  border-radius:27px;
+
+  background:
+    linear-gradient(
+      180deg,
+      #fff,
+      #f7f1e8
+    );
+
+  border:
+    1px solid
+    rgba(255,255,255,.96);
+
+  box-shadow:
+    0 16px 28px
+    rgba(55,52,100,.10);
+}
+
+.hero-art img{
+  display:block;
+
+  width:100%;
+
+  border-radius:20px;
+
+  object-fit:cover;
+
+  box-shadow:
+    0 10px 22px
+    rgba(38,35,84,.12);
+}
+
+.hero-profile-area{
+  width:100%;
+
+  max-width:240px;
+
+  display:grid;
+
+  gap:8px;
+}
+
+.profile-pill{
+  width:100%;
+
+  padding:
+    11px 14px;
+
+  border-radius:16px;
+
+  background:
+    rgba(255,255,255,.95);
+
+  border:
+    1px solid
+    rgba(252,213,205,.95);
+
+  box-shadow:
+    0 8px 20px
+    rgba(60,58,95,.07);
+
+  font-size:12px;
+
+  font-weight:800;
+
+  color:#312C6D;
+}
+
+.profile-pill.class{
+  color:#22823e;
+
+  background:
+    rgba(248,255,248,.96);
+}
+
+
+/* =========================================================
+   SKILLS
+========================================================= */
+
+.section-title{
+  margin:
+    0 0 14px;
+
+  padding-left:7px;
+}
+
+.section-title h2{
+  margin:0;
+
+  font-size:31px;
+
+  letter-spacing:-.035em;
+
+  color:#1E1B43;
+}
+
+.section-title p{
+  margin:
+    5px 0 0;
+
+  color:#74708B;
+
+  font-size:12.5px;
+}
+
+.skill-grid{
+  display:grid;
+
+  grid-template-columns:
+    repeat(
+      6,
+      minmax(0,1fr)
+    );
+
+  gap:14px;
+
+  margin-bottom:28px;
+}
+
+.skill-card{
+  position:relative;
+
+  overflow:hidden;
+
+  min-height:340px;
+
+  padding:
+    17px 16px 13px;
+
+  border:
+    1px solid
+    rgba(255,255,255,.94);
+
+  border-radius:26px;
+
+  box-shadow:
+    0 14px 30px
+    rgba(57,54,99,.11);
+
+  display:grid;
+
+  grid-template-rows:
+    auto 1fr auto;
+
+  text-align:center;
+
+  transition:.2s ease;
+}
+
+button.skill-card:hover{
+  transform:
+    translateY(-4px);
+
+  box-shadow:
+    0 19px 38px
+    rgba(57,54,99,.16);
+}
+
+.skill-card.listening{
+  background:
+    linear-gradient(
+      180deg,
+      #FEF9F5,
+      #FFFBF8
+    );
+}
+
+.skill-card.reading{
+  background:
+    linear-gradient(
+      180deg,
+      #f3fff4,
+      #f8fff6
+    );
+}
+
+.skill-card.speaking{
+  background:
+    linear-gradient(
+      180deg,
+      #fff8ee,
+      #fffaf4
+    );
+}
+
+.skill-card.writing{
+  background:
+    linear-gradient(
+      180deg,
+      #fff1f7,
+      #fff8fb
+    );
+}
+
+.skill-card.practice{
+  background:
+    linear-gradient(
+      180deg,
+      #FEF6F0,
+      #FFFBF9
+    );
+}
+
+.skill-card.progress{
+  background:
+    linear-gradient(
+      180deg,
+      #FEF5EF,
+      #FFFBF8
+    );
+}
+
+.skill-top{
+  display:flex;
+
+  align-items:center;
+
+  justify-content:center;
+
+  min-height:96px;
+}
+
+.skill-icon-shell{
+  width:84px;
+
+  height:84px;
+
+  border-radius:50%;
+
+  display:grid;
+
+  place-items:center;
+
+  border:
+    1px solid
+    rgba(255,255,255,.9);
+
+  box-shadow:
+    0 11px 22px
+    rgba(57,54,99,.12);
+
+  font-size:43px;
+
+  background:#fff;
+}
+
+.listening .skill-icon-shell{
+  background:
+    linear-gradient(
+      145deg,
+      #FDECE1,
+      #fff
+    );
+}
+
+.reading .skill-icon-shell{
+  background:
+    linear-gradient(
+      145deg,
+      #e4f8e7,
+      #fff
+    );
+}
+
+.speaking .skill-icon-shell{
+  background:
+    linear-gradient(
+      145deg,
+      #fff0dc,
+      #fff
+    );
+}
+
+.writing .skill-icon-shell{
+  background:
+    linear-gradient(
+      145deg,
+      #ffe4ef,
+      #fff
+    );
+}
+
+.practice .skill-icon-shell{
+  background:
+    linear-gradient(
+      145deg,
+      #FEEEE3,
+      #fff
+    );
+}
+
+.progress .skill-icon-shell{
+  background:
+    linear-gradient(
+      145deg,
+      #FDEADE,
+      #fff
+    );
+}
+
+.skill-copy{
+  display:flex;
+
+  flex-direction:column;
+
+  align-items:center;
+
+  justify-content:flex-start;
+
+  padding:
+    5px 6px 0;
+}
+
+.skill-card h3{
+  margin:
+    0 0 8px;
+
+  font-size:23px;
+
+  line-height:1.08;
+
+  letter-spacing:-.03em;
+}
+
+.listening h3{
+  color:#F15048;
+}
+
+.reading h3{
+  color:#23924a;
+}
+
+.speaking h3{
+  color:#e67f22;
+}
+
+.writing h3{
+  color:#e65398;
+}
+
+.practice h3{
+  color:#F2584F;
+}
+
+.progress h3{
+  color:#F15249;
+}
+
+.skill-card p{
+  margin:0;
+
+  max-width:260px;
+
+  min-height:68px;
+
+  color:#413E4F;
+
+  font-size:12px;
+
+  line-height:1.48;
+}
+
+.character-circle{
+  width:78px;
+
+  height:78px;
+
+  margin:
+    12px auto 3px;
+
+  border-radius:50%;
+
+  display:grid;
+
+  place-items:center;
+
+  border:
+    1px solid
+    rgba(255,255,255,.95);
+
+  box-shadow:
+    0 9px 18px
+    rgba(60,58,95,.12);
+
+  overflow:hidden;
+
+  background:#fff;
+}
+
+.character-circle img{
+  width:135%;
+
+  height:135%;
+
+  object-fit:cover;
+
+  object-position:
+    50% 10%;
+
+  transform:
+    translateY(8px);
+}
+
+.skill-footer{
+  display:flex;
+
+  align-items:center;
+
+  justify-content:center;
+
+  gap:8px;
+
+  min-height:34px;
+}
+
+.skill-count{
+  padding:
+    7px 11px;
+
+  border-radius:999px;
+
+  font-size:10px;
+
+  font-weight:950;
+
+  background:#FEEFE5;
+
+  color:#575369;
+}
+
+.listening .skill-count{
+  background:#FEEEE3;
+  color:#F14C43;
+}
+
+.reading .skill-count{
+  background:#e6f7ea;
+  color:#238945;
+}
+
+.speaking .skill-count{
+  background:#ffeedc;
+  color:#de741d;
+}
+
+.writing .skill-count{
+  background:#ffe4ef;
+  color:#d94f8f;
+}
+
+.practice .skill-count{
+  background:#FEF0E7;
+  color:#F2544C;
+}
+
+.progress .skill-count{
+  background:#FEEEE4;
+  color:#F15249;
+}
+
+.skill-hint{
+  font-size:10px;
+
+  font-weight:850;
+
+  color:#8D89A2;
+}
+
+
+/* =========================================================
+   TEST SHELL
+========================================================= */
+
+.test-shell{
+  padding:22px;
+
+  border:
+    1px solid
+    rgba(255,255,255,.95);
+
+  border-radius:28px;
+
+  background:
+    rgba(255,255,255,.76);
+
+  box-shadow:
+    0 12px 28px
+    rgba(57,54,99,.09);
+}
+
+.test-head{
+  display:flex;
+
+  align-items:center;
+
+  justify-content:
+    space-between;
+
+  gap:16px;
+
+  margin-bottom:16px;
+}
+
+.test-head h2{
+  margin:0;
+
+  font-size:24px;
+
+  color:#1E1B43;
+}
+
+.test-head p{
+  margin:
+    5px 0 0;
+
+  color:#78748F;
+
+  font-size:12px;
+}
+
+.test-chip{
+  padding:
+    8px 12px;
+
+  border-radius:999px;
+
+  background:#FEF2EA;
+
+  color:#FA7942;
+
+  font-size:11px;
+
+  font-weight:900;
+}
+
+.test-grid{
+  display:grid;
+
+  grid-template-columns:
+    repeat(
+      3,
+      minmax(0,1fr)
+    );
+
+  gap:14px;
+}
+
+.test-card{
+  display:flex;
+
+  flex-direction:column;
+
+  min-height:238px;
+
+  padding:18px;
+
+  border:
+    1px solid
+    #FDEADD;
+
+  border-radius:20px;
+
+  background:#fff;
+
+  box-shadow:
+    0 8px 18px
+    rgba(55,52,100,.055);
+}
+
+.test-card-top{
+  display:flex;
+
+  align-items:center;
+
+  justify-content:
+    space-between;
+
+  gap:10px;
+}
+
+.test-icon{
+  width:44px;
+
+  height:44px;
+
+  border-radius:14px;
+
+  display:grid;
+
+  place-items:center;
+
+  background:#FEF3EB;
+
+  font-size:20px;
+}
+
+.test-label{
+  padding:
+    6px 9px;
+
+  border-radius:999px;
+
+  background:#FEF1E8;
+
+  color:#FA753C;
+
+  font-size:9px;
+
+  font-weight:950;
+
+  letter-spacing:.09em;
+
+  text-transform:uppercase;
+}
+
+.test-card h3{
+  margin:
+    14px 0 8px;
+
+  font-size:18px;
+
+  color:#1C193E;
+}
+
+.meta{
+  display:flex;
+
+  gap:6px;
+
+  flex-wrap:wrap;
+}
+
+.meta span{
+  padding:
+    5px 7px;
+
+  border:
+    1px solid
+    #FDEDE2;
+
+  border-radius:7px;
+
+  background:#FEF9F5;
+
+  color:#78748E;
+
+  font-size:10px;
+
+  font-weight:700;
+}
+
+.desc{
+  flex:1;
+
+  margin:
+    12px 0 16px;
+
+  color:#75708F;
+
+  font-size:12px;
+
+  line-height:1.55;
+}
+
+.launch{
+  width:100%;
+
+  padding:
+    11px 13px;
+
+  border:0;
+
+  border-radius:11px;
+
+  background:
+    linear-gradient(
+      135deg,
+      #F25E56,
+      #FB8A59
+    );
+
+  color:#fff;
+
+  font-weight:900;
+}
+
+.empty{
+  grid-column:
+    1 / -1;
+
+  padding:38px;
+
+  text-align:center;
+
+  color:#807C96;
+
+  border:
+    1px dashed
+    #FCD5CE;
+
+  border-radius:18px;
+
+  background:#fff;
+}
+
+.footer{
+  text-align:center;
+
+  color:#9D9AAD;
+
+  font-size:11px;
+
+  padding:
+    24px 0 4px;
+}
+
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media(max-width:1350px){
+
+  .skill-grid{
+    grid-template-columns:
+      repeat(
+        3,
+        minmax(0,1fr)
+      );
+  }
+
+}
+
+@media(max-width:980px){
+
+  .hero{
+    grid-template-columns:1fr;
+  }
+
+  .hero-side{
+    flex-direction:row;
+
+    justify-content:flex-start;
+
+    align-items:flex-start;
+
+    flex-wrap:wrap;
+  }
+
+  .hero-art-card{
+    max-width:210px;
+  }
+
+  .hero-profile-area{
+    max-width:260px;
+  }
+
+  .skill-grid{
+    grid-template-columns:
+      repeat(
+        2,
+        minmax(0,1fr)
+      );
+  }
+
+  .test-grid{
+    grid-template-columns:
+      repeat(
+        2,
+        minmax(0,1fr)
+      );
+  }
+
+  .login-shell{
+    grid-template-columns:1fr;
+  }
+
+  .login-art{
+    min-height:340px;
+  }
+
+}
+
+@media(max-width:700px){
+
+  main,
+  .topbar-inner{
+    width:
+      min(
+        100% - 16px,
+        1500px
+      );
+  }
+
+  .hero{
+    padding:22px;
+  }
+
+  .hero h1{
+    font-size:46px;
+  }
+
+  .hero-sub{
+    font-size:15px;
+  }
+
+  .skill-grid,
+  .test-grid{
+    grid-template-columns:1fr;
+  }
+
+  .form-grid{
+    grid-template-columns:1fr;
+  }
+
+  .login-copy{
+    padding:
+      32px 24px;
+  }
+
+  .login-copy h1{
+    font-size:36px;
+  }
+
+  .hero-side{
+    flex-direction:column;
+
+    align-items:center;
+  }
+
+  .hero-art-card,
+  .hero-profile-area{
+    max-width:100%;
+
+    width:100%;
+  }
+
+}
+
+
+/* Student class selection and personal photo */
+.class-help{display:block;margin-top:6px;font-size:12px;color:#6E6986}
+.student-photo-field{margin:16px 0 12px}
+.student-photo-field>label{display:block;font-weight:800;color:#272457;margin-bottom:8px}
+.student-photo-row{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.student-photo-row input[type=file]{max-width:100%;font-size:13px}
+.student-photo-preview,.student-avatar{width:74px;height:74px;object-fit:cover;border-radius:50%;border:3px solid #FDEADD;background:#FEF6F1}
+.student-avatar{width:82px;height:82px;margin:0 auto 10px;display:block}
+.student-avatar[hidden],.student-photo-preview[hidden]{display:none}
+.hero-art img.student-photo-active{aspect-ratio:3/4;object-fit:cover;object-position:center;}
+
+
+/* Simple centered footer: show only the existing number of tests/label. */
+#homeSkills .skill-footer{justify-content:center;align-items:center;min-height:64px;padding-top:5px}
+#homeSkills .skill-count{font-size:13px;font-weight:900;padding:10px 19px;min-width:74px;text-align:center;letter-spacing:.01em}
+#homeSkills .skill-copy{justify-content:flex-start}
+
+/* Three clear academic pathways, replacing duplicated six-card home. */
+.portal-main-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-bottom:28px}
+.portal-category{font:inherit;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:13px;min-height:300px;
+ background:#fff;border:2px solid #FDEADD;border-radius:27px;padding:26px;box-shadow:0 13px 24px rgba(39,35,87,.08);transition:transform .2s,border-color .2s}
+.portal-category:hover{transform:translateY(-4px);border-color:#FB8F61}
+.portal-category.mock{background:linear-gradient(160deg,#fff,#FEF6F0)}
+.portal-category.practice{background:linear-gradient(160deg,#fff,#FEF6F1)}
+.portal-category.foundation{background:linear-gradient(160deg,#fff,#EDFBFA)}
+.portal-ico{display:grid;place-items:center;width:66px;height:66px;background:#fff;border-radius:20px;font-size:34px;box-shadow:0 5px 14px #2e1a5a12}
+.portal-en{letter-spacing:.11em;color:#FA773E;font-size:11px;font-weight:900}
+.portal-category h3{margin:0;color:#221F4D;font-size:25px}.portal-category p{margin:0;color:#66627A;line-height:1.6}
+.portal-action{margin-top:auto;font-weight:900;color:#312C6D;font-size:14px}
+.portal-mock-picker{padding:22px;border:1px solid #FCE1CC;background:#fff;border-radius:23px;margin:-8px 0 30px;box-shadow:0 12px 30px #28145612}
+.portal-mock-heading{display:flex;justify-content:space-between;align-items:center;gap:10px}.portal-mock-heading h3{margin:0;color:#29255A}.portal-mock-heading button{border:0;background:#FEF6F0;border-radius:10px;padding:10px 15px;cursor:pointer}
+.portal-skill-picks{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:16px}
+.portal-skill-picks button{border:1px solid #FCE2CE;background:#FFFAF7;padding:20px 9px;border-radius:16px;color:#2E2A68;font:800 15px system-ui;cursor:pointer}
+.portal-skill-picks button:hover{background:#FEF0E6}
+@media(max-width:950px){.portal-main-grid{grid-template-columns:1fr}.portal-category{min-height:220px}.portal-skill-picks{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:500px){.portal-skill-picks{grid-template-columns:1fr}}
+</style>
+<style>
+.test-route-head{display:flex;justify-content:space-between;align-items:center;gap:16px;margin:0 0 22px;color:#F2564E;font-size:12px;font-weight:900;letter-spacing:.07em}
+.test-back{border:1px solid #FCD5CD;background:#fff;color:#312C6D;border-radius:12px;padding:11px 16px;font-weight:850}
+#testSection{margin-top:0;min-height:65vh}
+</style>
+<style>
+.install-pwa-btn{border:1px solid rgba(49,44,109,.25);background:#312C6D;color:#fff;
+border-radius:12px;padding:9px 13px;font-weight:800;font-size:12px;white-space:nowrap}
+@media(max-width:580px){.install-pwa-btn{font-size:11px;padding:9px}.topbar-inner{gap:7px}
+.student-mini #miniInfo{display:none}}
+</style>
+<link data-sc-site-theme="1" rel="stylesheet" href="assets/site-electric-blue.css?v=20261118-blue02"><style>.portal-main-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}.portal-category.progress{background:linear-gradient(150deg,#fff,#FEF3EB)!important;border:1px solid #FDEADD!important}.portal-category.progress .portal-en,.portal-category.progress h3{color:#312C6D!important}@media(max-width:700px){.portal-main-grid{grid-template-columns:1fr!important}}</style><style id="sc-home-category-vivid">
+/* Clearer four-way home navigation. Colours are distinct yet consistent with each area. */
+#homeHero .portal-main-grid,.portal-main-grid{gap:22px!important}
+.portal-category{position:relative;overflow:hidden;border-width:2px!important;box-shadow:0 12px 28px rgba(45,41,99,.09)!important;transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease!important}
+.portal-category.mock{
+ --portal-color:#168E82;--portal-border:#4ECCBF;--portal-soft:#CFF1EE;
+ background:linear-gradient(138deg,#F1FCFB 0%,#DDF5F3 64%,#C6EFEB 100%)!important;
+ border-color:#62D1C6!important;
+}
+.portal-category.practice{
+ --portal-color:#312C6D;--portal-border:#F36860;--portal-soft:#FDEADD;
+ background:linear-gradient(138deg,#FEF8F4 0%,#FDEDE2 64%,#FCD3CB 100%)!important;
+ border-color:#F36C65!important;
+}
+.portal-category.foundation{
+ --portal-color:#168277;--portal-border:#73D6CD;--portal-soft:#D5F2E1;
+ background:linear-gradient(138deg,#F4FCF7 0%,#E0F5E9 64%,#C8ECD8 100%)!important;
+ border-color:#7FDAD1!important;
+}
+.portal-category.progress{
+ --portal-color:#312C6D;--portal-border:#F36A63;--portal-soft:#FDEADD;
+ background:linear-gradient(138deg,#FEF9F5 0%,#FDEDE2 64%,#FCD4CC 100%)!important;
+ border:2px solid #F36B64!important;
+}
+.portal-category .portal-ico{background:rgba(255,255,255,.90)!important;border:1px solid color-mix(in srgb,var(--portal-color) 18%,transparent)!important;color:var(--portal-color)!important;box-shadow:0 7px 18px rgba(41,37,90,.09)!important}
+.portal-category .portal-ico svg{color:var(--portal-color)!important;stroke:currentColor!important}
+.portal-category .portal-en,.portal-category h3,.portal-category .portal-action{color:var(--portal-color)!important}
+.portal-category .portal-en{font-size:12px!important;letter-spacing:.09em}
+.portal-category h3{font-weight:900!important}
+.portal-category p{color:#363267!important}
+.portal-category .portal-action{display:inline-flex;align-items:center;min-height:37px;font-weight:900!important;letter-spacing:.005em}
+.portal-category:is(:hover,:focus-visible){transform:translateY(-4px);border-color:var(--portal-color)!important;box-shadow:0 18px 35px rgba(45,41,101,.16)!important}
+.portal-category:focus-visible{outline:3px solid var(--portal-color)!important;outline-offset:3px}
+@media(max-width:700px){.portal-category{min-height:230px!important}.portal-main-grid{gap:15px!important}}
+</style><link rel="stylesheet" href="./assets/portal-dashboard-2026.css?v=20261121-no-legacy-colours09"><link data-sc-quick-theme="1" rel="stylesheet" href="Practice/shared/smartcom-ui.css?v=20261121-center-nav22">
+<style id="sc-legacy-guard">#sc-note-button,.sc-vocab-notebook-trigger,.sc-notebook-toggle,#sc-vocab-floating,#sc-vocab-btn{display:none!important;visibility:hidden!important}#sc-quick-shell .sc-capsule-tooltip::after{content:none!important;display:none!important}</style>
+<script data-sc-outline-icons="1" defer src="assets/smartcom-outline-icons.js?v=20261121-prepaint11"></script>
+<style id="sc-test-route-theme">
+/* Test is its own navigation view, using the same teal palette as the main TEST folder. */
+body.sc-test-route{--sc-test:#168E82;--sc-test-dark:#126B62;--sc-test-soft:#CFF1EE;background:#F1FCFB!important}
+body.sc-test-route .portal-mock-picker{
+ display:block!important;max-width:1050px!important;margin:22px auto 42px!important;
+ padding:28px!important;background:linear-gradient(135deg,#F1FCFB,#CFF1EE)!important;
+ border:2px solid #6CD4CA!important;border-radius:24px!important;
+ box-shadow:0 14px 30px rgba(20,117,107,.1)!important;
+}
+body.sc-test-route .portal-mock-picker.hidden{display:none!important}
+body.sc-test-route .portal-mock-heading{display:flex!important;align-items:center!important;justify-content:flex-start!important;gap:20px!important;flex-wrap:wrap!important}
+body.sc-test-route .portal-mock-heading h3,body.sc-test-route .test-head h2{color:#126B62!important}
+body.sc-test-route .portal-mock-heading button,body.sc-test-route #backToSkills{
+ background:#fff!important;color:#126B62!important;
+ border:1px solid #73D6CC!important;border-radius:12px!important;
+ padding:10px 15px!important;font-weight:800!important;cursor:pointer!important;
+}
+body.sc-test-route .portal-skill-picks{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:14px!important}
+body.sc-test-route .portal-skill-picks button{
+ min-height:118px!important;padding:22px 10px!important;
+ background:#fff!important;color:#168E82!important;
+ border:1.5px solid #7FDAD1!important;border-radius:18px!important;
+ font-size:18px!important;font-weight:850!important;box-shadow:0 7px 16px #196A7710!important;
+}
+body.sc-test-route .portal-skill-picks button:hover{background:#DDF5F3!important;border-color:#168E82!important}
+body.sc-test-route .test-shell{background:linear-gradient(145deg,#F1FCFB,#E5F8F6)!important;border:1px solid #98E1DA!important}
+body.sc-test-route .test-chip,body.sc-test-route .launch{background:#168E82!important;border-color:#168E82!important;color:#fff!important}
+body.sc-test-route .test-card{border-color:#AAE6E0!important}
+@media(max-width:600px){body.sc-test-route .portal-mock-picker{margin:14px 10px!important;padding:15px!important}body.sc-test-route .portal-skill-picks{gap:8px!important}body.sc-test-route .portal-skill-picks button{min-height:88px!important;font-size:14px!important}}
+</style>
+<style id="sc-tests-dedicated-layout">
+html,body.sc-tests-dedicated{scroll-behavior:auto!important}
+body.sc-tests-dedicated #homeHero,
+body.sc-tests-dedicated #homeHeading,
+body.sc-tests-dedicated #homeSkills{display:none!important;visibility:hidden!important}
+body.sc-tests-dedicated #dashboardView{max-width:1190px!important;margin:0 auto!important;width:100%!important}
+body.sc-tests-dedicated #mockPicker,body.sc-tests-dedicated #testSection{position:relative!important;top:auto!important;margin-left:auto!important;margin-right:auto!important}
+
+/* Dedicated TEST page: never render the home portal underneath the test catalog. */
+body.sc-tests-dedicated #homeHero,
+body.sc-tests-dedicated #homeHeading,
+body.sc-tests-dedicated #homeSkills{display:none!important}
+body.sc-tests-dedicated #dashboardView>.topbar{display:none!important}
+body.sc-tests-dedicated #mockPicker,
+body.sc-tests-dedicated #testSection{max-width:1160px!important}
+body.sc-tests-dedicated #testSection.hidden,body.sc-tests-dedicated #mockPicker.hidden{display:none!important}
+body.sc-tests-dedicated #testSection{margin-top:24px!important}
+body.sc-tests-dedicated .portal-mock-heading h3{color:#12766C!important}
+</style>
+
+<style id="sc-test-practice-matched">
+body.sc-tests-dedicated #mockPicker.portal-mock-picker{
+ width:100%!important;max-width:1160px!important;margin:16px auto 42px!important;
+ padding:0!important;border:0!important;background:transparent!important;
+ box-shadow:none!important;border-radius:0!important
+}
+body.sc-tests-dedicated .sc-test-section-head{display:flex;align-items:center;justify-content:space-between;gap:15px;margin:0 0 20px}
+body.sc-tests-dedicated .sc-test-section-head h2{margin:0;color:#14887C;font-size:clamp(22px,2.5vw,27px);letter-spacing:-.5px}
+body.sc-tests-dedicated .sc-test-section-head p{margin:5px 0 0;font-size:13px;color:#797491}
+body.sc-tests-dedicated .sc-test-count{padding:9px 14px;background:#DDF5F3;color:#117C71;font:800 12px system-ui;border-radius:22px;white-space:nowrap}
+body.sc-tests-dedicated #mockPicker .portal-skill-picks.sc-test-skill-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:20px!important;max-width:1080px;margin:0 auto!important}
+body.sc-tests-dedicated #mockPicker .sc-test-skill-card{
+ appearance:none!important;text-align:left!important;display:flex!important;flex-direction:column!important;align-items:stretch!important;
+ gap:13px!important;position:relative;min-height:245px!important;
+ background:#fff!important;border:3px solid #fff!important;border-radius:25px!important;
+ padding:25px 28px!important;color:#175952!important;
+ box-shadow:0 8px 0 rgba(46,157,146,.14),0 17px 30px rgba(17,121,111,.1)!important;
+ transition:transform .18s,box-shadow .18s,border-color .18s!important;
+ cursor:pointer!important
+}
+body.sc-tests-dedicated #mockPicker .sc-test-skill-card:hover,
+body.sc-tests-dedicated #mockPicker .sc-test-skill-card:focus-visible{
+ background:#fff!important;transform:translateY(-4px)!important;
+ border-color:#A0E4DD!important;
+ box-shadow:0 12px 0 rgba(46,157,146,.14),0 23px 35px rgba(17,121,111,.17)!important;
+ outline:none!important
+}
+body.sc-tests-dedicated #mockPicker .sc-test-skill-symbol{
+ display:grid;place-items:center;width:76px;height:76px;flex:none;
+ border-radius:23px;background:linear-gradient(145deg,#fff,var(--tint));
+ box-shadow:0 6px 16px rgba(22,96,89,.12),inset 0 1px 0 #fff;
+ color:var(--icon);transition:transform .2s
+}
+body.sc-tests-dedicated #mockPicker .sc-test-skill-symbol svg{display:block;width:53px;height:53px;overflow:visible}
+body.sc-tests-dedicated #mockPicker .sc-test-skill-card:hover .sc-test-skill-symbol{transform:translateY(-3px) rotate(-3deg)}
+body.sc-tests-dedicated #mockPicker .sc-test-skill-card strong{
+ display:block;color:#127A70;font-size:22px!important;font-weight:850!important;letter-spacing:-.6px;line-height:1.2
+}
+body.sc-tests-dedicated #mockPicker .sc-test-skill-description{font:400 13px/1.55 system-ui;color:#6F6A87!important;max-width:370px}
+body.sc-tests-dedicated #mockPicker .sc-test-skill-go{
+ align-self:flex-end;margin-top:auto;padding:8px 15px;background:#DFF6F4;
+ color:#117C71;border-radius:20px;font:800 12px/1.2 system-ui
+}
+body.sc-tests-dedicated #mockPicker .sc-test-home-link{
+ margin:26px 0 0!important;padding:10px 15px!important;
+ border:1px solid #9AE2DB!important;border-radius:12px!important;
+ color:#127A70!important;background:#fff!important;font-weight:800!important;cursor:pointer
+}
+@media(max-width:650px){
+ body.sc-tests-dedicated #mockPicker .portal-skill-picks.sc-test-skill-grid{grid-template-columns:1fr!important;gap:15px!important}
+ body.sc-tests-dedicated #mockPicker .sc-test-skill-card{min-height:190px!important;padding:19px!important}
+ body.sc-tests-dedicated #mockPicker .sc-test-skill-symbol{width:65px;height:65px}
+ body.sc-tests-dedicated #mockPicker .sc-test-skill-symbol svg{width:46px;height:46px}
+ body.sc-tests-dedicated .sc-test-section-head{align-items:flex-start}
+ body.sc-tests-dedicated .sc-test-count{font-size:10px;padding:6px 9px}
+}
+</style>
+<style id="sc-test-header-navigation">
+body.sc-tests-dedicated .topbar-inner{display:flex!important;align-items:center!important;gap:16px!important}
+body.sc-tests-dedicated .sc-tests-header-home{
+ display:inline-flex!important;align-items:center!important;justify-content:center!important;
+ flex-shrink:0!important;position:static!important;
+ padding:10px 15px!important;min-width:0!important;min-height:40px!important;
+ background:#fff!important;color:#312C6D!important;
+ border:1px solid #FCCDC4!important;border-radius:12px!important;
+ font:800 13px/1.3 system-ui,sans-serif!important;cursor:pointer!important;
+ box-shadow:none!important;white-space:nowrap!important;
+}
+body.sc-tests-dedicated .student-mini{margin-left:auto!important;display:flex!important;align-items:center!important;gap:10px!important}
+body.sc-tests-dedicated .student-mini #changeStudentTop{
+ display:inline-flex!important;align-items:center!important;justify-content:center!important;
+ background:#FEF1E8!important;color:#312C6D!important;
+ border:1px solid #FAAA9A!important;border-radius:11px!important;
+ padding:10px 13px!important;min-height:38px!important;min-width:110px!important;
+ font:800 12px/1.2 system-ui,sans-serif!important;
+ opacity:1!important;visibility:visible!important;
+ text-indent:0!important;letter-spacing:0!important;white-space:nowrap!important;cursor:pointer!important;
+}
+body.sc-tests-dedicated .student-mini #changeStudentTop:hover{background:#FDEADD!important}
+body.sc-tests-dedicated .sc-test-home-link{display:none!important}
+@media(max-width:620px){
+ body.sc-tests-dedicated .topbar-inner{flex-wrap:wrap!important;gap:7px!important;padding:9px 12px!important}
+ body.sc-tests-dedicated .sc-tests-header-home{padding:9px 10px!important;font-size:12px!important}
+ body.sc-tests-dedicated .brand small{display:none!important}
+ body.sc-tests-dedicated .student-mini{margin-left:auto!important}
+ body.sc-tests-dedicated .student-mini #changeStudentTop{min-width:0!important;padding:9px!important}
+}
+</style>
+<link data-sc-unified-style rel="stylesheet" href="Practice/shared/smartcom-ui.css?v=20261121-center-nav22">
+<link rel="stylesheet" href="assets/test-hub-home-v2.css?v=20261203-hub02">
+</head>
+
+
+<body class="sc-hub-refresh sc-test-route sc-tests-dedicated">
+
+
+<header class="sc-unified-header"><div class="sc-unified-inner">
+<button type="button" id="closeMockPicker" class="sc-unified-home">Trang chủ</button><div class="sc-unified-brand"><span class="sc-unified-brand-mark" aria-hidden="true">T</span><span class="sc-unified-brand-copy"><strong>TIEP</strong><small>Học tiếng Anh mỗi ngày</small></span></div>
+<button type="button" id="installAppBtn" class="sc-unified-install hidden" aria-label="Cài IELTS Test lên điện thoại">⬇ Cài ứng dụng</button>
+<div class="sc-unified-user student-mini hidden" id="studentMini"><span id="miniInfo" class="sc-unified-user-name"></span><button id="changeStudentTop" class="sc-unified-change" type="button">Đổi học sinh</button></div>
+</div></header>
+
+
+<main>
+
+
+  <section
+    id="loginView"
+    class="login-wrap"
+  >
+
+    <div class="login-shell">
+
+      <div class="login-copy">
+
+        <div class="eyebrow">
+          ✨ TIEP
+        </div>
+
+
+        <h1>
+          Học IELTS theo cách trực quan hơn.
+        </h1>
+
+
+        <p>
+          Nhập Họ tên và Lớp. Hệ thống sẽ lưu profile trên
+          trình duyệt và tự điền lại khi mở các bài luyện.
+        </p>
+
+
+        <form id="studentForm">
+
+          <div class="form-grid">
+
+            <div class="field">
+
+              <label>
+                Họ và tên
+              </label>
+
+              <input
+                id="studentName"
+                autocomplete="name"
+                placeholder="Nguyễn Văn A"
+              >
+
+            </div>
+
+
+            <div class="field">
+
+              <label>
+                Lớp
+              </label>
+
+              <input
+                id="studentClass"
+                list="studentClassOptions"
+                autocomplete="off"
+                placeholder="Tìm lớp, ví dụ XD..."
+                aria-describedby="classHelp"
+                required
+              >
+              <datalist id="studentClassOptions">
+                <option value="XD25A02.1"></option>
+                <option value="XD25A02.2"></option>
+                <option value="XD26A03.1"></option>
+                <option value="SS26.1"></option>
+                <option value="SS25A01.1"></option>
+                <option value="SS25IE2"></option>
+                <option value="OP.AD.07"></option>
+                <option value="OP.ESS.11"></option>
+                <option value="TEST"></option>
+              </datalist>
+              <small id="classHelp" class="class-help">Chỉ chọn một trong 9 lớp có sẵn.</small>
+
+            </div>
+
+          </div>
+
+
+
+          <div class="student-photo-field">
+            <label for="studentPhotoInput">Ảnh đại diện học sinh (không bắt buộc)</label>
+            <div class="student-photo-row">
+              <img id="studentPhotoPreview" class="student-photo-preview" alt="Xem trước ảnh đại diện" hidden>
+              <div>
+                <input id="studentPhotoInput" type="file" accept="image/jpeg,image/png,image/webp,image/gif" aria-describedby="photoHint">
+                <small id="photoHint" class="class-help">Chọn ảnh JPG, PNG hoặc WebP (tối đa 3 MB). Ảnh được lưu trên thiết bị này.</small>
+              </div>
+            </div>
+          </div>
+
+          <div
+            class="error"
+            id="formError"
+          ></div>
+
+
+          <button
+            class="start-btn"
+            type="submit"
+          >
+            Vào kho luyện thi →
+          </button>
+
+        </form>
+
+      </div>
+
+
+      <div class="login-art">
+
+        <img
+          src="./4FXyF.jpg"
+          alt="Nhân vật đồng hành"
+          onerror="this.style.display='none'"
+        >
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <section
+    id="dashboardView"
+    class="hidden"
+  >
+
+
+    <section class="hero" id="homeHero">
+
+      <div class="hero-main">
+
+        <div class="eyebrow">
+          ✨ KHO LUYỆN THI
+        </div>
+
+
+        <h1 id="welcomeTitle">
+          Xin chào!
+        </h1>
+
+
+        <p class="hero-sub">
+          Làm Test để theo dõi trình độ · Luyện tập để củng cố
+          từng dạng bài theo tốc độ của riêng bạn.
+        </p>
+
+
+        <div class="hero-bottom">
+
+          <div class="hero-chip">
+            🎧 Listening
+          </div>
+
+          <div class="hero-chip">
+            📖 Reading
+          </div>
+
+          <div class="hero-chip">
+            💬 Speaking
+          </div>
+
+          <div class="hero-chip">
+            ✍️ Writing
+          </div>
+
+          <div class="hero-chip">
+            🎯 Luyện tập
+          </div>
+
+          <div class="hero-chip">
+            🔄 Auto cập nhật đề mới
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <div class="hero-side">
+
+        <div class="hero-art-card">
+
+          <div class="hero-art">
+
+            <img
+              id="studentHeroPhoto"
+              src="./4FXyF.jpg"
+              alt="Ảnh đại diện học sinh hoặc nhân vật đồng hành"
+              onerror="this.src='./4FXyF.jpg';this.onerror=null"
+            >
+
+          </div>
+
+        </div>
+
+
+        <div class="hero-profile-area">
+
+          <div class="profile-pill">
+
+            <b>
+              👤 Học sinh:
+            </b>
+
+            <span id="profileName"></span>
+
+          </div>
+
+
+          <div class="profile-pill class">
+
+            <b>
+              📚 Lớp:
+            </b>
+
+            <span id="profileClass"></span>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <div class="section-title" id="homeHeading">
+
+      <h2>
+        Hành trình học IELTS
+      </h2>
+
+      <p>
+        Chọn khu vực học tập hoặc thi thử.
+      </p>
+
+    </div>
+
+
+    <section id="homeSkills" class="hidden" hidden aria-hidden="true"></section>
+<section class="portal-mock-picker hidden" id="mockPicker" aria-label="Chọn kỹ năng thi thử">
+ <div class="sc-test-section-head sc-test-hub-hero">
+ <div class="sc-test-hub-copy"><span class="sc-test-hub-kicker">TIEP · IELTS TEST</span><h2>Thi thử IELTS</h2><p>Khám phá kho đề và luyện tập theo định dạng bài thi IELTS trên máy tính.</p><div class="sc-test-hub-tags"><span>4 kỹ năng</span><span>Đề thi theo từng kỹ năng</span><span>Theo dõi kết quả</span></div></div>
+ <svg class="sc-test-hub-art" viewBox="0 0 220 130" aria-hidden="true"><circle cx="139" cy="65" r="58" fill="#B8EFEA" opacity=".55"/><rect x="57" y="20" width="108" height="87" rx="13" fill="#fff" stroke="#91DFD7" stroke-width="2" transform="rotate(-8 110 60)"/><rect x="83" y="17" width="104" height="90" rx="13" fill="#F9FFFE" stroke="#7DD9D0" stroke-width="2"/><path d="M101 40h65M101 53h48M101 66h59" stroke="#79D8CF" stroke-width="5" stroke-linecap="round"/><circle cx="164" cy="89" r="24" fill="#18A99B"/><path d="m153 89 8 8 14-17" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M36 37v18m-9-9h18M198 12v18m-9-9h18" stroke="#F9BF93" stroke-width="3" stroke-linecap="round"/><circle cx="41" cy="91" r="6" fill="#F5C66B"/></svg>
+ </div>
+ <div class="portal-skill-picks sc-test-skill-grid">
+<button type="button" class="sc-test-skill-card" data-skill="listening" style="--tint:#D9F4F1;--icon:#127D72"><span class="sc-test-skill-symbol"><svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M13 32a19 19 0 0 1 38 0" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/><rect x="10" y="29" width="11" height="19" rx="5.5" fill="url(#li-grad)" stroke="currentColor" stroke-width="2.6"/><rect x="43" y="29" width="11" height="19" rx="5.5" fill="url(#li-grad)" stroke="currentColor" stroke-width="2.6"/><path d="M49 48c0 6-6 8-13 8h-3" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><rect x="27" y="52" width="9" height="5" rx="2.5" fill="currentColor"/><path d="M26 25v14m6-19v24m6-17v10" stroke="#22D5C3" stroke-width="2.6" stroke-linecap="round"/><defs><linearGradient id="li-grad" x1="10" y1="29" x2="55" y2="50" gradientUnits="userSpaceOnUse"><stop stop-color="#FEF9F6"/><stop offset="1" stop-color="#8DEFE5"/></linearGradient></defs></svg></span><strong>Listening Test</strong><span class="sc-test-skill-description">Luyện đề IELTS Listening gồm 4 phần, 40 câu hỏi và giới hạn thời gian.</span><span class="sc-test-skill-meta"><span>4 Sections</span><span>40 câu hỏi</span><span>Audio</span></span><span class="sc-test-skill-go">Vào làm đề</span></button>
+<button type="button" class="sc-test-skill-card" data-skill="reading" style="--tint:#DFF6F4;--icon:#18766D"><span class="sc-test-skill-symbol"><svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M32 17c-6-6-15-7-24-5v37c10-2 18 0 24 5 6-5 14-7 24-5V12c-9-2-18-1-24 5Z" fill="url(#re-grad)" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="M32 17v37M16 23c4-.5 8 0 11 2m-11 7c4-.5 8 0 11 2m10-9c3-2 7-2.5 11-2m-11 11c3-2 7-2.5 11-2" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><path d="M37 9h9v12l-4.5-3-4.5 3V9Z" fill="#F36A63"/><defs><linearGradient id="re-grad" x1="9" y1="12" x2="55" y2="52" gradientUnits="userSpaceOnUse"><stop stop-color="#FEF7F3"/><stop offset="1" stop-color="#FAB6A9"/></linearGradient></defs></svg></span><strong>Reading Test</strong><span class="sc-test-skill-description">Luyện đề IELTS Reading với 3 passages, 40 câu hỏi và 60 phút.</span><span class="sc-test-skill-meta"><span>3 Passages</span><span>40 câu hỏi</span><span>60 phút</span></span><span class="sc-test-skill-go">Vào làm đề</span></button>
+<button type="button" class="sc-test-skill-card" data-skill="writing" style="--tint:#DDF5F3;--icon:#168B7F"><span class="sc-test-skill-symbol"><svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M13 10h29l9 9v35H13a5 5 0 0 1-5-5V15a5 5 0 0 1 5-5Z" fill="url(#wr-grad)" stroke="currentColor" stroke-width="2.8" stroke-linejoin="round"/><path d="M42 10v10h9M17 28h16M17 36h11M17 44h14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="m39 44 14-17 5 4-14 17-8 3 3-7Z" fill="#FFB74A" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/><path d="m49 31 5 4M39 44l5 4" stroke="currentColor" stroke-width="2.3"/><defs><linearGradient id="wr-grad" x1="10" y1="10" x2="53" y2="52" gradientUnits="userSpaceOnUse"><stop stop-color="#FFFDF1"/><stop offset="1" stop-color="#DBF7E8"/></linearGradient></defs></svg></span><strong>Writing Test</strong><span class="sc-test-skill-description">Làm đề IELTS Writing Task 1 và Task 2, luyện viết theo yêu cầu bài thi.</span><span class="sc-test-skill-meta"><span>Task 1</span><span>Task 2</span></span><span class="sc-test-skill-go">Vào làm đề</span></button>
+<button type="button" class="sc-test-skill-card" data-skill="speaking" style="--tint:#D5F3F0;--icon:#166E65"><span class="sc-test-skill-symbol"><svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><rect x="22" y="8" width="20" height="33" rx="10" fill="url(#sp-grad)" stroke="currentColor" stroke-width="3"/><path d="M16 29v3a16 16 0 0 0 32 0v-3M32 48v9m-9 0h18M28 18h8m-8 7h8m-8 7h8" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M10 19c-3 4-3 10 0 14M54 19c3 4 3 10 0 14" stroke="#FB8B5A" stroke-width="3" stroke-linecap="round"/><defs><linearGradient id="sp-grad" x1="22" y1="8" x2="43" y2="43" gradientUnits="userSpaceOnUse"><stop stop-color="#FEF9F6"/><stop offset="1" stop-color="#FBCEAB"/></linearGradient></defs></svg></span><strong>Speaking Test</strong><span class="sc-test-skill-description">Luyện đề Speaking Part 1, Part 2 và Part 3 với tính năng ghi âm.</span><span class="sc-test-skill-meta"><span>Part 1–3</span><span>Ghi âm</span></span><span class="sc-test-skill-go">Vào làm đề</span></button>
+ </div>
+ 
+</section>
+
+<section
+      class="test-shell hidden"
+      id="testSection"
+    >
+      <div class="test-route-head"><button type="button" id="backToSkills" class="test-back">← Quay lại TEST</button><span>TIEP · TEST</span></div>
+
+      <div class="test-head">
+
+        <div>
+
+          <h2 id="testTitle">
+            Listening Tests
+          </h2>
+
+          <p id="testDesc">
+            Chọn đề muốn bắt đầu.
+          </p>
+
+        </div>
+
+
+        <div
+          class="test-chip"
+          id="testChip"
+        >
+          0 đề
+        </div>
+
+      </div>
+
+
+      <div
+        id="testGrid"
+        class="test-grid"
+      ></div>
+
+    </section>
+
+
+    <div class="footer">
+      Tiep
+    </div>
+
+  </section>
+
+</main>
+
+
+<script>
+
+const STUDENT_KEY=
+'IELTS_PRACTICE_STUDENT';
+
+
+const VALID_CLASSES = Object.freeze(["XD25A02.1","XD25A02.2","XD26A03.1","SS26.1","SS25A01.1","SS25IE2","OP.AD.07","OP.ESS.11","TEST"]);
+
+function canonicalClass(value) {
+  const input = String(value || '').trim().toUpperCase();
+  return VALID_CLASSES.find(value => value.toUpperCase() === input) || '';
+}
+
+const PHOTO_DB = 'IELTS_PRACTICE_PROFILE_PHOTOS';
+const PHOTO_STORE = 'photos';
+let photoPreviewUrl = null;
+let pendingStudentPhoto = null;
+let photoStoreRequest = null;
+
+function openPhotoDb() {
+  return new Promise((resolve,reject) => {
+    if(!window.indexedDB) return reject(new Error('Không có IndexedDB'));
+    const request = indexedDB.open(PHOTO_DB, 1);
+    request.onupgradeneeded = () => {
+      if (!request.result.objectStoreNames.contains(PHOTO_STORE)) {
+        request.result.createObjectStore(PHOTO_STORE);
+      }
+    };
+    request.onsuccess=()=>resolve(request.result);
+    request.onerror=()=>reject(request.error);
+  });
+}
+async function storeStudentPhoto(student,file){
+  const db=await openPhotoDb();
+  try {
+    await new Promise((resolve,reject)=>{
+      const tx=db.transaction(PHOTO_STORE,'readwrite');
+      tx.objectStore(PHOTO_STORE).put(file, student.name.toLowerCase()+'::'+student.className);
+      tx.oncomplete=resolve;
+      tx.onerror=()=>reject(tx.error);
+    });
+  } finally { db.close(); }
+}
+async function readStudentPhoto(student){
+  if(!student)return null;
+  const db=await openPhotoDb();
+  try{
+    return await new Promise((resolve,reject)=>{
+      const tx=db.transaction(PHOTO_STORE,'readonly');
+      const req=tx.objectStore(PHOTO_STORE).get(student.name.toLowerCase()+'::'+student.className);
+      req.onsuccess=()=>resolve(req.result||null);
+      req.onerror=()=>reject(req.error);
+    });
+  } finally { db.close(); }
+}
+let photoDisplaySequence=0;
+async function displayStudentPhoto(student){
+  const sequence=++photoDisplaySequence;
+  const file=await readStudentPhoto(student).catch(()=>null);
+  if(sequence!==photoDisplaySequence)return;
+  if(photoPreviewUrl)URL.revokeObjectURL(photoPreviewUrl);
+  photoPreviewUrl=file ? URL.createObjectURL(file) : null;
+  const hero=$('studentHeroPhoto');
+  if(hero){
+    hero.onerror=()=>{hero.onerror=null;hero.src='./4FXyF.jpg';};
+    hero.src=photoPreviewUrl||'./4FXyF.jpg';
+    hero.classList.toggle('student-photo-active',Boolean(photoPreviewUrl));
+    hero.alt=photoPreviewUrl?'Ảnh đại diện của học sinh':'Nhân vật đồng hành mặc định';
+  }
+  const preview=$('studentPhotoPreview');
+  if(preview){
+    preview.hidden=!photoPreviewUrl;
+    if(photoPreviewUrl)preview.src=photoPreviewUrl;
+    else preview.removeAttribute('src');
+  }
+}
+const photoInput=document.getElementById('studentPhotoInput');
+if(photoInput){
+  photoInput.addEventListener('change',()=>{
+    const file=photoInput.files?.[0]||null;
+    if(!file){pendingStudentPhoto=null;displayStudentPhoto(currentStudent);return;}
+    if(!['image/jpeg','image/png','image/webp','image/gif'].includes(file.type)||file.size>3*1024*1024){
+      photoInput.value='';
+      pendingStudentPhoto=null;
+      $('formError').textContent='Ảnh phải là JPG/PNG/WebP/GIF và không quá 3 MB.';
+      return;
+    }
+    pendingStudentPhoto=file;
+    $('formError').textContent='';
+    const preview=$('studentPhotoPreview');
+    if(photoPreviewUrl) URL.revokeObjectURL(photoPreviewUrl);
+    photoPreviewUrl=URL.createObjectURL(file);
+    preview.src=photoPreviewUrl;
+    preview.hidden=false;
+  });
+}
+
+
+const TEST_TREE=
+(window.TIEP_TREE_URL||(window.TIEP_TREE_URL||'https://api.github.com/repos/quangducngo0111-ops/Test/git/trees/main?recursive=1'));
+
+
+const FALLBACK_READING=
+Array.from(
+  {
+    length:13
+  },
+  (_,i)=>{
+
+    const n=
+      String(
+        i+1
+      )
+      .padStart(
+        2,
+        '0'
+      );
+
+
+    return{
+
+      title:
+        `Reading Test ${n}`,
+
+      path:
+        `./Read${n}/`,
+
+      meta:[
+        '40 câu',
+        '3 passages',
+        '60 phút'
+      ],
+
+      desc:
+        'IELTS Academic Reading full test.'
+
+    };
+
+  }
+);
+
+
+const FALLBACK_LISTENING=[
+
+  {
+    title:'Listening Test 01',
+    path:'./Lis01/C21T4/',
+    meta:['40 câu','4 sections','Audio'],
+    desc:'IELTS Listening full test.'
+  },
+
+  {
+    title:'Listening Test 02',
+    path:'./Lis02/V9T1/',
+    meta:['40 câu','4 sections','Audio'],
+    desc:'IELTS Listening full test.'
+  },
+
+  {
+    title:'Listening Test 03',
+    path:'./Lis03/V9T2/',
+    meta:['40 câu','4 sections','Audio'],
+    desc:'IELTS Listening full test.'
+  },
+
+  {
+    title:'Listening Test 04',
+    path:'./Lis04/V9T3/',
+    meta:['40 câu','4 sections','Audio'],
+    desc:'IELTS Listening full test.'
+  },
+
+  {
+    title:'Listening Test 05',
+    path:'./Lis05/V9T4/',
+    meta:['40 câu','4 sections','Audio'],
+    desc:'IELTS Listening full test.'
+  },
+
+  {
+    title:'Listening Test 06',
+    path:'./Lis06/V9T5/',
+    meta:['40 câu','4 sections','Audio'],
+    desc:'IELTS Listening full test.'
+  },
+
+  {
+    title:'Listening Test 07',
+    path:'./Lis07/V9T6/',
+    meta:['40 câu','4 sections','Audio'],
+    desc:'IELTS Listening full test.'
+  },
+
+  {
+    title:'Listening Test 08',
+    path:'./Lis08/V9T7/',
+    meta:['40 câu','4 sections','Audio'],
+    desc:'IELTS Listening full test.'
+  },
+
+  {
+    title:'Listening Test 09',
+    path:'./Lis09/V9T8/',
+    meta:['40 câu','4 sections','Audio'],
+    desc:'IELTS Listening full test.'
+  },
+
+  {
+    title:'Listening Test 10',
+    path:'./Lis10/V9T9/',
+    meta:['40 câu','4 sections','Audio'],
+    desc:'IELTS Listening full test.'
+  }
+
+];
+
+
+const FALLBACK_WRITING=[
+
+  {
+
+    title:
+      'Writing Test 01',
+
+    path:
+      './Wri01/',
+
+    meta:[
+      'Task 1 + Task 2',
+      '60 phút',
+      'Word count'
+    ],
+
+    desc:
+      'IELTS Academic Writing full test · 60 phút.'
+
+  }
+
+];
+
+
+let catalog={
+
+  listening:
+    [...FALLBACK_LISTENING],
+
+  reading:
+    [...FALLBACK_READING],
+
+  writing:
+    [...FALLBACK_WRITING,...Array.from({length:50},(_,i)=>({title:'Writing Test '+String(i+2).padStart(2,'0'),path:'./WritingTests/?test='+(i+2),meta:['Task 1 + Task 2','60 phút','Word count'],desc:'IELTS Academic Writing · đề biên soạn mới, biểu đồ không watermark.'}))],
+  speaking: Array.from({length:28},(_,i)=>({
+    title:'Speaking Test '+String(i+1).padStart(2,'0'),
+    path:'./Practice/Speaking/mock-test/?set='+(i+1),
+    meta:['Part 1–2–3','Đọc câu hỏi','Ghi âm tự động'],
+    desc:'Mô phỏng IELTS Speaking với thời gian chuẩn bị và ghi âm.'
+  }))
+};
+
+
+let currentSkill=
+'listening';
+
+
+let currentStudent=
+null;
+
+
+const $=
+id=>
+document.getElementById(
+  id
+);
+
+
+function normalizeStudent(v){
+
+  if(
+    !v
+    ||
+    typeof v!=='object'
+  ){
+
+    return null;
+
+  }
+
+
+  const name=
+    String(
+      v.name||''
+    )
+    .trim();
+
+
+  const className=
+    canonicalClass(v.className);
+
+
+  return(
+    name
+    &&
+    className
+  )
+
+  ?
+
+  {
+    name,
+    className
+  }
+
+  :
+
+  null;
+
+}
+
+
+function readStudent(){
+
+  try{
+
+    return normalizeStudent(
+
+      JSON.parse(
+
+        localStorage.getItem(
+          STUDENT_KEY
+        )
+
+        ||
+
+        'null'
+
+      )
+
+    );
+
+  }
+
+  catch(e){
+
+    return null;
+
+  }
+
+}
+
+
+function saveStudent(s){
+
+  currentStudent=
+    normalizeStudent(
+      s
+    );
+
+
+  if(!currentStudent){
+
+    return;
+
+  }
+
+
+  localStorage.setItem(
+
+    STUDENT_KEY,
+
+    JSON.stringify(
+      currentStudent
+    )
+
+  );
+
+
+  localStorage.setItem(
+    'IELTS_STUDENT_NAME',
+    currentStudent.name
+  );
+
+
+  localStorage.setItem(
+    'IELTS_STUDENT_CLASS',
+    currentStudent.className
+  );
+
+
+  sessionStorage.setItem(
+    'IELTS_STUDENT_NAME',
+    currentStudent.name
+  );
+
+
+  sessionStorage.setItem(
+    'IELTS_STUDENT_CLASS',
+    currentStudent.className
+  );
+
+}
+
+
+function clearStudent(){
+
+  [
+    STUDENT_KEY,
+    'IELTS_STUDENT_NAME',
+    'IELTS_STUDENT_CLASS'
+  ]
+  .forEach(
+    key=>
+    localStorage.removeItem(
+      key
+    )
+  );
+
+
+  [
+    'IELTS_STUDENT_NAME',
+    'IELTS_STUDENT_CLASS'
+  ]
+  .forEach(
+    key=>
+    sessionStorage.removeItem(
+      key
+    )
+  );
+
+}
+
+
+function showLogin(
+  prefill=true
+){
+
+  $('dashboardView')
+  .classList
+  .add(
+    'hidden'
+  );
+
+
+  $('studentMini')
+  .classList
+  .add(
+    'hidden'
+  );
+
+
+  $('loginView')
+  .classList
+  .remove(
+    'hidden'
+  );
+
+
+  if(
+    prefill
+    &&
+    currentStudent
+  ){
+
+    $('studentName').value=
+      currentStudent.name;
+
+
+    $('studentClass').value=
+      currentStudent.className;
+
+  }
+
+  else{
+
+    $('studentName').value=
+      '';
+
+
+    $('studentClass').value=
+      '';
+
+  }
+
+
+  displayStudentPhoto(prefill?currentStudent:null);
+
+  $('studentName')
+  .focus();
+
+}
+
+
+function showDashboard(){
+
+  if(!currentStudent){
+
+    return showLogin(
+      false
+    );
+
+  }
+
+
+  $('loginView')
+  .classList
+  .add(
+    'hidden'
+  );
+
+
+  $('dashboardView')
+  .classList
+  .remove(
+    'hidden'
+  );
+
+
+  $('studentMini')
+  .classList
+  .remove(
+    'hidden'
+  );
+
+
+  const first=
+    currentStudent.name
+    .split(/\s+/)
+    .slice(-1)[0];
+
+
+  $('welcomeTitle').textContent=
+    `Xin chào, ${first}!`;
+
+
+  $('profileName').textContent=
+    currentStudent.name;
+
+
+  $('profileClass').textContent=
+    currentStudent.className;
+
+  displayStudentPhoto(currentStudent);
+
+
+  $('miniInfo').textContent=
+    `${currentStudent.name} · ${currentStudent.className}`;
+
+
+  setSkill('listening',false);
+  const requestedSkill=new URLSearchParams(location.search).get('skill');
+  if(['listening','reading','speaking','writing'].includes(requestedSkill))showTestCatalog(requestedSkill,false);
+  else if(new URLSearchParams(location.search).get('tests')==='1')showMockSelection(false);
+  else showMockSelection(false);
+
+}
+
+
+function numFromText(s){
+
+  const match=
+    String(
+      s||''
+    )
+    .match(
+      /\d+/
+    );
+
+
+  return match
+  ?
+  Number(
+    match[0]
+  )
+  :
+  0;
+
+}
+
+
+function uniqueByPath(items){
+
+  const seen=
+    new Set();
+
+
+  return items.filter(
+    item=>
+      item
+      &&
+      item.path
+      &&
+      !seen.has(
+        item.path
+      )
+      &&
+      seen.add(
+        item.path
+      )
+  );
+
+}
+
+
+function buildTestCatalog(tree){
+
+  const paths=
+    tree
+
+    .filter(
+      item=>
+        item.type==='blob'
+        &&
+        /(^|\/)index\.html$/i
+        .test(
+          item.path
+        )
+    )
+
+    .map(
+      item=>
+      item.path
+    );
+
+
+  const reading=
+    paths
+
+    .filter(
+      path=>
+      /^Read\d+\/index\.html$/i
+      .test(
+        path
+      )
+    )
+
+    .map(
+      path=>{
+
+        const root=
+          path.split('/')[0];
+
+
+        const number=
+          numFromText(
+            root
+          );
+
+
+        return{
+
+          n:
+            number,
+
+          title:
+            `Reading Test ${String(number).padStart(2,'0')}`,
+
+          path:
+            `./${root}/`,
+
+          meta:[
+            '40 câu',
+            '3 passages',
+            '60 phút'
+          ],
+
+          desc:
+            'IELTS Academic Reading full test.'
+
+        };
+
+      }
+    )
+
+    .sort(
+      (a,b)=>
+      a.n-b.n
+    );
+
+
+  const groups=
+    new Map();
+
+
+  paths
+
+  .filter(
+    path=>
+      /^Lis\d+(?:\/.+)?\/index\.html$/i
+      .test(
+        path
+      )
+  )
+
+  .forEach(
+    path=>{
+
+      const root=
+        path.split('/')[0];
+
+
+      if(
+        !groups.has(
+          root
+        )
+      ){
+
+        groups.set(
+          root,
+          []
+        );
+
+      }
+
+
+      groups
+      .get(
+        root
+      )
+      .push(
+        path
+      );
+
+    }
+  );
+
+
+  const listening=[];
+
+
+  for(
+    const [root,pathsInside]
+    of groups
+  ){
+
+    const number=
+      numFromText(
+        root
+      );
+
+
+    const preferred=
+
+      pathsInside.find(
+        path=>
+        /\/(?:V9T\d+|C21T4)\/index\.html$/i
+        .test(
+          path
+        )
+      )
+
+      ||
+
+      pathsInside.find(
+        path=>
+        new RegExp(
+          `^${root}/index\\.html$`,
+          'i'
+        )
+        .test(
+          path
+        )
+      )
+
+      ||
+
+      pathsInside[0];
+
+
+    listening.push({
+
+      n:
+        number,
+
+      title:
+        `Listening Test ${String(number).padStart(2,'0')}`,
+
+      path:
+        './'
+        +
+        preferred.replace(
+          /index\.html$/i,
+          ''
+        ),
+
+      meta:[
+        '40 câu',
+        '4 sections',
+        'Audio'
+      ],
+
+      desc:
+        'IELTS Listening full test.'
+
+    });
+
+  }
+
+
+  listening.sort(
+    (a,b)=>
+    a.n-b.n
+  );
+
+
+  const writing=
+    paths
+
+    .filter(
+      path=>
+      /^(WriT1|WriT2|WriFull|Wri\d+)(?:\/.+)?\/index\.html$/i
+      .test(
+        path
+      )
+    )
+
+    .map(
+      path=>{
+
+        const parts=
+          path.split('/');
+
+
+        const root=
+          parts[0];
+
+
+        const number=
+
+          numFromText(
+            root
+          )
+
+          ||
+
+          numFromText(
+            parts.at(-2)
+          )
+
+          ||
+
+          1;
+
+
+        return{
+
+          title:
+            `Writing Test ${String(number).padStart(2,'0')}`,
+
+          path:
+            './'
+            +
+            parts
+            .slice(
+              0,
+              -1
+            )
+            .join('/')
+            +
+            '/',
+
+          meta:[
+            'Task 1 + Task 2',
+            '60 phút'
+          ],
+
+          desc:
+            'IELTS Academic Writing full test.'
+
+        };
+
+      }
+    );
+
+
+  if(reading.length){
+
+    catalog.reading=
+      reading;
+
+  }
+
+
+  if(listening.length){
+
+    catalog.listening=
+      listening;
+
+  }
+
+
+  if(writing.length){
+
+    catalog.writing=
+      uniqueByPath([...writing,...Array.from({length:50},(_,i)=>({title:'Writing Test '+String(i+2).padStart(2,'0'),path:'./WritingTests/?test='+(i+2),meta:['Task 1 + Task 2','60 phút','Word count'],desc:'IELTS Academic Writing · đề biên soạn mới, biểu đồ không watermark.'}))]);
+
+  }
+
+}
+
+
+async function discoverAll(){
+
+  try{
+
+    const response=
+      await fetch(
+
+        TEST_TREE,
+
+        {
+          cache:'no-store'
+        }
+
+      );
+
+
+    if(!response.ok){
+
+      throw new Error(
+        'GitHub API '
+        +
+        response.status
+      );
+
+    }
+
+
+    const data=
+      await response.json();
+
+
+    if(
+      data
+      &&
+      Array.isArray(
+        data.tree
+      )
+    ){
+
+      buildTestCatalog(
+        data.tree
+      );
+
+    }
+
+  }
+
+  catch(error){
+
+    console.warn(
+      'Auto catalog unavailable, using fallback.',
+      error
+    );
+
+  }
+
+
+  updateCounts();
+
+  renderTests();
+
+}
+
+
+function updateCounts(){
+
+  if($('countListening'))$('countListening').textContent=`${catalog.listening.length} ĐỀ`;
+
+
+  if($('countReading'))$('countReading').textContent=`${catalog.reading.length} ĐỀ`;
+
+
+  if($('countSpeaking'))$('countSpeaking').textContent=`${catalog.speaking.length} ĐỀ`;
+
+  if($('countWriting'))$('countWriting').textContent=`${catalog.writing.length} ĐỀ`;
+
+
+  if($('countPractice'))$('countPractice').textContent='KHO RIÊNG';
+
+}
+
+
+function skillInfo(skill){
+  if(skill==='speaking')return {title:'Speaking Tests',desc:'Chọn một đề thi Speaking gồm Part 1, Part 2 và Part 3. Giám khảo đọc câu hỏi và hệ thống ghi âm tự động.',icon:'🎙️',label:'Speaking'};
+
+  if(
+    skill==='reading'
+  ){
+
+    return{
+
+      title:
+        'Reading Tests',
+
+      desc:
+        '3 passages · 40 questions · 60 minutes.',
+
+      icon:
+        '📖',
+
+      label:
+        'Reading'
+
+    };
+
+  }
+
+
+  if(
+    skill==='writing'
+  ){
+
+    return{
+
+      title:
+        'Writing Tests',
+
+      desc:
+        'Chọn bộ đề Academic Writing gồm Task 1 và Task 2 · 60 phút.',
+
+      icon:
+        '✍️',
+
+      label:
+        'Writing'
+
+    };
+
+  }
+
+
+  return{
+
+    title:
+      'Listening Tests',
+
+    desc:
+      'Nghe audio, hoàn thành 40 câu hỏi và nộp kết quả.',
+
+    icon:
+      '🎧',
+
+    label:
+      'Listening'
+
+  };
+
+}
+
+
+function testCard(
+  test,
+  skill
+){
+
+  const info=
+    skillInfo(
+      skill
+    );
+
+
+  return`
+    <article class="test-card">
+
+      <div class="test-card-top">
+
+        <div class="test-icon">
+          ${info.icon}
+        </div>
+
+        <div class="test-label">
+          ${info.label}
+        </div>
+
+      </div>
+
+
+      <h3>
+        ${test.title}
+      </h3>
+
+
+      <div class="meta">
+
+        ${
+          (test.meta||[])
+          .map(
+            item=>
+            `<span>${item}</span>`
+          )
+          .join('')
+        }
+
+      </div>
+
+
+      <p class="desc">
+        ${test.desc||''}
+      </p>
+
+
+      <button
+        class="launch"
+        type="button"
+        data-test-path="${test.path}"
+      >
+        Bắt đầu làm bài →
+      </button>
+
+    </article>
+  `;
+
+}
+
+
+function renderTests(){
+
+  const list=
+    catalog[
+      currentSkill
+    ]
+    ||
+    [];
+
+
+  const info=
+    skillInfo(
+      currentSkill
+    );
+
+
+  $('testTitle').textContent=
+    info.title;
+
+
+  $('testDesc').textContent=
+    info.desc;
+
+
+  $('testChip').textContent=
+    `${list.length} đề`;
+
+
+  $('testGrid').innerHTML=
+
+    list.length
+
+    ?
+
+    list
+    .map(
+      test=>
+      testCard(
+        test,
+        currentSkill
+      )
+    )
+    .join('')
+
+    :
+
+    `
+      <div class="empty">
+        Chưa có bài ở mục này.
+      </div>
+    `;
+
+
+  document
+  .querySelectorAll(
+    '[data-test-path]'
+  )
+  .forEach(
+    button=>
+    button.onclick=
+    ()=>
+    launchTest(
+      button.dataset.testPath
+    )
+  );
+
+}
+
+
+function showMockSelection(updateUrl=true){
+ if(!currentStudent){showLogin(false);return}
+ ['homeHero','homeHeading','homeSkills','testSection'].forEach(id=>$(id)?.classList.add('hidden'));
+ $('mockPicker').classList.remove('hidden');
+ document.body.classList.add('sc-test-route');
+ if(updateUrl)history.pushState({tests:true},'',location.pathname+'?tests=1');
+ window.scrollTo({top:0,behavior:'instant'});
+}
+function showTestCatalog(skill,updateUrl=true){
+  if(!currentStudent){showLogin(false);return}
+  currentSkill=skill;
+  document.body.classList.add('sc-test-route');
+  renderTests();
+  ['homeHero','homeHeading','homeSkills','mockPicker'].forEach(id=>$(id)?.classList.add('hidden'));
+  $('testSection').classList.remove('hidden');
+  if(updateUrl)history.pushState({skill},'',location.pathname+'?skill='+encodeURIComponent(skill));
+  window.scrollTo({top:0,behavior:'instant'});
+}
+function showPortalHome(updateUrl=true){
+  location.href=new URL('./',document.baseURI).href;
+  return;
+  document.body.classList.remove('sc-test-route');
+  ['homeHero','homeHeading','homeSkills'].forEach(id=>$(id)?.classList.remove('hidden'));
+  $('mockPicker').classList.add('hidden');
+  $('testSection').classList.add('hidden');
+  if(updateUrl)history.pushState({},'',location.pathname);
+  window.scrollTo({top:0,behavior:'instant'});
+}
+function setSkill(skill,scroll=true){
+  currentSkill=skill;
+  renderTests();
+  if(scroll)showTestCatalog(skill);
+}
+window.addEventListener('popstate',()=>{
+  const skill=new URLSearchParams(location.search).get('skill');
+  if(['reading','listening','writing','speaking'].includes(skill))showTestCatalog(skill,false);
+  else if(new URLSearchParams(location.search).get('tests')==='1')showMockSelection(false);
+  else showPortalHome(false);
+});
+$('backToSkills').addEventListener('click',()=>showMockSelection());
+
+
+function launchTest(path){
+
+  if(!currentStudent){
+
+    return showLogin(
+      false
+    );
+
+  }
+
+
+  saveStudent(
+    currentStudent
+  );
+
+
+  const url=
+    new URL(
+      path,
+      document.baseURI
+    );
+
+
+  url.searchParams.set(
+    'name',
+    currentStudent.name
+  );
+
+
+  url.searchParams.set(
+    'className',
+    currentStudent.className
+  );
+
+
+  url.searchParams.set(
+    'fromPortal',
+    '1'
+  );
+
+
+  location.href=
+    url.toString();
+
+}
+
+
+$('studentForm')
+.addEventListener(
+  'submit',
+  async event=>{
+
+    event.preventDefault();
+
+
+    const student=
+      normalizeStudent({
+
+        name:
+          $('studentName').value,
+
+        className:
+          $('studentClass').value
+
+      });
+
+
+    if(!student){
+
+      $('formError').textContent=
+        'Vui lòng nhập đầy đủ Họ tên và Lớp.';
+
+      return;
+
+    }
+
+
+    $('formError').textContent=
+      '';
+
+
+    const submitButton = $('studentForm').querySelector('button[type=submit]');
+    if(pendingStudentPhoto){
+      submitButton.disabled=true;
+      try{
+        await storeStudentPhoto(student,pendingStudentPhoto);
+        pendingStudentPhoto=null;
+        $('studentPhotoInput').value='';
+      }catch(error){
+        $('formError').textContent='Không thể lưu ảnh trên thiết bị này. Hãy kiểm tra dung lượng/bộ nhớ trình duyệt.';
+        submitButton.disabled=false;
+        return;
+      }
+      submitButton.disabled=false;
+    }
+
+    saveStudent(student);
+    showDashboard();
+
+  }
+);
+
+
+document
+.querySelectorAll(
+  'button.skill-card[data-skill]'
+)
+.forEach(
+  button=>
+  button.addEventListener(
+    'click',
+    ()=>
+    setSkill(
+      button.dataset.skill,
+      true
+    )
+  )
+);
+
+
+const speakingMockDoor=$('speakingMockDoor');
+if(speakingMockDoor){
+  speakingMockDoor.addEventListener('click',()=>showTestCatalog('speaking'));
+}
+
+$('mockTestsDoor')?.addEventListener('click',()=>showMockSelection());
+$('closeMockPicker')?.addEventListener('click',()=>showPortalHome());
+document.querySelectorAll('#mockPicker [data-skill]').forEach(button=>button.addEventListener('click',()=>showTestCatalog(button.dataset.skill)));
+$('foundationsDoor')?.addEventListener('click',()=>{
+ saveStudent(currentStudent);
+ location.href=new URL('Foundations/?fromPortal=1',document.baseURI).href;
+});
+const practiceDoor=
+$('practiceDoor');
+
+
+if(practiceDoor){
+
+  practiceDoor
+  .addEventListener(
+    'click',
+    ()=>{
+
+      saveStudent(currentStudent);
+      location.href=new URL('Practice/?fromPortal=1',document.baseURI).href;
+
+    }
+  );
+
+}
+
+
+const progressDoor=
+$('progressDoor');
+
+
+if(progressDoor){
+
+  progressDoor
+  .addEventListener(
+    'click',
+    ()=>{
+
+      saveStudent(currentStudent);
+      location.href=new URL('Progress/?fromPortal=1',document.baseURI).href;
+
+    }
+  );
+
+}
+
+
+const changeStudentTop=
+$('changeStudentTop');
+
+
+if(changeStudentTop){
+
+  changeStudentTop
+  .addEventListener(
+    'click',
+    ()=>{
+
+      const old=
+        currentStudent;
+
+
+      clearStudent();
+
+
+      currentStudent=
+        old;
+
+
+      showLogin(
+        true
+      );
+
+    }
+  );
+
+}
+
+
+async function init(){
+
+  currentStudent=
+    readStudent();
+
+
+  updateCounts();
+
+  renderTests();
+
+
+  currentStudent
+
+  ?
+
+  showDashboard()
+
+  :
+
+  showLogin(
+    false
+  );
+
+
+  await discoverAll();
+
+}
+
+
+init();
+
+</script>
+
+<script>
+/* PWA install: keep all exam pages network-first, never stale-cache questions. */
+if ('serviceWorker' in navigator && (location.protocol==='https:' || location.hostname==='localhost')) {
+  window.addEventListener('load',()=>{
+    navigator.serviceWorker.register('./sw.js',{scope:'./',updateViaCache:'none'})
+      .then(reg=>reg.update())
+      .catch(error=>console.warn('PWA install unavailable:',error));
+  });
+}
+</script>
+<script>
+/* Show install affordance only on supported mobile devices. */
+(()=>{
+  const button=document.getElementById('installAppBtn');
+  if(!button)return;
+  const standalone=window.matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+  if(standalone)return;
+  let pendingInstall=null;
+  const ios=/iPad|iPhone|iPod/.test(navigator.userAgent)||
+    (navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+  const mobile=/Android|iPad|iPhone|iPod/i.test(navigator.userAgent)||ios;
+  if(ios)button.classList.remove('hidden');
+  window.addEventListener('beforeinstallprompt',event=>{
+    event.preventDefault();
+    pendingInstall=event;
+    button.classList.remove('hidden');
+  });
+  if(mobile&&!ios){button.classList.remove('hidden')}
+  button.addEventListener('click',async()=>{
+    if(pendingInstall){
+      const event=pendingInstall;pendingInstall=null;
+      event.prompt();
+      try{await event.userChoice}catch(error){console.warn('Install prompt dismissed',error)}
+      return;
+    }
+    alert(ios
+      ? 'Trên iPhone: mở trang bằng Safari, chạm nút Chia sẻ (hình vuông có mũi tên lên), chọn “Thêm vào Màn hình chính”, rồi nhấn Thêm.'
+      : 'Trên Android: mở trang bằng Chrome, chạm dấu ⋮ và chọn “Cài đặt ứng dụng” hoặc “Thêm vào màn hình chính”.');
+  });
+  window.addEventListener('appinstalled',()=>button.classList.add('hidden'));
+})();
+</script>
+<script src="Practice/shared/smartcom-ui.js?v=20261203-logicalback01"></script>
+<script>
+/* Home card shows genuine locally known TEST activity only; no fictional IELTS band. */
+(function(){
+ function refreshPortalProgress(){
+  const summary=document.getElementById('portalProgressSummary');
+  const fill=document.getElementById('portalProgressFill');
+  const band=document.getElementById('portalBandNumber');
+  if(!summary||!fill||!band)return;
+  let person=null,attempts=[];
+  try{person=JSON.parse(localStorage.getItem('IELTS_PRACTICE_STUDENT')||'null');attempts=JSON.parse(localStorage.getItem('SC_ATTEMPT_HISTORY_V1')||'[]')}catch(e){}
+  const owner=[person?.studentId||'',person?.name||'',person?.className||''].join('|').trim().toLowerCase();
+  const records=Array.isArray(attempts)?attempts.filter(x=>x&&x.owner===owner&&x.kind==='Test'&&x.status==='completed'):[];
+  const unique=new Set(records.map(x=>x.exerciseId||x.path).filter(Boolean));
+  const count=Math.min(25,unique.size);
+  summary.textContent='Tổng quan: '+(records.length?String(count):'—')+'/25 bài';
+  fill.style.width=(count/25*100).toFixed(1)+'%';
+  fill.parentElement.setAttribute('aria-label',records.length?count+' trên 25 bài Test đã ghi nhận trên thiết bị':'Chưa có dữ liệu bài Test lưu trên thiết bị');
+  const approved=records.filter(x=>x.skill&&Number.isFinite(Number(x.band))&&Number(x.band)>=1&&Number(x.band)<=9&&x.bandVerified===true);
+  const bySkill=new Map();
+  for(const item of approved.sort((a,b)=>Date.parse(a.submittedAt||a.savedAt)-Date.parse(b.submittedAt||b.savedAt)))bySkill.set(String(item.skill).toLowerCase(),Number(item.band));
+  if(['reading','listening','writing','speaking'].every(skill=>bySkill.has(skill))){
+   const avg=['reading','listening','writing','speaking'].reduce((sum,skill)=>sum+bySkill.get(skill),0)/4;
+   band.textContent=(Math.round(avg*2)/2).toFixed(1);
+  }else band.textContent='—';
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',refreshPortalProgress);
+ else refreshPortalProgress();
+ window.addEventListener('sc:attempt-saved',refreshPortalProgress);
+})();
+</script></body>
+</html>

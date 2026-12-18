@@ -1,0 +1,131 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><script src="../../assets/tiep-core.js?v=1"></script><meta name="viewport" content="width=device-width,initial-scale=1"><title>Topic-based Dictation · Tiep</title><style>
+:root{font-family:Inter,system-ui,Arial,sans-serif;color:#23204E;background:#FEF9F5}
+*{box-sizing:border-box}body{margin:0}a{color:inherit;text-decoration:none}button,select,textarea{font:inherit}button{cursor:pointer}
+header{background:#fff;border-bottom:1px solid #FDEADD;padding:16px max(18px,calc((100vw - 1180px)/2));display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{font-size:20px;font-weight:900;color:#312C6D}.back{font-size:13px;color:#312C6D;font-weight:800}
+main{max-width:1180px;margin:auto;padding:26px 18px 70px}.hero{background:linear-gradient(110deg,#312C6D,#FA7C46);border-radius:27px;color:#fff;padding:35px}
+.hero h1{font-size:clamp(30px,4vw,46px);margin:10px 0}.hero p{max-width:700px;color:#FEEEE4}.eyebrow{color:#ffd28a;font-size:12px;font-weight:900;letter-spacing:2px}
+h2{margin:32px 0 13px;font-size:24px;color:#2A265C}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
+.card,.panel{background:#fff;border:1px solid #FDEADD;border-radius:22px;padding:21px;box-shadow:0 10px 25px #3823680b}
+.card{display:flex;flex-direction:column;gap:10px}.card .ico{font-size:32px}.card strong{font-size:19px;color:#2B2760}.card p{font-size:14px;color:#6F6B83;line-height:1.6;margin:0}
+.card a{margin-top:auto;color:#FA763D;font-weight:850}.tag{font-size:12px;padding:5px 10px;background:#FEF2EA;border-radius:20px;width:max-content;color:#F14F47;font-weight:850}
+.lesson{margin:20px 0}.panel{margin-top:15px}.panel p{line-height:1.75}.pill{padding:8px 14px;background:#FEF3EB;border-radius:16px;display:inline-block;font-size:12px;font-weight:800}
+.toolbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.toolbar select,.toolbar button{border:1px solid #FCD9BE;border-radius:12px;padding:12px;background:#fff;color:#2D2966;font-weight:700}
+button.primary{background:#FA7841;border-color:#FA7841;color:#fff}.dictation{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:14px}
+textarea{width:100%;min-height:115px;resize:vertical;padding:14px;border-radius:13px;border:1px solid #FCDCC3}
+#listeningText{white-space:pre-wrap;background:#FEF8F4;padding:17px;border-radius:14px;line-height:1.8}
+.feedback{background:#edf9f2;border-radius:12px;padding:12px;margin-top:9px}
+.source-note{color:#726D8A;font-size:12px}
+@media(max-width:850px){.grid,.dictation{grid-template-columns:1fr}}
+</style>
+<style>
+[hidden]{display:none!important}
+.topic-layout{margin-top:25px}
+.section-note{color:#726E89;font-size:13px;line-height:1.6}
+.topic-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:20px 0 30px}
+.topic-card{text-align:left;border:2px solid #FDEADD;border-radius:23px;padding:24px;background:#fff;cursor:pointer;display:flex;flex-direction:column;gap:11px;min-height:205px;transition:transform .2s,border-color .2s}
+.topic-card:hover,.lesson-card:hover{border-color:#FB8756;transform:translateY(-3px)}
+.topic-card .art{display:grid;place-items:center;background:#FEF4EE;border-radius:17px;width:60px;height:60px;font-size:32px}
+.topic-card strong{font-size:21px;color:#2F2B6A}.topic-card p{margin:0;color:#696480;font-size:13px;line-height:1.65}
+.topic-card .tag{margin-top:auto}
+.lesson-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin-top:18px}
+.lesson-card{border:2px solid #FDEADD;background:#fff;border-radius:17px;padding:17px;text-align:left;min-height:147px;display:flex;flex-direction:column;gap:11px;cursor:pointer;transition:.2s}
+.lesson-card .number{font-size:11px;font-weight:900;letter-spacing:.08em;color:#FA7D48}.lesson-card strong{color:#2B2760;font-size:16px}
+.lesson-card .meta{margin-top:auto;font-size:12px;color:#736E8C}.lesson-card .completed{color:#16867B;font-weight:850}
+.breadcrumb{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:12px 0 22px}
+.breadcrumb button{border:1px solid #FCE1CC;border-radius:11px;padding:10px 14px;background:#fff;color:#312C6D;font-weight:800;cursor:pointer}
+.breadcrumb .sep{color:#FB8B5B}
+.lesson-hero{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.lesson-hero h2{margin:0}.exercise{margin:18px 0 40px}
+.exercise-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.exercise-buttons{display:flex;align-items:center;flex-wrap:wrap;gap:9px;margin:16px 0}
+.exercise-buttons button,.exercise-head button{border:1px solid #FCDBC2;background:#fff;color:#312C6D;font-size:14px;font-weight:800;padding:11px 14px;border-radius:12px;cursor:pointer}
+.exercise-buttons button.primary{color:white;background:#FA7A43;border-color:#FA7A43}
+#answer{background:#FEF6F0;border-radius:15px;padding:16px;line-height:1.8;white-space:pre-wrap}
+#grade{padding:14px;border-radius:12px;background:#FEF6F1;color:#312D6C;min-height:20px;margin:12px 0}
+#grade.good{background:#e4f8eb;color:#116C63}#grade.bad{background:#fff1dc;color:#80531e}
+#typed{font:15px/1.75 system-ui;width:100%;min-height:118px}
+.progress-track{background:#FEEEE3;border-radius:20px;height:10px;overflow:hidden;margin:14px 0}.progress-track>span{display:block;height:100%;background:linear-gradient(90deg,#FA7F4A,#F25D55);transition:width .2s}
+.speed-select{border:1px solid #504D61;border-radius:9px;padding:8px;background:#282643;color:#FEF6F1}
+#videoPanel{margin-top:15px;max-width:650px}#videoPanel video{width:100%;max-height:300px}
+@media(max-width:840px){.topic-grid,.lesson-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:570px){.topic-grid,.lesson-grid{grid-template-columns:1fr}.topic-card{min-height:165px}}
+
+.lesson-video{padding:14px;border:1px solid #FCD4CC;border-radius:18px;background:#111020;margin:16px 0;color:#FEF7F3}
+.video-heading{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:12px;font-size:14px}
+#videoStatus{font-size:12px;color:#FA753D}
+.video-stage{position:relative;display:block;width:100%;aspect-ratio:16/9;min-height:180px;background:#13112A;border-radius:12px 12px 0 0;overflow:hidden}
+#lessonVideo{display:none;width:100%;height:100%;object-fit:cover}
+#lessonVideo.available{display:block}
+.video-fallback{display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;color:white;gap:10px;text-align:center;padding:30px}
+.video-fallback span{font-size:70px}.video-fallback p{color:#FBD2B3}
+.video-subtitle{position:absolute;left:4%;right:4%;bottom:14px;pointer-events:none;color:#fff;background:#101529db;padding:10px 15px;border-radius:12px;text-align:center;font-size:clamp(12px,1.5vw,18px)}
+#videoCredit{font-size:12px;color:#5E5A73;line-height:1.6}
+#videoCredit a{color:#FA743A;text-decoration:underline}
+
+.lesson-video{max-width:none!important}
+.lesson-video canvas{display:block;width:100%;aspect-ratio:16/9;max-height:none}#dolphinFootage{position:absolute;inset:0;display:block;width:100%;height:100%;aspect-ratio:16/9;object-fit:contain;background:#13112A}#dolphinFootage[hidden]{display:none!important}#sceneCanvas[hidden]{display:none!important}
+.video-caption{margin:8px 0 12px;padding:10px;background:#201D46;color:#fff;border-radius:10px;text-align:center;font-size:13px}
+.audio-player-controls{display:grid;gap:9px;margin:0;padding:12px 14px;border-radius:0 0 12px 12px;background:#18172B;border:1px solid #32304C;border-top:0;color:#FEF6F1;box-shadow:0 8px 22px #11182735}.audio-title{display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap;color:#FEF6F1}.audio-title strong{font-size:13px;letter-spacing:.08em}.audio-title span{font-size:11px;color:#F36D66}
+.audio-topline,.seek-controls{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.audio-topline button,.seek-controls button{padding:9px 12px;border:1px solid #504D61;border-radius:10px;background:#282643;color:#FEF6F1;font-weight:800;cursor:pointer}
+.audio-topline button.primary{background:#F25F57;color:#fff;border-color:#F25F57}
+#audioStatus{color:#FCD1C9;font-size:12px}
+#seek{flex:1;min-width:160px;accent-color:#FA7942;cursor:pointer}
+#seekLabel{font-size:13px;font-weight:800;color:#312C6D}
+.speed-control{font-size:12px;color:#FCD1C9;font-weight:800}
+.word-feedback{margin-top:12px}
+.word-feedback>p{font-size:13px}
+.word-diff{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}
+.word-diff span{display:inline-block;padding:7px 11px;border-radius:9px;border:1px solid;font-size:13px;font-weight:700}
+.diff-correct{color:#136B62;background:#def9e9;border-color:#b5e9c9!important}
+.diff-missing{color:#b2233e;background:#ffe5e9;border-color:#f3bdc7!important}
+.diff-extra{color:#9e520c;background:#fff2d4;border-color:#f8d99f!important}
+.diff-incorrect{color:#FA7339;background:#FEEFE5;border-color:#FAC8A1!important}
+</style><link data-sc-site-theme="1" rel="stylesheet" href="../../assets/site-electric-blue.css?v=20261118-blue02"><link rel="stylesheet" href="../../assets/foundations-green-theme.css?v=20261203-green02"></head>
+<body class="sc-foundation-green-theme"><header><a class="back" href="../../Practice/Listening/Intensive%20Listening/">← Pre-IELTS Listening</a><span class="brand">Topic-based Dictation</span><span aria-hidden="true"></span></header>
+<main><section class="hero"><div class="eyebrow">LISTENING FOUNDATIONS</div><h1>Topic-based Dictation</h1><p>Chọn một trong 9 chủ đề và luyện nghe chép chính tả theo từng bài, nâng khả năng nhận diện từ và nghe hiểu trong ngữ cảnh.</p></section>
+<section class="topic-layout" id="topicsView"><h2>Chọn chủ đề học</h2><p class="section-note">Mỗi chủ đề gồm 30 bài · khoảng 1–2 phút nghe mỗi bài (tùy tốc độ phát) · ghi chú kết quả trên thiết bị.</p><div class="topic-grid" id="topics"></div></section>
+<section id="lessonsView" hidden>
+ <div class="breadcrumb"><button type="button" id="backTopics">← Tất cả chủ đề</button><span class="sep">/</span><strong id="topicCrumb"></strong></div>
+ <div class="lesson-hero"><div><h2 id="topicTitle"></h2><p class="section-note" id="topicDesc"></p></div><span class="tag">30 BÀI NGHE</span></div>
+ <div class="lesson-grid" id="lessons"></div>
+</section>
+<section id="exerciseView" hidden>
+ <div class="breadcrumb"><button type="button" id="backLessons">← Danh sách bài</button><span class="sep">/</span><strong id="lessonCrumb"></strong></div>
+ <div class="panel exercise">
+  <div class="exercise-head"><div><span class="tag" id="lessonTopic"></span><h2 id="lessonTitle">Bài nghe</h2></div><span class="pill" id="lessonMeta"></span></div>
+  <p class="section-note">Nghe hết bài để hiểu ý chính, sau đó bấm “Nghe câu” và chép lại từng câu. Nhấp đúp vào từ bất kỳ trong phần đáp án (ngoài Mock Test) để tra từ hoặc lưu sổ tay.</p>
+  
+ 
+  <div id="videoPanel" class="lesson-video">
+ <div class="video-heading"><strong id="videoHeading">🎬 Video minh họa theo bài nghe</strong><span id="videoStatus" class="video-status">Nội dung minh họa</span></div>
+ <div class="video-stage"><video id="dolphinFootage" hidden muted autoplay loop playsinline preload="auto" poster="https://upload.wikimedia.org/wikipedia/commons/thumb/7/7d/Spinner_dolphins_in_Hawaii.webm/800px--Spinner_dolphins_in_Hawaii.webm.jpg" disablepictureinpicture aria-label="Real spinner dolphins swimming off the coast of Hawaii"><source src="https://upload.wikimedia.org/wikipedia/commons/transcoded/7/7d/Spinner_dolphins_in_Hawaii.webm/Spinner_dolphins_in_Hawaii.webm.360p.webm" type="video/webm"></video><canvas id="sceneCanvas" width="960" height="540" aria-label="Video minh họa chuyển động theo chủ đề và lời đọc tiếng Anh"></canvas></div>
+ <div class="audio-player-controls">
+  <div class="audio-title"><strong>🔊 AUDIO</strong><span>English voice · Dictation playback</span></div>
+  <div class="audio-topline"><button type="button" id="playAll" class="primary">▶ Nghe toàn bài</button><button type="button" id="stopAudio">■ Dừng</button><button type="button" id="listenSentence">🔊 Nghe câu hiện tại</button><span id="audioStatus" role="status">Sẵn sàng nghe</span></div>
+  <div class="seek-controls"><button type="button" id="audioBack" aria-label="Tua lùi một câu">⏮ Câu trước</button><input type="range" id="seek" min="0" max="1" step="1" value="0" aria-label="Tua tới câu trong audio"><button type="button" id="audioForward" aria-label="Tua tiến một câu">Câu sau ⏭</button><span id="seekLabel">Câu 1 / 1</span></div>
+  <label class="speed-control">Tốc độ nghe <select class="speed-select" id="speed"><option value=".65">0.65×</option><option value=".75">0.75×</option><option value=".9" selected>0.9×</option><option value="1">1.0×</option><option value="1.15">1.15×</option><option value="1.3">1.3×</option><option value="1.5">1.5×</option></select></label>
+  
+ </div>
+ 
+ <div class="video-caption" id="sceneCaption">Nhấn Nghe toàn bài để bắt đầu.</div>
+ <p id="videoNote" class="section-note">Video minh họa được tạo theo chủ đề bài học.</p><p id="videoLoadFallback" class="section-note" hidden>Không tải được video tự động. <a href="https://commons.wikimedia.org/wiki/File:Spinner_dolphins_in_Hawaii.webm" target="_blank" rel="noopener noreferrer">Mở video gốc trên Wikimedia Commons</a>.</p><p id="videoCredit" hidden>Footage: <strong>“Spinner dolphins in Hawaii”</strong> — Samuel Nowack. <a href="https://commons.wikimedia.org/wiki/File:Spinner_dolphins_in_Hawaii.webm" target="_blank" rel="noopener noreferrer">Nguồn video trên Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener noreferrer">Creative Commons Attribution 3.0 (CC BY 3.0)</a>. Clip gốc đã được đăng tải không có âm thanh; video được phát lặp lại trong khi audio bài học vẫn giữ nguyên.</p></div>
+ <div class="progress-track"><span id="bar" style="width:0"></span></div>
+  <div class="exercise-head"><strong id="counter">Câu 1</strong><span id="correctCounter" class="pill">0 câu chính xác</span></div>
+  <div class="dictation"><div><p><strong>Write what you hear</strong></p><textarea id="typed" spellcheck="false" placeholder="Type the English sentence here..." aria-label="Nhập câu dictation"></textarea>
+  <div class="exercise-buttons"><button id="check" type="button" class="primary">Kiểm tra câu</button><button id="reveal" type="button">Xem đáp án</button><button id="previous" type="button">← Câu trước</button><button id="next" type="button">Câu tiếp →</button></div>
+  <div id="grade" aria-live="polite">Nghe câu và viết chính tả vào ô bên trên.</div><div id="wordFeedback" class="word-feedback" aria-live="polite"></div></div>
+  <div><p><strong>Transcript</strong></p><div id="answer">Đáp án sẽ hiện sau khi bấm “Xem đáp án”.</div>
+  <div class="exercise-buttons"><button id="revealAll" type="button">Hiện toàn bộ transcript</button></div>
+  <p class="section-note">Đáp án chỉ dùng để tự kiểm tra; có thể nhấp đúp tra và lưu từ vào Vocabulary Notebook.</p></div></div>
+  <div class="exercise-buttons"><button id="complete" type="button" class="primary">✓ Hoàn thành bài nghe</button><button id="nextLesson" type="button">Bài tiếp theo →</button></div>
+ </div>
+</section>
+</main>
+<script src="./lessons.js?v=20261116-02"></script>
+<script src="./dictation-grader.js?v=20261116-02"></script>
+<script src="./lesson-scene.js?v=20261211-single-player04"></script>
+<script src="./topic-engine.js?v=20261211-single-player04"></script>
+<script src="../../Practice/shared/smartcom-ui.js?v=20261203-interior-all01"></script>
+</body></html>

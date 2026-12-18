@@ -1,0 +1,1642 @@
+
+
+:root{
+  --purple:#242151;
+  --purple2:#F14B42;
+  --blue:#F2564E;
+  --ink:#212036;
+  --muted:#75708F;
+  --line:#FDEADD;
+  --bg:#FEF7F2;
+  --good:#168479;
+  --bad:#b83345;
+}
+
+*{
+  box-sizing:border-box;
+}
+
+html,
+body{
+  margin:0;
+  min-height:100%;
+
+  font-family:
+    Inter,
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    Arial,
+    sans-serif;
+
+  color:var(--ink);
+  background:var(--bg);
+}
+
+button,
+input,
+select{
+  font:inherit;
+}
+
+button{
+  cursor:pointer;
+}
+
+
+/* =========================================================
+   HEADER
+========================================================= */
+
+.top{
+  position:sticky;
+  top:0;
+  z-index:30;
+
+  background:
+    linear-gradient(
+      100deg,
+      #1C193E,
+      #242151,
+      #312C6D
+    );
+
+  color:#fff;
+
+  box-shadow:
+    0 8px 22px
+    rgba(36,33,81,.14);
+}
+
+.topin{
+  width:min(
+    1400px,
+    calc(100% - 18px)
+  );
+
+  min-height:62px;
+
+  margin:auto;
+
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+
+  gap:10px;
+}
+
+.left{
+  display:flex;
+  align-items:center;
+
+  gap:9px;
+
+  min-width:0;
+}
+
+.back{
+  color:#fff;
+
+  text-decoration:none;
+
+  border:
+    1px solid rgba(255,255,255,.25);
+
+  padding:
+    7px 10px;
+
+  border-radius:9px;
+
+  font-size:11px;
+
+  font-weight:900;
+
+  white-space:nowrap;
+}
+
+.brand{
+  font-weight:950;
+
+  white-space:nowrap;
+
+  overflow:hidden;
+
+  text-overflow:ellipsis;
+}
+
+.student{
+  font-size:11px;
+
+  font-weight:800;
+
+  background:
+    rgba(255,255,255,.1);
+
+  border:
+    1px solid rgba(255,255,255,.18);
+
+  padding:
+    7px 10px;
+
+  border-radius:999px;
+}
+
+.timer{
+  font-variant-numeric:
+    tabular-nums;
+
+  font-size:19px;
+
+  font-weight:950;
+
+  background:
+    rgba(255,255,255,.13);
+
+  padding:
+    8px 11px;
+
+  border-radius:9px;
+}
+
+
+/* =========================================================
+   PAGE
+========================================================= */
+
+.page{
+  width:min(
+    1400px,
+    calc(100% - 18px)
+  );
+
+  margin:auto;
+
+  padding:
+    18px 0 46px;
+}
+
+.hero{
+  display:flex;
+
+  align-items:end;
+
+  justify-content:space-between;
+
+  gap:18px;
+
+  margin-bottom:13px;
+}
+
+.hero h1{
+  margin:0;
+
+  color:#1F1C45;
+
+  font-size:27px;
+
+  letter-spacing:-.03em;
+}
+
+.hero p{
+  margin:
+    4px 0 0;
+
+  color:var(--muted);
+
+  font-size:11.5px;
+}
+
+.progress-wrap{
+  min-width:245px;
+}
+
+.progress-row{
+  display:flex;
+
+  justify-content:space-between;
+
+  gap:10px;
+
+  color:var(--muted);
+
+  font-size:10.5px;
+
+  font-weight:850;
+
+  margin-bottom:5px;
+}
+
+.progress{
+  height:7px;
+
+  background:#FDEADD;
+
+  border-radius:999px;
+
+  overflow:hidden;
+}
+
+.progress i{
+  display:block;
+
+  width:0;
+
+  height:100%;
+
+  background:
+    linear-gradient(
+      90deg,
+      var(--purple2),
+      var(--blue)
+    );
+
+  transition:
+    width .2s ease;
+}
+
+
+/* =========================================================
+   WORKSPACE
+========================================================= */
+
+.workspace{
+  display:grid;
+
+  grid-template-columns:
+    1fr 1fr;
+
+  min-height:
+    calc(100vh - 190px);
+
+  border:
+    1px solid var(--line);
+
+  border-radius:18px;
+
+  overflow:hidden;
+
+  background:#fff;
+
+  box-shadow:
+    0 8px 24px
+    rgba(32,29,71,.05);
+}
+
+.pane{
+  min-width:0;
+
+  overflow:auto;
+
+  max-height:
+    calc(100vh - 205px);
+
+  scroll-behavior:smooth;
+}
+
+.passage{
+  border-right:
+    1px solid var(--line);
+
+  background:#fff;
+}
+
+.questions{
+  background:#FFFBF9;
+}
+
+.content{
+  padding:
+    20px 23px;
+}
+
+
+/* =========================================================
+   PASSAGE
+========================================================= */
+
+.passage-title{
+  text-align:center;
+
+  margin-bottom:18px;
+}
+
+.passage-title .label{
+  font-size:10px;
+
+  font-weight:950;
+
+  letter-spacing:.09em;
+
+  color:#FA7A43;
+
+  text-transform:uppercase;
+}
+
+.passage-title h2{
+  margin:
+    5px 0;
+
+  color:#1F1C45;
+
+  font-size:21px;
+}
+
+.passage-title p{
+  margin:0;
+
+  color:var(--muted);
+
+  font-size:11px;
+
+  text-align:center;
+
+  line-height:1.5;
+}
+
+.passage-paragraph{
+  position:relative;
+
+  padding:
+    0 0 0 34px;
+
+  margin:
+    0 0 17px;
+
+  font-size:13.4px;
+
+  line-height:1.78;
+
+  text-align:justify;
+
+  border-radius:8px;
+}
+
+.paragraph-letter{
+  position:absolute;
+
+  left:0;
+  top:0;
+
+  width:24px;
+  height:24px;
+
+  border-radius:7px;
+
+  display:grid;
+
+  place-items:center;
+
+  background:#FEF2EA;
+
+  color:#312C6D;
+
+  font-size:10.5px;
+
+  font-weight:950;
+}
+
+
+/* =========================================================
+   EVIDENCE - CHỈ SÁNG ĐÚNG CÂU
+========================================================= */
+
+.evidence-source{
+  border-radius:4px;
+
+  transition:
+    background .28s ease,
+    box-shadow .28s ease,
+    color .28s ease;
+}
+
+.evidence-source.evidence-focus{
+  background:#fff1a8;
+
+  box-shadow:
+    0 0 0 2px rgba(245,190,35,.24),
+    0 2px 9px rgba(245,190,35,.24);
+
+  color:#212036;
+
+  padding:2px 3px;
+
+  margin:-2px -3px;
+
+  animation:
+    evidencePulse .75s ease 2;
+}
+
+@keyframes evidencePulse{
+
+  0%{
+    background:#fff7c9;
+
+    box-shadow:
+      0 0 0 1px rgba(245,190,35,.14);
+  }
+
+  50%{
+    background:#ffe977;
+
+    box-shadow:
+      0 0 0 4px rgba(245,190,35,.23),
+      0 3px 13px rgba(245,190,35,.3);
+  }
+
+  100%{
+    background:#fff1a8;
+
+    box-shadow:
+      0 0 0 2px rgba(245,190,35,.24),
+      0 2px 9px rgba(245,190,35,.24);
+  }
+
+}
+
+
+
+.tfng-guide{
+  margin:12px 0 4px;
+  display:grid;
+  gap:8px;
+}
+
+.tfng-guide > div{
+  display:grid;
+  grid-template-columns:120px 1fr;
+  gap:12px;
+  align-items:start;
+  color:#373443;
+  font-size:11.5px;
+  line-height:1.55;
+}
+
+.tfng-guide b{
+  color:#1F1C45;
+  letter-spacing:.01em;
+}
+
+@media(max-width:620px){
+  .tfng-guide > div{
+    grid-template-columns:92px 1fr;
+    gap:8px;
+  }
+}
+
+/* =========================================================
+   QUESTIONS
+========================================================= */
+
+.instructions{
+  margin-bottom:13px;
+}
+
+.instructions h3{
+  margin:
+    0 0 6px;
+
+  color:#1F1C45;
+
+  font-size:17px;
+}
+
+.instructions p{
+  margin:
+    3px 0;
+
+  color:var(--muted);
+
+  font-size:11.5px;
+
+  line-height:1.55;
+}
+
+.rule{
+  display:inline-block;
+
+  padding:
+    7px 10px;
+
+  margin:
+    7px 0 10px;
+
+  border-radius:8px;
+
+  background:#FEF4ED;
+
+  color:#F15148;
+
+  font-size:10.5px;
+
+  font-weight:900;
+}
+
+.question-section
++
+.question-section{
+  margin-top:24px;
+
+  padding-top:22px;
+
+  border-top:
+    1px solid var(--line);
+}
+
+.heading-list{
+  margin:
+    11px 0 14px;
+
+  padding:
+    12px 14px;
+
+  border:
+    1px solid #FCD5CE;
+
+  border-radius:12px;
+
+  background:#fff;
+}
+
+.heading-list-title{
+  font-size:12px;
+
+  font-weight:950;
+
+  color:#1F1C45;
+
+  margin-bottom:9px;
+}
+
+.heading-grid{
+  display:grid;
+
+  grid-template-columns:
+    1fr 1fr;
+
+  gap:
+    6px 14px;
+}
+
+.heading-item{
+  font-size:10.8px;
+
+  line-height:1.45;
+
+  color:#514D63;
+}
+
+.heading-item b{
+  display:inline-block;
+
+  width:28px;
+
+  color:#F15148;
+}
+
+.question-card{
+  margin:
+    8px 0;
+
+  padding:12px;
+
+  border:
+    1px solid var(--line);
+
+  border-radius:11px;
+
+  background:#fff;
+
+  transition:
+    .15s ease;
+}
+
+.question-card:focus-within{
+  border-color:#FBBCAF;
+
+  box-shadow:
+    0 0 0 3px
+    rgba(241,75,66,.05);
+}
+
+.question-card.correct-card{
+  border-color:#97E1D9;
+
+  background:#f8fffb;
+}
+
+.question-card.wrong-card{
+  border-color:#efbdc4;
+
+  background:#fffafb;
+}
+
+.question-row{
+  display:flex;
+
+  align-items:center;
+
+  gap:9px;
+}
+
+.qno{
+  display:inline-flex;
+
+  align-items:center;
+
+  justify-content:center;
+
+  flex:
+    0 0 30px;
+
+  height:30px;
+
+  border-radius:8px;
+
+  background:#FEF2EA;
+
+  color:#312C6D;
+
+  font-size:10.5px;
+
+  font-weight:950;
+}
+
+.qcopy{
+  flex:1;
+
+  min-width:0;
+
+  font-size:11.7px;
+
+  line-height:1.55;
+
+  color:#373443;
+}
+
+.qcopy b{
+  color:#1F1C45;
+}
+
+.answer-select{
+  width:210px;
+
+  max-width:44%;
+
+  padding:
+    8px 9px;
+
+  border:
+    1px solid #D3D1DB;
+
+  border-radius:8px;
+
+  outline:none;
+
+  background:#fff;
+
+  color:#33313E;
+
+  font-size:10.8px;
+
+  font-weight:800;
+}
+
+.answer-select:focus{
+  border-color:#F25850;
+
+  box-shadow:
+    0 0 0 3px
+    rgba(241,75,66,.08);
+}
+
+.answer-select.correct{
+  border-color:#88DCD4;
+
+  background:#f4fcf7;
+
+  color:#126B62;
+}
+
+.answer-select.wrong{
+  border-color:#efb7bf;
+
+  background:#fff7f8;
+
+  color:#9b2838;
+}
+
+
+/* =========================================================
+   REVIEW
+========================================================= */
+
+.review-list{
+  margin-top:14px;
+}
+
+.inline-review{
+  margin-top:10px;
+
+  padding:12px;
+
+  border:
+    1px solid #f0d0d5;
+
+  border-left:
+    4px solid var(--bad);
+
+  border-radius:9px;
+
+  background:#fffafb;
+
+  font-size:11px;
+
+  line-height:1.55;
+}
+
+.review-title{
+  font-weight:950;
+
+  color:#1F1C45;
+
+  margin-bottom:7px;
+}
+
+.review-row{
+  display:grid;
+
+  grid-template-columns:
+    105px 1fr;
+
+  gap:
+    5px 8px;
+
+  margin:
+    4px 0;
+}
+
+.review-label{
+  color:var(--muted);
+
+  font-weight:800;
+}
+
+.review-user{
+  color:var(--bad);
+
+  font-weight:900;
+}
+
+.review-correct{
+  color:var(--good);
+
+  font-weight:900;
+}
+
+.compare-box{
+  margin-top:12px;
+
+  padding:13px;
+
+  background:#FFFAF7;
+
+  border:
+    1px solid #FDEADD;
+
+  border-radius:10px;
+}
+
+.compare-heading{
+  color:#242151;
+
+  font-weight:950;
+
+  margin-bottom:10px;
+}
+
+.compare-item{
+  margin-top:10px;
+}
+
+.compare-label{
+  margin-bottom:4px;
+
+  color:#75708F;
+
+  font-size:9.5px;
+
+  font-weight:950;
+
+  text-transform:uppercase;
+
+  letter-spacing:.04em;
+}
+
+.compare-text,
+.compare-analysis{
+  padding:
+    9px 10px;
+
+  background:#fff;
+
+  border:
+    1px solid #FDEADD;
+
+  border-radius:7px;
+
+  line-height:1.6;
+}
+
+.passage-evidence{
+  position:relative;
+
+  padding:
+    10px 35px 10px 10px;
+
+  background:#FEF5EF;
+
+  border:
+    1px solid #FDEADD;
+
+  border-left:
+    3px solid #F25E56;
+
+  border-radius:7px;
+
+  color:#312C6D;
+
+  font-style:italic;
+
+  line-height:1.6;
+
+  cursor:pointer;
+
+  transition:
+    .15s ease;
+}
+
+.passage-evidence:hover{
+  background:#FEF0E6;
+
+  transform:
+    translateY(-1px);
+}
+
+.passage-evidence::after{
+  content:"↗";
+
+  position:absolute;
+
+  right:12px;
+
+  top:50%;
+
+  transform:
+    translateY(-50%);
+
+  font-size:16px;
+
+  font-style:normal;
+
+  font-weight:950;
+
+  color:#F15249;
+}
+
+.evidence-help{
+  margin-top:5px;
+
+  color:#7F7B92;
+
+  font-size:9.5px;
+
+  font-style:normal;
+}
+
+.conclusion{
+  margin-top:10px;
+
+  padding:
+    9px 10px;
+
+  border:
+    1px solid #bde5ce;
+
+  background:#f2fff8;
+
+  border-radius:7px;
+
+  color:#126B62;
+
+  font-weight:900;
+}
+
+
+/* =========================================================
+   HIGHLIGHT / NOTE
+========================================================= */
+
+mark.user-highlight{
+  background:#fff29a;
+
+  color:inherit;
+
+  border-radius:3px;
+
+  cursor:pointer;
+}
+
+.note-anchor{
+  background:#ffe6a6;
+
+  border-bottom:
+    2px dotted #e28b19;
+
+  border-radius:2px;
+
+  cursor:pointer;
+}
+
+.selection-menu{
+  position:fixed;
+
+  z-index:90;
+
+  display:none;
+
+  gap:5px;
+
+  padding:6px;
+
+  background:#1F1C45;
+
+  border-radius:10px;
+
+  box-shadow:
+    0 12px 30px
+    rgba(26,24,59,.22);
+}
+
+.selection-menu.show{
+  display:flex;
+}
+
+.selection-menu button{
+  border:0;
+
+  background:#fff;
+
+  color:#2C285E;
+
+  border-radius:7px;
+
+  padding:
+    7px 9px;
+
+  font-size:10.5px;
+
+  font-weight:900;
+
+  white-space:nowrap;
+}
+
+.selection-menu button.danger{
+  color:#a31e31;
+
+  background:#fff1f3;
+}
+
+
+/* =========================================================
+   BOTTOM
+========================================================= */
+
+.bottom{
+  position:sticky;
+
+  bottom:0;
+
+  z-index:20;
+
+  width:min(
+    1400px,
+    calc(100% - 18px)
+  );
+
+  margin:auto;
+
+  padding:
+    9px 0 6px;
+
+  background:
+    linear-gradient(
+      to top,
+      var(--bg) 75%,
+      rgba(254,247,242,.88)
+    );
+
+  display:flex;
+
+  align-items:center;
+
+  gap:10px;
+}
+
+.nav{
+  display:flex;
+
+  gap:5px;
+
+  flex:1;
+
+  overflow-x:auto;
+
+  padding-bottom:2px;
+}
+
+.nav button{
+  flex:
+    0 0 31px;
+
+  width:31px;
+
+  height:31px;
+
+  border:
+    1px solid var(--line);
+
+  background:#fff;
+
+  border-radius:7px;
+
+  font-size:9.5px;
+
+  font-weight:900;
+}
+
+.nav button.answered{
+  background:#FEF1E8;
+
+  border-color:#FCD0C7;
+}
+
+.nav button.correct{
+  background:#dff0e7;
+
+  border-color:#88DCD4;
+}
+
+.nav button.wrong{
+  background:#f4ddd8;
+
+  border-color:#f0b5bd;
+}
+
+.submit,
+.btn{
+  border:0;
+
+  background:
+    linear-gradient(
+      100deg,
+      var(--purple),
+      var(--purple2)
+    );
+
+  color:#fff;
+
+  border-radius:9px;
+
+  padding:
+    10px 15px;
+
+  font-weight:900;
+}
+
+
+/* =========================================================
+   OVERLAYS
+========================================================= */
+
+.overlay,
+.start{
+  position:fixed;
+
+  inset:0;
+
+  z-index:100;
+
+  background:
+    rgba(15,13,33,.62);
+
+  display:grid;
+
+  place-items:center;
+
+  padding:18px;
+}
+
+.start{
+  z-index:120;
+}
+
+.hidden{
+  display:none;
+}
+
+.result,
+.start-card{
+  width:min(
+    590px,
+    100%
+  );
+
+  max-height:88vh;
+
+  overflow:auto;
+
+  background:#fff;
+
+  border-radius:18px;
+
+  padding:22px;
+
+  box-shadow:
+    0 24px 70px
+    rgba(20,18,45,.28);
+}
+
+.start-card{
+  width:min(
+    460px,
+    100%
+  );
+}
+
+.score{
+  font-size:38px;
+
+  font-weight:950;
+
+  color:#1F1C45;
+
+  margin:
+    7px 0;
+}
+
+.field{
+  margin:
+    9px 0;
+}
+
+.field label{
+  display:block;
+
+  margin-bottom:5px;
+
+  font-size:10.5px;
+
+  font-weight:900;
+}
+
+.field input{
+  width:100%;
+
+  padding:10px;
+
+  border:
+    1px solid #D9D7E0;
+
+  border-radius:9px;
+}
+
+.start-card .btn{
+  width:100%;
+
+  margin-top:10px;
+}
+
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media(max-width:900px){
+
+  .workspace{
+    grid-template-columns:
+      1fr;
+  }
+
+  .passage{
+    border-right:0;
+
+    border-bottom:
+      1px solid var(--line);
+  }
+
+  .pane{
+    max-height:none;
+  }
+
+  .hero{
+    flex-direction:column;
+
+    align-items:stretch;
+  }
+
+  .progress-wrap{
+    min-width:0;
+  }
+
+  .heading-grid{
+    grid-template-columns:
+      1fr;
+  }
+
+  .question-row{
+    align-items:flex-start;
+
+    flex-wrap:wrap;
+  }
+
+  .answer-select{
+    width:100%;
+
+    max-width:none;
+
+    margin-left:39px;
+  }
+
+}
+
+
+@media(max-width:620px){
+
+  .student{
+    display:none;
+  }
+
+  .brand{
+    font-size:12px;
+  }
+
+  .content{
+    padding:16px;
+  }
+
+  .passage-paragraph{
+    font-size:12.8px;
+  }
+
+  .bottom{
+    align-items:flex-end;
+  }
+
+}
+
+
+
+/* Cambridge practice: preserve original History of Glass visual system. */
+html,body{min-height:100%;height:auto}
+.top{position:sticky;top:0;z-index:30}
+.topin{width:min(1400px,calc(100% - 18px));min-height:62px;display:flex;gap:10px;align-items:center;justify-content:space-between;margin:auto}
+.page{width:min(1400px,calc(100% - 18px));margin:auto;padding:18px 0 48px}
+.guide{font-size:12px;line-height:1.65;margin:12px 0 16px;background:#FEF3EB;border:1px solid #FCDDC6;border-radius:14px;padding:12px 17px;color:#242150}
+.guide b{color:#242151}
+.hero .progressWrap{min-width:245px}
+.progressLabel{display:flex;justify-content:space-between;gap:10px;color:#75708F;font-size:10.5px;font-weight:850;margin-bottom:5px}
+.progressTrack{height:7px;background:#FDEADD;border-radius:999px;overflow:hidden}
+.progressTrack i{height:100%;width:0;display:block;background:linear-gradient(90deg,#F14B42,#F2564E);transition:width .2s ease}
+.source{white-space:normal}
+.passageSource{font-size:13.4px;line-height:1.78}
+.passageSource .passage-paragraph{padding-left:0}
+.questionSource{border:0;border-radius:0;margin:0;padding:0;background:transparent;white-space:normal}
+.questionsIntro{padding:0;margin:0 0 13px}
+.questionsIntro .instructions{margin-bottom:11px}
+.questionsIntro .instructions p{margin:3px 0;font-size:11.5px;line-height:1.55;color:#75708F}
+.questionsIntro .instructions .instruction-line{margin:4px 0}
+.question-card{padding:12px;margin:8px 0}
+.question-card .qno{border-radius:8px;flex:0 0 30px}
+.question-card input.answer-select{width:100%;max-width:none;margin:10px 0 0;padding:9px 10px;font-size:11px}
+.question-card select.answer-select{width:100%;max-width:none;margin:10px 0 0;padding:9px 10px;font-size:11px}
+.review{font-size:11px;line-height:1.6;margin-top:8px;padding-top:9px;border-top:1px solid #FDECE0}
+.review[hidden],.result[hidden],.selectionMenu[hidden],.overlay[hidden]{display:none!important}
+.review .good{color:#168479;font-weight:900}.review .bad{color:#b83345;font-weight:900}
+.review button{background:#FEF2EA;border:1px solid #FCD5CE;border-radius:7px;color:#242151;padding:7px 10px;margin-top:7px;font-size:11px;font-weight:800}
+.result{background:#edf7f1;color:#1D635C;border-radius:9px;padding:12px 14px;font-weight:800;margin-top:14px}
+.selectionMenu{position:fixed;z-index:999;display:flex;gap:5px;padding:6px;background:#1F1C45;border-radius:10px;box-shadow:0 12px 30px #19124138}
+.selectionMenu button{border:0;background:white;color:#2C285E;border-radius:7px;padding:7px 9px;font-size:11px;font-weight:900;white-space:nowrap}
+.startOverlay{position:fixed;inset:0;z-index:120;background:#100826aa;display:grid;place-items:center;padding:18px}
+.startOverlay[hidden]{display:none}
+.startCard{width:min(460px,100%);background:white;border-radius:18px;padding:23px;box-shadow:0 24px 70px #120a352e}
+.startCard h2{color:#1F1C45;font-size:23px;margin:8px 0}.startCard p{font-size:12px;color:#75708F}
+.startCard .field label{display:block;font-size:11px;font-weight:900;margin-bottom:6px}
+.startCard .field input,.startCard .field select{display:block;width:100%;margin-top:5px;padding:10px;border:1px solid #D9D7E0;border-radius:9px;background:#fff;color:#221F4C;min-height:44px;outline-offset:2px}
+.startCard .field select{cursor:pointer;appearance:auto}
+.startCard .field input:focus-visible,.startCard .field select:focus-visible{outline:2px solid #FA7E49;border-color:#FA7E49}
+.startButton{width:100%;background:linear-gradient(100deg,#242151,#F14B42);color:white;border:0;border-radius:9px;padding:11px 15px;font-weight:900}
+.startError{color:#b83345;font-size:12px}
+.sourceNotice{border:1px solid #eedb9d;border-radius:9px;background:#fff8e2;color:#775b21;padding:10px 12px;margin-bottom:12px;font-size:11px}
+.bottom{position:sticky;bottom:0;width:min(1400px,calc(100% - 18px));margin:auto;z-index:20}
+.nav{display:flex;gap:5px;flex:1;overflow-x:auto;min-width:0}
+.nav button{flex:0 0 31px;min-width:31px;height:31px;border:1px solid #FDEADD;background:white;border-radius:7px;font-size:10px;font-weight:900}
+.nav button.answered{background:#FEF1E8;border-color:#FCD0C7}.nav button.correct{background:#dff0e7;border-color:#88DCD4}.nav button.wrong{background:#f4ddd8;border-color:#f0b5bd}
+.submit{background:linear-gradient(100deg,#242151,#F14B42);color:white;border:0;border-radius:9px;padding:10px 15px;font-weight:900}
+.submit:disabled{opacity:.65}
+.passage-title h2{text-transform:uppercase}
+.answerList{display:block}
+.question-card .qcopy{white-space:pre-line}
+.instructions .rule{margin:8px 0}
+@media(max-width:900px){.hero .progressWrap{min-width:0}.page{padding:16px 0 40px}}
+@media(max-width:620px){.startCard{padding:18px}.guide{font-size:11px;padding:10px 12px}.bottom{padding:7px 0}.question-card input.answer-select{font-size:14px}}
+
+
+/* IELTS task-specific answer controls: input appears inside the original blank. */
+.question-card.fill-inline{padding:13px 15px}
+.question-card.fill-inline .question-row{align-items:baseline}
+.question-card .qcopy{font-size:12.5px;line-height:2.3;min-width:0;flex:1}
+.question-card .inline-answer{display:inline-block!important;vertical-align:baseline;width:clamp(95px,20vw,190px)!important;max-width:100%;height:34px;margin:0 4px!important;padding:4px 10px!important;border:1px solid #F9BA8A!important;border-bottom:2px solid #FA7841!important;background:#FFFCFA!important;border-radius:8px!important;color:#29255C;font-size:12px!important;font-weight:750!important;text-align:center;box-shadow:none;outline:0;transition:background .15s,border .15s}
+.question-card .inline-answer:focus{border-color:#312C6D!important;background:#fff!important;box-shadow:0 0 0 3px #FDECE1!important}
+.question-card .inline-answer::placeholder{font-size:10px;font-weight:600;color:#FB8958}
+.question-card .answer-under{margin-top:9px}
+.question-card .answer-under .inline-answer{display:block!important;width:min(280px,100%)!important;margin:0!important;text-align:left}
+.question-card .answer-options{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0 4px}
+.question-card .answer-option{display:inline-flex;align-items:center;gap:6px;cursor:pointer;border:1px solid #FCDCC3;border-radius:9px;background:#fff;color:#353168;padding:7px 12px;font-size:11.5px;font-weight:800;transition:background .15s}
+.question-card .answer-option:hover{background:#FEF4ED;border-color:#F9BD90}
+.question-card .answer-option:has(input:checked){background:#FDEDE2;border-color:#FB8452;color:#23204D;box-shadow:0 0 0 1px #F9C095}
+.question-card .answer-option input{accent-color:#312C6D;margin:0}
+.question-card .answer-options-letters .answer-option{min-width:36px;justify-content:center;padding:7px 9px}
+.question-card.choice-card .qcopy{line-height:1.7}
+.question-card .qcopy > .answer-options{line-height:1.3}
+.question-card .review{display:block;margin:9px 0 0 39px}
+.question-card .review[hidden]{display:none}
+.question-card:focus-within{border-color:#FB8D5E;box-shadow:0 0 0 3px #FEF3EC}
+@media(max-width:620px){.question-card .inline-answer{width:130px!important;font-size:14px!important}.question-card .answer-option{padding:7px 10px}.question-card .qcopy{font-size:12px;line-height:2.45}.question-card .question-row{gap:6px}}
+
+
+/* Small, readable choice cards rather than a detached answer sheet. */
+.question-card .answer-options-stacked{display:grid;grid-template-columns:1fr;gap:7px;margin-top:12px}
+.question-card .answer-options-stacked .answer-option{justify-content:flex-start;align-items:flex-start;text-align:left;min-width:0;line-height:1.55;font-size:11.7px;padding:9px 12px}
+.question-card .answer-options-stacked .answer-option strong{display:inline-block;min-width:18px;color:#2F2B69}
+.question-card .answer-options-stacked .answer-option input{margin-top:2px;flex:0 0 auto}
+.question-card .inline-choice{width:110px!important;min-width:95px;max-width:160px;cursor:pointer;text-align:left}
+.question-card.fill-inline .qcopy{white-space:normal}
+.question-card .answer-option input:focus-visible{outline:2px solid #F14B42;outline-offset:3px}
+@media(max-width:620px){.question-card .answer-options-stacked .answer-option{font-size:11.5px;padding:8px 10px}}
+
+
+/* Denser IELTS question instructions, identical across all new Cambridge exercises. */
+.questionsIntro{margin-bottom:6px!important}
+.questionsIntro .instructions{margin-bottom:5px!important}
+.questionsIntro .instructions h3{margin:0 0 6px!important;font-size:17px!important;line-height:1.25!important}
+.questionsIntro .instruction-line{font-size:11.7px!important;color:#6F6A88!important;line-height:1.42!important;margin:2px 0 5px!important}
+.questionsIntro .rule{margin:5px 0 8px!important;padding:6px 9px!important}
+.question-section+.question-section{margin-top:17px!important;padding-top:15px!important}
+.question-card{margin:7px 0!important;padding:11px 13px!important}
+.question-row{align-items:baseline!important}
+.question-card.fill-inline .qcopy{line-height:2.15!important}
+.question-card .inline-answer{height:31px!important;min-width:105px!important;margin:0 3px!important;vertical-align:baseline!important}
+.mary-diagram{border:1px solid #FCE1CC;border-radius:13px;background:#fff;padding:12px;margin:8px 0 16px}
+.mary-diagram-title{text-align:center;font-size:12px;color:#29255C;font-weight:850;margin:0 0 10px}
+.mary-diagram-canvas{position:relative;width:min(100%,620px);margin:0 auto;aspect-ratio:956/1024;min-height:300px;background:#fff}
+.mary-diagram-image{display:block;width:100%;height:100%;object-fit:contain;border:0}
+.mary-diagram .diagram-answer{position:absolute;transform:translate(-50%,-50%);z-index:2}
+.mary-diagram .diagram-answer input{width:clamp(68px,8vw,120px)!important;min-width:0!important;padding:3px 5px!important;height:28px!important;font-size:11px!important;background:#fffcdf!important;border:1px solid #F25A52!important;border-bottom:2px solid #312C6D!important;box-shadow:0 1px 4px #32196540!important;text-align:center!important}
+.mary-diagram .diagram-answer input::placeholder{font-size:9px!important;color:#FA743B!important}
+.mary-diagram .diagram-answer input:focus{background:white!important;outline:2px solid #FA7A43}
+.mary-diagram .diagram-help{font-size:11px;color:#7B7694;text-align:center;line-height:1.4;margin:7px 0 0}
+.mary-diagram .diagram-help a{color:#FA7238;font-weight:750}
+.mary-review-list{display:grid;gap:7px;margin-top:9px}
+.mary-review-list .diagram-review{font-size:12px;line-height:1.55;padding:8px 11px;border:1px solid #FCDDC5;border-radius:8px;background:#FFFBF8}
+.mary-review-list .diagram-review[hidden]{display:none}
+.mary-review-list .good{color:#168479;font-weight:800}.mary-review-list .bad{color:#b83345;font-weight:800}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+@media(max-width:620px){.mary-diagram{padding:7px}.mary-diagram .diagram-answer input{width:60px!important;height:25px!important;font-size:10px!important}.questionsIntro .instruction-line{font-size:11px!important}}
+
+
+/* Cambridge 11 Test 2 Passage 1: independent date bank and readable diagram answers. */
+.ielts-option-bank{border:1px solid #FCDFC8;background:#fff;border-radius:12px;padding:13px 17px;margin:13px 0 18px}
+.ielts-option-bank .option-bank-title{color:#242151;text-align:center;font-size:13px;font-weight:900;margin:0 0 11px}
+.date-bank-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px 18px;max-width:330px;margin:auto}
+.date-bank-item{display:flex;align-items:center;gap:15px;line-height:1.35;font-size:12px;color:#312F3C}
+.date-bank-item strong{color:#252152;min-width:18px;font-weight:900}
+.mary-diagram .mary-diagram-canvas{width:min(100%,620px);aspect-ratio:956/1024;height:auto;min-height:0;margin:0 auto}
+.mary-diagram .mary-diagram-image{width:100%;height:100%;display:block;object-fit:contain}
+.mary-diagram .diagram-answers-heading{font-size:12px;font-weight:900;color:#242151;margin:14px 0 9px}
+.mary-diagram .diagram-answer-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;padding:0 0 5px}
+.mary-diagram .diagram-field{position:static!important;transform:none!important;display:flex;align-items:center;gap:9px;min-width:0;padding:8px 10px;background:#FEF9F6;border:1px solid #FDEADD;border-radius:10px;cursor:text}
+.mary-diagram .diagram-number{display:grid;place-items:center;flex:0 0 27px;height:27px;border-radius:8px;background:#FDEDE2;color:#312C6D;font-weight:900;font-size:12px}
+.mary-diagram .diagram-field input{display:block!important;flex:1!important;min-width:0!important;width:100%!important;max-width:none!important;height:34px!important;margin:0!important;padding:5px 9px!important;border:1px solid #FAC69E!important;border-radius:7px!important;background:white!important;box-shadow:none!important;color:#242151!important;text-align:left!important;font-size:12px!important}
+.mary-diagram .diagram-field input:focus{outline:2px solid #FB8350;outline-offset:1px}
+.mary-diagram .diagram-field input::placeholder{font-size:11px!important;color:#9491A2!important}
+@media(max-width:620px){.mary-diagram .diagram-answer-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.mary-diagram .diagram-field{gap:5px;padding:6px}.mary-diagram .diagram-number{flex-basis:23px;height:23px;font-size:11px}.mary-diagram .diagram-field input{font-size:13px!important;padding:5px!important}}
+
+
+/* Reading: neutral exam-like answer options instead of bold purple option text. */
+.question-card .answer-options .answer-option,
+.question-card .answer-options-stacked .answer-option,
+.question-card .answer-option>span,
+.question-card .answer-option>span .option-letter{font-weight:400!important;color:#353341!important}
+.question-card .answer-option .option-letter{display:inline-block;min-width:19px;font-weight:600!important;color:#23213D!important}
+.question-card .answer-option:has(input:checked)>span{font-weight:400!important}
+.question-card .answer-options-stacked .answer-option{background:#fff!important}
+.question-card .answer-options-stacked .answer-option:has(input:checked){background:#FEF6F0!important;border-color:#FB8553!important}
+/* Passage paragraphs: preserve each meaningful paragraph with clear breathing space. */
+.passageSource .passage-paragraph{display:block!important;margin:0 0 19px!important;padding:0!important;text-align:left!important;line-height:1.8!important;white-space:normal!important}
+.passageSource .passage-paragraph:last-child{margin-bottom:5px!important}
+/* Cambridge 11 / Test 2 / Passage 3: original summary layout. */
+.neuro-summary{padding:15px 18px;border:1px solid #FCE1CD;border-radius:12px;background:#fff;margin:10px 0 16px;color:#2C2A36}
+.neuro-summary h4{font-size:16px!important;line-height:1.35!important;color:#211E4B!important;text-align:center!important;margin:0 0 13px!important;font-weight:800!important}
+.neuro-summary>p{font-size:12.5px!important;line-height:2.7!important;margin:0 0 14px!important;color:#2C2A36!important;white-space:normal!important}
+.neuro-inline-gap{display:inline-flex!important;align-items:center!important;gap:3px!important;vertical-align:middle!important;white-space:nowrap!important;margin:0 3px!important}
+.neuro-gap-number{font-size:11px!important;font-weight:700!important;color:#312C6D!important}
+.neuro-inline-gap .inline-choice{display:inline-block!important;min-width:88px!important;width:88px!important;height:32px!important;margin:0!important;padding:4px 7px!important;font-size:12px!important;text-align:left!important;vertical-align:middle!important;border-radius:7px!important;background:#FEF9F6!important}
+.neuro-word-bank{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 16px;margin:16px auto 5px;padding:13px 17px;border:1px solid #FDEADD;border-radius:10px;background:#FFFBF8;max-width:550px}
+.neuro-bank-item{display:flex;gap:10px;align-items:baseline;font-size:12px;line-height:1.5;color:#373443;font-weight:400}
+.neuro-bank-item span:first-child{font-weight:650;color:#2B275F;min-width:15px}
+.neuro-review-list{display:grid;gap:7px;margin-top:12px}
+.neuro-review-list .review{margin:0!important;padding:9px 12px;border:1px solid #FDEADD;border-radius:9px;background:#FFFCFA;font-size:11px}
+.neuro-review-list .review[hidden]{display:none!important}
+@media(max-width:650px){.neuro-summary{padding:11px 12px}.neuro-summary>p{font-size:12px!important;line-height:2.9!important}.neuro-word-bank{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 10px;padding:10px}.neuro-inline-gap .inline-choice{width:78px!important;min-width:78px!important}}
+
+
+/* Consistent IELTS judgement questions: one unobtrusive dropdown, never radio lists. */
+.question-card .choice-dropdown{display:block!important;width:min(240px,100%)!important;max-width:100%!important;min-height:36px!important;margin:10px 0 1px 0!important;padding:7px 10px!important;background:#fff!important;border:1px solid #FACBA8!important;border-radius:8px!important;color:#282559!important;font-size:12px!important;font-weight:500!important;cursor:pointer!important}
+.question-card .choice-dropdown:focus{border-color:#312C6D!important;outline:2px solid #FDEADE!important}
+.question-card .choice-card .qcopy{font-weight:400!important}
+.question-card .qcopy .answer-options-stacked .answer-option span{font-weight:400!important}
+.source mark.user-highlight,.questionSource mark.user-highlight{background:#ffe68f!important;border-radius:2px!important;color:inherit!important;box-shadow:0 0 0 1px #ead17155!important}
+.source .note-anchor,.questionSource .note-anchor{position:relative!important;background:#FDEDE2!important;border-bottom:2px dotted #FA763E!important;cursor:help!important;color:inherit!important}
+.source .note-anchor:hover::after,.questionSource .note-anchor:hover::after{content:attr(data-note);position:absolute;bottom:calc(100% + 8px);left:0;z-index:999;min-width:145px;max-width:min(290px,70vw);width:max-content;white-space:pre-wrap;overflow-wrap:anywhere;padding:9px 11px;border-radius:9px;background:#242151;color:#fff;font-size:11px;font-weight:500;line-height:1.5;box-shadow:0 6px 18px #170a3d3b;pointer-events:none}
+.source .note-anchor:hover::before,.questionSource .note-anchor:hover::before{content:"";position:absolute;bottom:100%;left:12px;border-width:6px;border-style:solid;border-color:#242151 transparent transparent transparent;z-index:999;pointer-events:none}
+.selectionMenu [hidden]{display:none!important}
+.selectionMenu{z-index:1000!important}
+
+
+/* Shared Cambridge submission review — same information hierarchy and visual
+   treatment as The History of Glass; works in all Cambridge Passage 1/2/3. */
+.questions .review:has(.reading-unified-review),.silk-reading .review:has(.reading-unified-review){
+ display:block;margin:10px 0 2px;padding:0;border:0;background:transparent
+}
+.questions .review[hidden]{display:none!important}
+.questions .review .reading-unified-review{
+ display:block;background:#FFFBF8;border:1px solid #FCE2CE;
+ border-left:4px solid #FA7E49;border-radius:13px;
+ margin:0!important;padding:15px!important;
+ box-shadow:0 3px 10px rgba(46,42,102,.04);font-size:12px;
+}
+.reading-unified-review .review-title{
+ display:flex;align-items:center;justify-content:space-between;gap:10px;
+ margin-bottom:12px!important;color:#242050;font-size:14px;
+}
+.reading-unified-review .reading-review-status{
+ padding:5px 10px;border-radius:7px;font-size:11px;line-height:1.3;white-space:nowrap
+}
+.reading-unified-review .reading-good{background:#eaf9ef;color:#15736A}
+.reading-unified-review .reading-bad{background:#fff0ef;color:#bb3946}
+.reading-unified-review .review-row{
+ display:grid!important;grid-template-columns:minmax(92px,115px) minmax(0,1fr)!important;
+ gap:10px!important;margin:8px 0!important;line-height:1.6!important
+}
+.reading-unified-review .review-row>span{min-width:0;overflow-wrap:anywhere}
+.reading-unified-review .review-label{color:#706B89;font-size:11px;font-weight:850}
+.reading-unified-review .review-user{color:#a92744;font-weight:750}
+.reading-unified-review .review-correct{color:#148277;font-weight:850}
+.reading-unified-review .compare-box{
+ margin:14px 0 0;padding:14px;border:1px solid #FCD4CC;
+ border-radius:12px;background:#FFFAF6
+}
+.reading-unified-review .compare-heading{font-weight:850;color:#221F4C;margin:0 0 13px}
+.reading-unified-review .compare-item{margin:10px 0}
+.reading-unified-review .compare-label{
+ color:#726D8A;font-size:10px;font-weight:850;
+ letter-spacing:.035em;text-transform:uppercase;margin:0 0 5px
+}
+.reading-unified-review .passage-evidence{
+ display:block;position:relative;padding:12px 32px 18px 13px;
+ border:1px solid #FDEADD;border-left:3px solid #F3645C;border-radius:8px;
+ background:#FEF4ED;color:#312D6C;font:italic 12px/1.7 system-ui,sans-serif;
+ cursor:pointer;white-space:normal;overflow-wrap:anywhere
+}
+.reading-unified-review .passage-evidence:hover{background:#FEEFE5}
+.reading-unified-review .passage-evidence:focus-visible{outline:3px solid #FB8350;outline-offset:2px}
+.reading-unified-review .passage-evidence .evidence-help{
+ margin-top:7px;color:#847F9A;font:500 10px/1.4 system-ui,sans-serif
+}
+.reading-unified-review .passage-evidence.reading-no-evidence{
+ color:#726E88;background:#FEF4ED;border-left-color:#FAC8A2;
+ cursor:default;font-style:normal
+}
+.reading-unified-review .passage-evidence.reading-no-evidence:after{content:none}
+.reading-unified-review .passage-evidence.reading-no-evidence:hover{background:#FEF4ED}
+.reading-unified-review .compare-analysis{
+ color:#3A375D;background:#fff;border:1px solid #FDEADD;
+ border-radius:8px;padding:11px 12px;line-height:1.65
+}
+.reading-unified-review .conclusion{
+ padding:10px 12px;margin-top:10px;border:1px solid #c1e6d1;
+ background:#effbf3;color:#137269;border-radius:8px;font-weight:850
+}
+/* Evidence navigation is non-destructive: never replace annotated text nodes. */
+.passageSource .passage-paragraph.evidence-focus{
+ background:rgba(255,219,70,.27)!important;
+ border-radius:7px!important;outline:3px solid #ffc64c!important;
+ outline-offset:4px!important;box-shadow:0 0 0 7px #fff1aa50!important;
+ transition:background .2s ease;scroll-margin-block:90px
+}
+@media(max-width:620px){
+ .reading-unified-review .review-row{grid-template-columns:1fr!important;gap:2px!important}
+ .questions .review .reading-unified-review{padding:11px!important}
+ .reading-unified-review .compare-box{padding:10px}
+ .reading-unified-review .review-title{align-items:flex-start}
+}
+
+/* Exact source sentence highlighting (CSS Custom Highlight API).
+   No DOM mutation, so existing highlights, notes and dictionary remain intact. */
+::highlight(sc-reading-evidence){background:#ffe289;color:#23204D;text-decoration:underline;text-decoration-color:#e9ad20}
+.reading-unified-review .passage-evidence{
+  max-width:100%;font-size:12px!important;line-height:1.7!important;
+  overflow-wrap:break-word;white-space:normal!important;
+}
+
+
+/* Stable Cambridge lesson startup: never paint empty questions or a 00:00
+   placeholder while data and the question renderer are loading. */
+@keyframes sc-reading-boot-reveal {
+  from {opacity:0}
+  to {opacity:1}
+}
+body.sc-reading-booting:not(.sc-reading-ready) {
+  overflow:hidden;
+  background:#FEF7F2;
+}
+body.sc-reading-booting:not(.sc-reading-ready) > header,
+body.sc-reading-booting:not(.sc-reading-ready) > main,
+body.sc-reading-booting:not(.sc-reading-ready) > footer {
+  visibility:hidden!important;
+}
+body.sc-reading-booting:not(.sc-reading-ready)::before {
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:1500;
+  pointer-events:none;
+  background:radial-gradient(circle at 50% 40%, #FFFBF9 0%, #FEF6F0 68%, #FEF1E8 100%);
+  animation:sc-reading-boot-reveal .18s .15s both;
+}
+body.sc-reading-booting:not(.sc-reading-ready)::after {
+  content:"TIEP  ·  READING PRACTICE\aĐang chuẩn bị bài đọc…";
+  white-space:pre-line;
+  position:fixed;
+  left:50%;
+  top:50%;
+  z-index:1501;
+  transform:translate(-50%,-50%);
+  width:min(400px,calc(100% - 40px));
+  padding:32px 22px;
+  border:1px solid #FDEADE;
+  border-radius:18px;
+  background:#fff;
+  color:#312C6D;
+  box-shadow:0 20px 65px rgba(32,29,71,.08);
+  text-align:center;
+  font:700 15px/2.1 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
+  letter-spacing:.015em;
+  pointer-events:none;
+  animation:sc-reading-boot-reveal .18s .15s both;
+}
+@media (prefers-reduced-motion:reduce) {
+  body.sc-reading-booting:not(.sc-reading-ready)::before,
+  body.sc-reading-booting:not(.sc-reading-ready)::after {
+    animation:none;
+  }
+}
+
+/* Passage 1 · clean exam-style question groups */
+html body .questions .p1-exam-section{--p1-ink:#175A53;--p1-accent:#17756C;--p1-line:#CDF1ED;--p1-soft:#E8F8F7;color:var(--p1-ink)!important}
+html body .questions .p1-exam-section .questionsIntro{margin:0 0 13px!important}
+html body .questions .p1-exam-section .instructions h3{font-size:18px!important;color:var(--p1-accent)!important;font-weight:850!important;margin:0 0 10px!important;line-height:1.35!important}
+html body .questions .p1-exam-section .rule{display:none!important}
+html body .questions .p1-instruction{padding:11px 13px;background:var(--p1-soft);border-radius:10px;font-size:13px!important;line-height:1.65!important;color:#373465!important}
+.p1-instruction>div+div{margin-top:3px}
+.p1-judgement{display:grid;grid-template-columns:95px 1fr;gap:10px}
+.p1-judgement b{color:#176860}
+html body .questions .p1-bank,html body .questions .p1-notes{background:#fff!important;border:1px solid var(--p1-line)!important;border-radius:16px!important;padding:17px 19px!important;margin:0 0 14px!important;box-shadow:0 4px 14px #18536108;line-height:1.7!important;font-size:14px!important;color:var(--p1-ink)!important}
+html body .questions .p1-bank h4,html body .questions .p1-notes h4{font-size:17px!important;font-weight:800!important;color:var(--p1-accent)!important;margin:0 0 13px!important;line-height:1.4!important;text-align:left!important}
+.p1-bank-row{display:grid;grid-template-columns:36px minmax(0,1fr);gap:9px;align-items:baseline;padding:8px 0;border-top:1px solid #edf3f3}
+.p1-bank-number{font-weight:800;color:#17756C;text-align:center}
+html body .questions .p1-exam-section .question-card{border:1px solid var(--p1-line)!important;border-radius:13px!important;background:#fff!important;box-shadow:none!important;padding:13px 15px!important;margin:8px 0!important}
+html body .questions .p1-exam-section .qcopy{font-size:14px!important;line-height:1.8!important;color:var(--p1-ink)!important}
+html body .questions .p1-exam-section .qno, .p1-gap-number{display:inline-flex!important;align-items:center;justify-content:center;min-width:29px;height:29px;padding:0 4px;border-radius:50%!important;background:#DBF4F2!important;color:#17756C!important;font-weight:800;font-size:12px!important;flex:none}
+.p1-note-heading{font-weight:800;margin:13px 0 6px}
+.p1-note-bullet,.p1-note-sub{position:relative;padding-left:17px;margin:8px 0;line-height:1.95}
+.p1-note-bullet::before,.p1-note-sub::before{content:"•";position:absolute;left:1px;color:#17756C}
+.p1-note-sub{margin-left:17px}
+.p1-note-sub::before{content:"–"}
+.p1-gap{display:inline-flex;align-items:center;gap:5px;vertical-align:middle;max-width:100%;margin:3px 4px}
+html body .questions .p1-exam-section :is(.inline-answer,.answer-select){background:#F6FCFC!important;border:1px solid #C3EEEA!important;border-radius:9px!important;color:#175A53!important;font-size:14px!important;min-height:38px!important;box-shadow:none!important}
+html body .questions .p1-notes .inline-answer{width:clamp(100px,15vw,175px)!important;min-width:0!important;padding:7px 10px!important;margin:0!important;height:40px!important}
+html body .questions .p1-exam-section :is(.inline-answer,.answer-select):focus{outline:2px solid #A0E4DD!important;outline-offset:1px}
+.p1-note-reviews .review[hidden]{display:none!important}
+@media(max-width:620px){html body .questions .p1-bank,html body .questions .p1-notes{padding:12px!important}.p1-bank-row{grid-template-columns:29px minmax(0,1fr)}html body .questions .p1-notes .inline-answer{width:110px!important}.p1-judgement{grid-template-columns:85px 1fr}}

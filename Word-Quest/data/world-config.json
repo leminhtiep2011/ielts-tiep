@@ -1,0 +1,169 @@
+{
+  "version": 2,
+  "world": {
+    "width": 120,
+    "height": 90,
+    "tileSize": 32,
+    "walkSpeed": 38,
+    "viewport": "camera-follow",
+    "maxActiveObjects": 220
+  },
+  "districts": [
+    {
+      "key": "market_town",
+      "title": "Market Town",
+      "label": "Phố chợ",
+      "topic": "shopping",
+      "accent": "#c28b48",
+      "rect": [
+        10,
+        13,
+        22,
+        18
+      ],
+      "groundTile": 6,
+      "buildingVariants": [
+        "cottage",
+        "market",
+        "civic"
+      ]
+    },
+    {
+      "key": "supermarket_street",
+      "title": "Supermarket Street",
+      "label": "Phố siêu thị",
+      "topic": "food",
+      "accent": "#d9a55a",
+      "rect": [
+        46,
+        4,
+        23,
+        17
+      ],
+      "groundTile": 5,
+      "buildingVariants": [
+        "cottage",
+        "market",
+        "civic"
+      ]
+    },
+    {
+      "key": "hospital_quarter",
+      "title": "Hospital Quarter",
+      "label": "Khu bệnh viện",
+      "topic": "health",
+      "accent": "#73aeb2",
+      "rect": [
+        82,
+        13,
+        25,
+        19
+      ],
+      "groundTile": 8,
+      "buildingVariants": [
+        "cottage",
+        "market",
+        "civic"
+      ]
+    },
+    {
+      "key": "school_district",
+      "title": "School District",
+      "label": "Khu trường học",
+      "topic": "education",
+      "accent": "#8eaa70",
+      "rect": [
+        13,
+        56,
+        24,
+        19
+      ],
+      "groundTile": 4,
+      "buildingVariants": [
+        "cottage",
+        "market",
+        "civic"
+      ]
+    },
+    {
+      "key": "harbour_airport",
+      "title": "Harbour & Airport",
+      "label": "Cảng và sân bay",
+      "topic": "travel",
+      "accent": "#65aeb5",
+      "rect": [
+        88,
+        56,
+        23,
+        22
+      ],
+      "groundTile": 6,
+      "buildingVariants": [
+        "cottage",
+        "market",
+        "civic"
+      ]
+    },
+    {
+      "key": "green_valley",
+      "title": "Green Valley",
+      "label": "Thung lũng xanh",
+      "topic": "environment",
+      "accent": "#6cae64",
+      "rect": [
+        2,
+        35,
+        23,
+        28
+      ],
+      "groundTile": 5,
+      "buildingVariants": [
+        "cottage",
+        "market",
+        "civic"
+      ]
+    },
+    {
+      "key": "tech_park",
+      "title": "Tech Park",
+      "label": "Công viên công nghệ",
+      "topic": "technology",
+      "accent": "#7a9fc5",
+      "rect": [
+        79,
+        3,
+        26,
+        17
+      ],
+      "groundTile": 7,
+      "buildingVariants": [
+        "cottage",
+        "market",
+        "civic"
+      ]
+    },
+    {
+      "key": "office_row",
+      "title": "Office Row",
+      "label": "Phố văn phòng",
+      "topic": "work",
+      "accent": "#a9a38d",
+      "rect": [
+        75,
+        41,
+        28,
+        20
+      ],
+      "groundTile": 4,
+      "buildingVariants": [
+        "cottage",
+        "market",
+        "civic"
+      ]
+    }
+  ],
+  "castle": {
+    "template": "class_castle",
+    "maxHousePlots": 45
+  }
+}

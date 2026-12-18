@@ -1,0 +1,1066 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8"><script src="../../../assets/tiep-core.js?v=1"></script>
+
+<meta
+  name="viewport"
+  content="width=device-width,initial-scale=1.0"
+>
+
+<meta
+  http-equiv="Cache-Control"
+  content="no-cache, no-store, must-revalidate"
+>
+
+<meta
+  http-equiv="Pragma"
+  content="no-cache"
+>
+
+<meta
+  http-equiv="Expires"
+  content="0"
+>
+
+<title>Listening — Note Completion</title>
+
+<style>
+
+:root{
+  --purple:#242151;
+  --purple2:#F15249;
+  --ink:#191733;
+  --muted:#75708F;
+  --line:#FDEADD;
+  --bg:#FEF7F2;
+}
+
+*{
+  box-sizing:border-box;
+}
+
+html{
+  scroll-behavior:smooth;
+}
+
+body{
+  margin:0;
+
+  font-family:
+    Inter,
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    Arial,
+    sans-serif;
+
+  color:var(--ink);
+
+  background:
+    radial-gradient(
+      circle at 8% 0%,
+      rgba(251,138,89,.10),
+      transparent 24%
+    ),
+    radial-gradient(
+      circle at 92% 4%,
+      rgba(243,105,98,.08),
+      transparent 22%
+    ),
+    linear-gradient(
+      180deg,
+      #FFFBF8,
+      #FEF6F1
+    );
+}
+
+
+/* =========================
+   GENERAL
+========================= */
+
+.wrap{
+  width:
+    min(
+      1100px,
+      calc(100% - 24px)
+    );
+
+  margin:auto;
+}
+
+
+/* =========================
+   HEADER
+========================= */
+
+.top{
+  position:sticky;
+  top:0;
+  z-index:30;
+
+  background:
+    rgba(255,255,255,.94);
+
+  backdrop-filter:
+    blur(12px);
+
+  border-bottom:
+    1px solid var(--line);
+}
+
+.topin{
+  min-height:64px;
+
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+
+  gap:12px;
+}
+
+.back{
+  display:inline-flex;
+  align-items:center;
+
+  gap:5px;
+
+  color:#34315E;
+
+  text-decoration:none;
+
+  border:
+    1px solid var(--line);
+
+  background:#fff;
+
+  border-radius:10px;
+
+  padding:
+    8px 11px;
+
+  font-size:11px;
+  font-weight:900;
+
+  transition:.15s ease;
+}
+
+.back:hover{
+  background:#FFFBF9;
+  border-color:#FBC7BD;
+}
+
+.brand{
+  color:#1F1C45;
+
+  font-size:14px;
+  font-weight:950;
+}
+
+.student{
+  color:var(--muted);
+
+  font-size:11px;
+  font-weight:800;
+}
+
+
+/* =========================
+   MAIN
+========================= */
+
+main{
+  padding:
+    28px 0 55px;
+}
+
+
+/* =========================
+   HERO
+========================= */
+
+.hero{
+  position:relative;
+
+  overflow:hidden;
+
+  padding:
+    27px;
+
+  border:
+    1px solid
+    rgba(255,255,255,.95);
+
+  border-radius:23px;
+
+  background:
+    linear-gradient(
+      120deg,
+      #fff 0%,
+      #FEF9F6 55%,
+      #FEF4EE 100%
+    );
+
+  box-shadow:
+    0 12px 30px
+    rgba(32,29,71,.055);
+}
+
+.hero::after{
+  content:"📝";
+
+  position:absolute;
+
+  right:30px;
+  top:50%;
+
+  transform:
+    translateY(-50%);
+
+  font-size:72px;
+
+  opacity:.08;
+
+  pointer-events:none;
+}
+
+.eyebrow{
+  display:inline-flex;
+
+  align-items:center;
+
+  gap:6px;
+
+  color:#FA7A43;
+
+  font-size:10px;
+  font-weight:950;
+
+  letter-spacing:.11em;
+
+  text-transform:uppercase;
+}
+
+.hero h1{
+  margin:
+    8px 0 7px;
+
+  color:#1F1C45;
+
+  font-size:
+    clamp(
+      29px,
+      4vw,
+      38px
+    );
+
+  line-height:1.08;
+
+  letter-spacing:-.04em;
+}
+
+.hero p{
+  max-width:650px;
+
+  margin:0;
+
+  color:var(--muted);
+
+  font-size:12px;
+
+  line-height:1.65;
+}
+
+
+/* =========================
+   SECTION
+========================= */
+
+.section-head{
+  display:flex;
+
+  align-items:end;
+
+  justify-content:space-between;
+
+  gap:14px;
+
+  margin:
+    24px 0 12px;
+}
+
+.section-head h2{
+  margin:0;
+
+  color:#1F1C45;
+
+  font-size:22px;
+
+  letter-spacing:-.02em;
+}
+
+.section-head p{
+  margin:
+    4px 0 0;
+
+  color:var(--muted);
+
+  font-size:11px;
+}
+
+.count{
+  color:#706C83;
+
+  font-size:11px;
+
+  font-weight:900;
+
+  white-space:nowrap;
+}
+
+
+/* =========================
+   GRID
+========================= */
+
+.grid{
+  display:grid;
+
+  grid-template-columns:
+    repeat(
+      2,
+      minmax(0,1fr)
+    );
+
+  gap:11px;
+}
+
+
+/* =========================
+   CARD
+========================= */
+
+.card{
+  position:relative;
+
+  display:flex;
+
+  align-items:center;
+
+  gap:14px;
+
+  min-height:92px;
+
+  padding:15px;
+
+  color:inherit;
+
+  text-decoration:none;
+
+  border:
+    1px solid var(--line);
+
+  border-radius:16px;
+
+  background:#fff;
+
+  box-shadow:
+    0 5px 15px
+    rgba(32,29,71,.035);
+
+  transition:
+    transform .16s ease,
+    border-color .16s ease,
+    box-shadow .16s ease;
+}
+
+.card:hover{
+  transform:
+    translateY(-2px);
+
+  border-color:#FBC4B9;
+
+  box-shadow:
+    0 11px 25px
+    rgba(32,29,71,.08);
+}
+
+.badge{
+  flex:
+    0 0 52px;
+
+  width:52px;
+  height:52px;
+
+  display:grid;
+
+  place-items:center;
+
+  border-radius:15px;
+
+  background:
+    linear-gradient(
+      145deg,
+      #FEF2EA,
+      #FEF1E9
+    );
+
+  color:#F15249;
+
+  font-size:13px;
+
+  font-weight:950;
+}
+
+.copy{
+  flex:1;
+
+  min-width:0;
+}
+
+.copy b{
+  display:block;
+
+  margin-bottom:4px;
+
+  color:#1F1C45;
+
+  font-size:13.5px;
+
+  font-weight:950;
+}
+
+.copy span{
+  display:block;
+
+  color:var(--muted);
+
+  font-size:10.5px;
+
+  line-height:1.45;
+}
+
+.arrow{
+  flex:
+    0 0 auto;
+
+  color:#A09CB2;
+
+  font-size:18px;
+
+  font-weight:900;
+}
+
+
+/* =========================
+   LOADING / EMPTY
+========================= */
+
+.loading,
+.empty{
+  grid-column:
+    1 / -1;
+
+  padding:34px 20px;
+
+  text-align:center;
+
+  border:
+    1px dashed
+    #DBDAE2;
+
+  border-radius:16px;
+
+  background:
+    rgba(255,255,255,.8);
+
+  color:#7F7B92;
+
+  font-size:11.5px;
+}
+
+
+/* =========================
+   MOBILE
+========================= */
+
+@media(max-width:760px){
+
+  .grid{
+    grid-template-columns:
+      1fr;
+  }
+
+  .student{
+    display:none;
+  }
+
+  .hero{
+    padding:
+      23px 20px;
+  }
+
+  .hero::after{
+    right:16px;
+    font-size:58px;
+  }
+
+  .section-head{
+    flex-direction:column;
+    align-items:flex-start;
+
+    gap:5px;
+  }
+
+}
+
+</style>
+<link data-sc-site-theme="1" rel="stylesheet" href="../../../assets/site-electric-blue.css?v=20261118-blue02"><link rel="stylesheet" href="../../../assets/practice-catalog-v1.css?v=20261203-practice01"></head>
+
+
+<body class="sc-practice-catalog">
+
+
+<!-- =========================
+     HEADER
+========================= -->
+
+<header class="top">
+
+  <div class="wrap topin">
+
+    <a
+      class="back"
+      href="../"
+    >
+      ← Listening
+    </a>
+
+
+    <div class="brand">
+      📝 Note Completion
+    </div>
+
+
+    <div
+      class="student"
+      id="studentInfo"
+    ></div>
+
+  </div>
+
+</header>
+
+
+<!-- =========================
+     MAIN
+========================= -->
+
+<main class="wrap">
+
+
+  <!-- HERO -->
+
+  <section class="hero">
+
+    <div class="eyebrow">
+      🎧 Listening Practice
+    </div>
+
+
+    <h1>
+      Note Completion
+    </h1>
+
+
+    <p>
+      Luyện nghe và hoàn thành các ghi chú còn thiếu.
+      Chọn một bài để bắt đầu.
+    </p>
+
+  </section>
+
+
+  <!-- LIST HEADER -->
+
+  <div class="section-head">
+
+    <div>
+
+      <h2>
+        Danh sách bài luyện
+      </h2>
+
+      <p>
+        Các bài Note Completion hiện có.
+      </p>
+
+    </div>
+
+
+    <div
+      class="count"
+      id="count"
+    >
+      Đang tải...
+    </div>
+
+  </div>
+
+
+  <!-- GRID -->
+
+  <section
+    class="grid"
+    id="grid"
+  >
+
+    <div class="loading">
+      Đang tải danh sách bài...
+    </div>
+
+  </section>
+
+
+</main>
+
+
+<script>
+
+/* =========================================================
+   CONFIG
+========================================================= */
+
+const TREE_URL =
+(window.TIEP_TREE_URL||(window.TIEP_TREE_URL||'https://api.github.com/repos/quangducngo0111-ops/Test/git/trees/main?recursive=1'));
+
+
+const ROOT =
+'Practice/Listening/NoteCompletion/';
+
+
+/* =========================================================
+   STUDENT
+========================================================= */
+
+function loadStudent(){
+
+  try{
+
+    const student =
+    JSON.parse(
+
+      localStorage.getItem(
+        'IELTS_PRACTICE_STUDENT'
+      )
+
+      ||
+
+      'null'
+
+    );
+
+
+    if(
+      student
+      &&
+      student.name
+      &&
+      student.className
+    ){
+
+      studentInfo.textContent =
+      `${student.name} · ${student.className}`;
+
+    }
+
+  }
+
+  catch(error){
+
+    console.warn(
+      'Không đọc được thông tin học sinh.',
+      error
+    );
+
+  }
+
+}
+
+
+/* =========================================================
+   GET NUMBER
+========================================================= */
+
+function getNumber(value){
+
+  const match =
+  String(
+    value || ''
+  )
+  .match(
+    /\d+/
+  );
+
+
+  return match
+
+  ?
+
+  Number(
+    match[0]
+  )
+
+  :
+
+  9999;
+
+}
+
+
+/* =========================================================
+   LOAD EXERCISES
+========================================================= */
+
+async function loadExercises(){
+
+  try{
+
+    const response =
+    await fetch(
+
+      TREE_URL,
+
+      {
+        cache:'no-store'
+      }
+
+    );
+
+
+    if(
+      !response.ok
+    ){
+
+      throw new Error(
+        `GitHub API ${response.status}`
+      );
+
+    }
+
+
+    const data =
+    await response.json();
+
+
+    const escapedRoot =
+    ROOT.replace(
+
+      /[.*+?^${}()|[\]\\]/g,
+
+      '\\$&'
+
+    );
+
+
+    /*
+     * Match:
+     *
+     * Practice/Listening/NoteCompletion/01/index.html
+     * Practice/Listening/NoteCompletion/02/index.html
+     *
+     * Không match file index.html của chính NoteCompletion.
+     */
+
+    const pattern =
+    new RegExp(
+
+      '^'
+      +
+      escapedRoot
+      +
+      '(\\d+)/index\\.html$',
+
+      'i'
+
+    );
+
+
+    const items =
+    data.tree
+
+    .filter(
+
+      item =>
+
+        item.type === 'blob'
+
+        &&
+
+        pattern.test(
+          item.path
+        )
+
+    )
+
+    .map(
+
+      item => {
+
+        const match =
+        item.path.match(
+          pattern
+        );
+
+
+        const folder =
+        match
+        ?
+        match[1]
+        :
+        '';
+
+
+        return{
+
+          number:
+          getNumber(
+            folder
+          ),
+
+          folder:
+          folder,
+
+          url:
+          './'
+          +
+          folder
+          +
+          '/'
+
+        };
+
+      }
+
+    )
+
+    .filter(
+
+      item =>
+      Number.isFinite(
+        item.number
+      )
+
+    )
+
+    .sort(
+
+      (a,b) =>
+
+        a.number
+        -
+        b.number
+
+    );
+
+
+    renderExercises(
+      items
+    );
+
+  }
+
+  catch(error){
+
+    console.warn(
+      'Không tải được danh sách Note Completion:',
+      error
+    );
+
+
+    count.textContent =
+    '0 bài';
+
+
+    grid.innerHTML =
+    `
+      <div class="empty">
+
+        Không tải được danh sách bài.
+        Hãy tải lại trang.
+
+      </div>
+    `;
+
+  }
+
+}
+
+
+/* =========================================================
+   RENDER
+========================================================= */
+
+function renderExercises(items){
+
+  count.textContent =
+  `${items.length} bài`;
+
+
+  if(
+    !items.length
+  ){
+
+    grid.innerHTML =
+    `
+      <div class="empty">
+
+        Chưa có bài Note Completion nào.
+
+      </div>
+    `;
+
+
+    return;
+
+  }
+
+
+  grid.innerHTML =
+  items
+
+  .map(
+
+    item => {
+
+      const number =
+      String(
+        item.number
+      )
+      .padStart(
+        2,
+        '0'
+      );
+
+
+      /*
+       * Có thể thêm metadata riêng từng bài ở đây.
+       */
+
+      const metadata =
+      getExerciseMetadata(
+        item.number
+      );
+
+
+      return`
+        <a
+          class="card"
+          href="${item.url}"
+        >
+
+          <div class="badge">
+            ${number}
+          </div>
+
+
+          <div class="copy">
+
+            <b>
+              Note Completion ${number}
+            </b>
+
+
+            <span>
+              ${escapeHTML(metadata)}
+            </span>
+
+          </div>
+
+
+          <div class="arrow">
+            →
+          </div>
+
+        </a>
+      `;
+
+    }
+
+  )
+
+  .join('');
+
+}
+
+
+/* =========================================================
+   EXERCISE DESCRIPTION
+========================================================= */
+
+function getExerciseMetadata(number){
+
+  const descriptions = {
+
+    1:
+    'Hiring a Public Room · Questions 1–10'
+
+  };
+
+
+  return descriptions[number]
+
+  ||
+
+  'Listening practice';
+
+}
+
+
+/* =========================================================
+   ESCAPE
+========================================================= */
+
+function escapeHTML(value){
+
+  return String(
+    value
+  )
+  .replace(
+
+    /[&<>"']/g,
+
+    character => ({
+
+      '&':'&amp;',
+
+      '<':'&lt;',
+
+      '>':'&gt;',
+
+      '"':'&quot;',
+
+      "'":'&#39;'
+
+    })[character]
+
+  );
+
+}
+
+
+/* =========================================================
+   INIT
+========================================================= */
+
+loadStudent();
+
+loadExercises();
+
+</script>
+
+
+<script src="../../../Practice/shared/smartcom-ui.js?v=20261203-logicalback01"></script>
+</body>
+</html>

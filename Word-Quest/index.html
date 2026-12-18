@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="vi"><head>
+<meta charset="utf-8"><script src="../assets/tiep-core.js?v=1"></script><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#102b2c"><meta name="description" content="Word Quest - Khám phá thế giới và học từ vựng tiếng Anh qua game.">
+<title>Word Quest · Làng khởi đầu</title><link rel="stylesheet" href="./style.css?v=phase4-shop-1">
+<script src="https://cdn.jsdelivr.net/npm/phaser@3.90.0/dist/phaser.min.js" onerror="this.onerror=null;this.src='https://cdnjs.cloudflare.com/ajax/libs/phaser/3.90.0/phaser.min.js';"></script>
+</head><body><main id="game-shell">
+<div id="game-root" aria-label="Thế giới Word Quest"></div>
+<header class="hud-top" id="hud-top">
+ <div class="hud-left-column">
+  <a class="back-link" id="back-link" href="../">← Trang chủ</a>
+  <section class="hud-quest" id="hud-quest">
+   <button class="quest-toggle" id="quest-toggle" type="button" aria-expanded="false"><span class="quest-kicker">NHIỆM VỤ</span><b id="quest-title">Khám phá khu vực</b><span id="quest-toggle-count">0/3</span></button>
+   <div class="quest-details"><p>Gặp cư dân, khám phá các khu vực và hoàn thành thử thách từ vựng.</p><div class="quest-progress"><span></span></div><small>Mục tiêu hiện tại</small></div>
+  </section>
+ </div>
+ <div class="hud-right-column">
+  <div class="player-status" id="player-status"><span class="status-dot"></span><span id="player-name">Nhà thám hiểm</span><span class="coin-chip">🪙 <b id="coin-balance">0</b></span><button id="profile-open" type="button" title="Tạo mã khôi phục mới">Mã dự phòng</button></div>
+  <div class="minimap-panel" id="minimap-panel" aria-label="Bản đồ nhỏ của vương quốc"><canvas id="minimap-canvas" width="320" height="240" aria-label="Chạm vào khu vực trên bản đồ để tự đi bộ"></canvas></div>
+  <div class="world-tools" aria-label="Công cụ thế giới"><button id="world-map-open" type="button">🗺️ <span>Bản đồ</span></button><button id="npc-collection-open" type="button">📖 <span>Cư dân</span></button><button id="wardrobe-open" type="button">👕 <span>Cửa hàng & Tủ đồ</span></button></div>
+ </div>
+</header>
+<div class="hud-bottom-left"><span class="keycap">W A S D</span> / <span class="keycap">↑ ↓ ← →</span><span>Di chuyển</span><span class="mouse-hint">Giữ chuột trái để đi theo hướng trỏ</span><span class="keycap">E</span><span>Tương tác</span></div>
+<div class="interaction-hint" id="interaction-hint" hidden></div>
+<div class="objective-arrow" id="objective-arrow" hidden><span class="objective-arrow-icon">➤</span><b id="objective-distance">0 giây</b></div>
+<section class="tutorial-panel" id="tutorial-panel" hidden><small>HƯỚNG DẪN NHANH</small><h2 id="tutorial-title">Bước 1/4 · Di chuyển</h2><p id="tutorial-copy"></p><div><button id="tutorial-skip" type="button">Bỏ qua</button><button id="tutorial-next" type="button">Tiếp theo</button></div></section><div class="toast" id="toast" role="status" aria-live="polite"></div>
+<section class="dialog" id="dialog" hidden role="dialog" aria-modal="true" aria-labelledby="dialog-title"><div class="dialog-top"><span class="dialog-icon" id="dialog-icon">🏡</span><span class="dialog-tag">CƯ DÂN · WORD QUEST</span><button class="dialog-close" id="dialog-close" type="button" aria-label="Đóng">×</button></div><h2 id="dialog-title">Chào mừng!</h2><p id="dialog-text"></p><div class="dialog-footer"><span id="dialog-topic"></span><button id="dialog-continue" type="button">Tiếp tục khám phá</button></div></section>
+<div class="mobile-controls"><div class="joystick" id="joystick" aria-label="Joystick di chuyển"><div class="joystick-ring"></div><div class="joystick-knob" id="joystick-knob"></div></div><button class="interact-button" id="interact-button" type="button"><span>✦</span><b>TƯƠNG TÁC</b></button></div>
+<div class="portrait-hint"><span>↻</span><b>Hãy xoay ngang điện thoại</b><small>Word Quest được thiết kế để chơi ở chế độ màn hình ngang.</small></div>
+<div class="loading-cover" id="loading-cover"><div class="loading-logo">✦ WORD QUEST</div><div class="loading-track"><span></span></div><small>Đang mở cổng vào ngôi làng...</small><button id="loading-retry" class="loading-retry" type="button" onclick="window.location.reload()" hidden>Tải lại game</button></div>
+<noscript>Word Quest cần JavaScript. Hãy bật JavaScript rồi tải lại.</noscript></main>
+<section class="auth-screen" id="auth-screen" hidden aria-labelledby="auth-title">
+ <div class="auth-card">
+  <div class="auth-emblem">✦</div><div class="auth-eyebrow">WORD QUEST · HỒ SƠ NHÀ THÁM HIỂM</div>
+  <h1 id="auth-title">Bắt đầu hành trình</h1><p class="auth-intro">Chọn lớp và nhập họ tên để tạo nhân vật của em. Lần sau, game sẽ tự đăng nhập trên trình duyệt này.</p>
+  <form id="auth-form" class="auth-form">
+   <label for="auth-class">Lớp học</label><select id="auth-class" required><option value="">Đang tải danh sách lớp...</option></select>
+   <label for="auth-name">Họ và tên</label><input id="auth-name" name="name" maxlength="80" autocomplete="name" placeholder="Nhập họ tên" required>
+   <label for="auth-style">Em thích khám phá theo hướng</label><select id="auth-style"><option value="builder">Builder · Xây dựng làng</option><option value="adventurer">Adventurer · Phiêu lưu</option></select>
+   <div class="auth-recovery-wrap" id="auth-recovery-wrap" hidden><label for="auth-recovery">Mã khôi phục 6 ký tự</label><input id="auth-recovery" maxlength="6" autocomplete="off" autocapitalize="characters" placeholder="VD: 7K3M9Q"></div>
+   <p id="auth-error" class="auth-error" role="alert"></p><button id="auth-submit" type="submit">Tạo nhân vật & vào làng</button>
+  </form>
+  <div class="setup-note" id="setup-note" hidden><p id="setup-message"></p><div class="setup-actions"><button id="demo-mode" type="button">Chơi thử ngay · Không lưu tiến trình</button><a id="exit-game-link" class="setup-exit" href="../">Về trang chủ</a></div></div>
+  <small class="auth-privacy">Không có chat tự do. Game chỉ dùng tên hiển thị và lớp học.</small>
+ </div>
+</section>
+<section class="avatar-screen" id="avatar-screen" hidden role="dialog" aria-modal="true" aria-labelledby="avatar-title"><div class="avatar-card"><div class="auth-eyebrow">WORD QUEST · NHÂN VẬT CỦA EM</div><h2 id="avatar-title">Chọn diện mạo khởi đầu</h2><p class="avatar-intro">Mỗi nhà thám hiểm có một bộ trang phục riêng. Bộ đồ đầu tiên hoàn toàn miễn phí.</p><div class="avatar-setup-grid"><div class="avatar-preview-wrap"><canvas id="avatar-preview" width="120" height="150"></canvas><strong id="avatar-outfit-name">Bộ thám hiểm</strong><small>Trang phục khởi đầu</small></div><div class="avatar-fields"><label for="avatar-gender">Nhân vật</label><select id="avatar-gender"><option value="male">Nam</option><option value="female">Nữ</option></select><label for="avatar-outfit">Trang phục khởi đầu</label><select id="avatar-outfit"><option value="starter">Bộ thám hiểm</option><option value="scholar">Bộ học giả</option><option value="inventor">Bộ nhà phát minh</option></select><label for="avatar-hair">Kiểu tóc</label><select id="avatar-hair"></select><label for="avatar-glasses">Kính</label><select id="avatar-glasses"><option value="round">Kính tròn</option><option value="square">Kính vuông</option><option value="none">Không đeo kính</option></select><div class="avatar-starter-note">🎒 Em nhận miễn phí 1 bộ trang phục, kiểu tóc và kính. Có thể mua thêm bằng coin kiếm được trong game.</div></div></div><p class="avatar-error" id="avatar-error" role="alert"></p><button id="avatar-save" type="button">Xác nhận nhân vật & vào game</button></div></section>
+<section class="wardrobe-screen" id="wardrobe-screen" hidden role="dialog" aria-modal="true" aria-labelledby="wardrobe-title"><div class="wardrobe-panel"><header class="wardrobe-head"><div><small>WORD QUEST · COSMETIC MARKET</small><h2 id="wardrobe-title">Cửa hàng & Tủ đồ</h2><p>Mua bằng coin em kiếm được từ các thử thách Quiz.</p></div><button id="wardrobe-close" type="button" aria-label="Đóng">×</button></header><div class="wardrobe-toolbar"><div class="wardrobe-tabs"><button type="button" data-wardrobe-tab="shop" class="active">Cửa hàng</button><button type="button" data-wardrobe-tab="owned">Tủ đồ của em</button></div><strong>🪙 <span id="wardrobe-coins">0</span> coins</strong></div><p class="wardrobe-message" id="wardrobe-message" role="status">Đang tải vật phẩm...</p><div class="wardrobe-grid" id="wardrobe-grid"></div></div></section>
+<section class="code-screen" id="code-screen" hidden role="dialog" aria-modal="true" aria-labelledby="code-title">
+ <div class="code-card"><span>🔐</span><div class="auth-eyebrow">MÃ KHÔI PHỤC NHÂN VẬT</div><h2 id="code-title">Lưu mã của em</h2><p id="recovery-note"></p><strong id="recovery-code" class="recovery-code">------</strong><button id="code-close" type="button">Em đã lưu mã · Tiếp tục</button></div>
+</section>
+<div id="district-banner" class="district-banner" aria-live="polite"></div>
+<section class="portal-stone-menu" id="portal-stone-menu" hidden role="dialog" aria-modal="true" aria-labelledby="portal-title"><div class="portal-panel"><header><div><small>WORD QUEST · PORTAL STONE</small><h2 id="portal-title">Đá Dịch Chuyển</h2><p>Chỉ dùng để đến khu phiêu lưu hoặc tham quan lâu đài lớp khác.</p></div><button id="portal-close" type="button" aria-label="Đóng">×</button></header><button type="button" data-portal-choice="adventure"><b>⚔️ Săn quái</b><small>Khám phá các vùng phiêu lưu</small></button><button type="button" data-portal-choice="castle"><b>🏰 Thăm lâu đài lớp khác</b><small>Tham quan ở chế độ chỉ xem</small></button><button type="button" data-portal-choice="close"><b>Ở lại làng</b><small>Đóng bảng dịch chuyển</small></button></div></section>
+<section class="quiz-screen" id="quiz-dialog" hidden role="dialog" aria-modal="true" aria-labelledby="quiz-title">
+ <div class="quiz-card"><div class="quiz-top"><div><span class="auth-eyebrow" id="quiz-npc">WORD QUEST</span><h2 id="quiz-title">Thử thách từ vựng</h2><small id="quiz-topic"></small></div><button id="quiz-close" type="button" aria-label="Đóng">×</button></div>
+  <div class="quiz-progress-row"><span id="quiz-step">CÂU 1 / 5</span><span>🪙 Học để nhận coin</span></div><h3 id="quiz-prompt"></h3><p class="quiz-hint" id="quiz-hint"></p>
+  <div class="quiz-options" id="quiz-options"></div><div class="quiz-answer-wrap" id="quiz-answer-wrap" hidden><label for="quiz-answer">Câu trả lời của em</label><input id="quiz-answer" type="text" autocomplete="off" maxlength="300" placeholder="Nhập từ hoặc cụm từ tiếng Anh"></div>
+  <button class="quiz-submit" id="quiz-submit" type="button">Nộp câu trả lời</button>
+  <div class="quiz-feedback" id="quiz-feedback" hidden><strong id="quiz-result-title"></strong><p id="quiz-feedback-text"></p><b id="quiz-reward"></b></div>
+  <button class="quiz-next" id="quiz-next" type="button" hidden>Câu tiếp theo →</button>
+ </div>
+</section>
+<script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script defer src="./supabase-config.js"></script>
+<script defer src="./supabase-client.js"></script><script defer src="./wardrobe.js?v=phase4-shop-1"></script>
+<script defer src="./public/world-scale.js?v=compact80"></script><script defer src="./public/building-art.js?v=building-kit-1"></script><script defer src="./public/avatar-render.js?v=avatar-onboarding-1"></script><script defer src="./game.js?v=avatar-onboarding-1"></script><script>
+(function(){
+  function report(msg){
+    var cover=document.getElementById('loading-cover');
+    if(!cover||cover.classList.contains('done'))return;
+    var label=cover.querySelector('small'),retry=document.getElementById('loading-retry');
+    if(label)label.textContent=msg;
+    if(retry)retry.hidden=false;
+  }
+  window.addEventListener('error',function(e){var detail=e&&e.message?String(e.message):'';report('Có lỗi khi tải game'+(detail?': '+detail.slice(0,100):'.')+' Hãy thử tải lại.')});
+  window.addEventListener('unhandledrejection',function(){report('Game không tải được dữ liệu. Hãy thử tải lại.')});
+  window.setTimeout(function(){report('Game mất quá lâu để khởi động. Nhấn tải lại để thử lần nữa.')},12000);
+})();
+</script>
+<section class="world-modal" id="world-map" hidden role="dialog" aria-modal="true" aria-labelledby="world-map-title"><div class="world-modal-card"><header><div><small>WORD QUEST · FAST TRAVEL</small><h2 id="world-map-title">Bản đồ vương quốc</h2><p>Chọn khu vực em muốn khám phá.</p></div><button data-world-close="world-map" aria-label="Đóng">×</button></header><div class="zone-grid" id="zone-grid"></div></div></section>
+<section class="world-modal" id="npc-collection" hidden role="dialog" aria-modal="true" aria-labelledby="npc-collection-title"><div class="world-modal-card"><header><div><small>WORD QUEST · EXPLORER JOURNAL</small><h2 id="npc-collection-title">Bộ sưu tập cư dân</h2><p id="npc-collection-progress">Đang tải hành trình khám phá...</p></div><button data-world-close="npc-collection" aria-label="Đóng">×</button></header><div class="npc-collection-list" id="npc-collection-list"></div></div></section><script defer src="./zones-ui.js?v=20261217-overworld1"></script></body></html>

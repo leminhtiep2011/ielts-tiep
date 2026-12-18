@@ -1,0 +1,247 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><script src="../../../../assets/tiep-core.js?v=1"></script><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="practice-title" content="Writing Task 2 · Danh từ hóa"><title>Thực hành danh từ hóa · Writing Task 2</title><link rel="stylesheet" href="../../../../assets/site-electric-blue.css?v=20261201"><style>
+:root{--blue:#F1524A;--navy:#282459;--light:#FEF1E8;--muted:#726D8B;--line:#FDEADD}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font:15px/1.6 Inter,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;background:linear-gradient(140deg,#FFFBF8,#FEF4EE);color:#242150}
+button,textarea{font:inherit}button{cursor:pointer}button:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid #F46F68;outline-offset:2px}
+header{border-bottom:1px solid #FDEADD;background:#fff}.top{max-width:1200px;margin:auto;padding:12px 18px;display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:65px}.back{color:#312C6D;font-size:13px;font-weight:800;text-decoration:none}.logo{font-weight:900;color:#302C6B;font-size:15px}
+main{max-width:1200px;margin:auto;padding:23px 18px 65px}
+.hero{padding:24px 28px;border:1px solid #FCD5CE;border-radius:22px;background:linear-gradient(120deg,#fff,#FEF1E9);box-shadow:0 8px 26px #18558e12}
+.hero small{font-size:11px;color:#F14C43;font-weight:900;letter-spacing:1.4px}.hero h1{font-size:clamp(26px,4vw,38px);margin:5px 0 7px;line-height:1.23;color:#2B275E}.hero p{color:#F14D44;margin:0;max-width:850px}.prompt{font-size:12px;color:#F14D44;margin-top:9px;padding-top:9px;border-top:1px solid #FDEADD}
+.mode{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}.mode button{border-radius:13px;border:1px solid #FBBDB1;background:#fff;color:#312C6D;padding:11px 16px;font-size:13px;font-weight:850}.mode button.active{background:#F1524A;color:#fff;border-color:#F1524A}
+.layout{display:grid;grid-template-columns:270px minmax(0,1fr);gap:18px;align-items:start}
+.sidebar,.workspace{border:1px solid var(--line);background:#fff;border-radius:20px;box-shadow:0 8px 28px #19599110}
+.sidebar{padding:18px;position:sticky;top:14px}.sidebar h2{font-size:17px;margin:0 0 2px;color:var(--navy)}.sidebar p{font-size:12px;margin:0 0 12px;color:var(--muted)}
+.num-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.num-grid button{height:42px;border:1px solid #FDEADD;background:#FFFBF8;color:#312C6D;font-weight:850;border-radius:10px}
+.num-grid button.active{background:#F1524A;border-color:#F1524A;color:#fff}.num-grid button.done:not(.active){background:#e1f6ea;border-color:#bce5cc;color:#15786E}
+.sidebar-note{margin-top:14px;font-size:12px;color:#807B97;line-height:1.6}
+.workspace{padding:26px}.row{display:flex;justify-content:space-between;gap:13px;align-items:center;flex-wrap:wrap}.ey{font-weight:900;color:#312C6D;font-size:11px;text-transform:uppercase;letter-spacing:.08em}.counter{font-size:12px;font-weight:800;color:#8A85A0}
+.workspace h2{font-size:22px;color:var(--navy);margin:8px 0 5px}.instruction{font-size:13px;color:var(--muted);margin:0 0 18px}
+.original{background:#FEF9F5;border:1px solid #FDEADD;padding:18px;border-radius:15px}.original b{font-size:11px;color:#312C6D}.original p{font-size:17px;font-weight:700;color:#29255C;margin:6px 0 0}
+.hint{background:#fff9ec;border:1px solid #fae6b9;margin-top:12px;border-radius:12px;padding:13px 15px;color:#6b531e}.hint small{font-weight:900;color:#946a20}.hint strong{display:block;font-size:15px;margin-top:4px}
+.input-label{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:13px;color:#312C6D;font-weight:900;margin:17px 0 8px}
+textarea{resize:vertical;width:100%;min-height:150px;line-height:1.7;background:#fff;border:1px solid #FAB5A8;padding:15px;border-radius:13px;color:#221F4D}
+textarea:focus{outline:3px solid #FDEADD;border-color:#F1524A}
+.actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:12px}.btn{border:1px solid #FCCBC1;background:#FEF9F5;color:#312C6D;padding:11px 15px;border-radius:11px;font-weight:850;font-size:13px}.btn.primary{background:#F1524A;border-color:#F1524A;color:#fff}.btn:disabled{opacity:.4;cursor:not-allowed}
+.result{margin-top:18px;border-radius:15px;border:1px solid #bedfcb;background:#f2fbf6;padding:18px}.result[hidden]{display:none}.result h3{color:#166860;margin:0 0 8px;font-size:17px}.result p{margin:8px 0;color:#206D65;font-size:13px}.result ul{margin:7px 0;padding-left:20px;font-size:13px}.result li{margin:7px 0}.answer-key{background:#fff;border-left:3px solid #F1524A;border-radius:10px;padding:14px;margin-top:10px;color:#282559;font-size:14px;font-weight:650}
+.rubric{border-radius:12px;background:#FEF3EB;border:1px solid #FDEADD;margin-top:13px;padding:12px 15px;color:#312D6C;font-size:12px;line-height:1.7}.foot{font-size:12px;color:#807B98;margin-top:17px}
+@media(max-width:750px){.layout{grid-template-columns:1fr}.sidebar{position:static}.num-grid{grid-template-columns:repeat(6,minmax(0,1fr))}.workspace{padding:18px}.hero{padding:20px}}
+@media(max-width:420px){.num-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.top{padding:10px}.back{font-size:11px}}
+
+.topic-section{margin-top:22px}.topic-heading{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;margin-bottom:11px}.topic-heading h2{color:#2B275E;font-size:21px;margin:0}.topic-heading span{font-size:12px;font-weight:800;color:#F1524A}
+.topics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}
+.topic-btn{border:1px solid #FDEADD;background:#fff;color:#2F2B69;border-radius:17px;padding:17px 13px;text-align:left;min-width:0;display:flex;gap:6px;flex-direction:column;box-shadow:0 5px 16px #1655920b;transition:transform .14s,border-color .14s}
+.topic-btn:hover{border-color:#F46F68;transform:translateY(-2px)}.topic-btn.active{border:2px solid #F1524A;background:#FEF3EB;padding:16px 12px}
+.topic-btn .topic-icon{display:grid;place-items:center;width:45px;height:45px;border-radius:13px;background:#FEF3EB;font-size:25px;line-height:1.2}.topic-btn strong{font-size:14px;line-height:1.25}.topic-btn small{font-size:11px;color:#F15249}.topic-btn .topic-progress{font-size:11px;font-weight:800;color:#312C6D;margin-top:auto}
+.topic-note{font-size:12px;color:#807B97;margin:8px 0 0}
+@media(max-width:980px){.topics{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){.topics{grid-template-columns:repeat(2,minmax(0,1fr))}.topic-btn{padding:14px}.topic-btn.active{padding:13px}}
+
+.essay-section{margin:24px 0 18px}.essay-heading{display:flex;gap:12px;align-items:center;justify-content:space-between;margin-bottom:12px}.essay-heading h2{margin:0;font-size:21px;color:#302C6A}.essay-heading span{font-size:12px;font-weight:800;color:#777291}
+.essay-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.essay-card{display:flex;flex-direction:column;gap:8px;min-height:163px;text-align:left;padding:18px 19px;border:1px solid #FCD4CC;border-radius:17px;background:white;color:#312C6D;box-shadow:0 8px 24px #1655920c}
+.essay-card:hover{border-color:#F36C65}.essay-card.active{border:2px solid #F14F47;background:#FEF4EE;padding:17px 18px}
+.essay-card strong{font-size:16px;line-height:1.35;color:#2C2862}.essay-card .type{font-size:11px;text-transform:uppercase;letter-spacing:.04em;font-weight:850;color:#F14E45}
+.essay-card .details{margin-top:auto;font-size:12px;color:#767190}
+.essay-prompt{background:#fff;border:1px solid #FDEADD;border-radius:15px;padding:17px 20px;margin-top:13px}
+.essay-prompt p{font-size:14px;line-height:1.7;color:#312C6D;margin:6px 0 0}
+@media(max-width:850px){.essay-grid{grid-template-columns:1fr}.essay-card{min-height:120px}}
+
+.privacy-note{font-size:11.5px;color:#F14E46;background:#FEF9F6;border:1px solid #FDEADD;padding:10px 13px;border-radius:10px;margin:14px 0 0}
+.result{background:#fff;border-color:#FCC9BF}.result h3{color:#2F2B6A}.review-label{font-size:12px;color:#312C6D;font-weight:900;letter-spacing:.04em}
+.review-head{background:#FEF7F2;padding:13px 16px;border-radius:11px;margin-bottom:14px}.review-head strong{font-size:16px;color:#2F2B68}
+.review-head p{margin:6px 0 0}.review-section{border:1px solid #FDEADD;border-radius:13px;padding:14px 16px;margin:10px 0}
+.review-section h4{font-size:15px;color:#312C6D;margin:0 0 7px}.review-section ul{padding-left:18px;margin:8px 0}
+.review-section li{margin:9px 0;line-height:1.65}.review-section .example{display:block;margin-top:4px;color:#312C6D}
+.review-section .status-note{color:#777291;font-size:12px}
+.review-section .suggested{font-weight:850;color:#312C6D}
+.review-section.warn{border-color:#f6dcad;background:#fffaf1}
+.review-section.good{border-color:#d5e8dc;background:#f8fdf9}
+.review-section .original{display:inline;background:#ffe9e9;color:#8b3030;padding:2px 5px;font-weight:750;font-size:13px}
+.review-section .new{display:inline;background:#e5f8ee;color:#16675F;padding:2px 5px;font-weight:750;font-size:13px}
+.review-sample{font-size:14px;line-height:1.7;border-left:3px solid #F1524A;background:#FEF8F4;padding:12px 15px;border-radius:8px;margin:10px 0}
+.review-limit{font-size:11.5px;color:#7B7693;line-height:1.65}
+.result .review-section h3{font-size:17px;margin:0 0 9px;color:#2F2B6A}.result .review-section p{margin:5px 0}.result .review-section summary{cursor:pointer;color:#2F2B6A}.result .review-section li{margin:8px 0}.result .review-section{padding:13px 15px}.result .review-limit{margin:8px 0}</style></head><body><header><div class="top"><a id="backToEssay" class="back" href="./essay.html">← Chọn bài luyện</a><span class="logo">Danh từ hóa · Writing Task 2</span></div></header><main><section class="hero"><small>KIẾN THỨC BỔ TRỢ · WRITING TASK 2</small><h1 id="exerciseTitle">Luyện danh từ hóa</h1><p id="exerciseMeta"></p></section><div class="layout"><aside class="sidebar"><h2 id="sideTitle">Chọn câu</h2><p id="sideSub"></p><div class="num-grid" id="nums"></div><div class="sidebar-note" id="progressText"></div></aside>
+<section class="workspace"><div class="row"><span class="ey" id="eyebrow"></span><span class="counter" id="counter"></span></div><h2 id="lessonTitle"></h2><p class="instruction" id="instruction"></p>
+<div class="original"><b>CÂU GỐC</b><p id="sourceSentence"></p></div>
+<div class="hint" id="hintBox"><small>PHẦN MỞ ĐẦU GỢI Ý</small><strong id="hintText"></strong></div>
+<label class="input-label" for="answer"><span>Bản viết lại của học viên</span><span id="draftStatus">Tự động lưu</span></label>
+<textarea id="answer" spellcheck="true" placeholder="Viết lại bằng ít nhất một cụm danh từ hóa..."></textarea>
+<div class="actions"><button id="check" class="btn primary">Chấm &amp; chữa câu này</button><button id="clear" class="btn">Làm lại câu</button><button id="prev" class="btn">← Câu trước</button><button id="next" class="btn">Câu tiếp →</button></div>
+<p class="privacy-note">Khi chấm, câu viết có thể được gửi đến LanguageTool để kiểm tra ngữ pháp và chính tả.</p><div class="result" id="feedback" hidden aria-live="polite"></div>
+<p class="foot">Chấm tự động có thể bỏ sót lỗi về ý nghĩa; học viên cần đối chiếu với câu gốc.</p>
+</section></div></main><script src="./student-scope.js?v=20261201-student-scope-v1"></script><script src="./topics-data.js?v=20261201-nom"></script>
+<script src="./essay-sets-1.js?v=20261201-nom"></script>
+<script src="./essay-sets-2.js?v=20261201-nom"></script>
+<script src="./nominalisation-grader.js?v=20261201-sentence-check-v1"></script><script>
+const LESSONS=[[{"prompt":"Universities offer online courses as an alternative to traditional face-to-face classes.","starter":"The provision of","answer":"The provision of online courses by universities offers an alternative to traditional face-to-face classes."},{"prompt":"When students study in a virtual classroom, they may interact less with their teachers.","starter":"Studying in a virtual classroom may lead to a reduction in","answer":"Studying in a virtual classroom may lead to a reduction in student–teacher interaction."},{"prompt":"Students have fewer opportunities to interact directly with their teachers in online classes.","starter":"Online classes may lead to a reduction in","answer":"Online classes may lead to a reduction in opportunities for direct student–teacher interaction."},{"prompt":"Students may receive less immediate feedback when courses rely heavily on recorded lectures.","starter":"Heavy reliance on","answer":"Heavy reliance on recorded lectures may limit students’ access to immediate feedback."},{"prompt":"Students may find it harder to clarify misunderstandings when they receive less immediate feedback.","starter":"Limited access to","answer":"Limited access to immediate feedback may create difficulties in the clarification of misunderstandings."},{"prompt":"Universities can address this limitation by organising live discussion sessions.","starter":"Universities can address this limitation through the organisation of","answer":"Universities can address this limitation through the organisation of live discussion sessions."},{"prompt":"Students can participate in lessons by accessing course materials remotely.","starter":"Remote access to","answer":"Remote access to course materials enables student participation in lessons."},{"prompt":"Students can participate in online lessons without travelling to a university campus.","starter":"Participation in","answer":"Participation in online lessons does not require travel to a university campus."},{"prompt":"Online courses reduce geographical barriers, allowing more students to enrol in university courses.","starter":"A reduction in","answer":"A reduction in geographical barriers through online courses enables greater enrolment in university courses."},{"prompt":"Online courses expand access to higher education for learners who live far from major cities.","starter":"The expansion of","answer":"The expansion of access to higher education through online courses benefits learners living far from major cities."},{"prompt":"Universities can partly overcome reduced interaction by designing online teaching effectively.","starter":"Effective design of","answer":"Effective design of online teaching can help universities partly overcome the reduction in interaction."},{"prompt":"Although online courses reduce direct interaction, they expand access to higher education.","starter":"Despite a reduction in","answer":"Despite a reduction in direct interaction, online courses facilitate the expansion of access to higher education."}],[{"prompt":"Nowadays, an increasing number of universities are offering online courses rather than traditional face-to-face classes.","starter":"","answer":"The provision of online courses as an alternative to traditional face-to-face classes is becoming increasingly common among universities."},{"prompt":"One major disadvantage of online education is that students may have fewer opportunities for direct interaction with their teachers.","starter":"","answer":"One major disadvantage of online education is a potential reduction in opportunities for direct student– teacher interaction."},{"prompt":"Because some online courses rely heavily on recorded lectures, students cannot always ask questions as soon as difficulties arise.","starter":"","answer":"Due to the heavy reliance of some online courses on recorded lectures, students cannot always ask questions as soon as difficulties arise."},{"prompt":"Consequently, they may receive less immediate feedback, making it harder to clarify misunderstandings and develop a sound understanding of the subject.","starter":"","answer":"Consequently, limited access to immediate feedback may create difficulties in the clarification of misunderstandings and the development of a sound understanding of the subject."},{"prompt":"However, universities can address this limitation by organising regular live discussion sessions in which students can ask questions and receive timely feedback.","starter":"","answer":"However, universities can address this limitation through the organisation of regular live discussion sessions in which students can ask questions and receive timely feedback."},{"prompt":"The more significant advantage of online courses is that they expand access to higher education.","starter":"","answer":"The more significant advantage of online courses lies in the expansion of access to higher education."},{"prompt":"By accessing course materials remotely, students can participate in lessons without travelling to a university campus.","starter":"","answer":"Remote access to course materials enables student participation in lessons without the need for travel to a university campus."},{"prompt":"This allows institutions to reach learners who live far from major cities or cannot relocate for personal reasons.","starter":"","answer":"This enables institutions to reach learners living far from major cities or facing personal constraints on relocation."},{"prompt":"As a result, geographical barriers become less restrictive, enabling more students to enrol in university courses.","starter":"","answer":"As a result, a reduction in geographical barriers facilitates greater student enrolment in university courses."},{"prompt":"Although this trend may reduce interaction between students and teachers, I believe the advantages outweigh the disadvantages because online learning can expand access to higher education.","starter":"","answer":"Despite a potential reduction in student–teacher interaction, I believe the advantages outweigh the disadvantages because of the expansion of access to higher education made possible by online learning."},{"prompt":"Therefore, this broader educational access is more valuable than the reduction in direct interaction, which universities can partly overcome through well-designed online teaching.","starter":"","answer":"Therefore, the expansion of educational access is more valuable than the reduction in direct interaction, which universities can partly overcome through the effective design of online teaching."},{"prompt":"Nevertheless, their ability to make higher education available to a wider range of learners outweighs this disadvantage, particularly when universities provide opportunities for live discussion.","starter":"","answer":"Nevertheless, the increased availability of higher education to a wider range of learners outweighs this disadvantage, particularly with the provision of opportunities for live discussion."}]];
+const CHECK_TERMS=[[["online","course"],["universit"],["face-to-face","traditional"]],[["virtual","online"],["student"],["teacher","interaction"]],[["online"],["student","teacher"],["interact","interaction","opportunit"]],[["recorded"],["lecture"],["feedback","immediate"]],[["feedback","immediate"],["clarif","misunderstand"],["student"]],[["universit"],["discussion","live"],["limitation","address"]],[["remote","course","material"],["student"],["participat","lesson"]],[["online"],["participat","lesson"],["travel","campus"]],[["geograph","barrier"],["online"],["enrol","universit"]],[["access","higher","education"],["online","course"],["city","cities","far"]],[["online","teach"],["design"],["interaction","reduction"]],[["interaction","reduction"],["online"],["access","higher","education"]],[["online","course"],["face-to-face","traditional"],["universit"]],[["online"],["direct","teacher"],["interaction","reduction"]],[["recorded","lecture"],["question","ask"],["difficult"]],[["feedback","immediate"],["misunderstand","clarif"],["understand","subject"]],[["universit"],["live","discussion"],["feedback","question"]],[["online"],["higher","education"],["access","expansion"]],[["remote","course","material"],["participat","lesson"],["travel","campus"]],[["institution","universit"],["far","cities","city"],["relocat","personal"]],[["geograph","barrier"],["enrol","student"],["course"]],[["interaction","student","teacher"],["advantage","disadvantage"],["higher","education","access"]],[["educat","access"],["direct","interaction"],["design","teach"]],[["higher","education","access"],["disadvantage"],["live","discussion"]]];
+const NOMINAL_FOCUS=["The provision of online courses","a reduction in student–teacher interaction","a reduction in opportunities","Heavy reliance on recorded lectures","Limited access to immediate feedback","the organisation of live discussion sessions","Remote access to course materials","Participation in online lessons","A reduction in geographical barriers","The expansion of access to higher education","Effective design of online teaching","Despite a reduction in direct interaction","The provision of online courses","a potential reduction in opportunities","the heavy reliance on recorded lectures","limited access to immediate feedback","the organisation of regular live discussion sessions","the expansion of access to higher education","Remote access to course materials","constraints on relocation","a reduction in geographical barriers","a potential reduction in student–teacher interaction","the expansion of educational access","the increased availability of higher education"];
+const TOPICS=[{
+ id:'education',name:'Education',vi:'Giáo dục',icon:'🎓',
+ essay:'Nowadays, more universities are offering online courses instead of traditional face-to-face classes. Do the advantages of this trend outweigh the disadvantages?',
+ lessons:LESSONS,focus:NOMINAL_FOCUS,checks:CHECK_TERMS
+},...(window.SC_NOMINALISATION_TOPICS||[]).map(t=>({
+ id:t.id,name:t.name,vi:t.vi,icon:t.icon,essay:t.essay,
+ lessons:[
+  t.guided.map(row=>({prompt:row[0],starter:row[1],answer:row[2]})),
+  t.independent.map(row=>({prompt:row[0],starter:'',answer:row[1]}))
+ ],
+ focus:[...t.guided.map(row=>row[1]),...t.independent.map(row=>row[2])],
+ checks:null
+}))];
+// Original exercise sets become the first essay in each subject; preserve all original localStorage keys.
+const TOPIC_ORDER=['economy','education','environment','technology','health','work','society','transport'];
+TOPICS.sort((a,b)=>TOPIC_ORDER.indexOf(a.id)-TOPIC_ORDER.indexOf(b.id));
+const ORIGINAL_LABELS={
+ economy:['Tăng trưởng kinh tế và bất bình đẳng','Opinion essay'],
+ education:['Học online và học trực tiếp','Advantages outweigh disadvantages'],
+ environment:['Giao thông công cộng và bảo vệ môi trường','Opinion essay'],
+ technology:['AI trong giáo dục và công việc','Advantages outweigh disadvantages'],
+ health:['Phòng bệnh và chữa bệnh','Opinion essay'],
+ work:['Làm việc tại nhà và tại văn phòng','Advantages outweigh disadvantages'],
+ society:['Hoạt động tình nguyện của giới trẻ','Advantages outweigh disadvantages'],
+ transport:['Hạn chế ô tô và giao thông công cộng','Opinion essay']
+};
+const ADDITIONAL_ESSAYS=window.SC_NOMINALISATION_ESSAYS||[];
+TOPICS.forEach(t=>{
+ const [title,type]=ORIGINAL_LABELS[t.id];
+ const original={id:'original',title,type,question:t.essay,lessons:t.lessons,focus:t.focus,checks:t.checks,legacy:true};
+ const others=ADDITIONAL_ESSAYS.filter(x=>x.topic===t.id).map(x=>({
+   id:x.id,title:x.title,type:x.type,question:x.question,legacy:false,checks:null,
+   lessons:[
+     x.guided.map(row=>({prompt:row[0],starter:row[1],answer:row[2]})),
+     x.independent.map(row=>({prompt:row[0],starter:'',answer:row[1]}))
+   ],
+   focus:[...x.guided.map(row=>row[1]),...x.independent.map(row=>row[2])]
+ }));
+ t.essays=[original,...others];
+});
+const params=new URLSearchParams(location.search);
+const requestedTopic=params.get('topic')||'education';
+let topic=TOPICS.findIndex(x=>x.id===requestedTopic);
+if(topic<0)topic=TOPICS.findIndex(x=>x.id==='education');
+const requestedEssay=params.get('essay');
+let essay=Math.max(0,TOPICS[topic].essays.findIndex(x=>x.id===requestedEssay));
+const STORAGE=window.SC_NOMINALISATION_STORAGE_KEY;
+let saved={};try{saved=JSON.parse(localStorage.getItem(STORAGE)||'{}')||{}}catch(e){}
+let group=params.get('mode')==='1'?1:0,index=0;
+const $=id=>document.getElementById(id);
+function norm(s){return String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[’‘]/g,"'").replace(/[‐‑–—]/g,'-').replace(/\s+/g,' ').trim()}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function persist(){try{localStorage.setItem(STORAGE,JSON.stringify(saved))}catch(e){$('draftStatus').textContent='Không lưu được trên thiết bị'}}
+function currentEssay(){return TOPICS[topic].essays[essay]}
+function entryKey(t,e,g,i){
+ const subject=TOPICS[t],item=subject.essays[e];
+ return item.legacy?(subject.id==='education'?'':subject.id+'|')+g+'-'+i:subject.id+'|'+item.id+'|'+g+'-'+i;
+}
+function id(){return entryKey(topic,essay,group,index)}
+function get(){return saved[id()]||{answer:'',checked:false}}
+function validChecked(entry){return Boolean(entry?.checked&&entry?.answer?.trim()&&!window.SCNominalisationGrader?.incompleteSentenceIssue?.(entry.answer));}
+function currentCount(){return currentEssay().lessons[group].filter((_,i)=>validChecked(saved[entryKey(topic,essay,group,i)])).length;}
+function updateProgressLabel(){const n=currentEssay().lessons[group].length;$('progressText').textContent='Đã chấm '+currentCount()+'/'+n+' câu. Bài làm được lưu riêng theo từng đề.';}
+function current(){return currentEssay().lessons[group][index]}
+function navigate(g,i){group=Math.max(0,Math.min(1,g));index=Math.max(0,Math.min(currentEssay().lessons[group].length-1,i));render()}
+function updateUrl(){
+ const u=new URL(location.href);u.searchParams.set('topic',TOPICS[topic].id);
+ if(essay===0)u.searchParams.delete('essay');
+ else u.searchParams.set('essay',currentEssay().id);
+ history.replaceState({},'',u);
+}
+function selectTopic(i){topic=i;essay=0;group=0;index=0;updateUrl();render()}
+function selectEssay(i){essay=i;group=0;index=0;updateUrl();render()}
+function countEssayCompleted(t,e){
+ return TOPICS[t].essays[e].lessons.reduce((count,questions,g)=>count+questions.filter((_,i)=>validChecked(saved[entryKey(t,e,g,i)])).length,0);
+}
+function countCompleted(t){return TOPICS[t].essays.reduce((sum,_,e)=>sum+countEssayCompleted(t,e),0)}
+function nomFound(a){
+ const noun='provision|reduction|expansion|participation|organisation|organization|clarification|development|enrolment|enrollment|availability|access|reliance|interaction|design|increase|decrease|restriction|barriers|opportunities|constraints|investment|awareness|implementation|education|detection|consumption|preservation|training|adoption|automation|protection|regulation|management|collaboration|communication|prevention|expenditure|shortage|enforcement|transition|absorption|wastage|supervision|monitoring|improvement|absence|acceptance|replacement|disruption|flexibility|recovery|incidence|collection|loss|introduction|emissions|dependence|efficiency|employment|transport|screening|construction|discharge|cost|use|spread|improvements?|responsiveness|affordability|return|advantages?|personalisation|personalization|limits?|reductions?|expansions?|widening|pressure|retention|feedback|guidance|subsidies|wastage|lack|growth|decline|support|creation|relocation|benefits?|accessibility|fundraising|discrimination|congestion|coordination|savings|inequality|mobility|revenue|profits?|charges|purchasing|funding|earnings?|inability|remuneration|consideration|spending|saving|savings|exposure|review|completion|generation|establishment|adaptation|entry|responsibility|reuse|variations?|siting|recycling|assistance|difficulties|discussion|advertising|purchase|reorganisation|reorganization|success|acquisition|commercialisation|commercialization|exhibition|learning|production|planning|restrictions?|risk|residence|commutes?|choice|adjustment';
+ return new RegExp('\\b(?:the|a|an|this|greater|reduced|limited|effective|heavy|remote|potential|increased|broader|direct|online|regular|government|public|complete|poor|frequent|some|large-scale|water|long-term|early|greater|timely|personal|high|low|convenient|strict|urban|responsible|excessive|unequal|digital|staff|employee|workplace|professional|healthcare|improved|strong|uneven|slow|severe|fair|foreign-language)\\s+(?:[a-z-]+\\s+){0,6}(?:'+noun+')\\b').test(a)||
+ new RegExp('\\b(?:'+noun+')\\s+(?:of|in|to|on|for|by|among|against|from|through|at|between)\\b').test(a);
+}
+let reviewSequence=0;
+function feedbackIssue(x){
+ const orig=x.original?'<span class="original">'+esc(x.original)+'</span>':'';
+ const suggestions=(x.suggestions||[]).length?'<span class="example">Gợi ý sửa: <span class="new">'+esc(x.suggestions[0])+'</span></span>':'';
+ return '<li>'+orig+' <span>'+esc(x.message)+'</span>'+suggestions+'</li>';
+}
+function showFeedback(full=false){
+ const entry=get(),raw=entry.answer.trim(),model=current().answer,box=$('feedback'),key=id();
+ box.hidden=false;
+ if(!raw){box.innerHTML='<h3>Chưa có nội dung để chấm</h3><p>Hãy viết câu tiếng Anh trước khi bấm Chấm & chữa.</p>';return}
+ const grader=window.SCNominalisationGrader;
+ const cached=entry.review;
+ const local=grader?.localReview?grader.localReview(raw):[];
+ const issues=[...(cached?.issues||local)];
+ const incomplete=grader?.incompleteSentenceIssue?.(raw)||null;
+ if(incomplete&&!issues.some(issue=>issue.ruleId==='incomplete-sentence'))issues.unshift(incomplete);
+ const a=norm(raw),src=norm(current().prompt),nom=nomFound(a),copy=a===src;
+ const starter=current().starter;
+ const examples=currentEssay().focus;
+ const goal=examples[group===0?index:currentEssay().lessons[0].length+index]||'';
+ const concepts=currentEssay().checks?.[group*12+index]||null;
+ const coverage=concepts?concepts.filter(variants=>variants.some(x=>a.includes(norm(x)))).length+'/'+concepts.length+' nhóm từ khóa tham khảo':'Chưa xác minh tự động đầy đủ ý nghĩa';
+ function format(issues,remoteNote){
+ const errors=[];
+ if(copy)errors.push('<li><b>Chưa viết lại câu:</b> Cần chuyển ít nhất một hành động hoặc mệnh đề thành cụm danh từ.</li>');
+ else if(!nom)errors.push('<li><b>Chưa nhận diện được danh từ hóa.</b> '+(goal?'Cụm tham khảo: <b>'+esc(goal)+'</b>.':'Hãy dùng một cụm danh từ hóa phù hợp.')+'</li>');
+ for(const issue of issues||[])errors.push(feedbackIssue(issue));
+ const checking=/Đang kiểm tra/i.test(remoteNote||'');
+ const limited=/không truy cập|không hỗ trợ|gặp lỗi|chưa tải/i.test(remoteNote||'');
+ const note=checking?'<p class="review-limit">Đang kiểm tra thêm...</p>':limited?'<p class="review-limit">Hiện chỉ kiểm tra được một phần; kết quả có thể bỏ sót lỗi.</p>':'';
+ if(!errors.length)return '<div class="review-section good"><h3>✓ Chưa phát hiện lỗi cụ thể</h3><p>Câu đã có dấu hiệu danh từ hóa. Kiểm tra tự động không thay thế việc đối chiếu ý nghĩa với câu gốc.</p></div>'+note;
+ return '<div class="review-section warn"><h3>'+errors.length+' điểm cần sửa</h3><ul>'+errors.join('')+'</ul></div>'+
+  '<details class="review-section"><summary><b>Xem câu tham khảo</b></summary><div class="review-sample">'+esc(model)+'</div></details>'+note;
+}
+ let note=cached?.remoteMessage||'Đang hiển thị kết quả kiểm tra tại chỗ. Nhấn Chấm & chữa để kiểm tra chi tiết hơn.';
+ box.innerHTML=format(issues,note);
+ if(!full)return;
+ if(!grader?.review){box.innerHTML=format(issues,'Bộ chấm chi tiết chưa tải được. Chỉ hiển thị quy tắc kiểm tra tại chỗ.');return;}
+ const sequence=++reviewSequence;
+ box.innerHTML=format(local,'Đang kiểm tra bổ sung ngữ pháp, chính tả và cách dùng từ…');
+ return grader.review(raw).then(result=>{
+  if(sequence!==reviewSequence||id()!==key||$('answer').value.trim()!==raw)return;
+  const old=saved[key]||{};
+  saved[key]={...old,review:{issues:result.issues,remoteStatus:result.remoteStatus,remoteMessage:result.remoteMessage}};
+  persist();
+  box.innerHTML=format(result.issues,result.remoteMessage);
+ }).catch(()=>{
+  if(id()!==key)return;
+  box.innerHTML=format(local,'Dịch vụ kiểm tra chi tiết gặp lỗi. Hiển thị kết quả kiểm tra tại chỗ.');
+ });
+}
+function render(){
+ const t=TOPICS[topic],e=currentEssay(),questions=e.lessons[group];
+ $('backToEssay').href='./essay.html?topic='+encodeURIComponent(t.id)+'&essay='+encodeURIComponent(e.id);
+ $('exerciseTitle').textContent=e.title;
+ $('exerciseMeta').textContent=t.vi+' · '+(group?'Bài 2: Tự viết':'Bài 1: Có gợi ý')+' · '+questions.length+' câu';
+ $('sideTitle').textContent=e.title+' · Bài '+(group+1);
+ $('sideSub').textContent=questions.length+' câu · '+(group?'Tự viết không gợi ý':'Có gợi ý mở đầu');
+ const counts=currentCount();
+ $('progressText').textContent='Đã chấm '+counts+'/'+questions.length+' câu. Bài làm được lưu riêng theo từng đề.';
+ $('nums').innerHTML=questions.map((_,i)=>'<button type="button" data-i="'+i+'" class="'+(i===index?'active':'')+' '+(validChecked(saved[entryKey(topic,essay,group,i)])?'done':'')+'" aria-label="Câu '+(i+1)+'">'+(i+1)+'</button>').join('');
+ $('nums').querySelectorAll('button').forEach(b=>b.onclick=()=>navigate(group,Number(b.dataset.i)));
+ $('eyebrow').textContent=(group?'TỰ LUYỆN TẬP':'LUYỆN TẬP CÓ GỢI Ý')+' · '+t.vi.toUpperCase();
+ $('counter').textContent='Câu '+(index+1)+' / '+questions.length;
+ $('lessonTitle').textContent=group?'Tự chuyển câu thành cấu trúc danh từ hóa':'Viết lại câu theo gợi ý';
+ $('instruction').textContent=group?'Viết lại câu bằng ít nhất một cụm danh từ hóa. Tự chọn từ vựng và cấu trúc; không có gợi ý mở đầu.':'Dùng phần mở đầu gợi ý để viết lại câu, giữ nguyên ý nghĩa và logic của câu gốc.';
+ $('sourceSentence').textContent=current().prompt;
+ $('hintBox').hidden=group!==0;
+ $('hintText').textContent=current().starter;
+ $('answer').value=get().answer||'';
+ $('feedback').hidden=true;
+ if(get().checked)showFeedback(false);
+ $('prev').disabled=index===0;
+ $('next').disabled=index===questions.length-1;
+ $('draftStatus').textContent='Tự động lưu';
+}
+$('answer').oninput=()=>{
+ const prev=get();saved[id()]={...prev,answer:$('answer').value,checked:false,review:null};persist();$('feedback').hidden=true;
+ $('draftStatus').textContent='Đã lưu bản nháp';$('nums').querySelector('button.active')?.classList.remove('done');updateProgressLabel();
+};
+$('check').onclick=()=>{const text=$('answer').value.trim();if(!text){showFeedback(false);return}const incomplete=window.SCNominalisationGrader?.incompleteSentenceIssue?.(text);const prev=get();saved[id()]={...prev,answer:text,checked:!incomplete,review:null};persist();if(incomplete){$('nums').querySelector('button.active')?.classList.remove('done');updateProgressLabel();$('draftStatus').textContent='Câu chưa hoàn chỉnh';showFeedback(false);$('answer').focus();return;}render();showFeedback(true);};
+$('clear').onclick=()=>{delete saved[id()];persist();render();$('answer').focus();};
+$('prev').onclick=()=>navigate(group,index-1);
+$('next').onclick=()=>navigate(group,index+1);
+render();
+
+</script><script src="../../../../Practice/shared/smartcom-ui.js?v=20261203-interior-all01"></script><script src="../../../../Practice/WritingTask2/shared/student-gate.js?v=20261201-nom-student-v1"></script></body></html>

@@ -1,0 +1,104 @@
+/* Tiep Listening Practice UI v1 — reference: Cambridge 10 Test 4 Thorndyke's Builders
+   Visual-only overrides. Leave each lesson's scoring, audio, annotation and storage scripts intact. */
+:root{--listening-purple:#312C6D;--listening-ink:#242151;--listening-lilac:#FEF4ED;--listening-border:#FDEADD;--listening-muted:#736E8D;--listening-bg:#FEF7F3;}
+html{scroll-behavior:smooth}
+body.listening-unified{background:linear-gradient(145deg,#FEF6F1,#FEF7F3 46%,#FFFBF8)!important;color:#242338!important;font-family:Inter,system-ui,-apple-system,'Segoe UI',Arial,sans-serif!important}
+body.listening-unified .top{background:linear-gradient(105deg,#1C1A3F,#312C6D)!important;color:#fff!important;border-bottom:0!important;box-shadow:0 3px 15px #1a0b4710}
+body.listening-unified .top .topin,body.listening-unified .top .wrap,body.listening-unified header.top>.wrap{max-width:1180px!important;margin-left:auto!important;margin-right:auto!important}
+body.listening-unified header.top .back{border:1px solid #ffffff55!important;border-radius:9px!important;color:white!important;background:#ffffff14!important;padding:9px 13px!important;text-decoration:none!important}
+body.listening-unified .top .brand{color:white!important;font-weight:900!important}
+body.listening-unified .page,body.listening-unified main.wrap,body.listening-unified .wrap:has(> .hero){width:min(1180px,calc(100% - 24px))!important;max-width:1180px!important;margin-left:auto!important;margin-right:auto!important}
+body.listening-unified .hero{padding:20px 0 13px!important;margin:0 0 12px!important;background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important}
+body.listening-unified .hero h1{font-size:clamp(21px,2.15vw,27px)!important;line-height:1.22!important;letter-spacing:-.4px!important;font-weight:900!important;color:#23204D!important;margin:0 0 6px!important}
+body.listening-unified .hero p,body.listening-unified .hero .eyebrow{color:#6E6985!important;line-height:1.55!important}
+body.listening-unified .hero .progress-wrap{width:min(240px,100%)!important;max-width:240px!important}
+body.listening-unified .hero .progress{border-radius:999px!important;overflow:hidden!important;background:#FDEADD!important}
+body.listening-unified .hero .progress i{background:linear-gradient(90deg,#312C6D,#F25D55)!important}
+body.listening-unified .audio-panel,body.listening-unified .audio-box,body.listening-unified .panel,body.listening-unified .paper,body.listening-unified .tile,body.listening-unified .notes-panel,body.listening-unified .card,body.listening-unified .section,body.listening-unified .part-card{background:#fff!important;border:1px solid var(--listening-border)!important;border-radius:15px!important;box-shadow:0 5px 20px #22124509!important}
+body.listening-unified .audio-panel{padding:16px 20px!important;margin:12px 0 17px!important}
+body.listening-unified .audio-head{align-items:center!important;gap:13px!important;margin:0 0 10px!important}
+body.listening-unified .audio-title b,body.listening-unified .audio-title strong{color:#242151!important;font-size:13.5px!important;font-weight:900!important}
+body.listening-unified .audio-title span,body.listening-unified .audio-time{color:#6E6986!important;font-size:11px!important}
+body.listening-unified .audio-icon{border-radius:12px!important;background:#FEF1E9!important;color:#312C6D!important;border:0!important}
+body.listening-unified .audio-controls{display:flex!important;flex-wrap:wrap!important;align-items:center!important;gap:9px!important}
+body.listening-unified .audio-btn,body.listening-unified .practice-audio-btn,body.listening-unified .softbtn,body.listening-unified .audio-controls button{border:1px solid #FCCCC2!important;border-radius:9px!important;background:#fff!important;color:#242151!important;font-size:12px!important;font-weight:850!important;box-shadow:none!important;min-height:36px}
+body.listening-unified .audio-btn.primary,body.listening-unified .audio-controls .primary,body.listening-unified .audio-controls button.primary{background:#312C6D!important;color:#fff!important;border-color:#312C6D!important}
+body.listening-unified .seek,body.listening-unified .audio-controls input[type="range"],body.listening-unified .practice-audio-tools input[type="range"]{accent-color:#312C6D!important}
+body.listening-unified .speed-wrap,body.listening-unified .volume-wrap,body.listening-unified .speed{color:#3D3B5E!important;font-size:11px!important}
+body.listening-unified .speed-wrap select,body.listening-unified .speed select,body.listening-unified .audio-controls select{border:1px solid #FCCCC2!important;border-radius:8px!important;background:white!important;color:#242151!important;padding:7px!important}
+body.listening-unified .practice-note,body.listening-unified .audio-note{font-size:11px!important;color:#6F6A86!important;line-height:1.5!important;margin:8px 0 0!important}
+body.listening-unified .paper{margin:15px 0!important;padding:0!important;overflow:hidden}
+body.listening-unified .paper-inner{padding:18px 21px!important;max-width:none!important}
+body.listening-unified .question-block{border:1px solid #FDEADD!important;border-radius:12px!important;background:#fff!important;margin:0 0 13px!important;padding:15px 17px!important;box-shadow:none!important}
+body.listening-unified .question-title,body.listening-unified .question-block h3,body.listening-unified .question-block h4{font-size:15px!important;font-weight:900!important;color:#242151!important;line-height:1.4!important;margin-bottom:7px!important}
+body.listening-unified .question-instruction,body.listening-unified .instruction,body.listening-unified .question-block .hint{font-size:11.5px!important;line-height:1.5!important;color:#6D6885!important;margin:3px 0 9px!important}
+body.listening-unified .qno,body.listening-unified .rownum,body.listening-unified .question-number{background:#FEF1E9!important;color:#312C6D!important;border-radius:8px!important;font-weight:900!important}
+body.listening-unified .options{gap:6px!important}
+body.listening-unified .option{background:white!important;border:1px solid #FDEADD!important;border-radius:9px!important;box-shadow:none!important;line-height:1.5!important;font-size:12px!important}
+body.listening-unified .option:hover{border-color:#FB8B5B!important;background:#FFFBF8!important}
+body.listening-unified .option:has(input:checked){background:#FEF1E9!important;border-color:#FB8755!important}
+body.listening-unified input[type=radio],body.listening-unified input[type=checkbox]{accent-color:#312C6D}
+body.listening-unified .ans,body.listening-unified input.answer,body.listening-unified input[type="text"],body.listening-unified select.answer,body.listening-unified .question-block select{border:1px solid #FACAA5!important;border-radius:8px!important;background:#fff!important;color:#242151!important;box-shadow:none!important}
+body.listening-unified input:focus,body.listening-unified select:focus{outline-color:#FA7E48!important}
+body.listening-unified .question-block table,body.listening-unified .notes table,body.listening-unified .paper table{border-color:#FDEADD!important;border-collapse:separate!important;border-spacing:0!important;border-radius:10px!important;overflow:hidden!important}
+body.listening-unified .question-block th,body.listening-unified .paper th{background:#FEF3EC!important;color:#242151!important;border-color:#FDEADD!important;font-size:12px!important}
+body.listening-unified .question-block td,body.listening-unified .paper td{border-color:#FDEADE!important;font-size:12px!important}
+body.listening-unified .question-block tr:nth-child(even),body.listening-unified .paper tr:nth-child(even){background:#FFFDFB}
+body.listening-unified .question-block select,body.listening-unified .paper select{min-height:33px}
+body.listening-unified .bottom,body.listening-unified .cam-actions{background:#ffffffee!important;border-top:1px solid #FDEADD!important;backdrop-filter:blur(8px)!important}
+body.listening-unified .bottom .nav button,body.listening-unified .nav button{border:1px solid #FCDFC8!important;border-radius:7px!important;background:#fff!important;color:#242151!important;font-weight:850!important}
+body.listening-unified .bottom .nav button.answered,body.listening-unified .nav button.answered{background:#FEF0E6!important;border-color:#FBBBAE!important}
+body.listening-unified .bottom button#submitButton,body.listening-unified .bottom button#submitBtn,body.listening-unified .primary,body.listening-unified button.primary,body.listening-unified button#submitButton{background:#312C6D!important;border-color:#312C6D!important;color:#fff!important;border-radius:9px!important}
+body.listening-unified .review-list .inline-review,body.listening-unified .inline-review,body.listening-unified .review,body.listening-unified .review-card{background:#FFFCFA!important;border:1px solid #FDEADD!important;border-radius:11px!important;padding:12px!important}
+body.listening-unified .transcript-panel,body.listening-unified .transcriptbox,body.listening-unified .transcript-body{border-color:#FCE0CB!important;border-radius:12px!important;background:#fff!important}
+body.listening-unified .tline{font-size:12px!important;line-height:1.8!important}
+body.listening-unified .tline.transcript-focus,body.listening-unified .cue-focus{background:#fff0b7!important;border-color:#dbad29!important}
+body.listening-unified .hero .eyebrow{font-size:10px!important;letter-spacing:.08em!important;color:#FA773F!important}
+body.listening-unified .panel{margin:12px 0!important;overflow:hidden}
+body.listening-unified .panel>.toolbar,body.listening-unified .panel-head{background:#FFFBF9!important;border-bottom:1px solid #FDEADD!important;padding:14px 18px!important}
+body.listening-unified .panel-body{padding:14px 19px!important}
+body.listening-unified .section-tabs{display:flex!important;flex-wrap:wrap!important;gap:7px!important}
+body.listening-unified .section-tabs button,body.listening-unified .phase-step{border-radius:10px!important;border:1px solid #FCE0CB!important;background:#fff!important;color:#262356!important}
+body.listening-unified .section-tabs button.active,body.listening-unified .phase-step.active{background:#FEF1E8!important;border-color:#FB8857!important;color:#242151!important}
+body.listening-unified .qcard,body.listening-unified .question-card,body.listening-unified .notes,body.listening-unified .flow-box{border:1px solid #FDEADD!important;background:#fff!important;border-radius:11px!important}
+body.listening-unified .rowactions{padding:12px 0!important}
+body.listening-unified .cards{gap:12px!important}
+body.listening-unified .tile{padding:17px!important}
+body.listening-unified .tile h3{color:#242151!important}
+body.listening-unified .phase-nav{gap:12px!important;margin:10px 0 18px!important}
+body.listening-unified .audio-box{padding:14px 16px!important}
+body.listening-unified .audio-box audio{width:100%!important;accent-color:#312C6D}
+body.listening-unified .dictation-list>*,body.listening-unified .script,body.listening-unified .dictation-card{border-radius:11px!important;border-color:#FCE1CD!important}
+body.listening-unified .part-heading{border-radius:9px!important;color:#242151!important;background:#FEF2EA!important;padding:10px 13px!important}
+body.listening-unified .flow-option-list,body.listening-unified .notes{padding:12px 15px!important}
+@media(max-width:760px){
+body.listening-unified .page,body.listening-unified main.wrap{width:calc(100% - 16px)!important}
+body.listening-unified .hero{padding-top:16px!important}
+body.listening-unified .hero .progress-wrap{max-width:100%!important}
+body.listening-unified .audio-panel{padding:13px!important}
+body.listening-unified .audio-controls .seek{flex:1 1 180px!important}
+body.listening-unified .paper-inner{padding:12px!important}
+body.listening-unified .question-block{padding:12px!important}
+}
+
+/* Shared question-left / audio-right arrangement, modeled on Thorndyke’s Builders. */
+body.listening-unified .listening-unified-shell{display:grid;grid-template-columns:minmax(0,1fr) 310px;align-items:start;gap:15px;margin:15px 0}
+body.listening-unified .listening-unified-work{min-width:0}
+body.listening-unified .listening-unified-paper{margin:0!important;min-width:0}
+body.listening-unified .listening-unified-aside{min-width:0;position:sticky;top:78px;align-self:start}
+body.listening-unified .listening-unified-audio{margin:0!important;padding:16px!important;border-radius:15px!important}
+body.listening-unified .listening-unified-audio .audio-head{display:flex!important;flex-wrap:wrap!important;gap:9px!important}
+body.listening-unified .listening-unified-audio .audio-title{min-width:0!important}
+body.listening-unified .listening-unified-audio .audio-controls{display:flex!important;gap:7px!important;flex-wrap:wrap!important;align-items:center!important}
+body.listening-unified .listening-unified-audio .audio-controls>.seek,body.listening-unified .listening-unified-audio .audio-controls>#seek{flex:1 1 100%!important;width:100%!important;order:5!important;margin:4px 0!important}
+body.listening-unified .listening-unified-audio .audio-controls>.audio-btn,body.listening-unified .listening-unified-audio .audio-controls>#playBtn{flex:1 1 29%!important;width:auto!important;max-width:none!important;margin:0!important}
+body.listening-unified .listening-unified-audio .audio-controls>.speed-wrap,body.listening-unified .listening-unified-audio .audio-controls>.volume-wrap,body.listening-unified .listening-unified-audio .audio-controls>.speed,body.listening-unified .listening-unified-audio .audio-controls>.volume{flex:1 1 100%!important;display:flex!important;align-items:center!important;justify-content:space-between!important;gap:9px!important;margin:0!important;min-width:0!important}
+body.listening-unified .listening-unified-audio .audio-controls input.volume,body.listening-unified .listening-unified-audio .audio-controls #volume{width:120px!important;max-width:60%!important}
+body.listening-unified .listening-unified-audio .audio-controls #speedSelect,body.listening-unified .listening-unified-audio .audio-controls #speed{max-width:130px!important}
+body.listening-unified .listening-unified-audio .audio-tabs{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:12px}
+body.listening-unified .listening-unified-audio .audio-tabs button{padding:8px;border-radius:8px;border:1px solid #FCDDC5;color:#242151;background:#fff;font-weight:800;font-size:11px}
+body.listening-unified .listening-unified-audio .audio-tabs button.active{background:#FEF1E9;border-color:#FB8857}
+body.listening-unified .listening-unified-work .notes-panel{margin:0 0 12px!important}
+body.listening-unified .listening-unified-audio .audio-note,body.listening-unified .listening-unified-audio .practice-note{font-size:10.5px!important}
+body.listening-unified .listening-unified-paper .paper-inner{padding:17px!important}
+@media(max-width:920px){body.listening-unified .listening-unified-shell{grid-template-columns:minmax(0,1fr)}body.listening-unified .listening-unified-aside{position:static;order:-1}body.listening-unified .listening-unified-audio .audio-controls>.seek,body.listening-unified .listening-unified-audio .audio-controls>#seek{order:0!important}body.listening-unified .listening-unified-audio .audio-controls>.audio-btn{flex:0 0 auto!important}}

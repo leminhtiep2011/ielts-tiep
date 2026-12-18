@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><script src="../../assets/tiep-core.js?v=1"></script><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#F1524A">
+<title>Grammar · Phân biệt động từ và tính từ</title>
+<link rel="stylesheet" href="../../assets/site-electric-blue.css?v=20261118-blue02">
+<link rel="stylesheet" href="../../assets/foundations-green-theme.css?v=20261203-green02">
+<link rel="stylesheet" href="../../Practice/shared/smartcom-ui.css?v=20261121-center-nav22">
+<style>
+:root{--ink:#201D46;--muted:#6E6985;--line:#FDEADD;--blue:#F14F46;--green:#16867B;--pale:#FEF7F3}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 5% 0,#FEF0E6,transparent 42%),linear-gradient(145deg,#FFFBF8,#eef8f2);color:var(--ink);font:15px/1.65 system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+.top{position:sticky;top:0;z-index:20;background:#fff;color:#312C6D;padding:12px max(18px,calc((100vw - 1180px)/2));display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:62px;border-bottom:1px solid #FDEADD}
+.top a{background:#FEF4ED;border:1px solid #FCD0C7;padding:8px 12px;border-radius:10px;color:#312C6D;font-size:12px;font-weight:850}.top strong{font-size:13px}.top .person{font-size:12px;color:#6E6985}
+.wrap{max-width:1180px;margin:auto;padding:24px 18px 70px}.hero{background:linear-gradient(115deg,#FEF3EB,#FEF9F6 65%,#eaf8f0);border:1px solid #FDEADD;border-radius:24px;padding:27px 30px;margin-bottom:18px;box-shadow:0 9px 24px #245c8210}
+.eyebrow{font-size:11px;color:#312C6D;font-weight:900;letter-spacing:.08em;text-transform:uppercase}.hero h1{font-size:clamp(25px,4vw,38px);color:#2E2A66;margin:7px 0}.hero p{color:#F14C44;margin:0;max-width:780px}
+.panel{background:#fff;border:1px solid #FDEADD;border-radius:18px;padding:21px;margin:16px 0;box-shadow:0 7px 20px #1b63800a}.panel h2{font-size:21px;color:#312C6D;margin:0 0 7px}.muted{color:var(--muted);font-size:13px}
+.rule-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}.rule{border:1px solid #FDEADD;border-left:4px solid #F2554D;border-radius:12px;background:#FFFAF7;padding:14px}.rule b{display:block;color:#312C6D;margin-bottom:5px}.formula{font-weight:900;color:#2F2B68;background:#FEF1E8;border-radius:8px;padding:5px 8px;display:inline-block;margin:3px 0}.example{font-size:13px;margin-top:6px}.example em{color:#16867B;font-style:normal;font-weight:800}
+.note{background:#eff9f3;border:1px solid #cfead9;border-radius:12px;padding:13px 15px;color:#206F67;margin-top:14px;font-size:13px}
+.pair-wrap{overflow-x:auto;margin-top:13px}.pairs{width:100%;border-collapse:collapse;font-size:13px}.pairs th,.pairs td{padding:10px 12px;border-bottom:1px solid #FDEADD;text-align:left;vertical-align:top}.pairs th{background:#FEF3EC;color:#312C6D}.pairs td strong{color:#312C6D}
+.exercise{border:1px solid #FDEADD;border-radius:16px;overflow:hidden;margin:18px 0;background:white}.bar{background:linear-gradient(90deg,#F14D45,#37BFB1);color:white;padding:12px 16px;font-weight:900;display:flex;justify-content:space-between;gap:10px}.intro{background:#FEF7F2;padding:10px 16px;color:#6E6985;font-size:12px}.q{padding:14px 16px;border-top:1px solid #FDECE1}.q label{display:block;font-weight:400;font-size:13px;margin-bottom:8px}
+.q label b{font-weight:900;color:#312C6D;text-decoration:none}.num{color:#F14F46;font-weight:950;display:inline-block;min-width:28px}.choices{display:flex;gap:8px;flex-wrap:wrap}.choice{display:flex;align-items:center;gap:6px;border:1px solid #FCCDC3;border-radius:9px;padding:7px 11px;font-size:13px;cursor:pointer;background:#fff}.choice:has(input:checked){background:#FEF4EE;border-color:#F25E56}.choice input{accent-color:#F14D45}.answer{width:100%;max-width:760px;border:1px solid #FBC1B6;border-radius:9px;padding:10px 11px;font:inherit;font-size:13px}.feedback{margin-top:9px;padding:10px 12px;border-left:4px solid #16867B;background:#eff9f3;border-radius:8px;font-size:12px}.feedback.bad{border-left-color:#bd4753;background:#fff4f4}.feedback b{display:block;margin-bottom:3px}.q-result{display:none}.q-result.show{display:block}
+.actions{padding:13px 16px;background:#FEF9F6;border-top:1px solid #FDEADD;display:flex;gap:10px;flex-wrap:wrap;align-items:center}.btn{border:0;border-radius:10px;background:#312C6D;color:#fff;padding:10px 15px;font-weight:850;font-size:13px}.btn.secondary{background:white;color:#312C6D;border:1px solid #FBB7A9}.btn:disabled{opacity:.55;cursor:not-allowed}
+.score{font-weight:850;color:#312C6D;font-size:13px}.overall{background:#FEF6F1;border:1px solid #FCCFC6;padding:18px;border-radius:14px;margin:18px 0;display:none}.overall.show{display:block}.overall strong{font-size:28px;color:#312C6D}.footnote{font-size:12px;color:#75708E}
+.phase-nav{display:flex;align-items:center;gap:12px;margin:0 0 18px;padding:10px;background:#fff;border:1px solid #FDEADD;border-radius:16px;box-shadow:0 7px 20px #1b63800a}
+.phase-tab{display:flex;align-items:center;gap:11px;flex:1;min-width:0;text-align:left;padding:11px 14px;border:1px solid transparent;border-radius:12px;background:#FEF9F6;color:#F14B42;cursor:pointer}
+.phase-tab.active{background:linear-gradient(110deg,#FEF1E9,#edf9f1);border-color:#FBB9AB;color:#312C6D}
+.phase-no{display:grid;place-items:center;flex:0 0 34px;height:34px;border-radius:50%;background:#FDEADD;color:#312C6D;font-weight:950}
+.phase-tab.active .phase-no{background:#F14D45;color:white}
+.phase-tab b,.phase-tab small{display:block}.phase-tab b{font-size:14px}.phase-tab small{font-size:11px;opacity:.8;margin-top:2px}.phase-arrow{font-size:20px;color:#F3635B;font-weight:900}
+.phase-next{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:18px 0;padding:18px 20px;border:1px solid #FCCFC6;border-radius:16px;background:linear-gradient(110deg,#FEF7F2,#f0faf4)}
+.phase-next b,.phase-next span{display:block}.phase-next b{color:#312C6D}.phase-next span{font-size:12px;color:#6E6985;margin-top:3px}
+.phase-back{display:flex;justify-content:flex-start;margin-top:18px;padding-top:14px;border-top:1px solid #FDEADD}
+#testPhase[hidden],#learnPhase[hidden]{display:none!important}
+@media(max-width:760px){.rule-grid{grid-template-columns:1fr}.top{padding:10px 13px}.top strong{font-size:11px}.top .person{display:none}.wrap{padding:16px 12px 55px}.hero{padding:22px 19px}.panel{padding:16px}.pairs{min-width:620px}}
+[hidden]{display:none!important}
+</style>
+</head>
+<body class="sc-electric-blue sc-area-foundations sc-foundation-green-theme">
+<header class="top"><a href="../">← Kiến thức bổ trợ</a><strong>GRAMMAR · WORD FORMS & SENTENCE STRUCTURES</strong><span class="person" id="personLabel"></span></header>
+<main class="wrap">
+<section class="hero"><div class="eyebrow">GRAMMAR BOOSTER · WORD FORMS</div><h1>Phân biệt động từ và tính từ trong câu</h1><p>Nhận diện chức năng của từ, chọn đúng cấu trúc sau chủ ngữ và tránh những lỗi thường gặp như “are depend”, “are believe” hay “feel stressful”.</p></section>
+<nav class="phase-nav" aria-label="Tiến trình bài học"><button type="button" class="phase-tab active" data-phase="learn"><span class="phase-no">01</span><span><b>Học kiến thức</b><small>3 phần lý thuyết</small></span></button><span class="phase-arrow">→</span><button type="button" class="phase-tab" data-phase="test"><span class="phase-no">02</span><span><b>Kiểm tra</b><small>30 câu luyện tập</small></span></button></nav>
+<div id="learnPhase">
+<section class="panel">
+<h2>1. Bốn cấu trúc câu cần nhớ</h2><p class="muted">Đừng chỉ nhìn thấy am / is / are rồi đoán từ tiếp theo. Hãy xác định từ đó đang đóng vai trò gì trong câu.</p>
+<div class="rule-grid">
+<div class="rule"><b>A. Chủ ngữ + động từ thường</b><span class="formula">S + V / V-s(es)</span><div class="example">Diễn tả hành động hoặc trạng thái. <br>Children <em>depend</em> on their parents.<br>People often <em>prefer</em> familiar choices.</div></div>
+<div class="rule"><b>B. Chủ ngữ + be + tính từ</b><span class="formula">S + am / is / are + Adj</span><div class="example">Mô tả đặc điểm hoặc trạng thái. <br>Children are <em>dependent</em> on their parents.<br>The instructions are <em>clear</em>.</div></div>
+<div class="rule"><b>C. Chủ ngữ + be + V-ing</b><span class="formula">S + am / is / are + V-ing</span><div class="example">Diễn tả hành động đang diễn ra hoặc tình huống tạm thời. <br>Some children are <em>depending</em> on extra support.<br>They are <em>studying</em> now.</div></div>
+<div class="rule"><b>D. Chủ ngữ + be + V3/ed</b><span class="formula">S + am / is / are + V3/ed</span><div class="example">Thường dùng trong câu bị động. <br>The decision was <em>influenced</em> by parents.<br>The results are <em>recorded</em> automatically.</div></div>
+</div>
+<div class="note"><b>Chú ý:</b> Một số từ có dạng V3/ed cũng được dùng như tính từ: <i>interested, confused, satisfied</i>. Ví dụ: <i>I am interested in this topic.</i> Đây là cấu trúc <b>be + adjective</b>, không phải câu bị động.</div>
+</section>
+<section class="panel">
+<h2>2. Những cặp từ dễ nhầm lẫn</h2><p class="muted">Học cả từ loại và giới từ đi kèm. Không phải động từ và tính từ cùng gốc luôn đi với cùng một giới từ.</p>
+<div class="pair-wrap"><table class="pairs"><thead><tr><th>Động từ</th><th>Tính từ / cụm tính từ</th><th>Ví dụ</th></tr></thead><tbody>
+<tr><td><strong>depend on</strong></td><td>be dependent on</td><td>They depend on others. / They are dependent on others.</td></tr>
+<tr><td><strong>rely on</strong></td><td>be reliable</td><td>We rely on this source. / This source is reliable.</td></tr>
+<tr><td><strong>differ from</strong></td><td>be different from</td><td>The results differ. / The results are different.</td></tr>
+<tr><td><strong>interest someone</strong></td><td>be interested in</td><td>Science interests her. / She is interested in science.</td></tr>
+<tr><td><strong>confuse someone</strong></td><td>be confused about/by</td><td>The rule confuses me. / I am confused about the rule.</td></tr>
+<tr><td><strong>satisfy someone</strong></td><td>be satisfied with</td><td>The result satisfies us. / We are satisfied with it.</td></tr>
+<tr><td><strong>benefit from</strong></td><td>be beneficial to</td><td>Students benefit from practice. / Practice is beneficial to students.</td></tr>
+<tr><td><strong>stress someone</strong></td><td>be stressed / be stressful</td><td>The workload stresses me. / I feel stressed. / The workload is stressful.</td></tr>
+</tbody></table></div>
+</section>
+<section class="panel">
+<h2>3. Cách tự kiểm tra khi viết câu</h2>
+<ol><li><b>Xác định ý muốn diễn đạt:</b> hành động, trạng thái hay đặc điểm?</li><li><b>Chọn đúng cấu trúc:</b> S + V, S + be + Adj, S + be + V-ing hay S + be + V3/ed?</li><li><b>Kiểm tra dạng từ:</b> động từ có cần chia theo chủ ngữ/thì không? Tính từ có cần be hoặc linking verb không?</li><li><b>Kiểm tra giới từ:</b> depend <b>on</b>, interested <b>in</b>, satisfied <b>with</b>...</li></ol>
+<div class="note"><b>Ví dụ:</b><br>✗ Many children <b>are depend</b> on their parents.<br>✓ Many children <b>depend</b> on their parents. (động từ thường)<br>✓ Many children <b>are dependent</b> on their parents. (be + tính từ)</div>
+</section>
+<div class="phase-next"><div><b>Đã hoàn thành phần kiến thức?</b><span>Chuyển sang bài kiểm tra để áp dụng ngay những gì vừa học.</span></div><button type="button" class="btn" data-go-phase="test">Bắt đầu kiểm tra →</button></div>
+</div>
+<div id="testPhase" hidden>
+<div class="panel"><h2>Kiểm tra · 30 câu</h2><p class="muted">Làm lần lượt từng phần. Nhấn “Chấm phần này” để xem điểm, đáp án và giải thích ngay bên dưới từng câu. Điểm tổng sẽ được cập nhật sau mỗi phần.</p><div id="overall" class="overall"><div class="muted">KẾT QUẢ HIỆN TẠI</div><strong id="totalScore">0/30</strong><div id="totalText" class="muted"></div></div><div id="exercises"></div><p class="footnote">Lưu ý: Ở phần sửa lỗi, hãy viết lại toàn bộ câu đúng. Hệ thống chấp nhận một số cách viết tương đương về dấu câu và viết hoa.</p><div class="phase-back"><button type="button" class="btn secondary" data-go-phase="learn">← Quay lại phần kiến thức</button></div></div>
+</div>
+</main>
+<script>
+(function(){
+const USER_KEY='IELTS_PRACTICE_STUDENT';
+const profile=(()=>{try{return JSON.parse(localStorage.getItem(USER_KEY)||'null')}catch(e){return null}})();
+if(profile&&profile.name){document.getElementById('personLabel').textContent=profile.name+(profile.className?' · '+profile.className:'')}
+const sections=[
+{title:'Phần A · Nhận diện từ loại',desc:'Chọn chức năng của từ in đậm trong câu: động từ (verb) hay tính từ (adjective).',type:'mc',items:[
+{q:'Many teenagers <b>rely</b> on social media to get information.',o:['Verb','Adjective'],a:0,e:'“Rely” là động từ chính, đi với giới từ “on”.'},
+{q:'Young children are often <b>dependent</b> on their parents.',o:['Verb','Adjective'],a:1,e:'“Dependent” là tính từ đứng sau “are”.'},
+{q:'The new policy may <b>benefit</b> local businesses.',o:['Verb','Adjective'],a:0,e:'“Benefit” là động từ sau động từ khuyết thiếu “may”, nên dùng nguyên mẫu.'},
+{q:'Regular exercise is <b>beneficial</b> to our health.',o:['Verb','Adjective'],a:1,e:'“Beneficial” là tính từ sau động từ nối “is”.'},
+{q:'This explanation <b>confuses</b> some students.',o:['Verb','Adjective'],a:0,e:'“Confuses” là động từ chia ngôi thứ ba số ít.'},
+{q:'I am <b>interested</b> in learning new languages.',o:['Verb','Adjective'],a:1,e:'“Interested” diễn tả trạng thái của “I”, được dùng như tính từ sau “am”.'}]},
+{title:'Phần B · Chọn cấu trúc đúng',desc:'Chọn phương án hoàn chỉnh câu đúng ngữ pháp và đúng nghĩa.',type:'mc',items:[
+{q:'Many students _____ on their teachers for support.',o:['are depend','depend','are dependent'],a:1,e:'“Depend” là động từ thường. Không dùng “are” trước động từ nguyên mẫu.'},
+{q:'Some people _____ too heavily on technology nowadays.',o:['rely','are rely','relying'],a:0,e:'Chủ ngữ “some people” dùng động từ thường “rely”.'},
+{q:'The two approaches _____ significantly from each other.',o:['are differ','differ','are differing'],a:1,e:'“Differ” là động từ thường chỉ sự khác biệt. “Are differing” không phù hợp với ý nghĩa khái quát trong câu này.'},
+{q:'Many young learners _____ more confident after regular practice.',o:['become','are become','becoming'],a:0,e:'“Become” là động từ thường; sau chủ ngữ cần động từ chia theo thì.'},
+{q:'The instructions _____ clear and easy to follow.',o:['are','do','are being'],a:0,e:'“Clear” là tính từ, nên dùng “be + adjective”. “Are being clear” không tự nhiên trong ngữ cảnh này.'},
+{q:'At the moment, several students _____ for the final exam.',o:['prepare','are preparing','are prepare'],a:1,e:'“At the moment” báo hiệu hành động đang diễn ra: are + V-ing.'},
+{q:'The final decision _____ by the school principal yesterday.',o:['made','was made','was making'],a:1,e:'Câu bị động ở quá khứ đơn: was + V3.'},
+{q:'I feel _____ about the instructions because they are unclear.',o:['confusing','confused','confuse'],a:1,e:'Người cảm thấy bối rối là “confused”; “confusing” thường mô tả thứ gây bối rối.'}]},
+{title:'Phần C · Hoàn thành câu',desc:'Điền dạng đúng của từ trong ngoặc. Chú ý từ loại, thì và cấu trúc câu.',type:'text',items:[
+{q:'Many children _____ (depend) on their parents for financial support.',a:['depend'],e:'“Depend” là động từ thường ở hiện tại đơn với chủ ngữ số nhiều.'},
+{q:'This website is _____ (rely) and easy to use.',a:['reliable'],e:'Sau “is” cần tính từ “reliable” để mô tả website.'},
+{q:'The two countries _____ (differ) in terms of culture and lifestyle.',a:['differ'],e:'“Differ” là động từ thường; chủ ngữ số nhiều “the two countries”.'},
+{q:'She is genuinely _____ (interest) in environmental issues.',a:['interested'],e:'Cấu trúc tính từ: be interested in.'},
+{q:'The complex explanation _____ (confuse) many beginners.',a:['confuses'],e:'“Explanation” là chủ ngữ số ít; động từ hiện tại đơn thêm -s.'},
+{q:'The students are _____ (prepare) for their presentation right now.',a:['preparing'],e:'“Right now” → hiện tại tiếp diễn: are + preparing.'},
+{q:'The new transport system could be _____ (benefit) to the whole community.',a:['beneficial'],e:'Sau “be” cần tính từ “beneficial”; cụm đúng là beneficial to.'},
+{q:'After receiving the feedback, the team felt more _____ (confidence).',a:['confident'],e:'Sau linking verb “felt” dùng tính từ “confident”, không dùng danh từ “confidence”.'}]},
+{title:'Phần D · Tìm và sửa lỗi sai',desc:'Mỗi câu có một lỗi liên quan đến dạng động từ, tính từ hoặc cấu trúc câu. Viết lại toàn bộ câu đúng; không có gợi ý vị trí lỗi.',type:'text',items:[
+{q:'Many teenagers are depend on their friends when making decisions.',a:['Many teenagers depend on their friends when making decisions.'],e:'“Depend” là động từ thường. Bỏ “are”.'},
+{q:'Some people are believe that online learning is more convenient.',a:['Some people believe that online learning is more convenient.'],e:'“Believe” là động từ thường, không dùng “are believe”.'},
+{q:'Children are often imitate the behaviour of adults.',a:['Children often imitate the behaviour of adults.'],e:'“Imitate” là động từ thường; “often” đứng trước động từ chính.'},
+{q:'The two solutions are differ in several important ways.',a:['The two solutions differ in several important ways.'],e:'Dùng động từ “differ” hoặc viết “are different”; không kết hợp “are differ”.'},
+{q:'I am very interest in the history of this building.',a:['I am very interested in the history of this building.'],e:'Mô tả cảm xúc của người: be interested in.'},
+{q:'The instructions are confusing, so many students feel confusing.',a:['The instructions are confusing, so many students feel confused.'],e:'Người cảm thấy bối rối là “confused”; hướng dẫn gây bối rối là “confusing”.'},
+{q:'The new policy is benefit to small businesses.',a:['The new policy is beneficial to small businesses.'],e:'Sau “is” cần tính từ “beneficial”; hoặc dùng “benefits small businesses”.'},
+{q:'At the moment, the researchers study how children learn languages.',a:['At the moment, the researchers are studying how children learn languages.'],e:'“At the moment” chỉ hành động đang diễn ra: are studying.'}]}
+];
+const root=document.getElementById('exercises');
+let scores=sections.map(()=>null);
+function norm(s){return String(s||'').toLowerCase().trim().replace(/[’']/g,"'").replace(/[.!?]+$/,'').replace(/\s+/g,' ').replace(/,/g,'')}
+function render(){
+sections.forEach((sec,si)=>{
+ const box=document.createElement('section');box.className='exercise';box.id='section'+si;
+ const bar=document.createElement('div');bar.className='bar';bar.innerHTML='<span>'+sec.title+'</span><span>'+sec.items.length+' câu</span>';box.append(bar);
+ const intro=document.createElement('div');intro.className='intro';intro.textContent=sec.desc;box.append(intro);
+ sec.items.forEach((it,qi)=>{
+  const q=document.createElement('div');q.className='q';q.id='q'+si+'_'+qi;
+  const label=document.createElement('label');label.innerHTML='<span class="num">'+(qi+1)+'.</span> '+it.q;q.append(label);
+  if(sec.type==='mc'){
+   const list=document.createElement('div');list.className='choices';
+   it.o.forEach((opt,oi)=>{const lab=document.createElement('label');lab.className='choice';const inp=document.createElement('input');inp.type='radio';inp.name='s'+si+'q'+qi;inp.value=oi;lab.append(inp,document.createTextNode(opt));list.append(lab)});
+   q.append(list);
+  }else{const inp=document.createElement('input');inp.className='answer';inp.type='text';inp.id='ans'+si+'_'+qi;inp.autocomplete='off';inp.placeholder=si===2?'Nhập từ/cụm từ còn thiếu…':'Viết lại toàn bộ câu đúng…';q.append(inp)}
+  const fb=document.createElement('div');fb.className='q-result';fb.id='fb'+si+'_'+qi;q.append(fb);box.append(q);
+ });
+ const actions=document.createElement('div');actions.className='actions';
+ const check=document.createElement('button');check.className='btn';check.textContent='Chấm phần này';check.addEventListener('click',()=>grade(si));
+ const retry=document.createElement('button');retry.className='btn secondary';retry.textContent='Làm lại phần này';retry.addEventListener('click',()=>reset(si));
+ const score=document.createElement('span');score.className='score';score.id='score'+si;score.textContent='Chưa chấm';
+ actions.append(check,retry,score);box.append(actions);root.append(box);
+});
+}
+function grade(si){
+ const sec=sections[si];let got=0;
+ sec.items.forEach((it,qi)=>{
+  let val='',ok=false;
+  if(sec.type==='mc'){const chosen=document.querySelector('input[name="s'+si+'q'+qi+'"]:checked');val=chosen?chosen.value:'';ok=val!==''&&Number(val)===it.a}
+  else{val=document.getElementById('ans'+si+'_'+qi).value;ok=it.a.some(a=>norm(a)===norm(val))}
+  if(ok)got++;
+  const fb=document.getElementById('fb'+si+'_'+qi);fb.className='q-result show'+(ok?'':'');
+  let correct=sec.type==='mc'?it.o[it.a]:(si===2?it.a[0]:it.a[0]);
+  fb.innerHTML='<div class="feedback '+(ok?'':'bad')+'"><b>'+(ok?'✓ Chính xác':'✗ Chưa chính xác')+'</b>'+(sec.type==='mc'?'Đáp án: <b>'+correct+'</b><br>':'Đáp án tham khảo: <b>'+correct+'</b><br>')+it.e+'</div>';
+ });
+ scores[si]=got;document.getElementById('score'+si).textContent='Kết quả: '+got+'/'+sec.items.length;
+ updateTotal();
+}
+function reset(si){
+ const sec=sections[si];sec.items.forEach((it,qi)=>{if(sec.type==='mc')document.querySelectorAll('input[name="s'+si+'q'+qi+'"]').forEach(x=>x.checked=false);else document.getElementById('ans'+si+'_'+qi).value='';const fb=document.getElementById('fb'+si+'_'+qi);fb.className='q-result';fb.innerHTML=''});
+ scores[si]=null;document.getElementById('score'+si).textContent='Chưa chấm';updateTotal();
+}
+function updateTotal(){
+ const done=scores.reduce((n,x)=>n+(x===null?0:1),0);if(!done){document.getElementById('overall').classList.remove('show');return}
+ const total=scores.reduce((n,x)=>n+(x===null?0:x),0);document.getElementById('overall').classList.add('show');document.getElementById('totalScore').textContent=total+'/30';
+ document.getElementById('totalText').textContent='Đã hoàn thành '+done+'/4 phần. '+(done===4?(total>=26?'Rất tốt! Bạn đã nắm khá chắc cách phân biệt từ loại và cấu trúc câu.':total>=21?'Khá tốt. Hãy xem lại các câu sai và luyện thêm cách chọn dạng từ.':'Bạn nên đọc lại phần kiến thức, sau đó làm lại những phần chưa chắc chắn.'):'Hoàn thành các phần còn lại để xem nhận xét tổng kết.');
+}
+function setPhase(name){
+ const learning=name==='learn';
+ document.getElementById('learnPhase').hidden=!learning;
+ document.getElementById('testPhase').hidden=learning;
+ document.querySelectorAll('[data-phase]').forEach(b=>{const active=b.dataset.phase===name;b.classList.toggle('active',active);b.setAttribute('aria-current',active?'step':'false')});
+ window.scrollTo({top:document.querySelector('.phase-nav').getBoundingClientRect().top+window.scrollY-12,behavior:'smooth'});
+}
+document.querySelectorAll('[data-phase]').forEach(b=>b.addEventListener('click',()=>setPhase(b.dataset.phase)));
+document.querySelectorAll('[data-go-phase]').forEach(b=>b.addEventListener('click',()=>setPhase(b.dataset.goPhase)));
+render();setPhase('learn');
+})();
+</script>
+<script src="../../Practice/shared/smartcom-ui.js?v=20261203-interior-all01"></script>
+</body></html>

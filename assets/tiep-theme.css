@@ -1,0 +1,29 @@
+/* Tiep · Sunset theme — loaded last on every page by tiep-core.js.
+   Palette: cream #FFF8F2 · coral #FF6B6B → orange #FFB347 · teal #2EC4B6 · ink #1B1B3A */
+:root{
+ --tiep-cream:#FFF8F2;--tiep-peach:#FFEDE1;--tiep-line:#F2E3D6;
+ --tiep-ink:#1B1B3A;--tiep-muted:#6B6680;
+ --tiep-coral:#FF6B6B;--tiep-coral-deep:#E8505B;--tiep-orange:#FFB347;--tiep-teal:#2EC4B6;
+ --tiep-sunset:linear-gradient(135deg,#FF6B6B 0%,#FF8E53 55%,#FFB347 100%);
+}
+html.tiep{accent-color:var(--tiep-coral)}
+html.tiep ::selection{background:#FFD3C2;color:var(--tiep-ink)}
+html.tiep :focus-visible{outline-color:var(--tiep-coral)}
+
+/* Personal build: identity fields, class pickers and progress/leaderboard blocks are gone. */
+html.tiep:not(#tiep-x) .tiep-hidden,
+html.tiep:not(#tiep-x) .login-art,
+html.tiep:not(#tiep-x) .hero-art-card,
+html.tiep:not(#tiep-x) .hero-profile-area,
+html.tiep:not(#tiep-x) #portalProgressPanel,
+html.tiep:not(#tiep-x) .premium-progress,
+html.tiep:not(#tiep-x) #changeStudentTop,
+html.tiep:not(#tiep-x) #progressDoor,
+html.tiep:not(#tiep-x) #studentPhotoInput,
+html.tiep:not(#tiep-x) .student-photo-field,
+html.tiep:not(#tiep-x) .sc-lesson-nav-user,
+html.tiep:not(#tiep-x) .sc-lesson-nav-student{display:none!important}
+
+/* Shared header brand mark → Tiep */
+html.tiep .sc-unified-brand-mark,html.tiep .daily-brand .brand-mark{background:var(--tiep-sunset)!important;color:#fff!important;border:0!important}
+html.tiep .sc-unified-brand-copy strong{letter-spacing:-.01em}

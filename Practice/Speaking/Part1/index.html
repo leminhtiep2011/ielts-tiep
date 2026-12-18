@@ -1,0 +1,405 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8"><script src="../../../assets/tiep-core.js?v=1"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Cache-Control" content="no-cache">
+<title>IELTS Speaking Part 1 — Topics</title>
+
+<style>
+:root {
+  --purple: #242151;
+  --purple2: #F25951;
+  --ink: #212036;
+  --muted: #75708F;
+  --line: #FDEADD;
+  --bg: #FEF7F2;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Inter, system-ui, "Segoe UI", Arial, sans-serif;
+  background:
+    radial-gradient(circle at 8% 0%, #FEF0E7, transparent 28%),
+    linear-gradient(180deg, #FFFBF9, var(--bg));
+  color: var(--ink);
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* HEADER */
+
+.top {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: rgba(255,255,255,.95);
+  border-bottom: 1px solid var(--line);
+  backdrop-filter: blur(12px);
+}
+
+.top-inner {
+  max-width: 1150px;
+  min-height: 64px;
+  margin: auto;
+  padding: 0 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.back {
+  padding: 9px 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: white;
+  color: #2C2863;
+  font-size: 12px;
+  font-weight: 850;
+}
+
+.brand {
+  font-weight: 950;
+  color: var(--purple);
+  font-size: 14px;
+}
+
+/* MAIN */
+
+.container {
+  max-width: 1150px;
+  margin: auto;
+  padding: 26px 16px 70px;
+}
+
+.hero {
+  padding: 28px;
+  border: 1px solid white;
+  border-radius: 23px;
+  background: linear-gradient(
+    110deg,
+    #fff,
+    #FEF7F2 55%,
+    #FEF4EE
+  );
+  box-shadow: 0 12px 30px rgba(32,29,71,.055);
+}
+
+.eyebrow {
+  color: #FA7A43;
+  font-size: 11px;
+  font-weight: 950;
+  letter-spacing: .1em;
+}
+
+.hero h1 {
+  margin: 9px 0;
+  color: var(--purple);
+  font-size: clamp(27px, 4vw, 38px);
+}
+
+.hero p {
+  max-width: 750px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.7;
+  margin: 0;
+}
+
+/* LIST HEADER */
+
+.section-head {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 15px;
+  margin: 27px 0 14px;
+}
+
+.section-head h2 {
+  font-size: 22px;
+  color: var(--purple);
+  margin: 0 0 5px;
+}
+
+.section-head p {
+  font-size: 12px;
+  color: var(--muted);
+  margin: 0;
+}
+
+.count {
+  font-size: 12px;
+  font-weight: 900;
+  color: #75708F;
+}
+
+/* TOPIC CARDS */
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0,1fr));
+  gap: 12px;
+}
+
+.card {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 18px;
+  min-height: 108px;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  box-shadow: 0 6px 18px rgba(32,29,71,.04);
+  transition: .15s ease;
+}
+
+.card:hover {
+  transform: translateY(-2px);
+  border-color: #FAAD9D;
+  box-shadow: 0 12px 25px rgba(32,29,71,.09);
+}
+
+.number {
+  flex: 0 0 54px;
+  width: 54px;
+  height: 54px;
+  display: grid;
+  place-items: center;
+  border-radius: 15px;
+  color: var(--purple2);
+  background: linear-gradient(145deg,#FEF2EA,#FEF1E9);
+  font-size: 17px;
+  font-weight: 950;
+}
+
+.card-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.card-content b {
+  display: block;
+  margin-bottom: 5px;
+  color: var(--purple);
+  font-size: 15px;
+}
+
+.card-content span {
+  color: var(--muted);
+  font-size: 11.5px;
+  line-height: 1.5;
+}
+
+.arrow {
+  color: #FB8350;
+  font-size: 20px;
+}
+
+.empty {
+  grid-column: 1 / -1;
+  padding: 35px 20px;
+  background: white;
+  border: 1px dashed #FCC9BF;
+  border-radius: 15px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+@media(max-width:700px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero {
+    padding: 22px 18px;
+  }
+
+  .brand {
+    font-size: 12px;
+  }
+}
+ .card{border:2px solid #FEF0E6;border-radius:20px;box-shadow:0 7px 0 #d4c2ed48} .card:hover{border-color:#FB8857;transform:translateY(-4px)} .hero{background:linear-gradient(110deg,#fff5de,#FEF0E6,#FEEFE5)} .number{background:#FEF1E9;color:#312C6D} </style>
+<link rel="stylesheet" href="../../../assets/practice-catalog-v1.css?v=20261203-practice01"></head>
+
+<body class="sc-practice-catalog">
+
+<header class="top">
+  <div class="top-inner">
+    <a class="back" href="../">
+      ← Speaking
+    </a>
+
+    <div class="brand">
+      🎙️ Speaking Part 1
+    </div>
+  </div>
+</header>
+
+<main class="container">
+
+  <section class="hero">
+    <div class="eyebrow">
+      IELTS SPEAKING · PART 1
+    </div>
+
+    <h1>Speaking Part 1</h1>
+
+    <p>
+      Luyện trả lời câu hỏi từ ngân hàng 2025–2026 và các chủ đề quen thuộc.
+      Học sinh trả lời bằng giọng nói và nhận gợi ý
+      mở rộng ý bằng lý do, ví dụ và chi tiết.
+    </p>
+  </section>
+
+  <div class="section-head">
+    <div>
+      <h2>Danh sách chủ đề</h2>
+      <p>Chọn một chủ đề để bắt đầu luyện Speaking.</p>
+    </div>
+
+    <span class="count" id="count">
+      Đang tải...
+    </span>
+  </div>
+
+  <section class="grid" id="grid">
+    <div class="empty">Đang tải danh sách chủ đề...</div>
+  </section>
+
+</main>
+
+<script>
+'use strict';
+
+const PART = 1;
+
+const INDEX_URL = './topics/index.json';
+
+// Danh sách dự phòng để không mất topic nếu
+// index.json tạm thời không tải được.
+const FALLBACK = [
+  {
+    id: '01',
+    title: 'Hobbies & Free Time',
+    description: 'IELTS Speaking Part 1 · Sở thích và thời gian rảnh'
+  },
+  {
+    id: '02',
+    title: 'Study & Learning',
+    description: 'IELTS Speaking Part 1 · Học tập và kỹ năng'
+  },
+  {
+    id: '03',
+    title: 'Home & Hometown',
+    description: 'IELTS Speaking Part 1 · Nhà ở và quê hương'
+  }
+];
+
+const $ = id => document.getElementById(id);
+
+function escapeHTML(value) {
+  return String(value ?? '').replace(
+    /[&<>"']/g,
+    char => ({
+      '&': '&amp;',
+      '<': '&lt;',
+      '>': '&gt;',
+      '"': '&quot;',
+      "'": '&#39;'
+    })[char]
+  );
+}
+
+function normalizeItem(item) {
+  if (!item || typeof item !== 'object') return null;
+
+  const rawId = String(item.id ?? '').trim();
+
+  if (!/^\d{2,5}$/.test(rawId)) return null;
+
+  return {
+    id: rawId,
+    title: String(
+      item.title || 'Speaking Topic ' + rawId
+    ),
+    description: String(
+      item.description || 'IELTS Speaking Part 1'
+    )
+  };
+}
+
+function render(items) {
+  const list = items
+    .map(normalizeItem)
+    .filter(Boolean)
+    .sort((a,b) => Number(a.id) - Number(b.id));
+
+  $('count').textContent = list.length + ' chủ đề';
+
+  if (!list.length) {
+    $('grid').innerHTML =
+      '<div class="empty">Chưa có chủ đề luyện tập.</div>';
+    return;
+  }
+
+  $('grid').innerHTML = list.map(item => {
+    const url =
+      '../practice.html?part=' +
+      PART +
+      '&topic=' +
+      encodeURIComponent(item.id);
+
+    return `
+      <a class="card" href="${url}">
+        <div class="number">
+          ${escapeHTML(item.id)}
+        </div>
+
+        <div class="card-content">
+          <b>${escapeHTML(item.title)}</b>
+          <span>${escapeHTML(item.description)}</span>
+        </div>
+
+        <div class="arrow">→</div>
+      </a>
+    `;
+  }).join('');
+}
+
+async function loadTopics() {
+  render(FALLBACK);
+  const [legacyResult, recentResult] = await Promise.allSettled([
+    fetch(INDEX_URL,{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}),
+    fetch('./topics/bank-2025-2026.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()})
+  ]);
+  const merged=new Map(FALLBACK.map(x=>[x.id,x]));
+  if(legacyResult.status==='fulfilled'){
+    const data=legacyResult.value;
+    (Array.isArray(data)?data:data.topics||[]).forEach(x=>{const n=normalizeItem(x);if(n)merged.set(n.id,n)});
+  }
+  if(recentResult.status==='fulfilled'){
+    (recentResult.value.topics||[]).forEach(x=>{
+      const n=normalizeItem({...x,description:x.year+' · Luyện tập theo nhóm chủ đề được ghi nhận'});
+      if(n)merged.set(n.id,n);
+    });
+  } else console.warn('Không tải được bộ topic 2025–2026',recentResult.reason);
+  render([...merged.values()]);
+}
+loadTopics();
+</script>
+
+<script src="../../../Practice/shared/smartcom-ui.js?v=20261203-logicalback01"></script>
+</body>
+</html>

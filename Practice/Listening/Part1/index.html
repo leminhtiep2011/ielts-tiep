@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8"><script src="../../../assets/tiep-core.js?v=1"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IELTS Listening Part 1 Practice</title>
+<style>
+:root{
+  --bg:#FEF8F4;
+  --card:#ffffff;
+  --text:#181633;
+  --muted:#6E6B80;
+  --line:#FDEADD;
+  --primary:#F25E56;
+  --primary2:#F36861;
+  --soft:#FEF6F0;
+  --shadow:0 12px 35px rgba(19,17,40,.08);
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  background:var(--bg);
+  color:var(--text);
+}
+.topbar{
+  position:sticky;
+  top:0;
+  z-index:20;
+  background:rgba(255,255,255,.94);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);
+}
+.wrap{
+  width:min(1120px,calc(100% - 32px));
+  margin:auto;
+}
+.top-inner{
+  min-height:70px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:18px;
+}
+.back{
+  text-decoration:none;
+  color:var(--text);
+  font-weight:800;
+  font-size:14px;
+}
+.brand{
+  display:flex;
+  flex-direction:column;
+  gap:3px;
+}
+.brand strong{font-size:17px}
+.brand span{font-size:12px;color:var(--muted)}
+.hero{
+  padding:54px 0 28px;
+}
+.eyebrow{
+  display:inline-flex;
+  padding:7px 11px;
+  border-radius:999px;
+  background:var(--soft);
+  color:var(--primary);
+  font-size:12px;
+  font-weight:900;
+  letter-spacing:.05em;
+  text-transform:uppercase;
+}
+h1{
+  margin:16px 0 10px;
+  font-size:clamp(32px,5vw,54px);
+  line-height:1.02;
+  letter-spacing:-.035em;
+}
+.hero p{
+  margin:0;
+  max-width:690px;
+  color:var(--muted);
+  line-height:1.7;
+  font-size:15px;
+}
+.list-head{
+  display:flex;
+  justify-content:space-between;
+  align-items:end;
+  gap:20px;
+  margin:26px 0 14px;
+}
+.list-head h2{margin:0;font-size:22px}
+.count{
+  color:var(--muted);
+  font-size:13px;
+  font-weight:800;
+}
+.grid{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:18px;
+  padding-bottom:50px;
+}
+.card{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:22px;
+  padding:22px;
+  box-shadow:var(--shadow);
+  display:flex;
+  flex-direction:column;
+  min-height:230px;
+}
+.icon{
+  width:48px;
+  height:48px;
+  border-radius:15px;
+  display:grid;
+  place-items:center;
+  background:linear-gradient(135deg,#FEF5EF,#FEF6F1);
+  font-size:24px;
+  margin-bottom:18px;
+}
+.card .kicker{
+  font-size:11px;
+  font-weight:900;
+  color:var(--primary);
+  text-transform:uppercase;
+  letter-spacing:.05em;
+}
+.card h3{
+  margin:8px 0 8px;
+  font-size:20px;
+  line-height:1.3;
+}
+.card p{
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.6;
+  margin:0 0 18px;
+}
+.meta{
+  display:flex;
+  flex-wrap:wrap;
+  gap:7px;
+  margin-bottom:18px;
+}
+.meta span{
+  padding:6px 9px;
+  border:1px solid var(--line);
+  border-radius:999px;
+  font-size:11px;
+  font-weight:800;
+  color:#504D61;
+}
+.play{
+  margin-top:auto;
+  display:inline-flex;
+  justify-content:center;
+  align-items:center;
+  min-height:44px;
+  border-radius:13px;
+  background:linear-gradient(135deg,var(--primary),var(--primary2));
+  color:#fff;
+  text-decoration:none;
+  font-size:13px;
+  font-weight:900;
+}
+.empty{
+  grid-column:1/-1;
+  background:#fff;
+  border:1px dashed #FBBDB1;
+  border-radius:20px;
+  padding:35px;
+  text-align:center;
+  color:var(--muted);
+}
+.footer{
+  padding:0 0 35px;
+  color:#9F9CAF;
+  text-align:center;
+  font-size:12px;
+}
+@media(max-width:850px){
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:600px){
+  .wrap{width:min(100% - 22px,1120px)}
+  .grid{grid-template-columns:1fr}
+  .hero{padding-top:36px}
+  .top-inner{align-items:flex-start;padding:13px 0;flex-direction:column}
+}
+</style>
+<link data-sc-site-theme="1" rel="stylesheet" href="../../../assets/site-electric-blue.css?v=20261118-blue02"><link rel="stylesheet" href="../../../assets/practice-catalog-v1.css?v=20261203-practice01"></head>
+
+<body class="sc-practice-catalog">
+<header class="topbar">
+  <div class="wrap top-inner">
+    <a class="back" href="../">← Listening Practice</a>
+    <div class="brand">
+      <strong>Listening Part 1</strong>
+      <span>IELTS Listening Practice</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <div class="eyebrow">IELTS Listening</div>
+    <h1>Listening Part 1 Practice</h1>
+    <p>
+      Luyện tập IELTS Listening Part 1 với các dạng Form / Note / Table Completion,
+      tập trung vào thông tin cụ thể như tên riêng, địa chỉ, địa điểm, số liệu và chi tiết hành trình.
+    </p>
+  </section>
+
+  <div class="list-head">
+    <h2>Danh sách bài luyện</h2>
+    <div class="count" id="count">Đang tải...</div>
+  </div>
+
+  <section class="grid" id="grid"></section>
+  <div class="footer">IELTS Listening Part 1</div>
+</main>
+
+<script>
+const REPO_TREE =
+  (window.TIEP_TREE_URL||(window.TIEP_TREE_URL||"https://api.github.com/repos/quangducngo0111-ops/Test/git/trees/main?recursive=1"));
+
+const BASE =
+  "Practice/Listening/Part1/";
+
+const FALLBACK = [
+  {
+    num:1,
+    title:"Self-drive Tours in the USA",
+    desc:"Questions 1–10 · Note Completion",
+    source:"Listening Practice · Section 1",
+    url:"./01/"
+  }
+,{num:2,title:"Thorndyke’s Builders",desc:"Listening Practice · Section 1Note + Table Completion · Questions 1–10",source:"Listening Practice · Section 1",url:"./02/"}
+];
+
+function practiceNumber(path){
+  const rel = path
+    .slice(BASE.length)
+    .replace(/\/index\.html$/i,"");
+
+  const first =
+    rel.split("/").filter(Boolean)[0] || "";
+
+  const match =
+    first.match(/\d+/);
+
+  return match
+    ? Number(match[0])
+    : 9999;
+}
+
+function buildItems(tree){
+  return tree
+    .filter(item =>
+      item.type === "blob"
+      &&
+      item.path.startsWith(BASE)
+      &&
+      /^Practice\/Listening\/Part1\/\d+\/index\.html$/i.test(item.path)
+    )
+    .map(item => {
+      const num = practiceNumber(item.path);
+
+      const meta = {
+        1:{
+          title:"Self-drive Tours in the USA",
+          desc:"Questions 1–10 · Note Completion",
+          source:"Listening Practice · Section 1"
+        },
+2:{title:"Thorndyke’s Builders",desc:"Questions 1–10 · Note + Table Completion",source:"Listening Practice · Section 1"}
+};
+
+      return {
+        num,
+        title:
+          meta[num]?.title
+          || `Listening Part 1 · Practice ${String(num).padStart(2,"0")}`,
+        desc:
+          meta[num]?.desc
+          || "Questions 1–10 · IELTS Listening Part 1",
+        url:`./${String(num).padStart(2,"0")}/`
+      };
+    })
+    .sort((a,b)=>a.num-b.num);
+}
+
+function render(items){
+  const grid =
+    document.getElementById("grid");
+
+  document.getElementById("count")
+    .textContent =
+    `${items.length} bài`;
+
+  if(!items.length){
+    grid.innerHTML =
+      `<div class="empty">Chưa có bài luyện Listening Part 1.</div>`;
+    return;
+  }
+
+  grid.innerHTML =
+    items.map(item => `
+      <article class="card">
+        <div class="icon">🎧</div>
+
+        <div class="kicker">
+          Practice ${String(item.num).padStart(2,"0")}
+        </div>
+
+        <h3>${item.title}</h3>
+
+        <div style="
+          margin:-1px 0 8px;
+          color:#F15249;
+          font-size:11px;
+          font-weight:850;
+        ">
+          ${item.source || ""}
+        </div>
+
+        <p>${item.desc}</p>
+
+        <div class="meta">
+          <span>Part 1</span>
+          <span>10 câu</span>
+          <span>Audio</span>
+        </div>
+
+        <a class="play" href="${item.url}">
+          Bắt đầu luyện →
+        </a>
+      </article>
+    `).join("");
+}
+
+async function init(){
+  try{
+    const response =
+      await fetch(
+        REPO_TREE,
+        {cache:"no-store"}
+      );
+
+    if(!response.ok){
+      throw new Error(
+        `GitHub API ${response.status}`
+      );
+    }
+
+    const data =
+      await response.json();
+
+    const items =
+      Array.isArray(data.tree)
+      ? buildItems(data.tree)
+      : [];
+
+    render(
+      items.length
+      ? items
+      : FALLBACK
+    );
+  }
+  catch(error){
+    console.warn(
+      "Không tải được GitHub tree:",
+      error
+    );
+
+    render(FALLBACK);
+  }
+}
+
+render(FALLBACK);
+init();
+</script>
+<script src="../../../Practice/shared/smartcom-ui.js?v=20261203-logicalback01"></script>
+</body>
+</html>

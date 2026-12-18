@@ -1,0 +1,267 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><script src="../assets/tiep-core.js?v=1"></script><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>My Vocabulary Notebook · Tiep</title><meta name="theme-color" content="#F1524A"><link rel="manifest" href="./manifest.webmanifest"><style>
+:root{font-family:Inter,system-ui,Arial,sans-serif;color:#272455;background:#FEF9F5}*{box-sizing:border-box}body{margin:0}
+header{background:#fff;border-bottom:1px solid #FCE2CF;padding:17px max(16px,calc((100vw - 1080px)/2));display:flex;justify-content:space-between;gap:12px;align-items:center}
+a{color:#312C6D;text-decoration:none;font-weight:850}
+main{max-width:1080px;margin:auto;padding:25px 16px 70px}.hero{background:linear-gradient(112deg,#312C6D,#FA7E49);color:#fff;border-radius:24px;padding:30px}
+.hero h1{margin:5px 0;font-size:clamp(28px,4vw,41px)}.hero p{margin:5px 0;color:#FEEEE4}
+.panel{background:#fff;border:1px solid #FCE0CA;border-radius:20px;padding:21px;margin-top:20px;box-shadow:0 10px 24px #2d17580d}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between}.tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+button,select,input{font:inherit}button{border:1px solid #FBD2B2;border-radius:12px;padding:10px 14px;background:#FEF1E9;color:#312C6D;font-weight:850;cursor:pointer}
+button.primary{background:#FA7942;color:#fff;border-color:#FA7942}button:disabled{opacity:.48;cursor:not-allowed}
+input[type=search]{padding:11px;border:1px solid #FCD8BD;border-radius:12px;min-width:200px}
+.list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:17px}
+.word{border:1px solid #FCE0CB;background:#FFFDFB;border-radius:15px;padding:13px;display:flex;align-items:flex-start;gap:12px}
+.word label{display:flex;gap:10px;align-items:start;flex:1;cursor:pointer}
+.word input{accent-color:#FA7941;margin-top:6px}.word strong{font-size:17px;color:#312C6D;display:block}.word small{color:#736E8B}.word p{margin:5px 0;color:#58546C;font-size:13px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.dim{font-size:12px;color:#76718F}.game{border:1px solid #FCE1CC;background:#FEF9F5;border-radius:17px;padding:23px;margin-top:12px}
+.game h3{font-size:25px;color:#312C6D}.game .choices{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.game .choices button{text-align:left;background:#fff;min-height:56px}
+.game .choices button:disabled{opacity:1}.game .choices button.correct{background:#dff8e8;border-color:#39a56d}.game .choices button.wrong{background:#ffe4ea;border-color:#c84c66}
+.match{display:grid;grid-template-columns:1fr 1fr;gap:10px}.match button{background:white;min-height:56px;text-align:left}.match button.selected{background:#FDEADD;border-color:#FA7841}.match button.matched{background:#dff6e9;border-color:#3c9e6c}
+[hidden]{display:none!important}@media(max-width:750px){.list,.game .choices{grid-template-columns:1fr}}
+.game-catalog{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:16px 0}.game-catalog button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:148px;padding:14px;background:linear-gradient(155deg,#fff,#FEF4EE);border:1px solid #FCDEC7;border-radius:16px;text-align:center}.game-catalog button strong{font-size:13px;color:#2C2861}.game-catalog button small{font-size:10px;color:#6E6985}@media(max-width:850px){.game-catalog{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.reminder-grid{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:end}
+.reminder-actions{display:flex;gap:9px;flex-wrap:wrap;align-items:center}
+.reminder-actions select{border:1px solid #FCDBC1;padding:10px 12px;border-radius:11px;background:#fff;color:#2E2A67}
+.reminder-status{margin:14px 0 0;padding:12px 14px;border-radius:12px;background:#FEF7F2;color:#312C6D;font-size:13px;line-height:1.6}
+.reminder-status strong{color:#29255C}
+@media(max-width:750px){.reminder-grid{grid-template-columns:1fr}}
+</style><link data-sc-site-theme="1" rel="stylesheet" href="../assets/site-electric-blue.css?v=20261118-blue02"><style id="sc-deck-selector-style">
+.deck-manager{border:1px solid #FBC4B9;background:linear-gradient(145deg,#FFFAF7,#FEF3EC);border-radius:17px;padding:16px;margin-bottom:18px}
+.deck-manager-head,.deck-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.deck-manager-head{justify-content:space-between;margin-bottom:13px}
+.deck-manager-head strong{font-size:17px;color:#312C6D}
+.deck-manager-head p{margin:5px 0 0}.deck-count{border-radius:30px;background:#FDEADD;color:#312C6D;padding:5px 11px;font-size:12px;font-weight:800}
+.deck-row{margin:10px 0}.deck-row label{font-weight:750;color:#312C6D;font-size:13px}
+.deck-row select,.deck-row input{border:1px solid #FBBBAE;border-radius:11px;min-height:43px;padding:10px 12px;background:#FFF;color:#252252}
+.deck-row select{flex:1;min-width:175px}.deck-row input{flex:1;min-width:200px}
+.deck-row button{background:#FEEDE2;color:#312C6D;border-color:#FBBCAF}
+.deck-row button:hover{background:#FDEADD}.deck-row .danger-outline{background:#FFF6F6;color:#B14754;border-color:#F1CAD1}
+#deckStatus{margin:8px 0 0;min-height:19px}
+@media(max-width:550px){.deck-row select,.deck-row input{flex-basis:100%;min-width:0}.deck-row button{flex:1}}
+</style><link data-sc-unified-style rel="stylesheet" href="../Practice/shared/smartcom-ui.css?v=20261121-center-nav22">
+</head><body>
+<header class="sc-unified-header"><div class="sc-unified-inner">
+<a class="sc-unified-home" href="../">Trang chủ</a>
+<div class="sc-unified-brand"><span class="sc-unified-brand-mark" aria-hidden="true">T</span><span class="sc-unified-brand-copy"><strong>TIEP</strong><small>Học tiếng Anh mỗi ngày</small></span></div>
+<div class="sc-unified-user"><span class="sc-unified-user-name" data-sc-shared-student></span><a class="sc-unified-change" href="../?changeStudent=1">Đổi học sinh</a></div>
+</div></header>
+<main><section class="hero"><h1>Sổ tay từ vựng</h1><p>Nhấp đúp vào từ ở các trang học → Thêm vào sổ tay → chọn từ → chơi game để ghi nhớ.</p></section>
+<section class="panel"><div class="toolbar"><div><h2>Những từ đã lưu</h2><p class="dim" id="scope">Dữ liệu lưu trong trình duyệt theo tên và lớp của học sinh.</p></div><span id="count">0 từ</span></div>
+<div class="toolbar"><div class="tools"><input type="search" id="search" placeholder="Tìm từ trong sổ tay"><button id="all">Chọn tất cả</button><button id="none">Bỏ chọn</button></div><span id="selectedCount">0 từ đã chọn</span></div>
+<div class="list" id="words"></div><p class="dim" id="empty"></p></section>
+<section class="panel" id="vocabReminder"><div class="deck-manager" id="reminderDeckManager">
+ <div class="deck-manager-head"><div><strong>Chọn bộ từ để nhắc</strong><p class="dim">Lưu nhóm từ để dùng lại; hoặc tiếp tục nhắc các từ tích chọn ở trên.</p></div><span id="deckCount" class="deck-count">0 bộ</span></div>
+ <div class="deck-row"><label for="reminderDeck">Bộ từ đã lưu</label><select id="reminderDeck" aria-label="Chọn bộ từ vựng"><option value="">Từ đang tích chọn</option></select><button type="button" id="loadReminderDeck">Chọn bộ</button></div>
+ <div class="deck-row"><input id="deckName" maxlength="60" placeholder="Đặt tên bộ từ, ví dụ: Environment" aria-label="Tên bộ từ mới"><button type="button" id="saveReminderDeck">Lưu bộ từ đang chọn</button><button type="button" id="deleteReminderDeck" class="danger-outline">Xóa bộ</button></div>
+ <p class="dim" id="deckStatus" role="status" aria-live="polite">Chọn tối đa 10 từ để tạo bộ dùng cho lịch nhắc.</p>
+</div>
+
+<div class="reminder-grid">
+<div><h2>Nhắc từ vựng hôm nay</h2><p class="dim">Chọn bộ từ đã lưu hoặc tích chọn tối đa 10 từ ở phía trên. Hệ thống sẽ nhắc từng từ kèm nghĩa theo khoảng thời gian bạn chọn.</p></div>
+<div class="reminder-actions">
+<label for="reminderEvery">Nhắc mỗi</label>
+<select id="reminderEvery"><option value="1">1 phút</option><option value="5" selected>5 phút</option><option value="10">10 phút</option><option value="15">15 phút</option><option value="30">30 phút</option><option value="60">60 phút</option></select>
+<button type="button" id="startReminder" class="primary">Bắt đầu nhắc từ</button>
+<button type="button" id="stopReminder">Dừng nhắc</button>
+</div></div>
+<div class="reminder-status" id="reminderStatus" role="status" aria-live="polite">Chưa có lịch nhắc từ hôm nay.</div>
+<div class="reminder-actions" style="margin-top:12px"><button type="button" id="installNotebook" hidden>Cài Sổ tay trên thiết bị</button><span class="dim" id="installHelp">Trên iPhone/iPad: Share → Add to Home Screen. Trên máy tính: tìm biểu tượng cài ứng dụng trong thanh địa chỉ nếu trình duyệt hỗ trợ.</span></div>
+<p class="dim">Thông báo hoạt động khi website đang mở trên trình duyệt hoặc ứng dụng web. Để nhận thông báo khi đã đóng hoàn toàn ứng dụng, cần bổ sung dịch vụ Web Push máy chủ. Hãy cho phép thông báo khi trình duyệt hỏi.</p>
+</section>
+<section class="panel"><div class="toolbar"><div><h2>Học qua game</h2><p class="dim">Chọn ít nhất một từ rồi chọn trò chơi.</p></div><span id="gameCount">0 từ</span></div>
+<div class="game-catalog" id="originalGames"><button type="button" data-launch-original-game="Lexicon Guardians"><span style="font-size:30px">🏰</span><strong>Lexicon Guardians</strong><small>Chơi với các từ đã chọn →</small></button><button type="button" data-launch-original-game="Lexi Atelier"><span style="font-size:30px">🎨</span><strong>Lexi Atelier</strong><small>Chơi với các từ đã chọn →</small></button><button type="button" data-launch-original-game="Penalty Words"><span style="font-size:30px">⚽</span><strong>Penalty Words</strong><small>Chơi với các từ đã chọn →</small></button><button type="button" data-launch-original-game="Dungeon of Words"><span style="font-size:30px">🗝️</span><strong>Dungeon of Words</strong><small>Chơi với các từ đã chọn →</small></button><button type="button" data-launch-original-game="Whack a Word"><span style="font-size:30px">🐭</span><strong>Whack a Word</strong><small>Chơi với các từ đã chọn →</small></button><button type="button" data-launch-original-game="Word Catcher"><span style="font-size:30px">🍎</span><strong>Word Catcher</strong><small>Chơi với các từ đã chọn →</small></button><button type="button" data-launch-original-game="Vocab Racer 3D"><span style="font-size:30px">🏎️</span><strong>Vocab Racer 3D</strong><small>Chơi với các từ đã chọn →</small></button><button type="button" data-launch-original-game="Alien Escape"><span style="font-size:30px">👽</span><strong>Alien Escape</strong><small>Chơi với các từ đã chọn →</small></button><button type="button" data-launch-original-game="Flappy Kākāpō"><span style="font-size:30px">🦜</span><strong>Flappy Kākāpō</strong><small>Chơi với các từ đã chọn →</small></button><button type="button" data-launch-original-game="Balloon Pop"><span style="font-size:30px">🎈</span><strong>Balloon Pop</strong><small>Chơi với các từ đã chọn →</small></button><button type="button" data-launch-original-game="Shark Escape"><span style="font-size:30px">🦈</span><strong>Shark Escape</strong><small>Chơi với các từ đã chọn →</small></button><button type="button" data-launch-original-game="Monkey Code Lock"><span style="font-size:30px">🐒</span><strong>Monkey Code Lock</strong><small>Chơi với các từ đã chọn →</small></button></div><p class="dim">Dùng trực tiếp 12 trò chơi đang có trong Vocabulary. Một số game cần ít nhất 3–4 từ để tạo các lựa chọn hợp lệ.</p>
+<div id="game" class="game" hidden></div>
+</section></main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const profile=()=>{try{return JSON.parse(localStorage.getItem('IELTS_PRACTICE_STUDENT')||'null')}catch(e){return null}};
+const key=()=>{const p=profile();return 'SC_VOCAB_NOTEBOOK_V1_'+(p?.name&&p?.className?(p.name+'|'+p.className).toLowerCase():'guest')};
+const load=()=>{try{const x=JSON.parse(localStorage.getItem(key())||'[]');return Array.isArray(x)?x:[]}catch(e){return []}};
+const save=v=>localStorage.setItem(key(),JSON.stringify(v));
+const norm=x=>String(x||'').trim().toLowerCase();
+const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let words=load(),chosen=new Set(),gameWords=[],gameIndex=0,score=0,turned=false,matchPick=null,matches=0;
+const deckKey=()=>key().replace('SC_VOCAB_NOTEBOOK_V1_','SC_VOCAB_DECKS_V1_');
+const loadDecks=()=>{try{const x=JSON.parse(localStorage.getItem(deckKey())||'[]');return Array.isArray(x)?x.filter(d=>d&&typeof d.id==='string'&&Array.isArray(d.words)):[]}catch{return []}};
+const saveDecks=items=>{try{localStorage.setItem(deckKey(),JSON.stringify(items));return true}catch{return false}};
+let activeDeckId='';
+const deckLabel=msg=>{$('deckStatus').textContent=msg};
+function renderDecks(){
+ const decks=loadDecks(),select=$('reminderDeck'),current=select.value||activeDeckId;
+ select.replaceChildren(new Option('Từ đang tích chọn',''));
+ decks.forEach(d=>select.add(new Option(d.name+' ('+d.words.length+' từ)',d.id)));
+ if(decks.some(d=>d.id===current))select.value=current;
+ activeDeckId=select.value;
+ $('deckCount').textContent=decks.length+' bộ';
+ $('deleteReminderDeck').disabled=!activeDeckId;
+ $('loadReminderDeck').disabled=!activeDeckId;
+ reminderUI();
+}
+$('saveReminderDeck').onclick=()=>{
+ const name=$('deckName').value.trim(),selected=words.filter(w=>chosen.has(w.word)&&w.word);
+ if(!name){deckLabel('Hãy nhập tên bộ từ.');$('deckName').focus();return}
+ if(selected.length<1||selected.length>10){deckLabel('Hãy tích chọn từ 1 đến 10 từ để tạo bộ.');return}
+ const decks=loadDecks();
+ const duplicate=decks.some(d=>d.name.toLocaleLowerCase('vi')===name.toLocaleLowerCase('vi'));
+ if(duplicate){deckLabel('Tên bộ từ đã tồn tại. Hãy nhập tên khác.');return}
+ const id='deck-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,7);
+ decks.push({id,name,words:selected.map(w=>w.word),createdAt:new Date().toISOString()});
+ if(!saveDecks(decks)){deckLabel('Không thể lưu bộ từ trên thiết bị.');return}
+ activeDeckId=id;renderDecks();$('reminderDeck').value=id;$('deckName').value='';
+ deckLabel('Đã lưu bộ “'+name+'” với '+selected.length+' từ.');
+};
+$('reminderDeck').onchange=()=>{
+ activeDeckId=$('reminderDeck').value;
+ $('deleteReminderDeck').disabled=!activeDeckId;
+ $('loadReminderDeck').disabled=!activeDeckId;
+ reminderUI();
+};
+$('loadReminderDeck').onclick=()=>{
+ const d=loadDecks().find(x=>x.id===$('reminderDeck').value);
+ if(!d)return;
+ const available=new Set(words.map(w=>w.word));
+ chosen=new Set(d.words.filter(w=>available.has(w)));
+ activeDeckId=d.id;
+ render();renderDecks();$('reminderDeck').value=d.id;
+ deckLabel('Đã chọn '+chosen.size+' từ từ bộ “'+d.name+'”. Hãy nhấn “Bắt đầu nhắc từ”.');
+};
+$('deleteReminderDeck').onclick=()=>{
+ const d=loadDecks().find(x=>x.id===$('reminderDeck').value);
+ if(!d||!confirm('Xóa bộ từ “'+d.name+'”? Các từ trong sổ tay vẫn được giữ.'))return;
+ if(!saveDecks(loadDecks().filter(x=>x.id!==d.id))){deckLabel('Không thể xóa bộ từ.');return}
+ activeDeckId='';renderDecks();deckLabel('Đã xóa bộ “'+d.name+'”. Các từ đã lưu không bị xóa.');
+};
+const speech=w=>{if(!window.speechSynthesis)return;window.speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(w);u.lang='en-GB';u.rate=.85;speechSynthesis.speak(u)};
+const shuffled=items=>[...items].sort(()=>Math.random()-.5);
+const p=profile();if(p?.name)$('scope').textContent='Lưu trên thiết bị này.';
+function render(){
+ const term=norm($('search').value),list=words.filter(x=>norm(x.word).includes(term));
+ $('words').innerHTML=list.map(x=>'<div class="word"><label><input type="checkbox" data-word="'+esc(x.word)+'" '+(chosen.has(x.word)?'checked':'')+'><span><strong>'+esc(x.word)+'</strong><small>'+esc(x.phonetic||'')+' '+esc(x.partOfSpeech||'')+'</small><p>'+esc(x.meaning||'Chưa có nghĩa; hãy tra lại từ ở trang học.')+'</p></span></label><div class="tools"><button type="button" data-hear="'+esc(x.word)+'">🔊</button><button type="button" data-delete="'+esc(x.word)+'">×</button></div></div>').join('');
+ $('empty').textContent=words.length?'':'Chưa có từ vựng nào. Hãy nhấp đúp vào từ tiếng Anh ở một trang bài học và chọn “Thêm vào sổ tay”.';
+ $('count').textContent=words.length+' từ';$('selectedCount').textContent=chosen.size+' từ đã chọn';$('gameCount').textContent=chosen.size+' từ';
+ reminderUI();
+ document.querySelectorAll('[data-word]').forEach(x=>x.onchange=()=>{x.checked?chosen.add(x.dataset.word):chosen.delete(x.dataset.word);render()});
+ document.querySelectorAll('[data-hear]').forEach(x=>x.onclick=()=>speech(x.dataset.hear));
+ document.querySelectorAll('[data-delete]').forEach(x=>x.onclick=()=>{if(confirm('Xóa từ "'+x.dataset.delete+'" khỏi sổ tay?')){words=words.filter(w=>w.word!==x.dataset.delete);chosen.delete(x.dataset.delete);save(words);render()}});
+}
+$('search').oninput=render;
+$('all').onclick=()=>{words.forEach(x=>chosen.add(x.word));render()};
+$('none').onclick=()=>{chosen.clear();render()};
+function text(parent,tag,value){const el=document.createElement(tag);el.textContent=value;parent.append(el);return el}
+function btn(parent,label,click){const el=document.createElement('button');el.textContent=label;el.onclick=click;parent.append(el);return el}
+function finishGame(){const box=$('game');box.replaceChildren();text(box,'h3','Hoàn thành! 🎉');text(box,'p','Bạn đã trả lời đúng '+score+' lượt.');btn(box,'Chơi lại',()=>runGame(currentMode))}
+let currentMode='cards';
+function runGame(mode){
+ gameWords=shuffled(words.filter(x=>chosen.has(x.word)&&x.word));if(!gameWords.length){alert('Vui lòng chọn ít nhất một từ trước khi bắt đầu.');return}
+ currentMode=mode;gameIndex=0;score=0;turned=false;$('game').hidden=false;
+ if(mode==='match'&&gameWords.length<2){alert('Matching Game cần chọn ít nhất 2 từ.');return}
+ if(mode==='quiz'&&gameWords.length<2){alert('Meaning Quiz cần chọn ít nhất 2 từ.');return}
+ mode==='match'?drawMatch():drawRound();
+ $('game').scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+function drawRound(){
+ if(gameIndex>=gameWords.length){finishGame();return}
+ const box=$('game');box.replaceChildren();const item=gameWords[gameIndex];text(box,'p','Từ '+(gameIndex+1)+' / '+gameWords.length);
+ if(currentMode==='cards'){
+  text(box,'h3',turned?(item.meaning||'Chưa có nghĩa'):item.word);
+  if(turned)text(box,'p',item.word+' · '+(item.phonetic||''));
+  btn(box,'🔊 Nghe từ',()=>speech(item.word));
+  btn(box,turned?'Từ tiếp theo →':'Lật thẻ xem nghĩa',()=>{if(turned){gameIndex++;turned=false}else{turned=true;score++}drawRound()});
+ }else{
+  text(box,'h3',item.word);
+  const available=shuffled(gameWords.filter(x=>x.word!==item.word)).slice(0,3);
+  const options=shuffled([item,...available]);
+  const grid=document.createElement('div');grid.className='choices';box.append(grid);
+  options.forEach(x=>btn(grid,x.meaning||x.word,()=>{
+   if(x.word===item.word)score++;
+   grid.querySelectorAll('button').forEach(b=>{b.disabled=true;if(b.textContent===(item.meaning||item.word))b.classList.add('correct');else if(b.textContent===(x.meaning||x.word))b.classList.add('wrong')});
+   btn(box,'Câu tiếp →',()=>{gameIndex++;drawRound()});
+  }));
+ }
+}
+function drawMatch(){
+ const pool=gameWords.slice(0,Math.min(6,gameWords.length));
+ const box=$('game');box.replaceChildren();text(box,'h3','Matching Game');text(box,'p','Ghép từ tiếng Anh và nghĩa tương ứng.');
+ matches=0;matchPick=null;const grid=document.createElement('div');grid.className='match';box.append(grid);
+ const left=document.createElement('div'),right=document.createElement('div');grid.append(left,right);
+ const meanings=shuffled(pool);
+ const select=(button,item,side)=>{
+  if(button.classList.contains('matched'))return;
+  if(!matchPick){button.classList.add('selected');matchPick={button,item,side};return}
+  if(matchPick.side===side){matchPick.button.classList.remove('selected');button.classList.add('selected');matchPick={button,item,side};return}
+  const prev=matchPick;matchPick=null;prev.button.classList.remove('selected');
+  if(prev.item.word===item.word){button.classList.add('matched');prev.button.classList.add('matched');button.disabled=true;prev.button.disabled=true;matches++;score++;if(matches===pool.length)btn(box,'Hoàn thành →',finishGame)}
+  else{text(box,'p','Chưa đúng, hãy thử lại.')};
+ };
+ pool.forEach(x=>{const b=btn(left,x.word,()=>select(b,x,'word'));b.style.display='block';b.style.width='100%';b.style.marginBottom='8px'});
+ meanings.forEach(x=>{const b=btn(right,x.meaning||x.word,()=>select(b,x,'meaning'));b.style.display='block';b.style.width='100%';b.style.marginBottom='8px'});
+}
+
+function reminderUI(){
+ const plan=window.scVocabReminders?.get?.();
+ const status=$('reminderStatus'),start=$('startReminder'),stop=$('stopReminder');
+ if(!status)return;
+ const selectedDeck=loadDecks().find(d=>d.id===$('reminderDeck').value);
+  const available=selectedDeck?selectedDeck.words.filter(id=>words.some(w=>w.word===id)).length:chosen.size;
+  start.disabled=available===0||available>10;
+ stop.disabled=!plan?.enabled;
+ if(!plan){status.textContent='Chưa có lịch nhắc từ hôm nay. Hãy chọn tối đa 10 từ ở trên.';return}
+ const total=plan.words?.length||0;
+ if(plan.enabled){
+  const next=new Date(plan.nextAt);
+  status.textContent='Đang nhắc '+total+' từ'+(plan.deckName?' · bộ '+plan.deckName:'')+' · mỗi '+plan.intervalMinutes+' phút · lần tiếp theo khoảng '+next.toLocaleTimeString('vi-VN',{hour:'2-digit',minute:'2-digit'})+'.';
+ }else{status.textContent=plan.completedAt?'Đã nhắc xong '+total+' từ trong lượt học này. Bạn có thể chọn và bắt đầu lượt mới.':'Lịch nhắc đã dừng.'}
+}
+$('startReminder').onclick=async()=>{
+ const selectedDeck=loadDecks().find(d=>d.id===$('reminderDeck').value);
+  const activeWordIds=selectedDeck?new Set(selectedDeck.words):chosen;
+  const selected=words.filter(w=>activeWordIds.has(w.word)&&w.word).slice(0,11);
+ if(selected.length<1||selected.length>10){alert('Vui lòng chọn từ 1 đến 10 từ cần học hôm nay.');return}
+ const interval=Number($('reminderEvery').value)||5;
+ // Notification permission must be requested on a direct user gesture.
+ if('Notification' in window&&Notification.permission==='default'){
+  try{await Notification.requestPermission()}catch(e){}
+ }
+ if(!window.scVocabReminders){alert('Chức năng nhắc từ chưa tải xong. Hãy tải lại trang và thử lại.');return}
+ const items=selected.map(w=>({word:w.word,meaning:w.meaning||'Chưa có nghĩa'}));
+ const now=Date.now();
+ const ok=window.scVocabReminders.put({enabled:true,words:items,deckId:selectedDeck?.id||null,deckName:selectedDeck?.name||null,index:0,intervalMinutes:interval,startedAt:now,nextAt:now+interval*60000});
+ if(!ok){alert('Trình duyệt không cho phép lưu lịch nhắc.');return}
+ reminderUI();
+};
+$('stopReminder').onclick=()=>{
+ const service=window.scVocabReminders,plan=service?.get?.();if(!plan)return;
+ plan.enabled=false;plan.completedAt=null;service.put(plan);reminderUI();
+};
+
+let installPrompt=null;
+window.addEventListener('beforeinstallprompt',event=>{
+ event.preventDefault();installPrompt=event;$('installNotebook').hidden=false;
+});
+$('installNotebook').onclick=async()=>{
+ if(!installPrompt)return;
+ installPrompt.prompt();await installPrompt.userChoice;
+ installPrompt=null;$('installNotebook').hidden=true;
+};
+window.addEventListener('appinstalled',()=>{$('installNotebook').hidden=true;$('installHelp').textContent='Sổ tay đã được cài trên thiết bị này.'});
+if('serviceWorker' in navigator&&location.protocol==='https:'){
+ window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+}
+
+window.addEventListener('sc-vocab-reminder-updated',reminderUI);
+window.addEventListener('storage',reminderUI);
+
+document.querySelectorAll('[data-launch-original-game]').forEach(b=>b.onclick=()=>{
+  const selected=words.filter(x=>chosen.has(x.word)&&x.word&&x.meaning);
+  if(selected.length<4){alert('Vui lòng chọn ít nhất 4 từ có nghĩa để các trò chơi tạo đủ câu hỏi và đáp án.');return}
+  try{
+    sessionStorage.setItem('SC_NOTEBOOK_GAME_WORDS',JSON.stringify(selected));
+    sessionStorage.setItem('SC_NOTEBOOK_GAME_AUTOSTART',b.dataset.launchOriginalGame);
+    location.href='../Practice/Vocabulary/?notebook=1';
+  }catch(err){alert('Không chuyển được bộ từ sang Vocabulary: '+err.message)}
+});render();renderDecks();
+</script>
+<script src="../Practice/shared/smartcom-ui.js?v=20261211-notebook01"></script>
+</body></html>

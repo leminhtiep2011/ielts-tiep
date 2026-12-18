@@ -1,0 +1,224 @@
+/* Tiep visual system – scoped per portal area, version 2026-11-18.
+   TEST: calm teal | PRACTICE: clear blue | FOUNDATIONS: sage-green | PROGRESS: steel blue.
+   Controls, answers, grading and content are unchanged. */
+:root{
+ --sc-test:#19988B;--sc-test-deep:#17756C;--sc-test-light:#E7F8F6;
+ --sc-practice:#F15048;--sc-practice-deep:#312C6D;--sc-practice-light:#FEF3EB;
+ --sc-foundation:#248E83;--sc-foundation-deep:#1C776E;--sc-foundation-light:#E7F8F6;
+ --sc-progress:#F1534B;--sc-progress-deep:#312C6D;--sc-progress-light:#FEF1E9;
+}
+html body.sc-area-test{
+ --purple:#19988B;--purple2:#54CDC1;--violet:#19988B;
+ --navy:#17756C;--navy2:#126058;--blue:#19988B;--accent:#19988B;
+ --p:#17756C;--a:#19988B;--brand:#19988B;--primary:#19988B;
+ --sc-brand:#19988B;--sc-blue:#19988B;--sc-deep:#17756C;--test-navy:#17756C;
+ --sc-listening-purple:#19988B;--sc-listening-accent:#19988B;
+ color:#201D47!important;background:#F1FBFA!important;
+}
+html body.sc-area-test :is(header.top,.top,.topbar,.exam .top,.exam .topbar,.main-header,.app-header,.site-header,.test-header){
+ background:linear-gradient(105deg,#17756C 0%,#19988B 63%,#3BC6B8 100%)!important;
+ border-color:#36B8AB!important;color:#fff!important;
+ box-shadow:0 7px 20px #155E6F21!important;
+}
+html body.sc-area-test :is(.start,.start-screen){background:linear-gradient(120deg,#17756C,#19988B,#5BD0C4)!important}
+html body.sc-area-test :is(.hero,.banner,.page-hero,.intro-banner){
+ background:linear-gradient(115deg,#F9FFFE,#E9F9F7 65%,#DEF5F3)!important;
+ border-color:#C4EEEA!important;color:#17756C!important;
+}
+html body.sc-area-test :is(.btn.primary,button.primary,button.submit,.submit,.nav-submit,.cam-submit,.primary-link,.launch,#submitBtn){
+ background:linear-gradient(105deg,#18897E,#2FB0A3)!important;
+ border-color:#19988B!important;color:#fff!important;
+}
+html body.sc-area-test :is(.tab.active,.tabs .active,.nq.active,.nav button.active,.cam-actions button.is-answered,.cam-pair-option:has(input:checked)){
+ background:#DEF5F3!important;color:#16746B!important;border-color:#41C8BA!important;
+}
+html body.sc-area-test :is(.exam .tab.active,.exam .nq.current,.exam .nav button.current){background:#19988B!important;color:#fff!important;border-color:#19988B!important}
+html body.sc-area-test :is(.card,.panel,.question,.group,.cam-pane,.cam-group,.cam-audio,.exam .card,.result,.start-card){
+ border-color:#C8EFEB!important;box-shadow:0 7px 22px #135B6810!important;
+}
+html body.sc-area-test :is(.exam .reading-test-guide,.cam-guide,.hint,.callout){background:#E7F8F6!important;border-color:#C3EDE9!important;color:#1F6A63!important}
+html body.sc-area-test :is(.exam .qnum,.cam-qnumber,.rownum){background:#D8F4F1!important;color:#17756C!important}
+html body.sc-area-test :is(input[type=radio],input[type=checkbox],input[type=range]){accent-color:#19988B!important}
+html body.sc-area-test :is(.annotation-btn,.annot-btn,.reading-bold-btn,.reading-test-selection button){border-color:#AFE8E2!important;color:#17756C!important}
+html body.sc-area-test :is(.bigscore,.overlay .score,.score,.sc-test-band-value){color:#19988B!important}
+html body.sc-area-test .sc-test-band{background:linear-gradient(110deg,#E5F8F6,#F9FFFE)!important;border-color:#B2E9E3!important;color:#17756C!important}
+
+/* Practice: one sky-blue system across its nested folders. */
+html body.sc-area-practice{
+ --purple:#F15048;--purple2:#F36861;--violet:#F15048;
+ --navy:#312C6D;--navy2:#312C6D;--blue:#F15048;--accent:#F15048;
+ --brand:#F15048;--primary:#F15048;--sc-brand:#F15048;
+ --sc-deep:#312C6D;--sc-listening-purple:#F15048;--sc-listening-accent:#F15048;
+ color:#252252!important;background:#FEF8F4!important;
+}
+html body.sc-area-practice :is(header.top,.top,.topbar,.main-header,.app-header,.site-header,.cam-top,.exam-header){
+ background:linear-gradient(105deg,#312C6D,#F15048 65%,#F36861)!important;
+ color:#fff!important;border-color:#F3665F!important;
+}
+html body.sc-area-practice :is(.hero,.banner,.page-hero,.intro-banner,.cam-hero){
+ background:linear-gradient(115deg,#FFFBF9,#FEF3EB 62%,#FDEBDF)!important;
+ border-color:#FCD5CE!important;color:#312C6D!important;
+}
+html body.sc-area-practice :is(.btn.primary,button.primary,button.submit,.submit,.nav-submit,.cam-submit,.cam-audio-main,.primary-link,.launch){
+ background:linear-gradient(105deg,#F14D44,#F25C54)!important;color:#fff!important;border-color:#F15048!important;
+}
+html body.sc-area-practice :is(.cam-pair-option:has(input:checked),.cam-actions button.is-answered,.tab.active,.filter.active){
+ background:#FDEADD!important;border-color:#F3625B!important;color:#312C6D!important;
+}
+html body.sc-area-practice :is(input[type=radio],input[type=checkbox],input[type=range]){accent-color:#F15048!important}
+html body.sc-area-practice :is(.cam-note,.cam-guide,.cam-evidence,.cam-review,.hint,.callout){border-color:#FCD2CA!important;background:#FEF7F3!important}
+html body.sc-area-practice :is(.card,.cam-pane,.cam-group,.cam-audio,.panel){border-color:#FCD4CC!important}
+html body.sc-area-practice .top .back{background:#FEF9F5!important;color:#312C6D!important;border-color:#FCCDC3!important}
+html body.sc-area-practice .top .back :is(span,strong){color:#312C6D!important}
+
+/* Foundations: gentle green to distinguish foundational learning from exam practice. */
+html body.sc-area-foundations{
+ --purple:#248E83;--purple2:#72D6CC;--blue:#248E83;--brand:#248E83;
+ --sc-brand:#248E83;--sc-deep:#1C776E;--sc-ink:#1B5F58;
+ color:#1B5F58!important;background:#F2FBFA!important;
+}
+html body.sc-area-foundations :is(.hero,.banner,.page-hero){
+ background:linear-gradient(115deg,#F9FFFB,#EAF7F0 65%,#DBF5F2)!important;
+ border-color:#C7EFEB!important;color:#1C776E!important;
+}
+html body.sc-area-foundations :is(.card,.panel,.article-card){border-color:#CDF0ED!important}
+html body.sc-area-foundations :is(.card strong,.card h3,.heading h2,.brand){color:#1C776E!important}
+html body.sc-area-foundations :is(.tag,.pill,.badge){background:#E4F5EC!important;color:#247B72!important;border-color:#BDECE7!important}
+html body.sc-area-foundations :is(button.primary,.primary,.actions button,.launch){background:#248E83!important;color:#fff!important;border-color:#248E83!important}
+html body.sc-area-foundations .grid>.card .ico{background:#E5F6ED!important;color:#248E83!important}
+html body.sc-area-foundations .foundations-header{background:white!important}
+html body.sc-area-foundations .foundations-header .back{background:#ECF9F2!important;border-color:#C9E8D8!important;color:#1C776E!important}
+
+/* Progress: calm steel blue, distinct from Practice, without purple. */
+html body.sc-area-progress{--purple:#F1534B;--purple2:#F36B64;--sc-brand:#F1534B;--blue:#F1534B;color:#2F2B68!important;background:#FEF6F1!important}
+html body.sc-area-progress .overall{background:linear-gradient(110deg,#312C6D,#F1534B 60%,#F36B63)!important;border-color:#F36B64!important;color:#fff!important}
+html body.sc-area-progress .sc-progress-nav button[aria-selected=true]{background:#F1534B!important;color:#fff!important;border-color:#F1534B!important}
+html body.sc-area-progress .topbar{background:linear-gradient(105deg,#312C6D,#F1534B,#F36860)!important;color:#fff!important}
+
+/* Visual rhythm shared by all branded learning areas. Sections keep their unique color. */
+body:is(.sc-area-test,.sc-area-practice,.sc-area-foundations,.sc-area-progress){
+ --sc-ui-ink:#262356;--sc-ui-muted:#F14E45;
+ font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif!important;
+}
+body:is(.sc-area-test,.sc-area-practice,.sc-area-foundations,.sc-area-progress)
+:is(.card,.panel,.lesson-card,.article-card,.cam-pane,.cam-group,.cam-audio,.sc-progress-card,.practice-card,.question-card){
+ border-radius:20px!important;
+ box-shadow:0 10px 26px rgba(44,40,97,.065)!important;
+}
+body:is(.sc-area-test,.sc-area-practice,.sc-area-foundations,.sc-area-progress)
+:is(h1,h2,h3):not(.game-title){letter-spacing:-.025em}
+body:is(.sc-area-test,.sc-area-practice,.sc-area-foundations,.sc-area-progress)
+:is(.card,.panel,.lesson-card,.article-card,.cam-pane,.cam-group) :is(p,.small,.desc){
+ line-height:1.68;
+}
+body:is(.sc-area-test,.sc-area-practice,.sc-area-foundations,.sc-area-progress)
+:is(.tag,.pill,.chip,.badge):not(.error):not(.success){
+ border-radius:999px!important;font-weight:750!important;
+}
+body:is(.sc-area-test,.sc-area-practice,.sc-area-foundations,.sc-area-progress)
+:is(button,a,.tile,.card,.panel):focus-visible{
+ outline:3px solid #FB8451!important;outline-offset:3px!important;
+}
+body.sc-area-test :is(.result,.overlay .result,.cam-review){
+ background:#FFF!important;border:1px solid #C8EFEB!important;
+ box-shadow:0 14px 36px #12596A18!important;
+}
+body.sc-area-test :is(.test-card,.card,.cam-pane,.cam-group,.cam-audio){
+ background:#FFF!important;
+}
+body.sc-area-practice :is(.card,.cam-pane,.cam-group,.cam-audio,.tile,.lesson-card){
+ background:#FFF!important;
+}
+body.sc-area-foundations :is(.card,.panel,.article-card){
+ background:#FFF!important;
+}
+body.sc-area-progress :is(.sc-progress-card,.skill-card,.recent-card){
+ background:#FFF!important;
+}
+body:is(.sc-area-test,.sc-area-practice,.sc-area-foundations,.sc-area-progress) :where(.back,.back-link,.return){
+ border-radius:12px!important;
+}
+@media(prefers-reduced-motion:no-preference){
+ body:is(.sc-area-practice,.sc-area-foundations) :is(.card,.tile,.lesson-card,.article-card):hover{
+  transform:translateY(-3px);box-shadow:0 14px 30px rgba(48,44,106,.12)!important;
+ }
+}
+
+
+/* ---------------------------------------------------------
+   Portal parent -> child colour contract (19 Nov 2026).
+   One category accent per route, including deeply nested lessons.
+   Keep correctness red/green and other semantic feedback untouched.
+   --------------------------------------------------------- */
+body.sc-area-test{
+ --sc-area-key:#168E82;--sc-area-deep:#14766C;--sc-area-soft:#E4F7F5;
+ --sc-area-border:#8CDDD5;--gl-accent:#168E82;--gl-accent-soft:#E4F7F5;
+}
+body.sc-area-practice{
+ --sc-area-key:#312C6D;--sc-area-deep:#312C6D;--sc-area-soft:#FEF0E7;
+ --sc-area-border:#FAA897;--gl-accent:#312C6D;--gl-accent-soft:#FEF0E7;
+}
+body.sc-area-foundations{
+ --sc-area-key:#168277;--sc-area-deep:#136A61;--sc-area-soft:#E5F8F6;
+ --sc-area-border:#9CE2DB;--gl-accent:#168277;--gl-accent-soft:#E5F8F6;
+ --accent:#168277;--primary:#168277;--violet:#168277;
+ --sc-blue:#168277;--sc-listening-accent:#168277;
+}
+body.sc-area-progress{
+ --sc-area-key:#312C6D;--sc-area-deep:#312C6D;--sc-area-soft:#FEF0E7;
+ --sc-area-border:#FAAD9E;--gl-accent:#312C6D;--gl-accent-soft:#FEF0E7;
+}
+body:is(.sc-area-test,.sc-area-practice,.sc-area-foundations,.sc-area-progress)
+ :is(button.primary,.btn.primary,.primary-link,.submit,.nav-submit,.cam-submit,.cam-audio-main,
+ .launch,.start-btn,.start-button,#startBtn,#submitBtn,#submitButton,
+ .gl-audio-play,.gl-audio-submit,.gap-guide-start):not(:disabled){
+ background:var(--sc-area-key)!important;
+ border-color:var(--sc-area-key)!important;
+ color:#fff!important;
+}
+body:is(.sc-area-test,.sc-area-practice,.sc-area-foundations,.sc-area-progress)
+ :is(.tabs button.active,.steps button.active,.lessonbar button.active,
+ .tab.active,.filter.active,.segmented button.active,.nav-tabs .active,
+ .audio-btn.primary,.audio-play-primary):not(.correct):not(.incorrect){
+ background:var(--sc-area-key)!important;
+ border-color:var(--sc-area-key)!important;color:#fff!important;
+}
+body:is(.sc-area-test,.sc-area-practice,.sc-area-foundations,.sc-area-progress)
+ :is(.tag,.pill,.eyebrow,.count,.page-badge,.study-progress,
+ .gl-audio-icon,.audio-icon):not(.success):not(.error){
+ background:var(--sc-area-soft)!important;
+ border-color:var(--sc-area-border)!important;
+ color:var(--sc-area-deep)!important;
+}
+body:is(.sc-area-test,.sc-area-practice,.sc-area-foundations,.sc-area-progress)
+ :is(a.back,.back-link,.gap-guide-replay,.step-guide-replay,.step-available,
+ .selection-option:has(input:checked),.match-token.selected):not(.correct):not(.incorrect){
+ border-color:var(--sc-area-border)!important;
+ color:var(--sc-area-deep)!important;
+}
+body:is(.sc-area-test,.sc-area-practice,.sc-area-foundations,.sc-area-progress)
+ :is(.gl-audio-seek,.gl-audio-volume input,.seek,.volume,input[type=range],
+ input[type=radio],input[type=checkbox]):not(:disabled){
+ accent-color:var(--sc-area-key)!important;
+}
+body:is(.sc-area-test,.sc-area-practice,.sc-area-foundations,.sc-area-progress)
+ :is(.progress i,.progress-track span,.portal-progress-fill,.progress-bar-fill):not(.correct):not(.incorrect){
+ background:var(--sc-area-key)!important;
+}
+body:is(.sc-area-test,.sc-area-practice,.sc-area-foundations,.sc-area-progress)
+ :is(button.primary,.submit,.nav-submit,.launch,.gl-audio-play,.gl-audio-submit):hover:not(:disabled){
+ filter:brightness(1.07);
+}
+body:is(.sc-area-test,.sc-area-practice,.sc-area-foundations,.sc-area-progress)
+ :is(button,a,input,select):focus-visible{
+ outline-color:var(--sc-area-key)!important;
+}
+body.sc-area-foundations :is(.gl-audio-play,.gl-audio-submit,.gap-guide-start){
+ --gl-accent:#168277!important;
+}
+body.sc-area-foundations :is(.gap-guide-eyebrow,.gl-audio-head strong,.study-word,.match-word,.vocab-word){
+ color:var(--sc-area-deep)!important;
+}
+/* Leave red errors and green correct answers semantic, even inside blue/teal sections. */
+body :is(.practice-correct,.answer-correct,.gap-word.correct,.gap-lexeme.correct){--sc-feedback-ok:#188378}
+body :is(.practice-incorrect,.answer-wrong,.gap-word.incorrect,.gap-lexeme.incorrect){--sc-feedback-bad:#c34154}

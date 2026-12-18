@@ -1,0 +1,532 @@
+<!doctype html>
+<html lang="vi">
+<head><script>(function(){document.documentElement.classList.add('sc-test-gate-loading');document.addEventListener('DOMContentLoaded',()=>document.documentElement.classList.remove('sc-test-gate-loading'))})();</script><style>html.sc-test-gate-loading #start,html.sc-test-gate-loading #startScreen,html.sc-test-gate-loading #overlay{visibility:hidden!important}</style>
+<meta charset="utf-8"><script src="../../assets/tiep-core.js?v=1"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<title>Listening Test 02 · V9T1</title>
+<style>
+:root{--ink:#191733;--muted:#75708F;--line:#FDEADD;--bg:#FEF7F2;--purple:#242151;--blue:#F2564E;--teal:#15867B;--good:#15803d;--bad:#b42336;--warn:#a16207}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(circle at 10% 0,rgba(36,33,81,.07),transparent 25%),var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,"Segoe UI",Arial,sans-serif}button,input,select{font:inherit}button{cursor:pointer}
+.wrap{width:min(1120px,calc(100% - 28px));margin:auto}.top{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.97);border-bottom:1px solid var(--line);backdrop-filter:blur(10px)}.topin{min-height:64px;display:flex;justify-content:space-between;align-items:center;gap:12px}.nav{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.nav a{text-decoration:none;color:#403D4E;border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px 10px;font-size:12px;font-weight:850}.brand{font-weight:950;color:var(--purple)}.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 10px;font-size:12px;font-weight:850}.hero{padding:24px 0 14px}.hero h1{margin:4px 0 5px;font-size:32px;letter-spacing:-.03em}.hero p{margin:0;color:var(--muted);font-size:13px}.progress{height:8px;background:#FDEADD;border-radius:999px;overflow:hidden;margin-top:12px}.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--purple),var(--blue))}.progtext{margin-top:5px;color:var(--muted);font-size:11px;font-weight:850}
+.audio-card{position:sticky;top:65px;z-index:30;background:#fff;border:1px solid var(--line);border-radius:16px;padding:13px 15px;box-shadow:0 10px 28px rgba(28,26,63,.07);margin-bottom:14px}.audio-row{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center}audio{width:100%}.speed{display:flex;gap:5px;flex-wrap:wrap}.speed button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:6px 8px;font-size:11px;font-weight:850}.speed button.active{background:#FEF5EF;color:#312C6D;border-color:#FCD1C9}.audio-note{font-size:11px;color:var(--muted);margin-top:6px}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;background:#FDEADD;padding:6px;border-radius:14px;margin-bottom:15px}.tab{border:0;background:transparent;border-radius:9px;padding:11px;font-weight:900;color:#6D6983}.tab.active{background:#fff;color:var(--purple);box-shadow:0 5px 15px rgba(32,29,71,.07)}.pane{display:none}.pane.active{display:block}.section-card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px;margin-bottom:16px;box-shadow:0 7px 24px rgba(32,29,71,.045)}.section-head{display:flex;justify-content:space-between;gap:10px;align-items:start;margin-bottom:16px}.section-head h2{margin:0;color:#1F1C45;font-size:21px}.section-head p{margin:4px 0 0;color:var(--muted);font-size:12px}.tag{font-size:10px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;background:#E5F7F5;color:#17756C;border-radius:999px;padding:6px 9px}
+.group{margin:20px 0}.group h3{font-size:16px;margin:0 0 5px;color:#221F4C}.inst{margin:0 0 11px;color:var(--muted);font-size:12px;line-height:1.5}.q{border:1px solid var(--line);border-radius:13px;padding:13px;margin-top:9px;transition:.2s}.q.good{border-color:#86efac;background:#fbfffc}.q.bad{border-color:#fecaca;background:#fffafa}.qt{font-size:13px;font-weight:760;line-height:1.55;margin-bottom:9px}.textans,.selans{width:100%;border:1px solid #DBD9E2;border-radius:9px;padding:10px;background:#fff;outline:none}.textans:focus,.selans:focus{border-color:#F26059;box-shadow:0 0 0 3px rgba(49,44,109,.08)}.opts{display:grid;gap:7px}.opt{display:flex;gap:9px;align-items:flex-start;border:1px solid var(--line);border-radius:10px;padding:9px 10px;font-size:12px;line-height:1.45;cursor:pointer}.opt:hover{background:#FFFCFA}.key{border:1px solid var(--line);border-radius:12px;background:#FEF9F6;padding:11px 13px;font-size:12px;line-height:1.7;margin:10px 0}.choose2{display:grid;gap:7px}.choose2 .opt.selected{border-color:#FAB5A7;background:#FEF5EF}.pairhint{font-size:11px;color:var(--muted);margin-top:7px}
+.plan-wrap{overflow:auto;margin:0}.plan{width:100%;min-width:560px;display:block;margin:0;border:1px solid #E3E2E9;border-radius:14px;background:#fff}
+.inline-row{font-size:13px;font-weight:760;line-height:2.35}
+.inline-row .qt{margin:0}
+.inline-answer{display:inline-block;width:170px;max-width:42vw;min-width:120px;margin:0 5px;padding:5px 8px;border:0;border-bottom:2px solid #938FA6;border-radius:0;background:#fff;outline:none;font-weight:800;color:#1F1C45;vertical-align:baseline}
+.inline-answer:focus{border-bottom-color:#F15149;box-shadow:0 2px 0 rgba(241,81,73,.12)}
+.qnum{display:inline-block;min-width:26px;margin:0 3px 0 4px;color:#1F1C45;font-weight:950}
+.map-question-grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(290px,.75fr);gap:18px;align-items:start;margin-top:12px}
+.map-answer-side{position:sticky;top:145px}
+.map-answer-side .key{margin-top:0}
+.map-answer-side .q{margin-top:9px}
+.note-sheet{border:1px solid var(--line);border-radius:14px;background:#FFFCFA;padding:16px 18px}
+.note-title{font-weight:950;color:#1F1C45;margin:14px 0 6px}.note-title:first-child{margin-top:0}
+.note-line{border:0!important;border-radius:0!important;padding:4px 0!important;margin:0!important;background:transparent!important;font-size:13px;line-height:2.2;font-weight:650}
+.note-line.good,.note-line.bad{background:transparent!important}
+.note-line .review{margin-top:8px;margin-bottom:8px;border:1px solid #f2d0d5;border-radius:10px;padding:9px;background:#fff}
+@media(max-width:900px){.map-question-grid{grid-template-columns:1fr}.map-answer-side{position:static}.plan{min-width:620px}}
+@media(max-width:720px){.inline-answer{width:145px;max-width:52vw}.plan{min-width:600px}}
+.review{margin-top:10px;border-top:1px dashed #f1b8bf;padding-top:10px;font-size:12px;line-height:1.55}.badans{color:#9f1239}.goodans{color:#166534}.why{margin-top:7px;background:#fff7ed;border:1px solid #fed7aa;border-radius:9px;padding:8px 9px;color:#7c2d12}.review-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:8px}.ev,.trbtn{border:0;border-radius:8px;padding:7px 9px;font-size:11px;font-weight:900}.ev{background:#FDECE1;color:#2D2963}.trbtn{background:#FEF1E9;color:#FA7238}.transcript{display:none;margin-top:8px;border-left:3px solid #FB8856;background:#FFFAF7;padding:9px 11px;border-radius:0 9px 9px 0;color:#3B3861}.transcript.show{display:block}.timecode{font-weight:900;color:#FA7A43;margin-bottom:3px}
+.actions{position:sticky;bottom:0;z-index:20;background:linear-gradient(to top,#FEF7F2 70%,rgba(254,247,242,.80));padding:14px 0 9px;display:flex;gap:8px}.btn{border:0;border-radius:11px;padding:11px 14px;font-weight:900}.primary{background:linear-gradient(100deg,var(--purple),#312C6D);color:#fff}.ghost{background:#FDEADE;color:#393746}.result{display:none;background:#14122A;color:#fff;border-radius:16px;padding:18px;margin:5px 0 28px}.result.show{display:block}.big{font-size:38px;font-weight:950}.status.ok{color:#86efac}.status.err{color:#fda4af}
+.overlay{position:fixed;inset:0;z-index:100;background:rgba(19,17,40,.55);display:grid;place-items:center;padding:18px}.start{width:min(470px,100%);background:#fff;border-radius:22px;padding:24px;box-shadow:0 20px 60px rgba(0,0,0,.2)}.start h2{margin:4px 0 7px}.start p{color:var(--muted);font-size:13px;line-height:1.5}.field{margin-top:11px}.field label{display:block;font-size:12px;font-weight:850;margin-bottom:5px}.field input{width:100%;padding:11px;border:1px solid #DBD9E2;border-radius:10px}.err{display:none;color:#b91c1c;font-size:12px;font-weight:800;margin-top:7px}
+@media(max-width:720px){.audio-row{grid-template-columns:1fr}.tabs{grid-template-columns:1fr 1fr}.topin{align-items:flex-start;padding:9px 0}.studentchip{display:none}.hero h1{font-size:27px}}
+
+/* Highlight + Take note */
+.text-tools{
+  position:fixed;z-index:120;display:none;gap:6px;
+  padding:6px;background:#16152B;border-radius:10px;
+  box-shadow:0 10px 28px rgba(21,19,47,.22)
+}
+.text-tools.show{display:flex}
+.text-tools button{
+  border:0;border-radius:7px;background:#fff;color:#24223C;
+  padding:7px 10px;font-size:11px;font-weight:900;white-space:nowrap
+}
+.text-tools button.danger{color:#a32735;background:#fff2f3}
+mark.study-hl{
+  background:#fff29a;border-radius:3px;padding:1px 0;cursor:pointer
+}
+mark.study-hl.has-note{
+  background:#ffe6a6;border-bottom:2px solid #e28b19
+}
+mark.study-hl.has-note::after{
+  content:"✎";font-size:9px;margin-left:2px;color:#a86108;vertical-align:super
+}
+
+
+/* Locked Listening Test Player */
+#audio{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.locked-player{width:100%;padding:4px 0 2px}
+.audio-status{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:10px;font-size:12px;color:#2C2A48}
+.audio-status>div:first-child{display:flex;align-items:center;gap:8px}
+.pulse-dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#9F9CAF;box-shadow:0 0 0 0 rgba(49,44,109,.25)}
+.audio-card.playing .pulse-dot{background:#F2564E;animation:audioPulse 1.5s infinite}
+.audio-card.finished .pulse-dot{background:#16a34a;animation:none}.audio-card.reviewing .pulse-dot{background:#f59e0b;animation:audioPulse 1.5s infinite}
+@keyframes audioPulse{0%{box-shadow:0 0 0 0 rgba(242,86,78,.30)}70%{box-shadow:0 0 0 7px rgba(242,86,78,0)}100%{box-shadow:0 0 0 0 rgba(242,86,78,0)}}
+.audio-time{font-variant-numeric:tabular-nums;color:#6B6782;font-weight:850;white-space:nowrap}
+.locked-progress{height:8px;border-radius:999px;background:#FDEADD;overflow:hidden}
+.locked-progress i{display:block;width:0;height:100%;background:linear-gradient(90deg,#242151,#F2564E);transition:width .25s linear}
+.lock-note{margin-top:9px;padding:9px 11px;border-radius:9px;background:#FEF6F1;color:#64607A;font-size:11px;line-height:1.45}
+
+</style>
+<link rel="stylesheet" href="../../Practice/Listening/listening-modern-compat.css?v=20261116-v4"><link rel="stylesheet" href="../../Practice/Listening/listening-learning-tools.css?v=20261116-v6"><link data-sc-site-theme="1" rel="stylesheet" href="../../assets/site-electric-blue.css?v=20261118-blue02"></head>
+<body class="sc-listening-modern">
+<div class="text-tools" id="textTools">
+  <button id="hlTool" type="button">Highlight</button>
+  <button id="noteTool" type="button">Take note</button>
+</div>
+
+<div class="overlay" id="overlay"><div class="start"><div style="font-size:11px;font-weight:900;color:#FA7238">LISTENING TEST 02 · V9T1</div><h2>Sẵn sàng làm bài?</h2><p>Bấm nút bên dưới để bắt đầu — đồng hồ và audio sẽ chạy ngay.</p><div class="field"><label>Họ và tên</label><input id="studentName"></div><div class="field"><label>Lớp</label><input id="studentClass"></div><div class="err" id="startErr">Vui lòng nhập đầy đủ Họ tên và Lớp.</div><button class="btn primary" style="width:100%;margin-top:14px" id="startBtn">Bắt đầu làm bài</button></div></div>
+<header class="top"><div class="wrap topin"><div class="nav"><a href="../../">← Kho luyện thi</a><div class="brand">🎧 Listening Test 02 <span style="font-weight:700;color:#85809C">· V9T1</span></div></div><div class="chip studentchip" id="studentChip">—</div></div></header>
+<main class="wrap">
+<section class="hero"><h1>Listening Test 02</h1><p>4 sections · 40 câu · tự chấm · nghe lại đúng đoạn chứa đáp án sau khi nộp</p><div class="progress"><i id="bar"></i></div><div class="progtext" id="pt">0/40</div></section>
+<div class="audio-card" id="audioCard">
+  <audio id="audio" preload="auto" controlslist="nodownload noplaybackrate noremoteplayback" disablepictureinpicture>
+    <source src="V9T1.mp3" type="audio/mpeg">
+  </audio>
+  <div class="locked-player">
+    <div class="audio-status">
+      <div><span class="pulse-dot"></span><b id="audioStatusText">Audio sẽ tự phát khi bắt đầu bài</b></div>
+      <div class="audio-time"><span id="audioNow">00:00</span> / <span id="audioTotal">--:--</span></div>
+    </div>
+    <div class="locked-progress"><i id="audioProgress"></i></div>
+    <div class="lock-note">🔒 Chế độ bài test: audio tự chạy 1 lần, không thể tua, thay đổi tốc độ hoặc điều khiển vị trí phát.</div>
+  </div>
+  <div class="audio-note">Transcript được khóa trong lúc làm bài. Sau khi nộp, câu sai có nút <b>Nghe đoạn chứa đáp án</b> và <b>Xem transcript</b>.</div>
+</div>
+<div class="tabs"><button class="tab active" data-tab="1">Section 1<br><small>Q1–10</small></button><button class="tab" data-tab="2">Section 2<br><small>Q11–20</small></button><button class="tab" data-tab="3">Section 3<br><small>Q21–30</small></button><button class="tab" data-tab="4">Section 4<br><small>Q31–40</small></button></div>
+
+<section class="pane active" id="tab1"><div class="section-card"><div class="section-head"><div><h2>Section 1</h2><p>Questions 1–10</p></div><div class="tag">Sentence Completion</div></div><div class="group"><h3>Questions 1–10</h3><p class="inst">Complete the sentences below. Write <b>NO MORE THAN THREE WORDS AND/OR A NUMBER</b> for each answer.</p>
+<div class="q inline-row" id="q1"><div class="qt">Jim's weekly rent will be $ <b class="qnum">1</b><input class="textans inline-answer" id="a1" aria-label="Question 1 answer">.</div></div>
+<div class="q inline-row" id="q2"><div class="qt">Jim can park his car in the <b class="qnum">2</b><input class="textans inline-answer" id="a2" aria-label="Question 2 answer">.</div></div>
+<div class="q inline-row" id="q3"><div class="qt">The telephone is in the <b class="qnum">3</b><input class="textans inline-answer" id="a3" aria-label="Question 3 answer">.</div></div>
+<div class="q inline-row" id="q4"><div class="qt">Jim will bring a <b class="qnum">4</b><input class="textans inline-answer" id="a4" aria-label="Question 4 answer"> for his bedroom.</div></div>
+<div class="q inline-row" id="q5"><div class="qt">Peter would like Jim to bring a <b class="qnum">5</b><input class="textans inline-answer" id="a5" aria-label="Question 5 answer">.</div></div>
+<div class="q inline-row" id="q6"><div class="qt">Peter and Jim will probably watch TV on <b class="qnum">6</b><input class="textans inline-answer" id="a6" aria-label="Question 6 answer">.</div></div>
+<div class="q inline-row" id="q7"><div class="qt">Jim works in a <b class="qnum">7</b><input class="textans inline-answer" id="a7" aria-label="Question 7 answer"> twice a week.</div></div>
+<div class="q inline-row" id="q8"><div class="qt">Peter will share the cost of <b class="qnum">8</b><input class="textans inline-answer" id="a8" aria-label="Question 8 answer"> with Jim.</div></div>
+<div class="q inline-row" id="q9"><div class="qt">Peter wants Jim to move in by <b class="qnum">9</b><input class="textans inline-answer" id="a9" aria-label="Question 9 answer">.</div></div>
+<div class="q inline-row" id="q10"><div class="qt">Jim agrees to move in after his <b class="qnum">10</b><input class="textans inline-answer" id="a10" aria-label="Question 10 answer">.</div></div>
+</div></div></section>
+
+<section class="pane" id="tab2"><div class="section-card"><div class="section-head"><div><h2>Section 2</h2><p>Questions 11–20 · Spring Down Junior School</p></div><div class="tag">Completion + Plan</div></div><div class="group"><h3>Questions 11–17</h3><p class="inst">Complete the sentences. Write <b>NO MORE THAN THREE WORDS AND/OR A NUMBER</b> for each answer.</p>
+<div class="q inline-row" id="q11"><div class="qt">The school day starts at <b class="qnum">11</b><input class="textans inline-answer" id="a11" aria-label="Question 11 answer"> with registration, and finishes at 4 p.m.</div></div>
+<div class="q inline-row" id="q12"><div class="qt">The school canteen offers a <b class="qnum">12</b><input class="textans inline-answer" id="a12" aria-label="Question 12 answer"> for lunch.</div></div>
+<div class="q inline-row" id="q13"><div class="qt">The morning and afternoon breaks each last for <b class="qnum">13</b><input class="textans inline-answer" id="a13" aria-label="Question 13 answer">.</div></div>
+<div class="q inline-row" id="q14"><div class="qt">On Thursday afternoons all children must take part in <b class="qnum">14</b><input class="textans inline-answer" id="a14" aria-label="Question 14 answer">.</div></div>
+<div class="q inline-row" id="q15"><div class="qt">Every term the children do a special <b class="qnum">15</b><input class="textans inline-answer" id="a15" aria-label="Question 15 answer">.</div></div>
+<div class="q inline-row" id="q16"><div class="qt">The children are given tests each <b class="qnum">16</b><input class="textans inline-answer" id="a16" aria-label="Question 16 answer">.</div></div>
+<div class="q inline-row" id="q17"><div class="qt">The children can go to <b class="qnum">17</b><input class="textans inline-answer" id="a17" aria-label="Question 17 answer"> after school to learn new skills such as music.</div></div>
+</div>
+<div class="group"><h3>Questions 18–20</h3>
+<p class="inst">Label the plan below. Choose the correct letter from the list for each number.</p>
+<div class="map-question-grid">
+  <div class="plan-wrap"><svg class="plan" viewBox="0 0 760 390" role="img" aria-label="Clean school plan without watermark">
+<rect x="25" y="25" width="710" height="330" rx="18" fill="#f7d8e1"/>
+<rect x="85" y="75" width="210" height="190" fill="#BDEFEA" stroke="#6E6986" stroke-width="3"/><text x="190" y="170" text-anchor="middle" font-size="20" font-weight="800" fill="#282648">MAIN HALL</text>
+<rect x="295" y="105" width="95" height="120" fill="#BDEFEA" stroke="#6E6986" stroke-width="3"/><text x="342" y="145" text-anchor="middle" font-size="17" font-weight="900">20 ____</text>
+<rect x="390" y="90" width="90" height="70" fill="#BDEFEA" stroke="#6E6986" stroke-width="3"/><text x="435" y="126" text-anchor="middle" font-size="17" font-weight="900">19 ____</text>
+<rect x="480" y="90" width="70" height="70" fill="#BDEFEA" stroke="#6E6986" stroke-width="3"/><text x="515" y="130" text-anchor="middle" font-size="14" font-weight="800">CLASS</text>
+<rect x="550" y="90" width="85" height="70" fill="#BDEFEA" stroke="#6E6986" stroke-width="3"/><text x="592" y="130" text-anchor="middle" font-size="14" font-weight="800">LIBRARY</text>
+<rect x="635" y="90" width="70" height="70" fill="#BDEFEA" stroke="#6E6986" stroke-width="3"/><text x="670" y="130" text-anchor="middle" font-size="14" font-weight="800">CLASS</text>
+<rect x="540" y="245" width="90" height="70" fill="#BDEFEA" stroke="#6E6986" stroke-width="3"/><text x="585" y="283" text-anchor="middle" font-size="17" font-weight="900">18 ____</text><rect x="630" y="230" width="75" height="85" fill="#BDEFEA" stroke="#6E6986" stroke-width="3"/>
+<text x="380" y="342" text-anchor="middle" font-size="15" font-weight="900">MAIN ENTRANCE</text><path d="M380 326 q0-32 32-32" fill="none" stroke="#6E6986" stroke-width="2" stroke-dasharray="4 4"/><text x="115" y="300" font-size="13" font-weight="800">← TO OTHER CLASSROOMS</text>
+</svg></div>
+  <div class="map-answer-side">
+    <div class="key">
+      <div><b>A</b> music room</div>
+      <div><b>B</b> assembly hall</div>
+      <div><b>C</b> computer room</div>
+      <div><b>D</b> cloakroom</div>
+      <div><b>E</b> Head's office</div>
+      <div><b>G</b> gym</div>
+      <div><b>H</b> reception</div>
+    </div>
+    <div class="q" id="q18"><div class="qt"><b>18</b></div><select class="selans" id="a18"><option value="">— Chọn —</option><option value="A">A · music room</option><option value="B">B · assembly hall</option><option value="C">C · computer room</option><option value="D">D · cloakroom</option><option value="E">E · Head's office</option><option value="G">G · gym</option><option value="H">H · reception</option></select></div>
+    <div class="q" id="q19"><div class="qt"><b>19</b></div><select class="selans" id="a19"><option value="">— Chọn —</option><option value="A">A · music room</option><option value="B">B · assembly hall</option><option value="C">C · computer room</option><option value="D">D · cloakroom</option><option value="E">E · Head's office</option><option value="G">G · gym</option><option value="H">H · reception</option></select></div>
+    <div class="q" id="q20"><div class="qt"><b>20</b></div><select class="selans" id="a20"><option value="">— Chọn —</option><option value="A">A · music room</option><option value="B">B · assembly hall</option><option value="C">C · computer room</option><option value="D">D · cloakroom</option><option value="E">E · Head's office</option><option value="G">G · gym</option><option value="H">H · reception</option></select></div>
+  </div>
+</div>
+</div></div></section>
+
+<section class="pane" id="tab3"><div class="section-card"><div class="section-head"><div><h2>Section 3</h2><p>Questions 21–30 · Forensic Linguistics</p></div><div class="tag">MCQ + Choose TWO</div></div><div class="group"><h3>Questions 21–24</h3><p class="inst">Choose the correct answer.</p><div class="q" id="q21"><div class="qt"><b>21</b> What do the students agree about defining forensic linguistics?</div><div class="opts"><label class="opt"><input type="radio" name="q21" value="A"><span><b>A</b> The dictionary definition was not very useful.</span></label><label class="opt"><input type="radio" name="q21" value="B"><span><b>B</b> They could provide an example of the kind of work involved.</span></label><label class="opt"><input type="radio" name="q21" value="C"><span><b>C</b> They should read about the subject to see how it is described.</span></label></div></div><div class="q" id="q22"><div class="qt"><b>22</b> Jen thinks it will be difficult to analyse the voice recording because</div><div class="opts"><label class="opt"><input type="radio" name="q22" value="A"><span><b>A</b> it is not of good quality.</span></label><label class="opt"><input type="radio" name="q22" value="B"><span><b>B</b> the accent is difficult to understand.</span></label><label class="opt"><input type="radio" name="q22" value="C"><span><b>C</b> she doesn't know if the speaker is male or female.</span></label></div></div><div class="q" id="q23"><div class="qt"><b>23</b> Why does Jen think that the 'suspect' might vary their voice patterns?</div><div class="opts"><label class="opt"><input type="radio" name="q23" value="A"><span><b>A</b> because they're being recorded.</span></label><label class="opt"><input type="radio" name="q23" value="B"><span><b>B</b> because they've been told to.</span></label><label class="opt"><input type="radio" name="q23" value="C"><span><b>C</b> because they feel uncomfortable about their accent.</span></label></div></div><div class="q" id="q24"><div class="qt"><b>24</b> What does Rob think about Jen's approach to study?</div><div class="opts"><label class="opt"><input type="radio" name="q24" value="A"><span><b>A</b> She worries too much about her ability.</span></label><label class="opt"><input type="radio" name="q24" value="B"><span><b>B</b> She often ignores the most important issues.</span></label><label class="opt"><input type="radio" name="q24" value="C"><span><b>C</b> She has trouble getting started.</span></label></div></div></div>
+<div class="group"><h3>Questions 25–26</h3><p class="inst">Choose <b>TWO</b> correct answers. Which TWO books do Jen and Rob decide to get from the library?</p><div class="q" id="g25-26"><div class="choose2" data-group="25-26"><label class="opt"><input type="checkbox" value="A"><span><b>A</b> Voice Identification</span></label><label class="opt"><input type="checkbox" value="B"><span><b>B</b> Modern Forensic Techniques</span></label><label class="opt"><input type="checkbox" value="C"><span><b>C</b> Language and Crime</span></label><label class="opt"><input type="checkbox" value="D"><span><b>D</b> Forensics Today</span></label><label class="opt"><input type="checkbox" value="E"><span><b>E</b> Research Methods in Forensic Linguistics</span></label></div><div class="pairhint">Chọn tối đa 2 đáp án · nhóm này tính 2 điểm.</div></div></div>
+<div class="group"><h3>Questions 27–28</h3><p class="inst">Choose <b>TWO</b> correct answers. Which TWO practical considerations are both Jen and Rob concerned about?</p><div class="q" id="g27-28"><div class="choose2" data-group="27-28"><label class="opt"><input type="checkbox" value="A"><span><b>A</b> how much time they have for writing up the project</span></label><label class="opt"><input type="checkbox" value="B"><span><b>B</b> being able to do enough research</span></label><label class="opt"><input type="checkbox" value="C"><span><b>C</b> only speaking to the 'suspect' once</span></label><label class="opt"><input type="checkbox" value="D"><span><b>D</b> using recording equipment</span></label><label class="opt"><input type="checkbox" value="E"><span><b>E</b> how easy it will be to contact the 'suspect'</span></label></div><div class="pairhint">Chọn tối đa 2 đáp án · nhóm này tính 2 điểm.</div></div></div>
+<div class="group"><h3>Questions 29–30</h3><p class="inst">Choose <b>TWO</b> correct answers. Which TWO sections of the project will Rob write alone?</p><div class="q" id="g29-30"><div class="choose2" data-group="29-30"><label class="opt"><input type="checkbox" value="A"><span><b>A</b> Methodology</span></label><label class="opt"><input type="checkbox" value="B"><span><b>B</b> Literature review</span></label><label class="opt"><input type="checkbox" value="C"><span><b>C</b> Introduction</span></label><label class="opt"><input type="checkbox" value="D"><span><b>D</b> Analysis</span></label><label class="opt"><input type="checkbox" value="E"><span><b>E</b> Discussion and conclusions</span></label></div><div class="pairhint">Chọn tối đa 2 đáp án · nhóm này tính 2 điểm.</div></div></div></div></section>
+
+<section class="pane" id="tab4">
+<div class="section-card">
+  <div class="section-head">
+    <div>
+      <h2>Section 4</h2>
+      <p>Questions 31–40 · Dormancy</p>
+    </div>
+    <div class="tag">Note Completion</div>
+  </div>
+
+  <div class="group">
+    <h3>Questions 31–40</h3>
+    <p class="inst">Complete the notes below. Write <b>ONE WORD ONLY</b> for each answer.</p>
+
+    <div class="note-sheet">
+      <div class="note-title">Dormancy</div>
+      <div>Organisms enter a state of dormancy, or inactivity, to:</div>
+      <div class="q note-line" id="q31">• save available <b class="qnum">31</b><input class="textans inline-answer" id="a31" aria-label="Question 31 answer"></div>
+      <div class="note-line">• reduce demands on their environment</div>
+
+      <div class="note-title">Value of dormancy</div>
+      <div>Organisms which become dormant:</div>
+      <div class="q note-line" id="q32">• can live in conditions which are environmentally <b class="qnum">32</b><input class="textans inline-answer" id="a32" aria-label="Question 32 answer"></div>
+      <div class="note-line">• can live in a wider range of places</div>
+      <div class="q note-line" id="q33">• have less <b class="qnum">33</b><input class="textans inline-answer" id="a33" aria-label="Question 33 answer"> from other animals</div>
+
+      <div class="note-title">Causes of dormancy</div>
+      <div class="q note-line" id="q34">• changes in temperature and <b class="qnum">34</b><input class="textans inline-answer" id="a34" aria-label="Question 34 answer"></div>
+      <div class="note-line">• availability of food, water, oxygen</div>
+
+      <div class="note-title">Dormancy in insects</div>
+      <div class="q note-line" id="q35">• There may be a <b class="qnum">35</b><input class="textans inline-answer" id="a35" aria-label="Question 35 answer"> in their metabolism (diapause)</div>
+      <div class="note-line">• Diapause occurs during extreme conditions, or as part of the life cycle</div>
+
+      <div class="note-title">The African lungfish</div>
+      <div class="q note-line" id="q36">• It buries itself in the <b class="qnum">36</b><input class="textans inline-answer" id="a36" aria-label="Question 36 answer"> and creates a slimy cocoon</div>
+      <div class="q note-line" id="q37">• Two dangers: <b class="qnum">37</b><input class="textans inline-answer" id="a37" aria-label="Question 37 answer"> and desiccation</div>
+
+      <div class="note-title">Snails</div>
+      <div class="note-line">• Some close their shells with a membrane during dormancy</div>
+      <div class="q note-line" id="q38">• Light-coloured shells reflect sunlight and limit <b class="qnum">38</b><input class="textans inline-answer" id="a38" aria-label="Question 38 answer"></div>
+
+      <div class="note-title">Hibernation</div>
+      <div class="note-line">• Only warm-blooded animals hibernate</div>
+
+      <div class="note-title">The Arctic ground squirrel</div>
+      <div class="q note-line" id="q39">• It hibernates in an insulated, underground <b class="qnum">39</b><input class="textans inline-answer" id="a39" aria-label="Question 39 answer"></div>
+      <div class="note-line">• It loses 40% of its weight during hibernation</div>
+      <div class="q note-line" id="q40">• When it wakes up, the first part of the body to heat up is the <b class="qnum">40</b><input class="textans inline-answer" id="a40" aria-label="Question 40 answer"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<div class="actions"><button class="btn primary" id="submitBtn">Nộp bài & xem kết quả</button><button class="btn ghost" id="resetBtn">Làm lại</button></div><div class="result" id="result"><div class="big" id="scoreBig">0/40</div><h3 id="scoreTitle">Kết quả</h3><p id="scoreDetail"></p><p>Gửi kết quả: <span id="sendStatus">đang xử lý…</span></p></div>
+</main>
+<script>
+const Q={"1": {"answers": ["80", "$80", "80 dollars", "80 dollar"], "display": "80", "start": 147, "end": 157, "tr": "Peter: “I have the large bedroom, so I pay $110 a week. Yours is $80 because it’s a bit smaller.”", "why": "Peter nói phòng của Jim nhỏ hơn nên tiền thuê là $80 mỗi tuần."}, "2": {"answers": ["garage"], "display": "garage", "start": 173, "end": 181, "tr": "Jim asks where he can park. Peter replies: “You’re lucky because this house has a garage.”", "why": "Peter nói căn nhà có garage để Jim đỗ xe."}, "3": {"answers": ["kitchen"], "display": "kitchen", "start": 182, "end": 222, "tr": "Peter explains that the house phone is “in the kitchen”; it used to be in the living room.", "why": "Điện thoại trong nhà hiện được đặt ở kitchen."}, "4": {"answers": ["heater", "a heater"], "display": "heater", "start": 223, "end": 232, "tr": "Peter says the room gets cold and has no heater. Jim replies that a friend has given him one, so he will bring it.", "why": "Jim sẽ mang heater do bạn của anh ấy vừa cho."}, "5": {"answers": ["toaster", "a toaster"], "display": "toaster", "start": 231, "end": 245, "tr": "Peter says they already have a microwave and rice cooker, but “it would be great if you had a toaster.”", "why": "Peter muốn Jim mang theo toaster."}, "6": {"answers": ["Friday evening", "Friday evenings"], "display": "Friday evening", "start": 243, "end": 296, "tr": "Peter says: “I usually watch the game on TV on Friday evening.”", "why": "Hai người đều thích xem trận đấu trên TV vào Friday evening."}, "7": {"answers": ["supermarket", "a supermarket"], "display": "supermarket", "start": 243, "end": 296, "tr": "Jim says: “I work at the supermarket on Tuesday and Thursday nights.”", "why": "Jim làm việc ở supermarket hai buổi tối mỗi tuần."}, "8": {"answers": ["petrol"], "display": "petrol", "start": 294, "end": 310, "tr": "They discuss travelling to lectures together and Peter says: “We can share the petrol.”", "why": "Peter đề nghị hai người cùng chia chi phí petrol."}, "9": {"answers": ["1st of June", "1st June", "1 June", "June 1st", "June 1", "the 1st of June"], "display": "1st of June", "start": 308, "end": 327, "tr": "Peter says he needs someone “by the 1st of June when the new rent period starts.”", "why": "Peter muốn Jim chuyển vào trước/ngày 1st of June."}, "10": {"answers": ["exam", "his exam"], "display": "exam", "start": 308, "end": 327, "tr": "Jim says: “I’ve got an exam next week, so I’ll move in after that.”", "why": "Jim đồng ý chuyển vào sau kỳ exam."}, "11": {"answers": ["8:55", "8.55", "8:55 a.m.", "8.55 a.m.", "8:55 am", "8.55 am"], "display": "8:55", "start": 447, "end": 469, "tr": "The bell is rung for everybody to go to their classrooms “at 8.55 so that we can take the register.”", "why": "Giờ đăng ký bắt đầu lúc 8:55."}, "12": {"answers": ["hot meal", "a hot meal"], "display": "hot meal", "start": 490, "end": 516, "tr": "At lunch, children can bring a packed lunch or “a hot meal is available.”", "why": "Canteen có hot meal cho bữa trưa."}, "13": {"answers": ["15 minutes", "15 minute", "15"], "display": "15 minutes", "start": 490, "end": 516, "tr": "There are two breaks “of 15 minutes”.", "why": "Mỗi giờ nghỉ sáng và chiều kéo dài 15 minutes."}, "14": {"answers": ["sports"], "display": "sports", "start": 517, "end": 540, "tr": "On Thursday afternoons “we expect the whole school to do sports.”", "why": "Chiều thứ Năm, tất cả học sinh phải tham gia sports."}, "15": {"answers": ["poster", "a poster"], "display": "poster", "start": 541, "end": 559, "tr": "For each of the three terms, the children “are expected to produce a poster.”", "why": "Mỗi kỳ học, học sinh làm một poster đặc biệt."}, "16": {"answers": ["month", "a month", "every month"], "display": "month", "start": 560, "end": 599, "tr": "“Every month … they have to do tests and we record their performance.”", "why": "Các em làm bài kiểm tra mỗi month."}, "17": {"answers": ["clubs", "club"], "display": "clubs", "start": 560, "end": 599, "tr": "After school, many teachers have set up “clubs” where children learn new skills such as music.", "why": "Sau giờ học, học sinh có thể tham gia clubs để học kỹ năng mới."}, "18": {"a": "E", "display": "E · Head's office", "start": 603, "end": 656, "tr": "At the main entrance, on the right, “you’ll see the Head’s office.”", "why": "Vị trí số 18 ở bên phải lối vào chính là Head’s office."}, "19": {"a": "A", "display": "A · music room", "start": 657, "end": 726, "tr": "“On the left of the classrooms, we have converted one of the old cloakrooms to create a music room.”", "why": "Vị trí số 19 là music room."}, "20": {"a": "G", "display": "G · gym", "start": 657, "end": 726, "tr": "The old assembly hall next to the new main hall “has now been turned into a gym.”", "why": "Vị trí số 20 là gym."}, "21": {"a": "B", "start": 879, "end": 887, "tr": "They decide to add an example of what forensic linguists actually do, such as analysing documents to identify the writer.", "why": "Hai sinh viên đồng ý nên đưa ví dụ về loại công việc của forensic linguists."}, "22": {"a": "A", "start": 906, "end": 917, "tr": "Jen says: “Where we’re really going to get in trouble is that the recording is very unclear.”", "why": "Jen lo bản ghi âm không rõ/chất lượng kém."}, "23": {"a": "B", "start": 946, "end": 963, "tr": "They say the suspect might speak with another accent “because the tutor suggests they do that just to test us.”", "why": "Người bị nghi có thể thay đổi giọng vì được tutor yêu cầu."}, "24": {"a": "A", "start": 946, "end": 963, "tr": "Rob tells Jen not to start her “usual self-doubt about whether you can do the work or not.”", "why": "Rob cho rằng Jen thường lo lắng quá nhiều về khả năng của mình."}, "31": {"answers": ["resources"], "display": "resources", "start": 1259, "end": 1285, "tr": "Dormancy is entered when organisms need to “conserve the resources available to them”.", "why": "Dormancy giúp sinh vật tiết kiệm resources sẵn có."}, "32": {"answers": ["stressful"], "display": "stressful", "start": 1286, "end": 1324, "tr": "Animals capable of dormancy can survive conditions “which are stressful in environmental terms.”", "why": "Sinh vật ngủ nghỉ có thể sống trong điều kiện môi trường stressful."}, "33": {"answers": ["competition"], "display": "competition", "start": 1325, "end": 1356, "tr": "The amount of “competition” they have to deal with from other creatures is greatly reduced.", "why": "Chúng phải chịu ít competition hơn từ các loài khác."}, "34": {"answers": ["light"], "display": "light", "start": 1325, "end": 1356, "tr": "Important causes include changes in temperature and “the amount of light organisms get.”", "why": "Một nguyên nhân là thay đổi nhiệt độ và light."}, "35": {"answers": ["reduction", "a reduction"], "display": "reduction", "start": 1375, "end": 1405, "tr": "“Insects can experience a reduction in their metabolism,” a form of dormancy called diapause.", "why": "Diapause có thể đi kèm reduction trong quá trình trao đổi chất."}, "36": {"answers": ["mud"], "display": "mud", "start": 1426, "end": 1441, "tr": "The African lungfish “burrows deep into the mud” and surrounds itself with a slimy cocoon.", "why": "African lungfish vùi mình trong mud."}, "37": {"answers": ["starvation"], "display": "starvation", "start": 1442, "end": 1462, "tr": "While dormant, one danger is “the possibility of starvation”; the other is desiccation.", "why": "Hai nguy cơ là starvation và desiccation."}, "38": {"answers": ["evaporation"], "display": "evaporation", "start": 1477, "end": 1507, "tr": "Bright shells reflect sunlight, “minimising evaporation.”", "why": "Vỏ sáng màu giúp hạn chế evaporation."}, "39": {"answers": ["nest", "a nest"], "display": "nest", "start": 1537, "end": 1555, "tr": "The Arctic ground squirrel “digs underground and builds a nest that is insulated.”", "why": "Nó ngủ đông trong một nest dưới đất có lớp cách nhiệt."}, "40": {"answers": ["heart"], "display": "heart", "start": 1576, "end": 1596, "tr": "When it wakes, “the area around the heart warms more quickly than the rest of the animal.”", "why": "Khi tỉnh dậy, vùng quanh heart nóng lên trước."}};
+const GROUPS={"25-26": {"correct": ["B", "E"], "start": 1046, "end": 1061, "tr": "They decide to borrow “Research Methods in Forensic Linguistics” and “Modern Forensic Techniques”. Voice Identification will be borrowed from a classmate, not the library.", "why": "Hai cuốn họ quyết định lấy từ thư viện là Modern Forensic Techniques (B) và Research Methods in Forensic Linguistics (E)."}, "27-28": {"correct": ["A", "D"], "start": 1067, "end": 1100, "tr": "They are unsure about how to record the voices, and later worry about “fitting in the writing up” because of other assignments.", "why": "Cả hai lo về recording equipment (D) và thời gian dành cho writing up (A)."}, "29-30": {"correct": ["C", "E"], "start": 1101, "end": 1120, "tr": "They split the writing: Rob will handle the introduction and discussion/conclusions alone; the literature review and analysis are shared.", "why": "Theo đáp án, Rob viết riêng Introduction (C) và Discussion and conclusions (E)."}};
+const ENDPOINT="";
+const STORE='IELTS_LISTENING_LIS02_V9T1',ANN=STORE+'_ANN',STUDENT_KEY='IELTS_PRACTICE_STUDENT',TEST_ID='LIS02_V9T1';
+let student={},started=0,submitted=false,stopAt=null,savedRange=null,savedRoot=null,activeMark=null,lastSafeTime=0,seekLock=false;
+const audio=document.getElementById('audio');
+function norm(s){return String(s||'').trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[.,;:!?]+$/g,'').replace(/\s+/g,' ')}
+function getA(n){const e=document.getElementById('a'+n);if(e)return e.value;const r=document.querySelector(`input[name="q${n}"]:checked`);return r?r.value:''}
+function ok(q,a){return (q.answers||[q.a]).some(x=>norm(x)===norm(a))}
+function groupVals(id){return [...document.querySelectorAll(`[data-group="${id}"] input:checked`)].map(x=>x.value)}
+function save(){if(submitted)return;const data={answers:{},groups:{}};Object.keys(Q).forEach(n=>data.answers[n]=getA(n));Object.keys(GROUPS).forEach(id=>data.groups[id]=groupVals(id));localStorage.setItem(STORE,JSON.stringify(data))}
+function restore(){let d={};try{d=JSON.parse(localStorage.getItem(STORE)||'{}')}catch(e){};Object.entries(d.answers||{}).forEach(([n,v])=>{const e=document.getElementById('a'+n);if(e)e.value=v;const r=document.querySelector(`input[name="q${n}"][value="${CSS.escape(v)}"]`);if(r)r.checked=true});Object.entries(d.groups||{}).forEach(([id,vals])=>vals.forEach(v=>{const c=document.querySelector(`[data-group="${id}"] input[value="${v}"]`);if(c)c.checked=true}));refreshSelected();prog()}
+function refreshSelected(){document.querySelectorAll('.choose2 .opt').forEach(l=>l.classList.toggle('selected',l.querySelector('input').checked))}
+function prog(){let done=Object.keys(Q).filter(n=>norm(getA(n))).length;Object.keys(GROUPS).forEach(id=>done+=Math.min(2,groupVals(id).length));bar.style.width=Math.round(done/40*100)+'%';pt.textContent=done+'/40'}
+function fmt(sec){sec=Math.max(0,Math.round(sec));return String(Math.floor(sec/60)).padStart(2,'0')+':'+String(sec%60).padStart(2,'0')}
+
+function annData(){
+  let d={items:[]};
+  try{d={...d,...JSON.parse(localStorage.getItem(ANN)||'{}')}}catch(e){}
+  if(!Array.isArray(d.items))d.items=[];
+  return d;
+}
+function saveAnnData(d){localStorage.setItem(ANN,JSON.stringify(d))}
+function textOffset(root,node,offset){
+  let total=0;
+  const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
+  let cur;
+  while(cur=w.nextNode()){
+    if(cur===node)return total+offset;
+    total+=cur.nodeValue.length;
+  }
+  return total;
+}
+function nodeAtOffset(root,target){
+  let total=0;
+  const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
+  let cur;
+  while(cur=w.nextNode()){
+    const len=cur.nodeValue.length;
+    if(total+len>=target)return [cur,Math.max(0,target-total)];
+    total+=len;
+  }
+  return [null,0];
+}
+function makeMark(range,id,note=''){
+  const m=document.createElement('mark');
+  m.className='study-hl'+(note?' has-note':'');
+  m.dataset.hid=id;
+  if(note){m.dataset.note=note;m.title=note}
+  range.surroundContents(m);
+  return m;
+}
+function applySavedAnnotations(){
+  const d=annData();
+  // Restore from the end backwards so earlier ranges keep stable text offsets.
+  [...d.items].sort((a,b)=>b.start-a.start).forEach(item=>{
+    const root=document.getElementById(item.rootId);
+    if(!root)return;
+    const [sn,so]=nodeAtOffset(root,item.start);
+    const [en,eo]=nodeAtOffset(root,item.end);
+    if(!sn||!en)return;
+    try{
+      const r=document.createRange();
+      r.setStart(sn,so);r.setEnd(en,eo);
+      makeMark(r,item.id,item.note||'');
+    }catch(e){}
+  });
+}
+function selectedRoot(range){
+  return [...document.querySelectorAll('.pane')].find(root=>root.contains(range.commonAncestorContainer));
+}
+function selectionHasFormControls(range){
+  const frag=range.cloneContents();
+  return !!frag.querySelector?.('input,select,button,textarea,audio');
+}
+function positionTools(rect){
+  const tools=document.getElementById('textTools');
+  const left=Math.max(8,Math.min(window.innerWidth-230,rect.left));
+  const top=Math.max(8,rect.top-44);
+  tools.style.left=left+'px';
+  tools.style.top=top+'px';
+  tools.classList.add('show');
+}
+function hideTools(){
+  document.getElementById('textTools').classList.remove('show');
+  activeMark=null;
+}
+function setToolLabelsForSelection(){
+  hlTool.textContent='Highlight';
+  noteTool.textContent='Take note';
+  hlTool.classList.remove('danger');
+  noteTool.classList.remove('danger');
+}
+function setToolLabelsForMark(mark){
+  hlTool.textContent='Xóa highlight';
+  hlTool.classList.add('danger');
+  if(mark.dataset.note){
+    noteTool.textContent='Xóa take note';
+    noteTool.classList.add('danger');
+  }else{
+    noteTool.textContent='Take note';
+    noteTool.classList.remove('danger');
+  }
+}
+function captureSelection(){
+  if(submitted)return;
+  const s=window.getSelection();
+  if(!s||!s.rangeCount||s.isCollapsed){return}
+  const r=s.getRangeAt(0);
+  const root=selectedRoot(r);
+  if(!root||!s.toString().trim()||selectionHasFormControls(r))return;
+  savedRange=r.cloneRange();
+  savedRoot=root;
+  activeMark=null;
+  setToolLabelsForSelection();
+  positionTools(r.getBoundingClientRect());
+}
+function addAnnotation(withNote=false){
+  if(!savedRange||!savedRoot)return;
+  let note='';
+  if(withNote){
+    note=prompt('Nhập ghi chú cho đoạn đã chọn:') ?? '';
+    if(!note)return;
+  }
+  const id='h'+Date.now()+Math.random().toString(36).slice(2,7);
+  const start=textOffset(savedRoot,savedRange.startContainer,savedRange.startOffset);
+  const end=textOffset(savedRoot,savedRange.endContainer,savedRange.endOffset);
+  try{
+    makeMark(savedRange,id,note);
+    const d=annData();
+    d.items.push({id,rootId:savedRoot.id,start,end,note});
+    saveAnnData(d);
+  }catch(e){
+    alert('Hãy chọn một đoạn chữ liên tục, không bao gồm ô trả lời.');
+  }
+  window.getSelection()?.removeAllRanges();
+  savedRange=null;savedRoot=null;hideTools();
+}
+function unwrapMark(mark){
+  const p=mark.parentNode;
+  while(mark.firstChild)p.insertBefore(mark.firstChild,mark);
+  p.removeChild(mark);
+  p.normalize();
+}
+function removeHighlight(mark){
+  const id=mark.dataset.hid;
+  const d=annData();
+  d.items=d.items.filter(x=>x.id!==id);
+  saveAnnData(d);
+  unwrapMark(mark);
+  hideTools();
+}
+function toggleMarkNote(mark){
+  const id=mark.dataset.hid;
+  const d=annData();
+  const item=d.items.find(x=>x.id===id);
+  if(mark.dataset.note){
+    delete mark.dataset.note;
+    mark.removeAttribute('title');
+    mark.classList.remove('has-note');
+    if(item)item.note='';
+  }else{
+    const note=prompt('Nhập ghi chú cho đoạn highlight:');
+    if(!note)return;
+    mark.dataset.note=note;
+    mark.title=note;
+    mark.classList.add('has-note');
+    if(item)item.note=note;
+  }
+  saveAnnData(d);
+  setToolLabelsForMark(mark);
+}
+function openToolsForMark(mark){
+  activeMark=mark;
+  savedRange=null;savedRoot=null;
+  setToolLabelsForMark(mark);
+  positionTools(mark.getBoundingClientRect());
+}
+function playEvidence(start,end){
+  if(!submitted)return;
+
+  // Quan trọng: xóa stopAt cũ trước khi nhảy khỏi trạng thái "ended".
+  // Nếu đặt stopAt trước khi đổi currentTime, timeupdate ở cuối file có thể
+  // lập tức pause audio trước khi browser kịp seek về đoạn cần review.
+  stopAt=null;
+  audio.pause();
+
+  const reviewStart=Math.max(0,start-2);
+  const reviewEnd=Math.min(audio.duration||99999,end+2);
+
+  audio.playbackRate=1;
+  audio.currentTime=reviewStart;
+  stopAt=reviewEnd;
+
+  audioCard.classList.remove('finished');
+  audioCard.classList.add('reviewing');
+  audioStatusText.textContent='Đang nghe lại đoạn chứa đáp án · '+fmt(reviewStart)+'–'+fmt(reviewEnd);
+  audioNow.textContent=fmt(reviewStart);
+
+  const p=audio.play();
+  if(p&&p.catch){
+    p.catch(()=>{
+      audioStatusText.textContent='Không phát được đoạn review — hãy bấm lại nút Nghe đoạn chứa đáp án';
+    });
+  }
+
+  document.getElementById('audioCard').scrollIntoView({behavior:'smooth',block:'start'});
+}
+audio.addEventListener('loadedmetadata',()=>{
+  audioTotal.textContent=fmt(audio.duration||0);
+});
+audio.addEventListener('timeupdate',()=>{
+  if(!submitted){
+    lastSafeTime=audio.currentTime;
+    audioNow.textContent=fmt(audio.currentTime);
+    if(Number.isFinite(audio.duration)&&audio.duration>0){
+      audioProgress.style.width=Math.min(100,(audio.currentTime/audio.duration)*100)+'%';
+    }
+  }
+  if(stopAt!==null&&audio.currentTime>=stopAt){
+    audio.pause();
+    stopAt=null;
+    if(submitted){
+      audioCard.classList.remove('reviewing');
+      audioStatusText.textContent='Đã phát xong đoạn chứa đáp án';
+    }
+  }
+});
+audio.addEventListener('seeking',()=>{
+  if(started&&!submitted&&!seekLock&&Math.abs(audio.currentTime-lastSafeTime)>1.25){
+    seekLock=true;
+    audio.currentTime=lastSafeTime;
+    setTimeout(()=>seekLock=false,0);
+  }
+});
+audio.addEventListener('ratechange',()=>{
+  if(started&&!submitted&&audio.playbackRate!==1) audio.playbackRate=1;
+});
+audio.addEventListener('pause',()=>{
+  // During the actual test, the audio must continue playing once started.
+  if(started&&!submitted&&!audio.ended&&stopAt===null){
+    setTimeout(()=>audio.play().catch(()=>{}),50);
+  }
+});
+audio.addEventListener('ended',()=>{
+  audioCard.classList.remove('playing');
+  audioCard.classList.add('finished');
+  audioStatusText.textContent='Audio đã kết thúc · bài đang được nộp';
+  audioProgress.style.width='100%';
+  if(started&&!submitted)submit(true);
+});
+function addReview(box,selected,correct,item){const d=document.createElement('div');d.className='review';d.innerHTML=`<div>Đáp án em chọn: <b class="badans">${selected||'Chưa trả lời'}</b></div><div>Đáp án đúng: <b class="goodans">${correct}</b></div><div class="why"><b>Giải thích:</b> ${item.why}</div><div class="review-actions"><button class="ev">▶ Nghe đoạn chứa đáp án (${fmt(item.start)})</button><button class="trbtn">↗ Xem transcript</button></div><div class="transcript"><div class="timecode">${fmt(item.start)}–${fmt(item.end)}</div>${item.tr}</div>`;d.querySelector('.ev').onclick=()=>playEvidence(item.start,item.end);d.querySelector('.trbtn').onclick=()=>d.querySelector('.transcript').classList.toggle('show');box.appendChild(d)}
+function submit(auto=false){if(submitted)return;submitted=true;audioCard.classList.remove('playing');audioStatusText.textContent=auto?'Audio đã kết thúc':'Bài đã nộp · có thể nghe lại đoạn chứa đáp án';let score=0,details=[];Object.entries(Q).forEach(([n,q])=>{const a=getA(n),good=ok(q,a),box=document.getElementById('q'+n);if(good)score++;box.classList.add(good?'good':'bad');if(!good)addReview(box,a,q.display||q.a,q);details.push({question:Number(n),answer:a,correct:q.display||q.a,isCorrect:good})});Object.entries(GROUPS).forEach(([id,g])=>{const sel=groupVals(id),inter=sel.filter(x=>g.correct.includes(x)).length;score+=inter;const good=sel.length===2&&inter===2,box=document.getElementById('g'+id);box.classList.add(good?'good':'bad');if(!good)addReview(box,sel.join(', ')||'Chưa trả lời',g.correct.join(', '),g);details.push({question:id,answer:sel,correct:g.correct,score:inter,max:2})});document.querySelectorAll('input,select').forEach(e=>e.disabled=true);const pct=Math.round(score/40*100),dur=Math.floor((Date.now()-started)/1000);scoreBig.textContent=score+'/40';scoreTitle.textContent=pct+'%';scoreDetail.textContent=auto?'Audio đã kết thúc — hệ thống tự động nộp bài.':(pct>=85?'Rất tốt!':pct>=70?'Khá tốt. Hãy nghe lại các đoạn chứa đáp án ở câu sai.':'Hãy dùng nút Nghe đoạn chứa đáp án và transcript để review.');result.classList.add('show');submitBtn.disabled=true;localStorage.removeItem(STORE);send(score,pct,dur,details)}
+async function send(score,pct,dur,details){const p=new URLSearchParams({name:student.name,className:student.className,score:String(score),total:'40',percent:String(pct),duration:String(dur),details:JSON.stringify({testId:TEST_ID,title:'Listening Test 02 · V9T1',answers:details})});try{await fetch(ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/x-www-form-urlencoded;charset=UTF-8'},body:p.toString()});sendStatus.textContent='đã gửi';sendStatus.className='status ok'}catch(e){sendStatus.textContent='chưa gửi được';sendStatus.className='status err'}}
+function start(){
+  const n=studentName.value.trim(),c=studentClass.value.trim();
+  if(!n||!c){startErr.style.display='block';return}
+  student={name:n,className:c};
+  localStorage.setItem(STUDENT_KEY,JSON.stringify(student));
+  localStorage.setItem('IELTS_STUDENT_NAME',n);
+  localStorage.setItem('IELTS_STUDENT_CLASS',c);
+  studentChip.textContent=n+' · '+c;
+
+  // User's click on "Bắt đầu làm bài" is the browser gesture that starts audio.
+  audio.currentTime=0;
+  audio.playbackRate=1;
+  lastSafeTime=0;
+  started=Date.now();
+  restore();
+
+  const p=audio.play();
+  if(p&&p.catch){
+    p.catch(()=>{
+      audioStatusText.textContent='Không thể tự phát — bấm “Bắt đầu làm bài” lại';
+      started=0;
+      return;
+    });
+  }
+
+  overlay.style.display='none';
+  audioCard.classList.add('playing');
+  audioStatusText.textContent='Audio đang phát · không thể tua';
+}
+function prefill(){const p=new URLSearchParams(location.search);let s={};try{s=JSON.parse(localStorage.getItem(STUDENT_KEY)||'{}')}catch(e){};studentName.value=p.get('name')||s.name||localStorage.getItem('IELTS_STUDENT_NAME')||'';studentClass.value=p.get('className')||s.className||localStorage.getItem('IELTS_STUDENT_CLASS')||''}
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));document.querySelectorAll('.pane').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.getElementById('tab'+b.dataset.tab).classList.add('active')})
+document.querySelectorAll('input[type="text"],input.textans,select,input[type="radio"]').forEach(e=>{e.addEventListener('input',()=>{save();prog()});e.addEventListener('change',()=>{save();prog()})})
+document.querySelectorAll('.choose2 input').forEach(c=>c.addEventListener('change',e=>{const root=e.target.closest('.choose2'),checked=[...root.querySelectorAll('input:checked')];if(checked.length>2){e.target.checked=false;alert('Chỉ chọn tối đa 2 đáp án.')}refreshSelected();save();prog()}))
+
+document.querySelectorAll('.pane').forEach(pane=>{
+  pane.addEventListener('mouseup',()=>setTimeout(captureSelection,10));
+  pane.addEventListener('touchend',()=>setTimeout(captureSelection,100));
+  pane.addEventListener('click',e=>{
+    const mark=e.target.closest('mark.study-hl');
+    if(mark){
+      e.stopPropagation();
+      openToolsForMark(mark);
+      return;
+    }
+    if(!e.target.closest('#textTools'))document.getElementById('textTools').classList.remove('show');
+  });
+});
+hlTool.onclick=()=>{
+  if(activeMark)removeHighlight(activeMark);
+  else addAnnotation(false);
+};
+noteTool.onclick=()=>{
+  if(activeMark)toggleMarkNote(activeMark);
+  else addAnnotation(true);
+};
+document.addEventListener('scroll',()=>document.getElementById('textTools').classList.remove('show'),true);
+applySavedAnnotations();
+
+startBtn.onclick=start;studentClass.addEventListener('keydown',e=>{if(e.key==='Enter')start()});submitBtn.onclick=()=>{if(confirm('Nộp bài Listening Test 02? Sau khi nộp em sẽ không sửa được đáp án.'))submit()};resetBtn.onclick=()=>{if(confirm('Xóa đáp án và làm lại từ đầu?')){localStorage.removeItem(STORE);location.reload()}};prefill();prog();
+</script>
+<script src="../../Practice/shared/smartcom-ui.js?v=20261119-everywhere04"></script>
+<script src="../../Practice/Listening/listening-learning-tools.js?v=20261116-v6"></script><script src="../../assets/ielts-test-band.js?v=20261118-premium02"></script></body></html>

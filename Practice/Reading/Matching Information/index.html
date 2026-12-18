@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8"><script src="../../../assets/tiep-core.js?v=1"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<title>Matching Information</title>
+<style>
+:root{--ink:#191733;--muted:#75708F;--line:#FDEADD;--bg:#FEF7F2;--purple:#242151;--purple2:#F15249}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--ink)}
+.wrap{width:min(1100px,calc(100% - 24px));margin:auto}.top{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line)}
+.topin{min-height:62px;display:flex;align-items:center;justify-content:space-between;gap:12px}.back{color:#34315E;text-decoration:none;border:1px solid var(--line);padding:8px 11px;border-radius:9px;font-size:11px;font-weight:900}
+.student{font-size:11px;color:var(--muted);font-weight:800}main{padding:26px 0 50px}.hero{padding:24px;border:1px solid var(--line);border-radius:20px;background:linear-gradient(120deg,#fff,#FEF9F5);box-shadow:0 10px 28px rgba(32,29,71,.05);margin-bottom:16px}
+.eyebrow{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#FA7A43;font-weight:950}.hero h1{margin:7px 0 6px;font-size:31px;color:#1F1C45;letter-spacing:-.035em}.hero p{margin:0;color:var(--muted);font-size:12px}
+.head{display:flex;align-items:end;justify-content:space-between;gap:14px;margin:20px 0 11px}.head h2{margin:0;font-size:22px;color:#1F1C45}.head p{margin:4px 0 0;color:var(--muted);font-size:11px}.count{font-size:11px;color:#706C83;font-weight:900}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.card{display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit;padding:14px;border:1px solid var(--line);border-radius:14px;background:#fff;box-shadow:0 5px 14px rgba(32,29,71,.035);transition:.15s ease}
+.card:hover{transform:translateY(-2px);border-color:#FBC7BD;box-shadow:0 10px 22px rgba(32,29,71,.08)}.badge{flex:0 0 42px;width:42px;height:42px;border-radius:12px;background:#FEF2EA;color:#F15148;display:grid;place-items:center;font-size:10px;font-weight:950}
+.copy{flex:1;min-width:0}.copy b{display:block;font-size:13px;color:#1F1C45;margin-bottom:3px}.copy span{display:block;font-size:10.5px;color:var(--muted)}.arrow{color:#A09CB2;font-size:17px}.empty{grid-column:1/-1;padding:34px;text-align:center;background:#fff;border:1px dashed #DCDBE3;border-radius:14px;color:#7F7B92}
+@media(max-width:750px){.grid{grid-template-columns:1fr}}
+</style>
+<link rel="stylesheet" href="../../../assets/practice-catalog-v1.css?v=20261203-practice01">
+</head>
+<body class="sc-practice-catalog">
+<header class="top"><div class="wrap topin"><a class="back" href="../../">← Reading</a><b>Matching Information</b><div class="student" id="studentInfo"></div></div></header>
+<main class="wrap">
+<section class="hero"><div class="eyebrow">Reading Practice</div><h1>Matching Information</h1><p>Chọn một đề để bắt đầu luyện tập.</p></section>
+<div class="head"><div><h2>Danh sách đề</h2><p>Các đề được cập nhật tự động.</p></div><div class="count" id="count">0 đề</div></div>
+<section class="grid" id="grid"></section>
+</main>
+<script>
+const TREE=(window.TIEP_TREE_URL||(window.TIEP_TREE_URL||'https://api.github.com/repos/quangducngo0111-ops/Test/git/trees/main?recursive=1'));
+const ROOT='Practice/Reading/Matching Information/';
+function student(){try{const s=JSON.parse(localStorage.getItem('IELTS_PRACTICE_STUDENT')||'null');if(s&&s.name&&s.className)studentInfo.textContent=`${s.name} · ${s.className}`;}catch(e){}}
+function num(s){const m=String(s||'').match(/\d+/);return m?Number(m[0]):9999}
+async function load(){try{const r=await fetch(TREE,{cache:'no-store'});if(!r.ok)throw new Error(r.status);const d=await r.json();const escaped=ROOT.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');const re=new RegExp('^'+escaped+'\\d+/index\\.html$','i');const items=d.tree.filter(x=>x.type==='blob'&&re.test(x.path)).map(x=>{const folder=x.path.slice(ROOT.length).split('/')[0];return{n:num(folder),folder,url:'./'+folder+'/'};}).sort((a,b)=>a.n-b.n);count.textContent=`${items.length} đề`;grid.innerHTML=items.length?items.map(x=>`<a class="card" href="${x.url}"><div class="badge">${String(x.n).padStart(2,'0')}</div><div class="copy"><b>Matching Information ${String(x.n).padStart(2,'0')}</b><span>Reading practice</span></div><div class="arrow">→</div></a>`).join(''):'<div class="empty">Chưa có đề trong dạng bài này.</div>';}catch(e){grid.innerHTML='<div class="empty">Không tải được danh sách đề.</div>';}}
+student();load();
+</script>
+<script src="../../../Practice/shared/smartcom-ui.js?v=20261203-logicalback01"></script>
+</body>
+</html>

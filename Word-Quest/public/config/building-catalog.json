@@ -1,0 +1,5780 @@
+{
+  "version": 1,
+  "notes": {
+    "worldLayout": "Visual-only catalog. Building positions, roads, districts, map layers, collision/navigation logic, database, economy and quiz data are unchanged.",
+    "footprint": "Every visual sprite is 128px wide (4 tiles), with per-type facade heights from 108–136px. The original map anchors, districts, roads and object positions are unchanged. A 128px facade renders at least 231px on an 812px phone-landscape viewport. Wider 8x5 structures would overlap neighboring fixed map anchors spaced 112px apart, so the kit stays within about 4x4 tiles.",
+    "sign": "Every sign is baked into the building sprite. Plate is 88x16 px within a 128px-wide sprite (68.75% width); max height is 16/108=14.81% of the shortest sprite. Text is one line, <=14 chars, 12 source px; actual glyph bounds and at least 14 screen px are verified at all game viewports. High contrast, no external label.",
+    "perceptualHash": "Each rendered sprite is compared with a 128-bit difference hash: 64 adjacent-pixel comparisons of luminance plus 64 of chroma at a normalized 9x8 sample. Minimum pairwise Hamming distance is 10/128 bits (7.8%), a low but useful threshold against near-duplicate rendered silhouettes while allowing palette variation to contribute.",
+    "architecture": "Hospital is rendered as three visible window rows; office towers have four visible floors. The renderer reserves the sign plate band below the window rows so the sign does not hide those floors."
+  },
+  "signContrastMinimum": 7,
+  "perceptualHashMinDistance": 10,
+  "types": [
+    {
+      "id": "school_district::Thư viện",
+      "type": "thu-vien-school-district",
+      "name": "Thư viện",
+      "shortName": "Thư viện",
+      "district": "school_district",
+      "spriteKey": "building-school-district-thu-vien",
+      "design": "library",
+      "icon": "book",
+      "footprint": {
+        "width": 128,
+        "height": 108,
+        "anchor": "bottom-center"
+      },
+      "parts": {
+        "silhouette": "stone",
+        "roof": "arched-stone",
+        "signature": "columns-steps-books",
+        "bodyX": 18,
+        "bodyY": 44,
+        "bodyWidth": 92,
+        "bodyHeight": 64,
+        "roofHeight": 12,
+        "floors": 2,
+        "windowColumns": 2,
+        "windowRows": 1,
+        "detailPattern": 0,
+        "accentStyle": 0,
+        "roofPitch": 10,
+        "effects": [],
+        "districtAccent": "#cc933e"
+      },
+      "palette": {
+        "wall": "#c19596",
+        "wallShade": "#8d494b",
+        "roof": "#6a2544",
+        "roofLight": "#ad4373",
+        "accent": "#b86332",
+        "trim": "#f4e2b8",
+        "glass": "#91cac8",
+        "glassShade": "#315968",
+        "door": "#63452f",
+        "outline": "#263c37",
+        "signPlate": "#173b32",
+        "signText": "#fff8e8"
+      },
+      "sign": {
+        "anchor": {
+          "x": 64,
+          "y": 74
+        },
+        "plate": {
+          "x": 20,
+          "y": 66,
+          "width": 88,
+          "height": 16
+        },
+        "text": "Thư viện",
+        "fontFamily": "Be Vietnam Pro",
+        "fontSize": 12,
+        "icon": "book",
+        "material": "metal",
+        "maxChars": 14
+      },
+      "door": {
+        "x": 57,
+        "y": 84,
+        "width": 14,
+        "height": 24
+      },
+      "questLandmarkId": "school-district-thu-vien"
+    },
+    {
+      "id": "school_district::Trường học",
+      "type": "truong-hoc-school-district",
+      "name": "Trường học",
+      "shortName": "Trường học",
+      "district": "school_district",
+      "spriteKey": "building-school-district-truong-hoc",
+      "design": "school",
+      "icon": "school",
+      "footprint": {
+        "width": 128,
+        "height": 136,
+        "anchor": "bottom-center"
+      },
+      "parts": {
+        "silhouette": "clocktower",
+        "roof": "brick-gable",
+        "signature": "clocktower-flag-playyard",
+        "bodyX": 16,
+        "bodyY": 64,
+        "bodyWidth": 96,
+        "bodyHeight": 72,
+        "roofHeight": 18,
+        "floors": 3,
+        "windowColumns": 3,
+        "windowRows": 2,
+        "detailPattern": 1,
+        "accentStyle": 1,
+        "roofPitch": 12,
+        "effects": [],
+        "districtAccent": "#cc933e"
+      },
+      "palette": {
+        "wall": "#cab3a0",
+        "wallShade": "#9b7250",
+        "roof": "#7e4125",
+        "roofLight": "#b96e4b",
+        "accent": "#c8b237",
+        "trim": "#f4e2b8",
+        "glass": "#a2bdd2",
+        "glassShade": "#315968",
+        "door": "#63452f",
+        "outline": "#263c37",
+        "signPlate": "#173b32",
+        "signText": "#fff8e8"
+      },
+      "sign": {
+        "anchor": {
+          "x": 64,
+          "y": 102
+        },
+        "plate": {
+          "x": 20,
+          "y": 94,
+          "width": 88,
+          "height": 16
+        },
+        "text": "Trường học",
+        "fontFamily": "Be Vietnam Pro",
+        "fontSize": 12,
+        "icon": null,
+        "material": "wood",
+        "maxChars": 14
+      },
+      "door": {
+        "x": 57,
+        "y": 112,
+        "width": 14,
+        "height": 24
+      },
+      "questLandmarkId": "school-district-truong-hoc"
+    },
+    {
+      "id": "school_district::Trung tâm ngoại ngữ",
+      "type": "trung-tam-ngoai-ngu-school-district",
+      "name": "Trung tâm ngoại ngữ",
+      "shortName": "Trung tâm NN",
+      "district": "school_district",
+      "spriteKey": "building-school-district-trung-tam-ngoai-ngu",
+      "design": "language-academy",
+      "icon": "book",
+      "footprint": {
+        "width": 128,
+        "height": 128,
+        "anchor": "bottom-center"
+      },
+      "parts": {
+        "silhouette": "academy",
+        "roof": "mansard",
+        "signature": "bell-tower-banner",
+        "bodyX": 14,
+        "bodyY": 48,
+        "bodyWidth": 100,
+        "bodyHeight": 80,
+        "roofHeight": 14,
+        "floors": 4,
+        "windowColumns": 4,
+        "windowRows": 3,
+        "detailPattern": 2,
+        "accentStyle": 2,
+        "roofPitch": 14,
+        "effects": [],
+        "districtAccent": "#cc933e"
+      },
+      "palette": {
+        "wall": "#d4d1ab",
+        "wallShade": "#a8a357",
+        "roof": "#8b9523",
+        "roofLight": "#b6bf5a",
+        "accent": "#a0cd47",
+        "trim": "#f4e2b8",
+        "glass": "#b3b6db",
+        "glassShade": "#315968",
+        "door": "#63452f",
+        "outline": "#263c37",
+        "signPlate": "#173b32",
+        "signText": "#fff8e8"
+      },
+      "sign": {
+        "anchor": {
+          "x": 64,
+          "y": 94
+        },
+        "plate": {
+          "x": 20,
+          "y": 86,
+          "width": 88,
+          "height": 16
+        },
+        "text": "TT ngoại ngữ",
+        "fontFamily": "Be Vietnam Pro",
+        "fontSize": 12,
+        "icon": null,
+        "material": "neon",
+        "maxChars": 14
+      },
+      "door": {
+        "x": 57,
+        "y": 104,
+        "width": 14,
+        "height": 24
+      },
+      "questLandmarkId": "school-district-trung-tam-ngoai-ngu"
+    },
+    {
+      "id": "school_district::Phòng thí nghiệm",
+      "type": "phong-thi-nghiem-school-district",
+      "name": "Phòng thí nghiệm",
+      "shortName": "Phòng lab",
+      "district": "school_district",
+      "spriteKey": "building-school-district-phong-thi-nghiem",
+      "design": "laboratory",
+      "icon": "flask",
+      "footprint": {
+        "width": 128,
+        "height": 120,
+        "anchor": "bottom-center"
+      },
+      "parts": {
+        "silhouette": "sawtooth-lab",
+        "roof": "sawtooth",
+        "signature": "lab-vents-flask",
+        "bodyX": 12,
+        "bodyY": 52,
+        "bodyWidth": 104,
+        "bodyHeight": 68,
+        "roofHeight": 20,
+        "floors": 5,
+        "windowColumns": 2,
+        "windowRows": 1,
+        "detailPattern": 3,
+        "accentStyle": 3,
+        "roofPitch": 16,
+        "effects": [],
+        "districtAccent": "#cc933e"
+      },
+      "palette": {
+        "wall": "#c8968d",
+        "wallShade": "#af6f64",
+        "roof": "#976e35",
+        "roofLight": "#ad8143",
+        "accent": "#d19a57",
+        "trim": "#f4e2b8",
+        "glass": "#91c1ca",
+        "glassShade": "#315968",
+        "door": "#63452f",
+        "outline": "#263c37",
+        "signPlate": "#173b32",
+        "signText": "#fff8e8"
+      },
+      "sign": {
+        "anchor": {
+          "x": 64,
+          "y": 86
+        },
+        "plate": {
+          "x": 20,
+          "y": 78,
+          "width": 88,
+          "height": 16
+        },
+        "text": "Phòng lab",
+        "fontFamily": "Be Vietnam Pro",
+        "fontSize": 12,
+        "icon": null,
+        "material": "wood",
+        "maxChars": 14
+      },
+      "door": {
+        "x": 57,
+        "y": 96,
+        "width": 14,
+        "height": 24
+      },
+      "questLandmarkId": "school-district-phong-thi-nghiem"
+    },
+    {
+      "id": "office_row::Văn phòng tuyển dụng",
+      "type": "van-phong-tuyen-dung-office-row",
+      "name": "Văn phòng tuyển dụng",
+      "shortName": "Tuyển dụng",
+      "district": "office_row",
+      "spriteKey": "building-office-row-van-phong-tuyen-dung",
+      "design": "recruitment-office",
+      "icon": "briefcase",
+      "footprint": {
+        "width": 128,
+        "height": 144,
+        "anchor": "bottom-center"
+      },
+      "parts": {
+        "silhouette": "glass-office",
+        "roof": "flat",
+        "signature": "canopy-lobby",
+        "bodyX": 10,
+        "bodyY": 40,
+        "bodyWidth": 108,
+        "bodyHeight": 104,
+        "roofHeight": 16,
+        "floors": 4,
+        "windowColumns": 3,
+        "windowRows": 2,
+        "detailPattern": 4,
+        "accentStyle": 4,
+        "roofPitch": 10,
+        "effects": [],
+        "districtAccent": "#3e72cc"
+      },
+      "palette": {
+        "wall": "#99acd1",
+        "wallShade": "#49608d",
+        "roof": "#205b6f",
+        "roofLight": "#4b9eb9",
+        "accent": "#3b32b8",
+        "trim": "#f4e2b8",
+        "glass": "#d2c2a2",
+        "glassShade": "#315968",
+        "door": "#63452f",
+        "outline": "#263c37",
+        "signPlate": "#173b32",
+        "signText": "#fff8e8"
+      },
+      "sign": {
+        "anchor": {
+          "x": 64,
+          "y": 110
+        },
+        "plate": {
+          "x": 20,
+          "y": 102,
+          "width": 88,
+          "height": 16
+        },
+        "text": "Tuyển dụng",
+        "fontFamily": "Be Vietnam Pro",
+        "fontSize": 12,
+        "icon": null,
+        "material": "neon",
+        "maxChars": 14
+      },
+      "door": {
+        "x": 57,
+        "y": 120,
+        "width": 14,
+        "height": 24
+      },
+      "questLandmarkId": "office-row-van-phong-tuyen-dung"
+    },
+    {
+      "id": "office_row::Bưu điện",
+      "type": "buu-dien-office-row",
+      "name": "Bưu điện",
+      "shortName": "Bưu điện",
+      "district": "office_row",
+      "spriteKey": "building-office-row-buu-dien",
+      "design": "post-office",
+      "icon": "mail",
+      "footprint": {
+        "width": 128,
+        "height": 112,
+        "anchor": "bottom-center"
+      },
+      "parts": {
+        "silhouette": "post-hall",
+        "roof": "hip",
+        "signature": "mailbox-postmark",
+        "bodyX": 18,
+        "bodyY": 48,
+        "bodyWidth": 92,
+        "bodyHeight": 64,
+        "roofHeight": 12,
+        "floors": 2,
+        "windowColumns": 4,
+        "windowRows": 3,
+        "detailPattern": 5,
+        "accentStyle": 5,
+        "roofPitch": 12,
+        "effects": [],
+        "districtAccent": "#3e72cc"
+      },
+      "palette": {
+        "wall": "#b4afd0",
+        "wallShade": "#5b509b",
+        "roof": "#211f84",
+        "roofLight": "#5b5abf",
+        "accent": "#8737c8",
+        "trim": "#f4e2b8",
+        "glass": "#d5dbb3",
+        "glassShade": "#315968",
+        "door": "#63452f",
+        "outline": "#263c37",
+        "signPlate": "#173b32",
+        "signText": "#fff8e8"
+      },
+      "sign": {
+        "anchor": {
+          "x": 64,
+          "y": 78
+        },
+        "plate": {
+          "x": 20,
+          "y": 70,
+          "width": 88,
+          "height": 16
+        },
+        "text": "Bưu điện",
+        "fontFamily": "Be Vietnam Pro",
+        "fontSize": 12,
+        "icon": null,
+        "material": "wood",
+        "maxChars": 14
+      },
+      "door": {
+        "x": 57,
+        "y": 88,
+        "width": 14,
+        "height": 24
+      },
+      "questLandmarkId": "office-row-buu-dien"
+    },
+    {
+      "id": "office_row::Trung tâm nghề nghiệp",
+      "type": "trung-tam-nghe-nghiep-office-row",
+      "name": "Trung tâm nghề nghiệp",
+      "shortName": "Nghề nghiệp",
+      "district": "office_row",
+      "spriteKey": "building-office-row-trung-tam-nghe-nghiep",
+      "design": "career-centre",
+      "icon": "briefcase",
+      "footprint": {
+        "width": 128,
+        "height": 144,
+        "anchor": "bottom-center"
+      },
+      "parts": {
+        "silhouette": "stepped-office",
+        "roof": "stepped",
+        "signature": "career-sign-banner",
+        "bodyX": 16,
+        "bodyY": 40,
+        "bodyWidth": 96,
+        "bodyHeight": 104,
+        "roofHeight": 18,
+        "floors": 4,
+        "windowColumns": 2,
+        "windowRows": 1,
+        "detailPattern": 6,
+        "accentStyle": 0,
+        "roofPitch": 14,
+        "effects": [],
+        "districtAccent": "#3e72cc"
+      },
+      "palette": {
+        "wall": "#92b1c3",
+        "wallShade": "#578aa8",
+        "roof": "#305a88",
+        "roofLight": "#4376ad",
+        "accent": "#4766cd",
+        "trim": "#f4e2b8",
+        "glass": "#caa691",
+        "glassShade": "#315968",
+        "door": "#63452f",
+        "outline": "#263c37",
+        "signPlate": "#173b32",
+        "signText": "#fff8e8"
+      },
+      "sign": {
+        "anchor": {
+          "x": 64,
+          "y": 110
+        },
+        "plate": {
+          "x": 20,
+          "y": 102,
+          "width": 88,
+          "height": 16
+        },
+        "text": "Nghề nghiệp",
+        "fontFamily": "Be Vietnam Pro",
+        "fontSize": 12,
+        "icon": null,
+        "material": "neon",
+        "maxChars": 14
+      },
+      "door": {
+        "x": 57,
+        "y": 120,
+        "width": 14,
+        "height": 24
+      },
+      "questLandmarkId": "office-row-trung-tam-nghe-nghiep"
+    },
+    {
+      "id": "office_row::Phòng họp",
+      "type": "phong-hop-office-row",
+      "name": "Phòng họp",
+      "shortName": "Phòng họp",
+      "district": "office_row",
+      "spriteKey": "building-office-row-phong-hop",
+      "design": "meeting-house",
+      "icon": "people",
+      "footprint": {
+        "width": 128,
+        "height": 136,
+        "anchor": "bottom-center"
+      },
+      "parts": {
+        "silhouette": "pavilion",
+        "roof": "canopy",
+        "signature": "conference-windows",
+        "bodyX": 14,
+        "bodyY": 56,
+        "bodyWidth": 100,
+        "bodyHeight": 80,
+        "roofHeight": 14,
+        "floors": 4,
+        "windowColumns": 3,
+        "windowRows": 2,
+        "detailPattern": 7,
+        "accentStyle": 1,
+        "roofPitch": 16,
+        "effects": [],
+        "districtAccent": "#3e72cc"
+      },
+      "palette": {
+        "wall": "#9da4cd",
+        "wallShade": "#646faf",
+        "roof": "#4e2e9e",
+        "roofLight": "#6a4bb9",
+        "accent": "#7557d1",
+        "trim": "#f4e2b8",
+        "glass": "#d2cba2",
+        "glassShade": "#315968",
+        "door": "#63452f",
+        "outline": "#263c37",
+        "signPlate": "#173b32",
+        "signText": "#fff8e8"
+      },
+      "sign": {
+        "anchor": {
+          "x": 64,
+          "y": 102
+        },
+        "plate": {
+          "x": 20,
+          "y": 94,
+          "width": 88,
+          "height": 16
+        },
+        "text": "Phòng họp",
+        "fontFamily": "Be Vietnam Pro",
+        "fontSize": 12,
+        "icon": null,
+        "material": "wood",
+        "maxChars": 14
+      },
+      "door": {
+        "x": 57,
+        "y": 112,
+        "width": 14,
+        "height": 24
+      },
+      "questLandmarkId": "office-row-phong-hop"
+    },
+    {
+      "id": "tech_park::Cửa hàng máy tính",
+      "type": "cua-hang-may-tinh-tech-park",
+      "name": "Cửa hàng máy tính",
+      "shortName": "Máy tính",
+      "district": "tech_park",
+      "spriteKey": "building-tech-park-cua-hang-may-tinh",
+      "design": "computer-shop",
+      "icon": "monitor",
+      "footprint": {
+        "width": 128,
+        "height": 136,
+        "anchor": "bottom-center"
+      },
+      "parts": {
+        "silhouette": "retail-glass",
+        "roof": "flat",
+        "signature": "display-screens",
+        "bodyX": 12,
+        "bodyY": 68,
+        "bodyWidth": 104,
+        "bodyHeight": 68,
+        "roofHeight": 20,
+        "floors": 5,
+        "windowColumns": 4,
+        "windowRows": 3,
+        "detailPattern": 0,
+        "accentStyle": 2,
+        "roofPitch": 10,
+        "effects": [],
+        "districtAccent": "#3ec2cc"
+      },
+      "palette": {
+        "wall": "#a9d6bf",
+        "wallShade": "#498d6b",
+        "roof": "#1b7423",
+        "roofLight": "#5abf62",
+        "accent": "#32b8ab",
+        "trim": "#f4e2b8",
+        "glass": "#dbb3c7",
+        "glassShade": "#315968",
+        "door": "#63452f",
+        "outline": "#263c37",
+        "signPlate": "#173b32",
+        "signText": "#fff8e8"
+      },
+      "sign": {
+        "anchor": {
+          "x": 64,
+          "y": 102
+        },
+        "plate": {
+          "x": 20,
+          "y": 94,
+          "width": 88,
+          "height": 16
+        },
+        "text": "Máy tính",
+        "fontFamily": "Be Vietnam Pro",
+        "fontSize": 12,
+        "icon": null,
+        "material": "neon",
+        "maxChars": 14
+      },
+      "door": {
+        "x": 57,
+        "y": 112,
+        "width": 14,
+        "height": 24
+      },
+      "questLandmarkId": "tech-park-cua-hang-may-tinh"
+    },
+    {
+      "id": "tech_park::Phòng công nghệ",
+      "type": "phong-cong-nghe-tech-park",
+      "name": "Phòng công nghệ",
+      "shortName": "Công nghệ",
+      "district": "tech_park",
+      "spriteKey": "building-tech-park-phong-cong-nghe",
+      "design": "innovation-lab",
+      "icon": "chip",
+      "footprint": {
+        "width": 128,
+        "height": 128,
+        "anchor": "bottom-center"
+      },
+      "parts": {
+        "silhouette": "neon-glass",
+        "roof": "glass",
+        "signature": "satellite-solar-neon",
+        "bodyX": 10,
+        "bodyY": 52,
+        "bodyWidth": 108,
+        "bodyHeight": 76,
+        "roofHeight": 16,
+        "floors": 1,
+        "windowColumns": 2,
+        "windowRows": 1,
+        "detailPattern": 1,
+        "accentStyle": 3,
+        "roofPitch": 12,
+        "effects": [],
+        "districtAccent": "#3ec2cc"
+      },
+      "palette": {
+        "wall": "#8bcbca",
+        "wallShade": "#509b9a",
+        "roof": "#2a796d",
+        "roofLight": "#43ad9d",
+        "accent": "#3790c8",
+        "trim": "#f4e2b8",
+        "glass": "#ca9192",
+        "glassShade": "#315968",
+        "door": "#63452f",
+        "outline": "#263c37",
+        "signPlate": "#173b32",
+        "signText": "#fff8e8"
+      },
+      "sign": {
+        "anchor": {
+          "x": 64,
+          "y": 94
+        },
+        "plate": {
+          "x": 20,
+          "y": 86,
+          "width": 88,
+          "height": 16
+        },
+        "text": "Công nghệ",
+        "fontFamily": "Be Vietnam Pro",
+        "fontSize": 12,
+        "icon": null,
+        "material": "wood",
+        "maxChars": 14
+      },
+      "door": {
+        "x": 57,
+        "y": 104,
+        "width": 14,
+        "height": 24
+      },
+      "questLandmarkId": "tech-park-phong-cong-nghe"
+    },
+    {
+      "id": "tech_park::Trung tâm sửa chữa",
+      "type": "trung-tam-sua-chua-tech-park",
+      "name": "Trung tâm sửa chữa",
+      "shortName": "Sửa chữa",
+      "district": "tech_park",
+      "spriteKey": "building-tech-park-trung-tam-sua-chua",
+      "design": "repair-workshop",
+      "icon": "wrench",
+      "footprint": {
+        "width": 128,
+        "height": 120,
+        "anchor": "bottom-center"
+      },
+      "parts": {
+        "silhouette": "workshop",
+        "roof": "shed",
+        "signature": "tools-bay",
+        "bodyX": 18,
+        "bodyY": 56,
+        "bodyWidth": 92,
+        "bodyHeight": 64,
+        "roofHeight": 12,
+        "floors": 2,
+        "windowColumns": 3,
+        "windowRows": 2,
+        "detailPattern": 2,
+        "accentStyle": 4,
+        "roofPitch": 14,
+        "effects": [],
+        "districtAccent": "#3ec2cc"
+      },
+      "palette": {
+        "wall": "#a2b6c8",
+        "wallShade": "#5782a8",
+        "roof": "#29508e",
+        "roofLight": "#4b75b9",
+        "accent": "#4759cd",
+        "trim": "#f4e2b8",
+        "glass": "#d2b9a2",
+        "glassShade": "#315968",
+        "door": "#63452f",
+        "outline": "#263c37",
+        "signPlate": "#173b32",
+        "signText": "#fff8e8"
+      },
+      "sign": {
+        "anchor": {
+          "x": 64,
+          "y": 86
+        },
+        "plate": {
+          "x": 20,
+          "y": 78,
+          "width": 88,
+          "height": 16
+        },
+        "text": "Sửa chữa",
+        "fontFamily": "Be Vietnam Pro",
+        "fontSize": 12,
+        "icon": null,
+        "material": "neon",
+        "maxChars": 14
+      },
+      "door": {
+        "x": 57,
+        "y": 96,
+        "width": 14,
+        "height": 24
+      },
+      "questLandmarkId": "tech-park-trung-tam-sua-chua"
+    },
+    {
+      "id": "tech_park::Phòng robot",
+      "type": "phong-robot-tech-park",
+      "name": "Phòng robot",
+      "shortName": "Phòng robot",
+      "district": "tech_park",
+      "spriteKey": "building-tech-park-phong-robot",
+      "design": "robotics-centre",
+      "icon": "robot",
+      "footprint": {
+        "width": 128,
+        "height": 112,
+        "anchor": "bottom-center"
+      },
+      "parts": {
+        "silhouette": "robotics-tower",
+        "roof": "dome",
+        "signature": "robot-arm-antenna",
+        "bodyX": 16,
+        "bodyY": 40,
+        "bodyWidth": 96,
+        "bodyHeight": 72,
+        "roofHeight": 18,
+        "floors": 3,
+        "windowColumns": 4,
+        "windowRows": 3,
+        "detailPattern": 3,
+        "accentStyle": 5,
+        "roofPitch": 16,
+        "effects": [],
+        "districtAccent": "#3ec2cc"
+      },
+      "palette": {
+        "wall": "#add2c6",
+        "wallShade": "#64af97",
+        "roof": "#2796a5",
+        "roofLight": "#5ab3bf",
+        "accent": "#57c7d1",
+        "trim": "#f4e2b8",
+        "glass": "#dbb3c0",
+        "glassShade": "#315968",
+        "door": "#63452f",
+        "outline": "#263c37",
+        "signPlate": "#173b32",
+        "signText": "#fff8e8"
+      },
+      "sign": {
+        "anchor": {
+          "x": 64,
+          "y": 78
+        },
+        "plate": {
+          "x": 20,
+          "y": 70,
+          "width": 88,
+          "height": 16
+        },
+        "text": "Phòng robot",
+        "fontFamily": "Be Vietnam Pro",
+        "fontSize": 12,
+        "icon": null,
+        "material": "wood",
+        "maxChars": 14
+      },
+      "door": {
+        "x": 57,
+        "y": 88,
+        "width": 14,
+        "height": 24
+      },
+      "questLandmarkId": "tech-park-phong-robot"
+    },
+    {
+      "id": "green_valley::Vườn sinh thái",
+      "type": "vuon-sinh-thai-green-valley",
+      "name": "Vườn sinh thái",
+      "shortName": "Vườn sinh thái",
+      "district": "green_valley",
+      "spriteKey": "building-green-valley-vuon-sinh-thai",
+      "design": "eco-garden",
+      "icon": "leaf",
+      "footprint": {
+        "width": 128,
+        "height": 112,
+        "anchor": "bottom-center"
+      },
+      "parts": {
+        "silhouette": "greenhouse",
+        "roof": "greenhouse",
+        "signature": "greenhouse-planters",
+        "bodyX": 14,
+        "bodyY": 32,
+        "bodyWidth": 100,
+        "bodyHeight": 80,
+        "roofHeight": 14,
+        "floors": 4,
+        "windowColumns": 2,
+        "windowRows": 1,
+        "detailPattern": 4,
+        "accentStyle": 0,
+        "roofPitch": 10,
+        "effects": [],
+        "districtAccent": "#51cc3e"
+      },
+      "palette": {
+        "wall": "#92c690",
+        "wallShade": "#4b8d49",
+        "roof": "#446a25",
+        "roofLight": "#73ad43",
+        "accent": "#32b863",
+        "trim": "#f4e2b8",
+        "glass": "#c891ca",
+        "glassShade": "#315968",
+        "door": "#63452f",
+        "outline": "#263c37",
+        "signPlate": "#173b32",
+        "signText": "#fff8e8"
+      },
+      "sign": {
+        "anchor": {
+          "x": 64,
+          "y": 78
+        },
+        "plate": {
+          "x": 20,
+          "y": 70,
+          "width": 88,
+          "height": 16
+        },
+        "text": "Vườn xanh",
+        "fontFamily": "Be Vietnam Pro",
+        "fontSize": 12,
+        "icon": null,
+        "material": "neon",
+        "maxChars": 14
+      },
+      "door": {
+        "x": 57,
+        "y": 88,
+        "width": 14,
+        "height": 24
+      },
+      "questLandmarkId": "green-valley-vuon-sinh-thai"
+    },
+    {
+      "id": "green_valley::Trung tâm tái chế",
+      "type": "trung-tam-tai-che-green-valley",
+      "name": "Trung tâm tái chế",
+      "shortName": "Tái chế",
+      "district": "green_valley",
+      "spriteKey": "building-green-valley-trung-tam-tai-che",
+      "design": "recycling-centre",
+      "icon": "recycle",
+      "footprint": {
+        "width": 128,
+        "height": 108,
+        "anchor": "bottom-center"
+      },
+      "parts": {
+        "silhouette": "industrial-hall",
+        "roof": "flat",
+        "signature": "sorting-bins-recycle",
+        "bodyX": 12,
+        "bodyY": 40,
+        "bodyWidth": 104,
+        "bodyHeight": 68,
+        "roofHeight": 20,
+        "floors": 5,
+        "windowColumns": 3,
+        "windowRows": 2,
+        "detailPattern": 5,
+        "accentStyle": 1,
+        "roofPitch": 12,
+        "effects": [],
+        "districtAccent": "#51cc3e"
+      },
+      "palette": {
+        "wall": "#9bcfb2",
+        "wallShade": "#509b72",
+        "roof": "#257e41",
+        "roofLight": "#4bb96e",
+        "accent": "#37c8b2",
+        "trim": "#f4e2b8",
+        "glass": "#d2a2bd",
+        "glassShade": "#315968",
+        "door": "#63452f",
+        "outline": "#263c37",
+        "signPlate": "#173b32",
+        "signText": "#fff8e8"
+      },
+      "sign": {
+        "anchor": {
+          "x": 64,
+          "y": 74
+        },
+        "plate": {
+          "x": 20,
+          "y": 66,
+          "width": 88,
+          "height": 16
+        },
+        "text": "Tái chế",
+        "fontFamily": "Be Vietnam Pro",
+        "fontSize": 12,
+        "icon": "recycle",
+        "material": "metal",
+        "maxChars": 14
+      },
+      "door": {
+        "x": 57,
+        "y": 84,
+        "width": 14,
+        "height": 24
+      },
+      "questLandmarkId": "green-valley-trung-tam-tai-che"
+    },
+    {
+      "id": "green_valley::Nông trại xanh",
+      "type": "nong-trai-xanh-green-valley",
+      "name": "Nông trại xanh",
+      "shortName": "Nông trại",
+      "district": "green_valley",
+      "spriteKey": "building-green-valley-nong-trai-xanh",
+      "design": "farmhouse",
+      "icon": "leaf",
+      "footprint": {
+        "width": 128,
+        "height": 136,
+        "anchor": "bottom-center"
+      },
+      "parts": {
+        "silhouette": "farmhouse",
+        "roof": "red-hip",
+        "signature": "farm-windmill-greenhouse-bins",
+        "bodyX": 10,
+        "bodyY": 60,
+        "bodyWidth": 108,
+        "bodyHeight": 76,
+        "roofHeight": 16,
+        "floors": 1,
+        "windowColumns": 4,
+        "windowRows": 3,
+        "detailPattern": 6,
+        "accentStyle": 2,
+        "roofPitch": 14,
+        "effects": [],
+        "districtAccent": "#51cc3e"
+      },
+      "palette": {
+        "wall": "#b7d7a7",
+        "wallShade": "#72a857",
+        "roof": "#389523",
+        "roofLight": "#6cbf5a",
+        "accent": "#47cd50",
+        "trim": "#f4e2b8",
+        "glass": "#cdb3db",
+        "glassShade": "#315968",
+        "door": "#63452f",
+        "outline": "#263c37",
+        "signPlate": "#173b32",
+        "signText": "#fff8e8"
+      },
+      "sign": {
+        "anchor": {
+          "x": 64,
+          "y": 102
+        },
+        "plate": {
+          "x": 20,
+          "y": 94,
+          "width": 88,
+          "height": 16
+        },
+        "text": "Nông trại",
+        "fontFamily": "Be Vietnam Pro",
+        "fontSize": 12,
+        "icon": null,
+        "material": "neon",
+        "maxChars": 14
+      },
+      "door": {
+        "x": 57,
+        "y": 112,
+        "width": 14,
+        "height": 24
+      },
+      "questLandmarkId": "green-valley-nong-trai-xanh"
+    },
+    {
+      "id": "green_valley::Trạm bảo tồn",
+      "type": "tram-bao-ton-green-valley",
+      "name": "Trạm bảo tồn",
+      "shortName": "Bảo tồn",
+      "district": "green_valley",
+      "spriteKey": "building-green-valley-tram-bao-ton",
+      "design": "conservation-station",
+      "icon": "tree",
+      "footprint": {
+        "width": 128,
+        "height": 128,
+        "anchor": "bottom-center"
+      },
+      "parts": {
+        "silhouette": "ranger-cabin",
+        "roof": "timber-gable",
+        "signature": "birdhouse-sign-plants",
+        "bodyX": 18,
+        "bodyY": 64,
+        "bodyWidth": 92,
+        "bodyHeight": 64,
+        "roofHeight": 12,
+        "floors": 2,
+        "windowColumns": 2,
+        "windowRows": 1,
+        "detailPattern": 7,
+        "accentStyle": 3,
+        "roofPitch": 16,
+        "effects": [],
+        "districtAccent": "#51cc3e"
+      },
+      "palette": {
+        "wall": "#95c19c",
+        "wallShade": "#64af6f",
+        "roof": "#35976e",
+        "roofLight": "#43ad81",
+        "accent": "#57d19a",
+        "trim": "#f4e2b8",
+        "glass": "#ca91c1",
+        "glassShade": "#315968",
+        "door": "#63452f",
+        "outline": "#263c37",
+        "signPlate": "#173b32",
+        "signText": "#fff8e8"
+      },
+      "sign": {
+        "anchor": {
+          "x": 64,
+          "y": 94
+        },
+        "plate": {
+          "x": 20,
+          "y": 86,
+          "width": 88,
+          "height": 16
+        },
+        "text": "Bảo tồn",
+        "fontFamily": "Be Vietnam Pro",
+        "fontSize": 12,
+        "icon": null,
+        "material": "wood",
+        "maxChars": 14
+      },
+      "door": {
+        "x": 57,
+        "y": 104,
+        "width": 14,
+        "height": 24
+      },
+      "questLandmarkId": "green-valley-tram-bao-ton"
+    },
+    {
+      "id": "castle_hill::Lâu đài lớp",
+      "type": "lau-dai-lop-castle-hill",
+      "name": "Lâu đài lớp",
+      "shortName": "Lâu đài lớp",
+      "district": "castle_hill",
+      "spriteKey": "building-castle-hill-lau-dai-lop",
+      "design": "class-castle",
+      "icon": "crown",
+      "footprint": {
+        "width": 128,
+        "height": 128,
+        "anchor": "bottom-center"
+      },
+      "parts": {
+        "silhouette": "castle",
+        "roof": "turrets",
+        "signature": "castle-flags-battlements",
+        "bodyX": 16,
+        "bodyY": 56,
+        "bodyWidth": 96,
+        "bodyHeight": 72,
+        "roofHeight": 18,
+        "floors": 3,
+        "windowColumns": 3,
+        "windowRows": 2,
+        "detailPattern": 0,
+        "accentStyle": 4,
+        "roofPitch": 10,
+        "effects": [],
+        "districtAccent": "#853ecc"
+      },
+      "palette": {
+        "wall": "#a0a0ca",
+        "wallShade": "#49498d",
+        "roof": "#20416f",
+        "roofLight": "#4b79b9",
+        "accent": "#6832b8",
+        "trim": "#f4e2b8",
+        "glass": "#d2d2a2",
+        "glassShade": "#315968",
+        "door": "#63452f",
+        "outline": "#263c37",
+        "signPlate": "#173b32",
+        "signText": "#fff8e8"
+      },
+      "sign": {
+        "anchor": {
+          "x": 64,
+          "y": 94
+        },
+        "plate": {
+          "x": 20,
+          "y": 86,
+          "width": 88,
+          "height": 16
+        },
+        "text": "Lâu đài lớp",
+        "fontFamily": "Be Vietnam Pro",
+        "fontSize": 12,
+        "icon": null,
+        "material": "neon",
+        "maxChars": 14
+      },
+      "door": {
+        "x": 57,
+        "y": 104,
+        "width": 14,
+        "height": 24
+      },
+      "questLandmarkId": "castle-hill-lau-dai-lop"
+    },
+    {
+      "id": "castle_hill::Phòng học",
+      "type": "phong-hoc-castle-hill",
+      "name": "Phòng học",
+      "shortName": "Phòng học",
+      "district": "castle_hill",
+      "spriteKey": "building-castle-hill-phong-hoc",
+      "design": "classroom",
+      "icon": "school",
+      "footprint": {
+        "width": 128,
+        "height": 120,
+        "anchor": "bottom-center"
+      },
+      "parts": {
+        "silhouette": "brick-school",
+        "roof": "gable",
+        "signature": "school-yard-banner",
+        "bodyX": 14,
+        "bodyY": 40,
+        "bodyWidth": 100,
+        "bodyHeight": 80,
+        "roofHeight": 14,
+        "floors": 3,
+        "windowColumns": 4,
+        "windowRows": 3,
+        "detailPattern": 1,
+        "accentStyle": 5,
+        "roofPitch": 12,
+        "effects": [],
+        "districtAccent": "#853ecc"
+      },
+      "palette": {
+        "wall": "#bfabd4",
+        "wallShade": "#74509b",
+        "roof": "#421f84",
+        "roofLight": "#7d5abf",
+        "accent": "#b737c8",
+        "trim": "#f4e2b8",
+        "glass": "#c8dbb3",
+        "glassShade": "#315968",
+        "door": "#63452f",
+        "outline": "#263c37",
+        "signPlate": "#173b32",
+        "signText": "#fff8e8"
+      },
+      "sign": {
+        "anchor": {
+          "x": 64,
+          "y": 86
+        },
+        "plate": {
+          "x": 20,
+          "y": 78,
+          "width": 88,
+          "height": 16
+        },
+        "text": "Phòng học",
+        "fontFamily": "Be Vietnam Pro",
+        "fontSize": 12,
+        "icon": null,
+        "material": "wood",
+        "maxChars": 14
+      },
+      "door": {
+        "x": 57,
+        "y": 96,
+        "width": 14,
+        "height": 24
+      },
+      "questLandmarkId": "castle-hill-phong-hoc"
+    },
+    {
+      "id": "castle_hill::Kho vật phẩm",
+      "type": "kho-vat-pham-castle-hill",
+      "name": "Kho vật phẩm",
+      "shortName": "Kho đồ",
+      "district": "castle_hill",
+      "spriteKey": "building-castle-hill-kho-vat-pham",
+      "design": "item-depot",
+      "icon": "box",
+      "footprint": {
+        "width": 128,
+        "height": 112,
+        "anchor": "bottom-center"
+      },
+      "parts": {
+        "silhouette": "warehouse",
+        "roof": "sawtooth",
+        "signature": "crate-stack-loading",
+        "bodyX": 12,
+        "bodyY": 44,
+        "bodyWidth": 104,
+        "bodyHeight": 68,
+        "roofHeight": 20,
+        "floors": 5,
+        "windowColumns": 2,
+        "windowRows": 1,
+        "detailPattern": 2,
+        "accentStyle": 0,
+        "roofPitch": 14,
+        "effects": [],
+        "districtAccent": "#853ecc"
+      },
+      "palette": {
+        "wall": "#c68dc8",
+        "wallShade": "#a657a8",
+        "roof": "#88307e",
+        "roofLight": "#ad43a0",
+        "accent": "#cd479c",
+        "trim": "#f4e2b8",
+        "glass": "#93ca91",
+        "glassShade": "#315968",
+        "door": "#63452f",
+        "outline": "#263c37",
+        "signPlate": "#173b32",
+        "signText": "#fff8e8"
+      },
+      "sign": {
+        "anchor": {
+          "x": 64,
+          "y": 78
+        },
+        "plate": {
+          "x": 20,
+          "y": 70,
+          "width": 88,
+          "height": 16
+        },
+        "text": "Kho đồ",
+        "fontFamily": "Be Vietnam Pro",
+        "fontSize": 12,
+        "icon": null,
+        "material": "neon",
+        "maxChars": 14
+      },
+      "door": {
+        "x": 57,
+        "y": 88,
+        "width": 14,
+        "height": 24
+      },
+      "questLandmarkId": "castle-hill-kho-vat-pham"
+    },
+    {
+      "id": "castle_hill::Sân luyện tập",
+      "type": "san-luyen-tap-castle-hill",
+      "name": "Sân luyện tập",
+      "shortName": "Sân tập",
+      "district": "castle_hill",
+      "spriteKey": "building-castle-hill-san-luyen-tap",
+      "design": "training-arena",
+      "icon": "target",
+      "footprint": {
+        "width": 128,
+        "height": 108,
+        "anchor": "bottom-center"
+      },
+      "parts": {
+        "silhouette": "arena",
+        "roof": "open-canopy",
+        "signature": "practice-target-banner",
+        "bodyX": 10,
+        "bodyY": 32,
+        "bodyWidth": 108,
+        "bodyHeight": 76,
+        "roofHeight": 16,
+        "floors": 1,
+        "windowColumns": 3,
+        "windowRows": 2,
+        "detailPattern": 3,
+        "accentStyle": 1,
+        "roofPitch": 16,
+        "effects": [],
+        "districtAccent": "#853ecc"
+      },
+      "palette": {
+        "wall": "#a399d1",
+        "wallShade": "#7264af",
+        "roof": "#732e9e",
+        "roofLight": "#8f4bb9",
+        "accent": "#9e57d1",
+        "trim": "#f4e2b8",
+        "glass": "#c9d2a2",
+        "glassShade": "#315968",
+        "door": "#63452f",
+        "outline": "#263c37",
+        "signPlate": "#173b32",
+        "signText": "#fff8e8"
+      },
+      "sign": {
+        "anchor": {
+          "x": 64,
+          "y": 74
+        },
+        "plate": {
+          "x": 20,
+          "y": 66,
+          "width": 88,
+          "height": 16
+        },
+        "text": "Sân tập",
+        "fontFamily": "Be Vietnam Pro",
+        "fontSize": 12,
+        "icon": null,
+        "material": "wood",
+        "maxChars": 14
+      },
+      "door": {
+        "x": 57,
+        "y": 84,
+        "width": 14,
+        "height": 24
+      },
+      "questLandmarkId": "castle-hill-san-luyen-tap"
+    },
+    {
+      "id": "hospital_quarter::Bệnh viện",
+      "type": "benh-vien-hospital-quarter",
+      "name": "Bệnh viện",
+      "shortName": "Bệnh viện",
+      "district": "hospital_quarter",
+      "spriteKey": "building-hospital-quarter-benh-vien",
+      "design": "hospital",
+      "icon": "cross",
+      "footprint": {
+        "width": 128,
+        "height": 136,
+        "anchor": "bottom-center"
+      },
+      "parts": {
+        "silhouette": "medical-tower",
+        "roof": "flat-parapet",
+        "signature": "hospital-cross-ambulance",
+        "bodyX": 18,
+        "bodyY": 40,
+        "bodyWidth": 92,
+        "bodyHeight": 96,
+        "roofHeight": 12,
+        "floors": 3,
+        "windowColumns": 4,
+        "windowRows": 3,
+        "detailPattern": 4,
+        "accentStyle": 2,
+        "roofPitch": 10,
+        "effects": [],
+        "districtAccent": "#3eaacc"
+      },
+      "palette": {
+        "wall": "#afc3d0",
+        "wallShade": "#49728d",
+        "roof": "#1b7472",
+        "roofLight": "#5abfbd",
+        "accent": "#324db8",
+        "trim": "#f4e2b8",
+        "glass": "#dbc3b3",
+        "glassShade": "#315968",
+        "door": "#63452f",
+        "outline": "#263c37",
+        "signPlate": "#173b32",
+        "signText": "#fff8e8"
+      },
+      "sign": {
+        "anchor": {
+          "x": 64,
+          "y": 102
+        },
+        "plate": {
+          "x": 20,
+          "y": 94,
+          "width": 88,
+          "height": 16
+        },
+        "text": "Bệnh viện",
+        "fontFamily": "Be Vietnam Pro",
+        "fontSize": 12,
+        "icon": "cross",
+        "material": "metal",
+        "maxChars": 14
+      },
+      "door": {
+        "x": 57,
+        "y": 112,
+        "width": 14,
+        "height": 24
+      },
+      "questLandmarkId": "hospital-quarter-benh-vien"
+    },
+    {
+      "id": "hospital_quarter::Hiệu thuốc",
+      "type": "hieu-thuoc-hospital-quarter",
+      "name": "Hiệu thuốc",
+      "shortName": "Hiệu thuốc",
+      "district": "hospital_quarter",
+      "spriteKey": "building-hospital-quarter-hieu-thuoc",
+      "design": "pharmacy",
+      "icon": "cross",
+      "footprint": {
+        "width": 128,
+        "height": 136,
+        "anchor": "bottom-center"
+      },
+      "parts": {
+        "silhouette": "compact-pharmacy",
+        "roof": "mansard",
+        "signature": "pharmacy-green-cross-mortar",
+        "bodyX": 16,
+        "bodyY": 64,
+        "bodyWidth": 96,
+        "bodyHeight": 72,
+        "roofHeight": 18,
+        "floors": 3,
+        "windowColumns": 2,
+        "windowRows": 1,
+        "detailPattern": 5,
+        "accentStyle": 3,
+        "roofPitch": 12,
+        "effects": [],
+        "districtAccent": "#3eaacc"
+      },
+      "palette": {
+        "wall": "#92c3b1",
+        "wallShade": "#509b7e",
+        "roof": "#2a7950",
+        "roofLight": "#43ad76",
+        "accent": "#37c6c8",
+        "trim": "#f4e2b8",
+        "glass": "#ca91a7",
+        "glassShade": "#315968",
+        "door": "#63452f",
+        "outline": "#263c37",
+        "signPlate": "#173b32",
+        "signText": "#fff8e8"
+      },
+      "sign": {
+        "anchor": {
+          "x": 64,
+          "y": 102
+        },
+        "plate": {
+          "x": 20,
+          "y": 94,
+          "width": 88,
+          "height": 16
+        },
+        "text": "Hiệu thuốc",
+        "fontFamily": "Be Vietnam Pro",
+        "fontSize": 12,
+        "icon": null,
+        "material": "metal",
+        "maxChars": 14
+      },
+      "door": {
+        "x": 57,
+        "y": 112,
+        "width": 14,
+        "height": 24
+      },
+      "questLandmarkId": "hospital-quarter-hieu-thuoc"
+    },
+    {
+      "id": "hospital_quarter::Phòng khám",
+      "type": "phong-kham-hospital-quarter",
+      "name": "Phòng khám",
+      "shortName": "Phòng khám",
+      "district": "hospital_quarter",
+      "spriteKey": "building-hospital-quarter-phong-kham",
+      "design": "clinic",
+      "icon": "cross",
+      "footprint": {
+        "width": 128,
+        "height": 128,
+        "anchor": "bottom-center"
+      },
+      "parts": {
+        "silhouette": "clinic-house",
+        "roof": "gable",
+        "signature": "clinic-window-plus",
+        "bodyX": 14,
+        "bodyY": 48,
+        "bodyWidth": 100,
+        "bodyHeight": 80,
+        "roofHeight": 14,
+        "floors": 4,
+        "windowColumns": 3,
+        "windowRows": 2,
+        "detailPattern": 6,
+        "accentStyle": 4,
+        "roofPitch": 14,
+        "effects": [],
+        "districtAccent": "#3eaacc"
+      },
+      "palette": {
+        "wall": "#9dc8cd",
+        "wallShade": "#57a0a8",
+        "roof": "#29758e",
+        "roofLight": "#4b9eb9",
+        "accent": "#478acd",
+        "trim": "#f4e2b8",
+        "glass": "#d2a7a2",
+        "glassShade": "#315968",
+        "door": "#63452f",
+        "outline": "#263c37",
+        "signPlate": "#173b32",
+        "signText": "#fff8e8"
+      },
+      "sign": {
+        "anchor": {
+          "x": 64,
+          "y": 94
+        },
+        "plate": {
+          "x": 20,
+          "y": 86,
+          "width": 88,
+          "height": 16
+        },
+        "text": "Phòng khám",
+        "fontFamily": "Be Vietnam Pro",
+        "fontSize": 12,
+        "icon": null,
+        "material": "neon",
+        "maxChars": 14
+      },
+      "door": {
+        "x": 57,
+        "y": 104,
+        "width": 14,
+        "height": 24
+      },
+      "questLandmarkId": "hospital-quarter-phong-kham"
+    },
+    {
+      "id": "hospital_quarter::Trung tâm sức khỏe",
+      "type": "trung-tam-suc-khoe-hospital-quarter",
+      "name": "Trung tâm sức khỏe",
+      "shortName": "Sức khỏe",
+      "district": "hospital_quarter",
+      "spriteKey": "building-hospital-quarter-trung-tam-suc-khoe",
+      "design": "wellness-centre",
+      "icon": "heart",
+      "footprint": {
+        "width": 128,
+        "height": 120,
+        "anchor": "bottom-center"
+      },
+      "parts": {
+        "silhouette": "wellness-pavilion",
+        "roof": "curved",
+        "signature": "wellness-garden-water",
+        "bodyX": 12,
+        "bodyY": 52,
+        "bodyWidth": 104,
+        "bodyHeight": 68,
+        "roofHeight": 20,
+        "floors": 5,
+        "windowColumns": 4,
+        "windowRows": 3,
+        "detailPattern": 7,
+        "accentStyle": 5,
+        "roofPitch": 16,
+        "effects": [],
+        "districtAccent": "#3eaacc"
+      },
+      "palette": {
+        "wall": "#a9bcd6",
+        "wallShade": "#6483af",
+        "roof": "#2927a5",
+        "roofLight": "#5b5abf",
+        "accent": "#5759d1",
+        "trim": "#f4e2b8",
+        "glass": "#dbcab3",
+        "glassShade": "#315968",
+        "door": "#63452f",
+        "outline": "#263c37",
+        "signPlate": "#173b32",
+        "signText": "#fff8e8"
+      },
+      "sign": {
+        "anchor": {
+          "x": 64,
+          "y": 86
+        },
+        "plate": {
+          "x": 20,
+          "y": 78,
+          "width": 88,
+          "height": 16
+        },
+        "text": "Sức khỏe",
+        "fontFamily": "Be Vietnam Pro",
+        "fontSize": 12,
+        "icon": null,
+        "material": "wood",
+        "maxChars": 14
+      },
+      "door": {
+        "x": 57,
+        "y": 96,
+        "width": 14,
+        "height": 24
+      },
+      "questLandmarkId": "hospital-quarter-trung-tam-suc-khoe"
+    },
+    {
+      "id": "market_town::Tiệm tạp hoá",
+      "type": "tiem-tap-hoa-market-town",
+      "name": "Tiệm tạp hoá",
+      "shortName": "Tạp hoá",
+      "district": "market_town",
+      "spriteKey": "building-market-town-tiem-tap-hoa",
+      "design": "grocery-shop",
+      "icon": "cart",
+      "footprint": {
+        "width": 128,
+        "height": 120,
+        "anchor": "bottom-center"
+      },
+      "parts": {
+        "silhouette": "wooden-shop",
+        "roof": "striped-awning",
+        "signature": "awning-crates-produce",
+        "bodyX": 10,
+        "bodyY": 44,
+        "bodyWidth": 108,
+        "bodyHeight": 76,
+        "roofHeight": 16,
+        "floors": 1,
+        "windowColumns": 2,
+        "windowRows": 1,
+        "detailPattern": 0,
+        "accentStyle": 0,
+        "roofPitch": 10,
+        "effects": [],
+        "districtAccent": "#cc803e"
+      },
+      "palette": {
+        "wall": "#cb8d8b",
+        "wallShade": "#8d4b49",
+        "roof": "#6a253f",
+        "roofLight": "#ad436c",
+        "accent": "#b86c32",
+        "trim": "#f4e2b8",
+        "glass": "#91c8ca",
+        "glassShade": "#315968",
+        "door": "#63452f",
+        "outline": "#263c37",
+        "signPlate": "#173b32",
+        "signText": "#fff8e8"
+      },
+      "sign": {
+        "anchor": {
+          "x": 64,
+          "y": 86
+        },
+        "plate": {
+          "x": 20,
+          "y": 78,
+          "width": 88,
+          "height": 16
+        },
+        "text": "Tạp hoá",
+        "fontFamily": "Be Vietnam Pro",
+        "fontSize": 12,
+        "icon": "cart",
+        "material": "metal",
+        "maxChars": 14
+      },
+      "door": {
+        "x": 57,
+        "y": 96,
+        "width": 14,
+        "height": 24
+      },
+      "questLandmarkId": "market-town-tiem-tap-hoa"
+    },
+    {
+      "id": "market_town::Cửa hàng quần áo",
+      "type": "cua-hang-quan-ao-market-town",
+      "name": "Cửa hàng quần áo",
+      "shortName": "Thời trang",
+      "district": "market_town",
+      "spriteKey": "building-market-town-cua-hang-quan-ao",
+      "design": "fashion-shop",
+      "icon": "shirt",
+      "footprint": {
+        "width": 128,
+        "height": 112,
+        "anchor": "bottom-center"
+      },
+      "parts": {
+        "silhouette": "boutique",
+        "roof": "canopy",
+        "signature": "display-mannequins-lamp",
+        "bodyX": 18,
+        "bodyY": 48,
+        "bodyWidth": 92,
+        "bodyHeight": 64,
+        "roofHeight": 12,
+        "floors": 2,
+        "windowColumns": 3,
+        "windowRows": 2,
+        "detailPattern": 1,
+        "accentStyle": 1,
+        "roofPitch": 12,
+        "effects": [],
+        "districtAccent": "#cc803e"
+      },
+      "palette": {
+        "wall": "#c8b6a2",
+        "wallShade": "#9b7750",
+        "roof": "#7e4725",
+        "roofLight": "#b9754b",
+        "accent": "#c8bc37",
+        "trim": "#f4e2b8",
+        "glass": "#a2b9d2",
+        "glassShade": "#315968",
+        "door": "#63452f",
+        "outline": "#263c37",
+        "signPlate": "#173b32",
+        "signText": "#fff8e8"
+      },
+      "sign": {
+        "anchor": {
+          "x": 64,
+          "y": 78
+        },
+        "plate": {
+          "x": 20,
+          "y": 70,
+          "width": 88,
+          "height": 16
+        },
+        "text": "Thời trang",
+        "fontFamily": "Be Vietnam Pro",
+        "fontSize": 12,
+        "icon": null,
+        "material": "wood",
+        "maxChars": 14
+      },
+      "door": {
+        "x": 57,
+        "y": 88,
+        "width": 14,
+        "height": 24
+      },
+      "questLandmarkId": "market-town-cua-hang-quan-ao"
+    },
+    {
+      "id": "market_town::Quầy nông sản",
+      "type": "quay-nong-san-market-town",
+      "name": "Quầy nông sản",
+      "shortName": "Nông sản",
+      "district": "market_town",
+      "spriteKey": "building-market-town-quay-nong-san",
+      "design": "produce-market",
+      "icon": "leaf",
+      "footprint": {
+        "width": 128,
+        "height": 108,
+        "anchor": "bottom-center"
+      },
+      "parts": {
+        "silhouette": "market-stall",
+        "roof": "tiled",
+        "signature": "open-produce-stalls",
+        "bodyX": 16,
+        "bodyY": 36,
+        "bodyWidth": 96,
+        "bodyHeight": 72,
+        "roofHeight": 18,
+        "floors": 3,
+        "windowColumns": 4,
+        "windowRows": 3,
+        "detailPattern": 2,
+        "accentStyle": 2,
+        "roofPitch": 14,
+        "effects": [],
+        "districtAccent": "#cc803e"
+      },
+      "palette": {
+        "wall": "#d2d2ad",
+        "wallShade": "#a8a857",
+        "roof": "#849523",
+        "roofLight": "#b0bf5a",
+        "accent": "#97cd47",
+        "trim": "#f4e2b8",
+        "glass": "#b3b3db",
+        "glassShade": "#315968",
+        "door": "#63452f",
+        "outline": "#263c37",
+        "signPlate": "#173b32",
+        "signText": "#fff8e8"
+      },
+      "sign": {
+        "anchor": {
+          "x": 64,
+          "y": 74
+        },
+        "plate": {
+          "x": 20,
+          "y": 66,
+          "width": 88,
+          "height": 16
+        },
+        "text": "Nông sản",
+        "fontFamily": "Be Vietnam Pro",
+        "fontSize": 12,
+        "icon": null,
+        "material": "neon",
+        "maxChars": 14
+      },
+      "door": {
+        "x": 57,
+        "y": 84,
+        "width": 14,
+        "height": 24
+      },
+      "questLandmarkId": "market-town-quay-nong-san"
+    },
+    {
+      "id": "market_town::Siêu thị mini",
+      "type": "sieu-thi-mini-market-town",
+      "name": "Siêu thị mini",
+      "shortName": "Siêu thị",
+      "district": "market_town",
+      "spriteKey": "building-market-town-sieu-thi-mini",
+      "design": "supermarket",
+      "icon": "cart",
+      "footprint": {
+        "width": 128,
+        "height": 136,
+        "anchor": "bottom-center"
+      },
+      "parts": {
+        "silhouette": "glass-superstore",
+        "roof": "flat-parapet",
+        "signature": "glass-carts-parking",
+        "bodyX": 14,
+        "bodyY": 56,
+        "bodyWidth": 100,
+        "bodyHeight": 80,
+        "roofHeight": 14,
+        "floors": 4,
+        "windowColumns": 2,
+        "windowRows": 1,
+        "detailPattern": 3,
+        "accentStyle": 3,
+        "roofPitch": 16,
+        "effects": [],
+        "districtAccent": "#cc803e"
+      },
+      "palette": {
+        "wall": "#c69c90",
+        "wallShade": "#af7464",
+        "roof": "#977535",
+        "roofLight": "#ad8843",
+        "accent": "#d1a257",
+        "trim": "#f4e2b8",
+        "glass": "#91beca",
+        "glassShade": "#315968",
+        "door": "#63452f",
+        "outline": "#263c37",
+        "signPlate": "#173b32",
+        "signText": "#fff8e8"
+      },
+      "sign": {
+        "anchor": {
+          "x": 64,
+          "y": 102
+        },
+        "plate": {
+          "x": 20,
+          "y": 94,
+          "width": 88,
+          "height": 16
+        },
+        "text": "Siêu thị",
+        "fontFamily": "Be Vietnam Pro",
+        "fontSize": 12,
+        "icon": "cart",
+        "material": "metal",
+        "maxChars": 14
+      },
+      "door": {
+        "x": 57,
+        "y": 112,
+        "width": 14,
+        "height": 24
+      },
+      "questLandmarkId": "market-town-sieu-thi-mini"
+    },
+    {
+      "id": "supermarket_street::Siêu thị mini",
+      "type": "sieu-thi-mini-supermarket-street",
+      "name": "Siêu thị mini",
+      "shortName": "Siêu thị",
+      "district": "supermarket_street",
+      "spriteKey": "building-supermarket-street-sieu-thi-mini",
+      "design": "supermarket",
+      "icon": "cart",
+      "footprint": {
+        "width": 128,
+        "height": 136,
+        "anchor": "bottom-center"
+      },
+      "parts": {
+        "silhouette": "glass-superstore",
+        "roof": "flat-parapet",
+        "signature": "glass-carts-parking",
+        "bodyX": 12,
+        "bodyY": 68,
+        "bodyWidth": 104,
+        "bodyHeight": 68,
+        "roofHeight": 20,
+        "floors": 5,
+        "windowColumns": 3,
+        "windowRows": 2,
+        "detailPattern": 4,
+        "accentStyle": 4,
+        "roofPitch": 10,
+        "effects": [],
+        "districtAccent": "#cca13e"
+      },
+      "palette": {
+        "wall": "#cfcb9b",
+        "wallShade": "#8d8949",
+        "roof": "#6f4920",
+        "roofLight": "#b9844b",
+        "accent": "#8cb832",
+        "trim": "#f4e2b8",
+        "glass": "#a2a5d2",
+        "glassShade": "#315968",
+        "door": "#63452f",
+        "outline": "#263c37",
+        "signPlate": "#173b32",
+        "signText": "#fff8e8"
+      },
+      "sign": {
+        "anchor": {
+          "x": 64,
+          "y": 102
+        },
+        "plate": {
+          "x": 20,
+          "y": 94,
+          "width": 88,
+          "height": 16
+        },
+        "text": "Siêu thị",
+        "fontFamily": "Be Vietnam Pro",
+        "fontSize": 12,
+        "icon": "cart",
+        "material": "metal",
+        "maxChars": 14
+      },
+      "door": {
+        "x": 57,
+        "y": 112,
+        "width": 14,
+        "height": 24
+      },
+      "questLandmarkId": "supermarket-street-sieu-thi-mini"
+    },
+    {
+      "id": "supermarket_street::Tiệm bánh",
+      "type": "tiem-banh-supermarket-street",
+      "name": "Tiệm bánh",
+      "shortName": "Tiệm bánh",
+      "district": "supermarket_street",
+      "spriteKey": "building-supermarket-street-tiem-banh",
+      "design": "bakery",
+      "icon": "bread",
+      "footprint": {
+        "width": 128,
+        "height": 128,
+        "anchor": "bottom-center"
+      },
+      "parts": {
+        "silhouette": "bakery-cottage",
+        "roof": "tiled-gable",
+        "signature": "bakery-oven-bread",
+        "bodyX": 10,
+        "bodyY": 52,
+        "bodyWidth": 108,
+        "bodyHeight": 76,
+        "roofHeight": 16,
+        "floors": 1,
+        "windowColumns": 4,
+        "windowRows": 3,
+        "detailPattern": 5,
+        "accentStyle": 5,
+        "roofPitch": 12,
+        "effects": [],
+        "districtAccent": "#cca13e"
+      },
+      "palette": {
+        "wall": "#d7aea7",
+        "wallShade": "#9b5b50",
+        "roof": "#84211f",
+        "roofLight": "#bf5b5a",
+        "accent": "#c88737",
+        "trim": "#f4e2b8",
+        "glass": "#b3d5db",
+        "glassShade": "#315968",
+        "door": "#63452f",
+        "outline": "#263c37",
+        "signPlate": "#173b32",
+        "signText": "#fff8e8"
+      },
+      "sign": {
+        "anchor": {
+          "x": 64,
+          "y": 94
+        },
+        "plate": {
+          "x": 20,
+          "y": 86,
+          "width": 88,
+          "height": 16
+        },
+        "text": "Tiệm bánh",
+        "fontFamily": "Be Vietnam Pro",
+        "fontSize": 12,
+        "icon": null,
+        "material": "wood",
+        "maxChars": 14
+      },
+      "door": {
+        "x": 57,
+        "y": 104,
+        "width": 14,
+        "height": 24
+      },
+      "questLandmarkId": "supermarket-street-tiem-banh"
+    },
+    {
+      "id": "supermarket_street::Cửa hàng thực phẩm",
+      "type": "cua-hang-thuc-pham-supermarket-street",
+      "name": "Cửa hàng thực phẩm",
+      "shortName": "Thực phẩm",
+      "district": "supermarket_street",
+      "spriteKey": "building-supermarket-street-cua-hang-thuc-pham",
+      "design": "food-store",
+      "icon": "cart",
+      "footprint": {
+        "width": 128,
+        "height": 120,
+        "anchor": "bottom-center"
+      },
+      "parts": {
+        "silhouette": "food-hall",
+        "roof": "hip",
+        "signature": "food-awning-shelves",
+        "bodyX": 18,
+        "bodyY": 56,
+        "bodyWidth": 92,
+        "bodyHeight": 64,
+        "roofHeight": 12,
+        "floors": 2,
+        "windowColumns": 2,
+        "windowRows": 1,
+        "detailPattern": 6,
+        "accentStyle": 0,
+        "roofPitch": 14,
+        "effects": [],
+        "districtAccent": "#cca13e"
+      },
+      "palette": {
+        "wall": "#c1b195",
+        "wallShade": "#a88a57",
+        "roof": "#887530",
+        "roofLight": "#ad9643",
+        "accent": "#c8cd47",
+        "trim": "#f4e2b8",
+        "glass": "#91a6ca",
+        "glassShade": "#315968",
+        "door": "#63452f",
+        "outline": "#263c37",
+        "signPlate": "#173b32",
+        "signText": "#fff8e8"
+      },
+      "sign": {
+        "anchor": {
+          "x": 64,
+          "y": 86
+        },
+        "plate": {
+          "x": 20,
+          "y": 78,
+          "width": 88,
+          "height": 16
+        },
+        "text": "Thực phẩm",
+        "fontFamily": "Be Vietnam Pro",
+        "fontSize": 12,
+        "icon": null,
+        "material": "neon",
+        "maxChars": 14
+      },
+      "door": {
+        "x": 57,
+        "y": 96,
+        "width": 14,
+        "height": 24
+      },
+      "questLandmarkId": "supermarket-street-cua-hang-thuc-pham"
+    },
+    {
+      "id": "supermarket_street::Quầy rau củ",
+      "type": "quay-rau-cu-supermarket-street",
+      "name": "Quầy rau củ",
+      "shortName": "Rau củ",
+      "district": "supermarket_street",
+      "spriteKey": "building-supermarket-street-quay-rau-cu",
+      "design": "vegetable-stall",
+      "icon": "leaf",
+      "footprint": {
+        "width": 128,
+        "height": 112,
+        "anchor": "bottom-center"
+      },
+      "parts": {
+        "silhouette": "green-grocer",
+        "roof": "striped-canopy",
+        "signature": "veg-crates-scale",
+        "bodyX": 16,
+        "bodyY": 40,
+        "bodyWidth": 96,
+        "bodyHeight": 72,
+        "roofHeight": 18,
+        "floors": 3,
+        "windowColumns": 3,
+        "windowRows": 2,
+        "detailPattern": 7,
+        "accentStyle": 1,
+        "roofPitch": 16,
+        "effects": [],
+        "districtAccent": "#cca13e"
+      },
+      "palette": {
+        "wall": "#c5caa0",
+        "wallShade": "#a6af64",
+        "roof": "#609e2e",
+        "roofLight": "#7db94b",
+        "accent": "#92d157",
+        "trim": "#f4e2b8",
+        "glass": "#a8a2d2",
+        "glassShade": "#315968",
+        "door": "#63452f",
+        "outline": "#263c37",
+        "signPlate": "#173b32",
+        "signText": "#fff8e8"
+      },
+      "sign": {
+        "anchor": {
+          "x": 64,
+          "y": 78
+        },
+        "plate": {
+          "x": 20,
+          "y": 70,
+          "width": 88,
+          "height": 16
+        },
+        "text": "Rau củ",
+        "fontFamily": "Be Vietnam Pro",
+        "fontSize": 12,
+        "icon": null,
+        "material": "wood",
+        "maxChars": 14
+      },
+      "door": {
+        "x": 57,
+        "y": 88,
+        "width": 14,
+        "height": 24
+      },
+      "questLandmarkId": "supermarket-street-quay-rau-cu"
+    },
+    {
+      "id": "harbour_airport::Nhà ga",
+      "type": "nha-ga-harbour-airport",
+      "name": "Nhà ga",
+      "shortName": "Nhà ga",
+      "district": "harbour_airport",
+      "spriteKey": "building-harbour-airport-nha-ga",
+      "design": "rail-terminal",
+      "icon": "train",
+      "footprint": {
+        "width": 128,
+        "height": 112,
+        "anchor": "bottom-center"
+      },
+      "parts": {
+        "silhouette": "rail-terminal",
+        "roof": "long-terminal",
+        "signature": "rail-clock-platform",
+        "bodyX": 14,
+        "bodyY": 32,
+        "bodyWidth": 100,
+        "bodyHeight": 80,
+        "roofHeight": 14,
+        "floors": 4,
+        "windowColumns": 4,
+        "windowRows": 3,
+        "detailPattern": 0,
+        "accentStyle": 2,
+        "roofPitch": 10,
+        "effects": [],
+        "districtAccent": "#3e90cc"
+      },
+      "palette": {
+        "wall": "#abd2d4",
+        "wallShade": "#498a8d",
+        "roof": "#1b7453",
+        "roofLight": "#5abf9a",
+        "accent": "#327cb8",
+        "trim": "#f4e2b8",
+        "glass": "#dbb5b3",
+        "glassShade": "#315968",
+        "door": "#63452f",
+        "outline": "#263c37",
+        "signPlate": "#173b32",
+        "signText": "#fff8e8"
+      },
+      "sign": {
+        "anchor": {
+          "x": 64,
+          "y": 78
+        },
+        "plate": {
+          "x": 20,
+          "y": 70,
+          "width": 88,
+          "height": 16
+        },
+        "text": "Nhà ga",
+        "fontFamily": "Be Vietnam Pro",
+        "fontSize": 12,
+        "icon": null,
+        "material": "neon",
+        "maxChars": 14
+      },
+      "door": {
+        "x": 57,
+        "y": 88,
+        "width": 14,
+        "height": 24
+      },
+      "questLandmarkId": "harbour-airport-nha-ga"
+    },
+    {
+      "id": "harbour_airport::Quầy vé",
+      "type": "quay-ve-harbour-airport",
+      "name": "Quầy vé",
+      "shortName": "Quầy vé",
+      "district": "harbour_airport",
+      "spriteKey": "building-harbour-airport-quay-ve",
+      "design": "ticket-office",
+      "icon": "ticket",
+      "footprint": {
+        "width": 128,
+        "height": 108,
+        "anchor": "bottom-center"
+      },
+      "parts": {
+        "silhouette": "ticket-kiosk",
+        "roof": "gable",
+        "signature": "ticket-board-window",
+        "bodyX": 12,
+        "bodyY": 40,
+        "bodyWidth": 104,
+        "bodyHeight": 68,
+        "roofHeight": 20,
+        "floors": 5,
+        "windowColumns": 2,
+        "windowRows": 1,
+        "detailPattern": 1,
+        "accentStyle": 3,
+        "roofPitch": 12,
+        "effects": [],
+        "districtAccent": "#3e90cc"
+      },
+      "palette": {
+        "wall": "#8da9c8",
+        "wallShade": "#50739b",
+        "roof": "#2a5979",
+        "roofLight": "#4382ad",
+        "accent": "#3741c8",
+        "trim": "#f4e2b8",
+        "glass": "#caaf91",
+        "glassShade": "#315968",
+        "door": "#63452f",
+        "outline": "#263c37",
+        "signPlate": "#173b32",
+        "signText": "#fff8e8"
+      },
+      "sign": {
+        "anchor": {
+          "x": 64,
+          "y": 74
+        },
+        "plate": {
+          "x": 20,
+          "y": 66,
+          "width": 88,
+          "height": 16
+        },
+        "text": "Quầy vé",
+        "fontFamily": "Be Vietnam Pro",
+        "fontSize": 12,
+        "icon": null,
+        "material": "wood",
+        "maxChars": 14
+      },
+      "door": {
+        "x": 57,
+        "y": 84,
+        "width": 14,
+        "height": 24
+      },
+      "questLandmarkId": "harbour-airport-quay-ve"
+    },
+    {
+      "id": "harbour_airport::Bến tàu",
+      "type": "ben-tau-harbour-airport",
+      "name": "Bến tàu",
+      "shortName": "Bến tàu",
+      "district": "harbour_airport",
+      "spriteKey": "building-harbour-airport-ben-tau",
+      "design": "pier-house",
+      "icon": "anchor",
+      "footprint": {
+        "width": 128,
+        "height": 136,
+        "anchor": "bottom-center"
+      },
+      "parts": {
+        "silhouette": "harbour-pavilion",
+        "roof": "wooden-shed",
+        "signature": "dock-crane-boats",
+        "bodyX": 10,
+        "bodyY": 60,
+        "bodyWidth": 108,
+        "bodyHeight": 76,
+        "roofHeight": 16,
+        "floors": 1,
+        "windowColumns": 3,
+        "windowRows": 2,
+        "detailPattern": 2,
+        "accentStyle": 4,
+        "roofPitch": 14,
+        "effects": [],
+        "districtAccent": "#3e90cc"
+      },
+      "palette": {
+        "wall": "#9a99d1",
+        "wallShade": "#5857a8",
+        "roof": "#3a298e",
+        "roofLight": "#5d4bb9",
+        "accent": "#7f47cd",
+        "trim": "#f4e2b8",
+        "glass": "#d1d2a2",
+        "glassShade": "#315968",
+        "door": "#63452f",
+        "outline": "#263c37",
+        "signPlate": "#173b32",
+        "signText": "#fff8e8"
+      },
+      "sign": {
+        "anchor": {
+          "x": 64,
+          "y": 102
+        },
+        "plate": {
+          "x": 20,
+          "y": 94,
+          "width": 88,
+          "height": 16
+        },
+        "text": "Bến tàu",
+        "fontFamily": "Be Vietnam Pro",
+        "fontSize": 12,
+        "icon": null,
+        "material": "neon",
+        "maxChars": 14
+      },
+      "door": {
+        "x": 57,
+        "y": 112,
+        "width": 14,
+        "height": 24
+      },
+      "questLandmarkId": "harbour-airport-ben-tau"
+    },
+    {
+      "id": "harbour_airport::Sân bay",
+      "type": "san-bay-harbour-airport",
+      "name": "Sân bay",
+      "shortName": "Sân bay",
+      "district": "harbour_airport",
+      "spriteKey": "building-harbour-airport-san-bay",
+      "design": "airport",
+      "icon": "plane",
+      "footprint": {
+        "width": 128,
+        "height": 128,
+        "anchor": "bottom-center"
+      },
+      "parts": {
+        "silhouette": "airport-terminal",
+        "roof": "long-flat",
+        "signature": "airport-tower-runway-plane-windsock",
+        "bodyX": 18,
+        "bodyY": 64,
+        "bodyWidth": 92,
+        "bodyHeight": 64,
+        "roofHeight": 12,
+        "floors": 2,
+        "windowColumns": 4,
+        "windowRows": 3,
+        "detailPattern": 3,
+        "accentStyle": 5,
+        "roofPitch": 16,
+        "effects": [],
+        "districtAccent": "#3e90cc"
+      },
+      "palette": {
+        "wall": "#afc8d0",
+        "wallShade": "#649eaf",
+        "roof": "#2751a5",
+        "roofLight": "#5a7bbf",
+        "accent": "#5784d1",
+        "trim": "#f4e2b8",
+        "glass": "#dbbcb3",
+        "glassShade": "#315968",
+        "door": "#63452f",
+        "outline": "#263c37",
+        "signPlate": "#173b32",
+        "signText": "#fff8e8"
+      },
+      "sign": {
+        "anchor": {
+          "x": 64,
+          "y": 94
+        },
+        "plate": {
+          "x": 20,
+          "y": 86,
+          "width": 88,
+          "height": 16
+        },
+        "text": "Sân bay",
+        "fontFamily": "Be Vietnam Pro",
+        "fontSize": 12,
+        "icon": "plane",
+        "material": "metal",
+        "maxChars": 14
+      },
+      "door": {
+        "x": 57,
+        "y": 104,
+        "width": 14,
+        "height": 24
+      },
+      "questLandmarkId": "harbour-airport-san-bay"
+    },
+    {
+      "id": "village::Trung tâm nhiệm vụ",
+      "type": "trung-tam-nhiem-vu-village",
+      "name": "Trung tâm nhiệm vụ",
+      "shortName": "Nhiệm vụ",
+      "district": "village",
+      "spriteKey": "building-village-trung-tam-nhiem-vu",
+      "design": "quest-hall",
+      "icon": "star",
+      "footprint": {
+        "width": 128,
+        "height": 128,
+        "anchor": "bottom-center"
+      },
+      "parts": {
+        "silhouette": "quest-tower",
+        "roof": "ornate",
+        "signature": "quest-emblem-noticeboard",
+        "bodyX": 16,
+        "bodyY": 56,
+        "bodyWidth": 96,
+        "bodyHeight": 72,
+        "roofHeight": 18,
+        "floors": 3,
+        "windowColumns": 2,
+        "windowRows": 1,
+        "detailPattern": 4,
+        "accentStyle": 0,
+        "roofPitch": 10,
+        "effects": [],
+        "districtAccent": "#3ecc79"
+      },
+      "palette": {
+        "wall": "#92c3b5",
+        "wallShade": "#498d7a",
+        "roof": "#256a3a",
+        "roofLight": "#43ad63",
+        "accent": "#32a9b8",
+        "trim": "#f4e2b8",
+        "glass": "#ca91a1",
+        "glassShade": "#315968",
+        "door": "#63452f",
+        "outline": "#263c37",
+        "signPlate": "#173b32",
+        "signText": "#fff8e8"
+      },
+      "sign": {
+        "anchor": {
+          "x": 64,
+          "y": 94
+        },
+        "plate": {
+          "x": 20,
+          "y": 86,
+          "width": 88,
+          "height": 16
+        },
+        "text": "Nhiệm vụ",
+        "fontFamily": "Be Vietnam Pro",
+        "fontSize": 12,
+        "icon": null,
+        "material": "neon",
+        "maxChars": 14
+      },
+      "door": {
+        "x": 57,
+        "y": 104,
+        "width": 14,
+        "height": 24
+      },
+      "questLandmarkId": "village-trung-tam-nhiem-vu"
+    },
+    {
+      "id": "village::Quán cà phê",
+      "type": "quan-ca-phe-village",
+      "name": "Quán cà phê",
+      "shortName": "Cà phê",
+      "district": "village",
+      "spriteKey": "building-village-quan-ca-phe",
+      "design": "cafe",
+      "icon": "cup",
+      "footprint": {
+        "width": 128,
+        "height": 120,
+        "anchor": "bottom-center"
+      },
+      "parts": {
+        "silhouette": "cozy-cafe",
+        "roof": "gable",
+        "signature": "cafe-chimney-smoke-tables",
+        "bodyX": 14,
+        "bodyY": 40,
+        "bodyWidth": 100,
+        "bodyHeight": 80,
+        "roofHeight": 14,
+        "floors": 4,
+        "windowColumns": 3,
+        "windowRows": 2,
+        "detailPattern": 5,
+        "accentStyle": 1,
+        "roofPitch": 12,
+        "effects": [
+          "smoke"
+        ],
+        "districtAccent": "#3ecc79"
+      },
+      "palette": {
+        "wall": "#a1cd9d",
+        "wallShade": "#559b50",
+        "roof": "#377e25",
+        "roofLight": "#61b94b",
+        "accent": "#37c867",
+        "trim": "#f4e2b8",
+        "glass": "#cfa2d2",
+        "glassShade": "#315968",
+        "door": "#63452f",
+        "outline": "#263c37",
+        "signPlate": "#173b32",
+        "signText": "#fff8e8"
+      },
+      "sign": {
+        "anchor": {
+          "x": 64,
+          "y": 86
+        },
+        "plate": {
+          "x": 20,
+          "y": 78,
+          "width": 88,
+          "height": 16
+        },
+        "text": "Cà phê",
+        "fontFamily": "Be Vietnam Pro",
+        "fontSize": 12,
+        "icon": "cup",
+        "material": "metal",
+        "maxChars": 14
+      },
+      "door": {
+        "x": 57,
+        "y": 96,
+        "width": 14,
+        "height": 24
+      },
+      "questLandmarkId": "village-quan-ca-phe"
+    },
+    {
+      "id": "village::Nhà sinh hoạt",
+      "type": "nha-sinh-hoat-village",
+      "name": "Nhà sinh hoạt",
+      "shortName": "Sinh hoạt",
+      "district": "village",
+      "spriteKey": "building-village-nha-sinh-hoat",
+      "design": "community-house",
+      "icon": "people",
+      "footprint": {
+        "width": 128,
+        "height": 112,
+        "anchor": "bottom-center"
+      },
+      "parts": {
+        "silhouette": "community-pavilion",
+        "roof": "hip",
+        "signature": "community-porch-bench",
+        "bodyX": 12,
+        "bodyY": 44,
+        "bodyWidth": 104,
+        "bodyHeight": 68,
+        "roofHeight": 20,
+        "floors": 5,
+        "windowColumns": 4,
+        "windowRows": 3,
+        "detailPattern": 6,
+        "accentStyle": 2,
+        "roofPitch": 14,
+        "effects": [],
+        "districtAccent": "#3ecc79"
+      },
+      "palette": {
+        "wall": "#a9d6bc",
+        "wallShade": "#57a879",
+        "roof": "#239563",
+        "roofLight": "#5abf93",
+        "accent": "#47cdb4",
+        "trim": "#f4e2b8",
+        "glass": "#dbb3ca",
+        "glassShade": "#315968",
+        "door": "#63452f",
+        "outline": "#263c37",
+        "signPlate": "#173b32",
+        "signText": "#fff8e8"
+      },
+      "sign": {
+        "anchor": {
+          "x": 64,
+          "y": 78
+        },
+        "plate": {
+          "x": 20,
+          "y": 70,
+          "width": 88,
+          "height": 16
+        },
+        "text": "Sinh hoạt",
+        "fontFamily": "Be Vietnam Pro",
+        "fontSize": 12,
+        "icon": null,
+        "material": "neon",
+        "maxChars": 14
+      },
+      "door": {
+        "x": 57,
+        "y": 88,
+        "width": 14,
+        "height": 24
+      },
+      "questLandmarkId": "village-nha-sinh-hoat"
+    },
+    {
+      "id": "village::Bưu điện làng",
+      "type": "buu-dien-lang-village",
+      "name": "Bưu điện làng",
+      "shortName": "Bưu điện",
+      "district": "village",
+      "spriteKey": "building-village-buu-dien-lang",
+      "design": "village-post",
+      "icon": "mail",
+      "footprint": {
+        "width": 128,
+        "height": 108,
+        "anchor": "bottom-center"
+      },
+      "parts": {
+        "silhouette": "village-post",
+        "roof": "timber-gable",
+        "signature": "village-mailbox-flag",
+        "bodyX": 10,
+        "bodyY": 32,
+        "bodyWidth": 108,
+        "bodyHeight": 76,
+        "roofHeight": 16,
+        "floors": 1,
+        "windowColumns": 2,
+        "windowRows": 1,
+        "detailPattern": 7,
+        "accentStyle": 3,
+        "roofPitch": 16,
+        "effects": [],
+        "districtAccent": "#3ecc79"
+      },
+      "palette": {
+        "wall": "#8bcbc4",
+        "wallShade": "#64afa8",
+        "roof": "#357697",
+        "roofLight": "#4389ad",
+        "accent": "#57acd1",
+        "trim": "#f4e2b8",
+        "glass": "#ca9197",
+        "glassShade": "#315968",
+        "door": "#63452f",
+        "outline": "#263c37",
+        "signPlate": "#173b32",
+        "signText": "#fff8e8"
+      },
+      "sign": {
+        "anchor": {
+          "x": 64,
+          "y": 74
+        },
+        "plate": {
+          "x": 20,
+          "y": 66,
+          "width": 88,
+          "height": 16
+        },
+        "text": "Bưu điện",
+        "fontFamily": "Be Vietnam Pro",
+        "fontSize": 12,
+        "icon": null,
+        "material": "wood",
+        "maxChars": 14
+      },
+      "door": {
+        "x": 57,
+        "y": 84,
+        "width": 14,
+        "height": 24
+      },
+      "questLandmarkId": "village-buu-dien-lang"
+    }
+  ],
+  "buildings": {
+    "school_district::Thư viện": {
+      "id": "school_district::Thư viện",
+      "type": "thu-vien-school-district",
+      "name": "Thư viện",
+      "shortName": "Thư viện",
+      "district": "school_district",
+      "spriteKey": "building-school-district-thu-vien",
+      "design": "library",
+      "icon": "book",
+      "footprint": {
+        "width": 128,
+        "height": 108,
+        "anchor": "bottom-center"
+      },
+      "parts": {
+        "silhouette": "stone",
+        "roof": "arched-stone",
+        "signature": "columns-steps-books",
+        "bodyX": 18,
+        "bodyY": 44,
+        "bodyWidth": 92,
+        "bodyHeight": 64,
+        "roofHeight": 12,
+        "floors": 2,
+        "windowColumns": 2,
+        "windowRows": 1,
+        "detailPattern": 0,
+        "accentStyle": 0,
+        "roofPitch": 10,
+        "effects": [],
+        "districtAccent": "#cc933e"
+      },
+      "palette": {
+        "wall": "#c19596",
+        "wallShade": "#8d494b",
+        "roof": "#6a2544",
+        "roofLight": "#ad4373",
+        "accent": "#b86332",
+        "trim": "#f4e2b8",
+        "glass": "#91cac8",
+        "glassShade": "#315968",
+        "door": "#63452f",
+        "outline": "#263c37",
+        "signPlate": "#173b32",
+        "signText": "#fff8e8"
+      },
+      "sign": {
+        "anchor": {
+          "x": 64,
+          "y": 74
+        },
+        "plate": {
+          "x": 20,
+          "y": 66,
+          "width": 88,
+          "height": 16
+        },
+        "text": "Thư viện",
+        "fontFamily": "Be Vietnam Pro",
+        "fontSize": 12,
+        "icon": "book",
+        "material": "metal",
+        "maxChars": 14
+      },
+      "door": {
+        "x": 57,
+        "y": 84,
+        "width": 14,
+        "height": 24
+      },
+      "questLandmarkId": "school-district-thu-vien"
+    },
+    "school_district::Trường học": {
+      "id": "school_district::Trường học",
+      "type": "truong-hoc-school-district",
+      "name": "Trường học",
+      "shortName": "Trường học",
+      "district": "school_district",
+      "spriteKey": "building-school-district-truong-hoc",
+      "design": "school",
+      "icon": "school",
+      "footprint": {
+        "width": 128,
+        "height": 136,
+        "anchor": "bottom-center"
+      },
+      "parts": {
+        "silhouette": "clocktower",
+        "roof": "brick-gable",
+        "signature": "clocktower-flag-playyard",
+        "bodyX": 16,
+        "bodyY": 64,
+        "bodyWidth": 96,
+        "bodyHeight": 72,
+        "roofHeight": 18,
+        "floors": 3,
+        "windowColumns": 3,
+        "windowRows": 2,
+        "detailPattern": 1,
+        "accentStyle": 1,
+        "roofPitch": 12,
+        "effects": [],
+        "districtAccent": "#cc933e"
+      },
+      "palette": {
+        "wall": "#cab3a0",
+        "wallShade": "#9b7250",
+        "roof": "#7e4125",
+        "roofLight": "#b96e4b",
+        "accent": "#c8b237",
+        "trim": "#f4e2b8",
+        "glass": "#a2bdd2",
+        "glassShade": "#315968",
+        "door": "#63452f",
+        "outline": "#263c37",
+        "signPlate": "#173b32",
+        "signText": "#fff8e8"
+      },
+      "sign": {
+        "anchor": {
+          "x": 64,
+          "y": 102
+        },
+        "plate": {
+          "x": 20,
+          "y": 94,
+          "width": 88,
+          "height": 16
+        },
+        "text": "Trường học",
+        "fontFamily": "Be Vietnam Pro",
+        "fontSize": 12,
+        "icon": null,
+        "material": "wood",
+        "maxChars": 14
+      },
+      "door": {
+        "x": 57,
+        "y": 112,
+        "width": 14,
+        "height": 24
+      },
+      "questLandmarkId": "school-district-truong-hoc"
+    },
+    "school_district::Trung tâm ngoại ngữ": {
+      "id": "school_district::Trung tâm ngoại ngữ",
+      "type": "trung-tam-ngoai-ngu-school-district",
+      "name": "Trung tâm ngoại ngữ",
+      "shortName": "Trung tâm NN",
+      "district": "school_district",
+      "spriteKey": "building-school-district-trung-tam-ngoai-ngu",
+      "design": "language-academy",
+      "icon": "book",
+      "footprint": {
+        "width": 128,
+        "height": 128,
+        "anchor": "bottom-center"
+      },
+      "parts": {
+        "silhouette": "academy",
+        "roof": "mansard",
+        "signature": "bell-tower-banner",
+        "bodyX": 14,
+        "bodyY": 48,
+        "bodyWidth": 100,
+        "bodyHeight": 80,
+        "roofHeight": 14,
+        "floors": 4,
+        "windowColumns": 4,
+        "windowRows": 3,
+        "detailPattern": 2,
+        "accentStyle": 2,
+        "roofPitch": 14,
+        "effects": [],
+        "districtAccent": "#cc933e"
+      },
+      "palette": {
+        "wall": "#d4d1ab",
+        "wallShade": "#a8a357",
+        "roof": "#8b9523",
+        "roofLight": "#b6bf5a",
+        "accent": "#a0cd47",
+        "trim": "#f4e2b8",
+        "glass": "#b3b6db",
+        "glassShade": "#315968",
+        "door": "#63452f",
+        "outline": "#263c37",
+        "signPlate": "#173b32",
+        "signText": "#fff8e8"
+      },
+      "sign": {
+        "anchor": {
+          "x": 64,
+          "y": 94
+        },
+        "plate": {
+          "x": 20,
+          "y": 86,
+          "width": 88,
+          "height": 16
+        },
+        "text": "TT ngoại ngữ",
+        "fontFamily": "Be Vietnam Pro",
+        "fontSize": 12,
+        "icon": null,
+        "material": "neon",
+        "maxChars": 14
+      },
+      "door": {
+        "x": 57,
+        "y": 104,
+        "width": 14,
+        "height": 24
+      },
+      "questLandmarkId": "school-district-trung-tam-ngoai-ngu"
+    },
+    "school_district::Phòng thí nghiệm": {
+      "id": "school_district::Phòng thí nghiệm",
+      "type": "phong-thi-nghiem-school-district",
+      "name": "Phòng thí nghiệm",
+      "shortName": "Phòng lab",
+      "district": "school_district",
+      "spriteKey": "building-school-district-phong-thi-nghiem",
+      "design": "laboratory",
+      "icon": "flask",
+      "footprint": {
+        "width": 128,
+        "height": 120,
+        "anchor": "bottom-center"
+      },
+      "parts": {
+        "silhouette": "sawtooth-lab",
+        "roof": "sawtooth",
+        "signature": "lab-vents-flask",
+        "bodyX": 12,
+        "bodyY": 52,
+        "bodyWidth": 104,
+        "bodyHeight": 68,
+        "roofHeight": 20,
+        "floors": 5,
+        "windowColumns": 2,
+        "windowRows": 1,
+        "detailPattern": 3,
+        "accentStyle": 3,
+        "roofPitch": 16,
+        "effects": [],
+        "districtAccent": "#cc933e"
+      },
+      "palette": {
+        "wall": "#c8968d",
+        "wallShade": "#af6f64",
+        "roof": "#976e35",
+        "roofLight": "#ad8143",
+        "accent": "#d19a57",
+        "trim": "#f4e2b8",
+        "glass": "#91c1ca",
+        "glassShade": "#315968",
+        "door": "#63452f",
+        "outline": "#263c37",
+        "signPlate": "#173b32",
+        "signText": "#fff8e8"
+      },
+      "sign": {
+        "anchor": {
+          "x": 64,
+          "y": 86
+        },
+        "plate": {
+          "x": 20,
+          "y": 78,
+          "width": 88,
+          "height": 16
+        },
+        "text": "Phòng lab",
+        "fontFamily": "Be Vietnam Pro",
+        "fontSize": 12,
+        "icon": null,
+        "material": "wood",
+        "maxChars": 14
+      },
+      "door": {
+        "x": 57,
+        "y": 96,
+        "width": 14,
+        "height": 24
+      },
+      "questLandmarkId": "school-district-phong-thi-nghiem"
+    },
+    "office_row::Văn phòng tuyển dụng": {
+      "id": "office_row::Văn phòng tuyển dụng",
+      "type": "van-phong-tuyen-dung-office-row",
+      "name": "Văn phòng tuyển dụng",
+      "shortName": "Tuyển dụng",
+      "district": "office_row",
+      "spriteKey": "building-office-row-van-phong-tuyen-dung",
+      "design": "recruitment-office",
+      "icon": "briefcase",
+      "footprint": {
+        "width": 128,
+        "height": 144,
+        "anchor": "bottom-center"
+      },
+      "parts": {
+        "silhouette": "glass-office",
+        "roof": "flat",
+        "signature": "canopy-lobby",
+        "bodyX": 10,
+        "bodyY": 40,
+        "bodyWidth": 108,
+        "bodyHeight": 104,
+        "roofHeight": 16,
+        "floors": 4,
+        "windowColumns": 3,
+        "windowRows": 2,
+        "detailPattern": 4,
+        "accentStyle": 4,
+        "roofPitch": 10,
+        "effects": [],
+        "districtAccent": "#3e72cc"
+      },
+      "palette": {
+        "wall": "#99acd1",
+        "wallShade": "#49608d",
+        "roof": "#205b6f",
+        "roofLight": "#4b9eb9",
+        "accent": "#3b32b8",
+        "trim": "#f4e2b8",
+        "glass": "#d2c2a2",
+        "glassShade": "#315968",
+        "door": "#63452f",
+        "outline": "#263c37",
+        "signPlate": "#173b32",
+        "signText": "#fff8e8"
+      },
+      "sign": {
+        "anchor": {
+          "x": 64,
+          "y": 110
+        },
+        "plate": {
+          "x": 20,
+          "y": 102,
+          "width": 88,
+          "height": 16
+        },
+        "text": "Tuyển dụng",
+        "fontFamily": "Be Vietnam Pro",
+        "fontSize": 12,
+        "icon": null,
+        "material": "neon",
+        "maxChars": 14
+      },
+      "door": {
+        "x": 57,
+        "y": 120,
+        "width": 14,
+        "height": 24
+      },
+      "questLandmarkId": "office-row-van-phong-tuyen-dung"
+    },
+    "office_row::Bưu điện": {
+      "id": "office_row::Bưu điện",
+      "type": "buu-dien-office-row",
+      "name": "Bưu điện",
+      "shortName": "Bưu điện",
+      "district": "office_row",
+      "spriteKey": "building-office-row-buu-dien",
+      "design": "post-office",
+      "icon": "mail",
+      "footprint": {
+        "width": 128,
+        "height": 112,
+        "anchor": "bottom-center"
+      },
+      "parts": {
+        "silhouette": "post-hall",
+        "roof": "hip",
+        "signature": "mailbox-postmark",
+        "bodyX": 18,
+        "bodyY": 48,
+        "bodyWidth": 92,
+        "bodyHeight": 64,
+        "roofHeight": 12,
+        "floors": 2,
+        "windowColumns": 4,
+        "windowRows": 3,
+        "detailPattern": 5,
+        "accentStyle": 5,
+        "roofPitch": 12,
+        "effects": [],
+        "districtAccent": "#3e72cc"
+      },
+      "palette": {
+        "wall": "#b4afd0",
+        "wallShade": "#5b509b",
+        "roof": "#211f84",
+        "roofLight": "#5b5abf",
+        "accent": "#8737c8",
+        "trim": "#f4e2b8",
+        "glass": "#d5dbb3",
+        "glassShade": "#315968",
+        "door": "#63452f",
+        "outline": "#263c37",
+        "signPlate": "#173b32",
+        "signText": "#fff8e8"
+      },
+      "sign": {
+        "anchor": {
+          "x": 64,
+          "y": 78
+        },
+        "plate": {
+          "x": 20,
+          "y": 70,
+          "width": 88,
+          "height": 16
+        },
+        "text": "Bưu điện",
+        "fontFamily": "Be Vietnam Pro",
+        "fontSize": 12,
+        "icon": null,
+        "material": "wood",
+        "maxChars": 14
+      },
+      "door": {
+        "x": 57,
+        "y": 88,
+        "width": 14,
+        "height": 24
+      },
+      "questLandmarkId": "office-row-buu-dien"
+    },
+    "office_row::Trung tâm nghề nghiệp": {
+      "id": "office_row::Trung tâm nghề nghiệp",
+      "type": "trung-tam-nghe-nghiep-office-row",
+      "name": "Trung tâm nghề nghiệp",
+      "shortName": "Nghề nghiệp",
+      "district": "office_row",
+      "spriteKey": "building-office-row-trung-tam-nghe-nghiep",
+      "design": "career-centre",
+      "icon": "briefcase",
+      "footprint": {
+        "width": 128,
+        "height": 144,
+        "anchor": "bottom-center"
+      },
+      "parts": {
+        "silhouette": "stepped-office",
+        "roof": "stepped",
+        "signature": "career-sign-banner",
+        "bodyX": 16,
+        "bodyY": 40,
+        "bodyWidth": 96,
+        "bodyHeight": 104,
+        "roofHeight": 18,
+        "floors": 4,
+        "windowColumns": 2,
+        "windowRows": 1,
+        "detailPattern": 6,
+        "accentStyle": 0,
+        "roofPitch": 14,
+        "effects": [],
+        "districtAccent": "#3e72cc"
+      },
+      "palette": {
+        "wall": "#92b1c3",
+        "wallShade": "#578aa8",
+        "roof": "#305a88",
+        "roofLight": "#4376ad",
+        "accent": "#4766cd",
+        "trim": "#f4e2b8",
+        "glass": "#caa691",
+        "glassShade": "#315968",
+        "door": "#63452f",
+        "outline": "#263c37",
+        "signPlate": "#173b32",
+        "signText": "#fff8e8"
+      },
+      "sign": {
+        "anchor": {
+          "x": 64,
+          "y": 110
+        },
+        "plate": {
+          "x": 20,
+          "y": 102,
+          "width": 88,
+          "height": 16
+        },
+        "text": "Nghề nghiệp",
+        "fontFamily": "Be Vietnam Pro",
+        "fontSize": 12,
+        "icon": null,
+        "material": "neon",
+        "maxChars": 14
+      },
+      "door": {
+        "x": 57,
+        "y": 120,
+        "width": 14,
+        "height": 24
+      },
+      "questLandmarkId": "office-row-trung-tam-nghe-nghiep"
+    },
+    "office_row::Phòng họp": {
+      "id": "office_row::Phòng họp",
+      "type": "phong-hop-office-row",
+      "name": "Phòng họp",
+      "shortName": "Phòng họp",
+      "district": "office_row",
+      "spriteKey": "building-office-row-phong-hop",
+      "design": "meeting-house",
+      "icon": "people",
+      "footprint": {
+        "width": 128,
+        "height": 136,
+        "anchor": "bottom-center"
+      },
+      "parts": {
+        "silhouette": "pavilion",
+        "roof": "canopy",
+        "signature": "conference-windows",
+        "bodyX": 14,
+        "bodyY": 56,
+        "bodyWidth": 100,
+        "bodyHeight": 80,
+        "roofHeight": 14,
+        "floors": 4,
+        "windowColumns": 3,
+        "windowRows": 2,
+        "detailPattern": 7,
+        "accentStyle": 1,
+        "roofPitch": 16,
+        "effects": [],
+        "districtAccent": "#3e72cc"
+      },
+      "palette": {
+        "wall": "#9da4cd",
+        "wallShade": "#646faf",
+        "roof": "#4e2e9e",
+        "roofLight": "#6a4bb9",
+        "accent": "#7557d1",
+        "trim": "#f4e2b8",
+        "glass": "#d2cba2",
+        "glassShade": "#315968",
+        "door": "#63452f",
+        "outline": "#263c37",
+        "signPlate": "#173b32",
+        "signText": "#fff8e8"
+      },
+      "sign": {
+        "anchor": {
+          "x": 64,
+          "y": 102
+        },
+        "plate": {
+          "x": 20,
+          "y": 94,
+          "width": 88,
+          "height": 16
+        },
+        "text": "Phòng họp",
+        "fontFamily": "Be Vietnam Pro",
+        "fontSize": 12,
+        "icon": null,
+        "material": "wood",
+        "maxChars": 14
+      },
+      "door": {
+        "x": 57,
+        "y": 112,
+        "width": 14,
+        "height": 24
+      },
+      "questLandmarkId": "office-row-phong-hop"
+    },
+    "tech_park::Cửa hàng máy tính": {
+      "id": "tech_park::Cửa hàng máy tính",
+      "type": "cua-hang-may-tinh-tech-park",
+      "name": "Cửa hàng máy tính",
+      "shortName": "Máy tính",
+      "district": "tech_park",
+      "spriteKey": "building-tech-park-cua-hang-may-tinh",
+      "design": "computer-shop",
+      "icon": "monitor",
+      "footprint": {
+        "width": 128,
+        "height": 136,
+        "anchor": "bottom-center"
+      },
+      "parts": {
+        "silhouette": "retail-glass",
+        "roof": "flat",
+        "signature": "display-screens",
+        "bodyX": 12,
+        "bodyY": 68,
+        "bodyWidth": 104,
+        "bodyHeight": 68,
+        "roofHeight": 20,
+        "floors": 5,
+        "windowColumns": 4,
+        "windowRows": 3,
+        "detailPattern": 0,
+        "accentStyle": 2,
+        "roofPitch": 10,
+        "effects": [],
+        "districtAccent": "#3ec2cc"
+      },
+      "palette": {
+        "wall": "#a9d6bf",
+        "wallShade": "#498d6b",
+        "roof": "#1b7423",
+        "roofLight": "#5abf62",
+        "accent": "#32b8ab",
+        "trim": "#f4e2b8",
+        "glass": "#dbb3c7",
+        "glassShade": "#315968",
+        "door": "#63452f",
+        "outline": "#263c37",
+        "signPlate": "#173b32",
+        "signText": "#fff8e8"
+      },
+      "sign": {
+        "anchor": {
+          "x": 64,
+          "y": 102
+        },
+        "plate": {
+          "x": 20,
+          "y": 94,
+          "width": 88,
+          "height": 16
+        },
+        "text": "Máy tính",
+        "fontFamily": "Be Vietnam Pro",
+        "fontSize": 12,
+        "icon": null,
+        "material": "neon",
+        "maxChars": 14
+      },
+      "door": {
+        "x": 57,
+        "y": 112,
+        "width": 14,
+        "height": 24
+      },
+      "questLandmarkId": "tech-park-cua-hang-may-tinh"
+    },
+    "tech_park::Phòng công nghệ": {
+      "id": "tech_park::Phòng công nghệ",
+      "type": "phong-cong-nghe-tech-park",
+      "name": "Phòng công nghệ",
+      "shortName": "Công nghệ",
+      "district": "tech_park",
+      "spriteKey": "building-tech-park-phong-cong-nghe",
+      "design": "innovation-lab",
+      "icon": "chip",
+      "footprint": {
+        "width": 128,
+        "height": 128,
+        "anchor": "bottom-center"
+      },
+      "parts": {
+        "silhouette": "neon-glass",
+        "roof": "glass",
+        "signature": "satellite-solar-neon",
+        "bodyX": 10,
+        "bodyY": 52,
+        "bodyWidth": 108,
+        "bodyHeight": 76,
+        "roofHeight": 16,
+        "floors": 1,
+        "windowColumns": 2,
+        "windowRows": 1,
+        "detailPattern": 1,
+        "accentStyle": 3,
+        "roofPitch": 12,
+        "effects": [],
+        "districtAccent": "#3ec2cc"
+      },
+      "palette": {
+        "wall": "#8bcbca",
+        "wallShade": "#509b9a",
+        "roof": "#2a796d",
+        "roofLight": "#43ad9d",
+        "accent": "#3790c8",
+        "trim": "#f4e2b8",
+        "glass": "#ca9192",
+        "glassShade": "#315968",
+        "door": "#63452f",
+        "outline": "#263c37",
+        "signPlate": "#173b32",
+        "signText": "#fff8e8"
+      },
+      "sign": {
+        "anchor": {
+          "x": 64,
+          "y": 94
+        },
+        "plate": {
+          "x": 20,
+          "y": 86,
+          "width": 88,
+          "height": 16
+        },
+        "text": "Công nghệ",
+        "fontFamily": "Be Vietnam Pro",
+        "fontSize": 12,
+        "icon": null,
+        "material": "wood",
+        "maxChars": 14
+      },
+      "door": {
+        "x": 57,
+        "y": 104,
+        "width": 14,
+        "height": 24
+      },
+      "questLandmarkId": "tech-park-phong-cong-nghe"
+    },
+    "tech_park::Trung tâm sửa chữa": {
+      "id": "tech_park::Trung tâm sửa chữa",
+      "type": "trung-tam-sua-chua-tech-park",
+      "name": "Trung tâm sửa chữa",
+      "shortName": "Sửa chữa",
+      "district": "tech_park",
+      "spriteKey": "building-tech-park-trung-tam-sua-chua",
+      "design": "repair-workshop",
+      "icon": "wrench",
+      "footprint": {
+        "width": 128,
+        "height": 120,
+        "anchor": "bottom-center"
+      },
+      "parts": {
+        "silhouette": "workshop",
+        "roof": "shed",
+        "signature": "tools-bay",
+        "bodyX": 18,
+        "bodyY": 56,
+        "bodyWidth": 92,
+        "bodyHeight": 64,
+        "roofHeight": 12,
+        "floors": 2,
+        "windowColumns": 3,
+        "windowRows": 2,
+        "detailPattern": 2,
+        "accentStyle": 4,
+        "roofPitch": 14,
+        "effects": [],
+        "districtAccent": "#3ec2cc"
+      },
+      "palette": {
+        "wall": "#a2b6c8",
+        "wallShade": "#5782a8",
+        "roof": "#29508e",
+        "roofLight": "#4b75b9",
+        "accent": "#4759cd",
+        "trim": "#f4e2b8",
+        "glass": "#d2b9a2",
+        "glassShade": "#315968",
+        "door": "#63452f",
+        "outline": "#263c37",
+        "signPlate": "#173b32",
+        "signText": "#fff8e8"
+      },
+      "sign": {
+        "anchor": {
+          "x": 64,
+          "y": 86
+        },
+        "plate": {
+          "x": 20,
+          "y": 78,
+          "width": 88,
+          "height": 16
+        },
+        "text": "Sửa chữa",
+        "fontFamily": "Be Vietnam Pro",
+        "fontSize": 12,
+        "icon": null,
+        "material": "neon",
+        "maxChars": 14
+      },
+      "door": {
+        "x": 57,
+        "y": 96,
+        "width": 14,
+        "height": 24
+      },
+      "questLandmarkId": "tech-park-trung-tam-sua-chua"
+    },
+    "tech_park::Phòng robot": {
+      "id": "tech_park::Phòng robot",
+      "type": "phong-robot-tech-park",
+      "name": "Phòng robot",
+      "shortName": "Phòng robot",
+      "district": "tech_park",
+      "spriteKey": "building-tech-park-phong-robot",
+      "design": "robotics-centre",
+      "icon": "robot",
+      "footprint": {
+        "width": 128,
+        "height": 112,
+        "anchor": "bottom-center"
+      },
+      "parts": {
+        "silhouette": "robotics-tower",
+        "roof": "dome",
+        "signature": "robot-arm-antenna",
+        "bodyX": 16,
+        "bodyY": 40,
+        "bodyWidth": 96,
+        "bodyHeight": 72,
+        "roofHeight": 18,
+        "floors": 3,
+        "windowColumns": 4,
+        "windowRows": 3,
+        "detailPattern": 3,
+        "accentStyle": 5,
+        "roofPitch": 16,
+        "effects": [],
+        "districtAccent": "#3ec2cc"
+      },
+      "palette": {
+        "wall": "#add2c6",
+        "wallShade": "#64af97",
+        "roof": "#2796a5",
+        "roofLight": "#5ab3bf",
+        "accent": "#57c7d1",
+        "trim": "#f4e2b8",
+        "glass": "#dbb3c0",
+        "glassShade": "#315968",
+        "door": "#63452f",
+        "outline": "#263c37",
+        "signPlate": "#173b32",
+        "signText": "#fff8e8"
+      },
+      "sign": {
+        "anchor": {
+          "x": 64,
+          "y": 78
+        },
+        "plate": {
+          "x": 20,
+          "y": 70,
+          "width": 88,
+          "height": 16
+        },
+        "text": "Phòng robot",
+        "fontFamily": "Be Vietnam Pro",
+        "fontSize": 12,
+        "icon": null,
+        "material": "wood",
+        "maxChars": 14
+      },
+      "door": {
+        "x": 57,
+        "y": 88,
+        "width": 14,
+        "height": 24
+      },
+      "questLandmarkId": "tech-park-phong-robot"
+    },
+    "green_valley::Vườn sinh thái": {
+      "id": "green_valley::Vườn sinh thái",
+      "type": "vuon-sinh-thai-green-valley",
+      "name": "Vườn sinh thái",
+      "shortName": "Vườn sinh thái",
+      "district": "green_valley",
+      "spriteKey": "building-green-valley-vuon-sinh-thai",
+      "design": "eco-garden",
+      "icon": "leaf",
+      "footprint": {
+        "width": 128,
+        "height": 112,
+        "anchor": "bottom-center"
+      },
+      "parts": {
+        "silhouette": "greenhouse",
+        "roof": "greenhouse",
+        "signature": "greenhouse-planters",
+        "bodyX": 14,
+        "bodyY": 32,
+        "bodyWidth": 100,
+        "bodyHeight": 80,
+        "roofHeight": 14,
+        "floors": 4,
+        "windowColumns": 2,
+        "windowRows": 1,
+        "detailPattern": 4,
+        "accentStyle": 0,
+        "roofPitch": 10,
+        "effects": [],
+        "districtAccent": "#51cc3e"
+      },
+      "palette": {
+        "wall": "#92c690",
+        "wallShade": "#4b8d49",
+        "roof": "#446a25",
+        "roofLight": "#73ad43",
+        "accent": "#32b863",
+        "trim": "#f4e2b8",
+        "glass": "#c891ca",
+        "glassShade": "#315968",
+        "door": "#63452f",
+        "outline": "#263c37",
+        "signPlate": "#173b32",
+        "signText": "#fff8e8"
+      },
+      "sign": {
+        "anchor": {
+          "x": 64,
+          "y": 78
+        },
+        "plate": {
+          "x": 20,
+          "y": 70,
+          "width": 88,
+          "height": 16
+        },
+        "text": "Vườn xanh",
+        "fontFamily": "Be Vietnam Pro",
+        "fontSize": 12,
+        "icon": null,
+        "material": "neon",
+        "maxChars": 14
+      },
+      "door": {
+        "x": 57,
+        "y": 88,
+        "width": 14,
+        "height": 24
+      },
+      "questLandmarkId": "green-valley-vuon-sinh-thai"
+    },
+    "green_valley::Trung tâm tái chế": {
+      "id": "green_valley::Trung tâm tái chế",
+      "type": "trung-tam-tai-che-green-valley",
+      "name": "Trung tâm tái chế",
+      "shortName": "Tái chế",
+      "district": "green_valley",
+      "spriteKey": "building-green-valley-trung-tam-tai-che",
+      "design": "recycling-centre",
+      "icon": "recycle",
+      "footprint": {
+        "width": 128,
+        "height": 108,
+        "anchor": "bottom-center"
+      },
+      "parts": {
+        "silhouette": "industrial-hall",
+        "roof": "flat",
+        "signature": "sorting-bins-recycle",
+        "bodyX": 12,
+        "bodyY": 40,
+        "bodyWidth": 104,
+        "bodyHeight": 68,
+        "roofHeight": 20,
+        "floors": 5,
+        "windowColumns": 3,
+        "windowRows": 2,
+        "detailPattern": 5,
+        "accentStyle": 1,
+        "roofPitch": 12,
+        "effects": [],
+        "districtAccent": "#51cc3e"
+      },
+      "palette": {
+        "wall": "#9bcfb2",
+        "wallShade": "#509b72",
+        "roof": "#257e41",
+        "roofLight": "#4bb96e",
+        "accent": "#37c8b2",
+        "trim": "#f4e2b8",
+        "glass": "#d2a2bd",
+        "glassShade": "#315968",
+        "door": "#63452f",
+        "outline": "#263c37",
+        "signPlate": "#173b32",
+        "signText": "#fff8e8"
+      },
+      "sign": {
+        "anchor": {
+          "x": 64,
+          "y": 74
+        },
+        "plate": {
+          "x": 20,
+          "y": 66,
+          "width": 88,
+          "height": 16
+        },
+        "text": "Tái chế",
+        "fontFamily": "Be Vietnam Pro",
+        "fontSize": 12,
+        "icon": "recycle",
+        "material": "metal",
+        "maxChars": 14
+      },
+      "door": {
+        "x": 57,
+        "y": 84,
+        "width": 14,
+        "height": 24
+      },
+      "questLandmarkId": "green-valley-trung-tam-tai-che"
+    },
+    "green_valley::Nông trại xanh": {
+      "id": "green_valley::Nông trại xanh",
+      "type": "nong-trai-xanh-green-valley",
+      "name": "Nông trại xanh",
+      "shortName": "Nông trại",
+      "district": "green_valley",
+      "spriteKey": "building-green-valley-nong-trai-xanh",
+      "design": "farmhouse",
+      "icon": "leaf",
+      "footprint": {
+        "width": 128,
+        "height": 136,
+        "anchor": "bottom-center"
+      },
+      "parts": {
+        "silhouette": "farmhouse",
+        "roof": "red-hip",
+        "signature": "farm-windmill-greenhouse-bins",
+        "bodyX": 10,
+        "bodyY": 60,
+        "bodyWidth": 108,
+        "bodyHeight": 76,
+        "roofHeight": 16,
+        "floors": 1,
+        "windowColumns": 4,
+        "windowRows": 3,
+        "detailPattern": 6,
+        "accentStyle": 2,
+        "roofPitch": 14,
+        "effects": [],
+        "districtAccent": "#51cc3e"
+      },
+      "palette": {
+        "wall": "#b7d7a7",
+        "wallShade": "#72a857",
+        "roof": "#389523",
+        "roofLight": "#6cbf5a",
+        "accent": "#47cd50",
+        "trim": "#f4e2b8",
+        "glass": "#cdb3db",
+        "glassShade": "#315968",
+        "door": "#63452f",
+        "outline": "#263c37",
+        "signPlate": "#173b32",
+        "signText": "#fff8e8"
+      },
+      "sign": {
+        "anchor": {
+          "x": 64,
+          "y": 102
+        },
+        "plate": {
+          "x": 20,
+          "y": 94,
+          "width": 88,
+          "height": 16
+        },
+        "text": "Nông trại",
+        "fontFamily": "Be Vietnam Pro",
+        "fontSize": 12,
+        "icon": null,
+        "material": "neon",
+        "maxChars": 14
+      },
+      "door": {
+        "x": 57,
+        "y": 112,
+        "width": 14,
+        "height": 24
+      },
+      "questLandmarkId": "green-valley-nong-trai-xanh"
+    },
+    "green_valley::Trạm bảo tồn": {
+      "id": "green_valley::Trạm bảo tồn",
+      "type": "tram-bao-ton-green-valley",
+      "name": "Trạm bảo tồn",
+      "shortName": "Bảo tồn",
+      "district": "green_valley",
+      "spriteKey": "building-green-valley-tram-bao-ton",
+      "design": "conservation-station",
+      "icon": "tree",
+      "footprint": {
+        "width": 128,
+        "height": 128,
+        "anchor": "bottom-center"
+      },
+      "parts": {
+        "silhouette": "ranger-cabin",
+        "roof": "timber-gable",
+        "signature": "birdhouse-sign-plants",
+        "bodyX": 18,
+        "bodyY": 64,
+        "bodyWidth": 92,
+        "bodyHeight": 64,
+        "roofHeight": 12,
+        "floors": 2,
+        "windowColumns": 2,
+        "windowRows": 1,
+        "detailPattern": 7,
+        "accentStyle": 3,
+        "roofPitch": 16,
+        "effects": [],
+        "districtAccent": "#51cc3e"
+      },
+      "palette": {
+        "wall": "#95c19c",
+        "wallShade": "#64af6f",
+        "roof": "#35976e",
+        "roofLight": "#43ad81",
+        "accent": "#57d19a",
+        "trim": "#f4e2b8",
+        "glass": "#ca91c1",
+        "glassShade": "#315968",
+        "door": "#63452f",
+        "outline": "#263c37",
+        "signPlate": "#173b32",
+        "signText": "#fff8e8"
+      },
+      "sign": {
+        "anchor": {
+          "x": 64,
+          "y": 94
+        },
+        "plate": {
+          "x": 20,
+          "y": 86,
+          "width": 88,
+          "height": 16
+        },
+        "text": "Bảo tồn",
+        "fontFamily": "Be Vietnam Pro",
+        "fontSize": 12,
+        "icon": null,
+        "material": "wood",
+        "maxChars": 14
+      },
+      "door": {
+        "x": 57,
+        "y": 104,
+        "width": 14,
+        "height": 24
+      },
+      "questLandmarkId": "green-valley-tram-bao-ton"
+    },
+    "castle_hill::Lâu đài lớp": {
+      "id": "castle_hill::Lâu đài lớp",
+      "type": "lau-dai-lop-castle-hill",
+      "name": "Lâu đài lớp",
+      "shortName": "Lâu đài lớp",
+      "district": "castle_hill",
+      "spriteKey": "building-castle-hill-lau-dai-lop",
+      "design": "class-castle",
+      "icon": "crown",
+      "footprint": {
+        "width": 128,
+        "height": 128,
+        "anchor": "bottom-center"
+      },
+      "parts": {
+        "silhouette": "castle",
+        "roof": "turrets",
+        "signature": "castle-flags-battlements",
+        "bodyX": 16,
+        "bodyY": 56,
+        "bodyWidth": 96,
+        "bodyHeight": 72,
+        "roofHeight": 18,
+        "floors": 3,
+        "windowColumns": 3,
+        "windowRows": 2,
+        "detailPattern": 0,
+        "accentStyle": 4,
+        "roofPitch": 10,
+        "effects": [],
+        "districtAccent": "#853ecc"
+      },
+      "palette": {
+        "wall": "#a0a0ca",
+        "wallShade": "#49498d",
+        "roof": "#20416f",
+        "roofLight": "#4b79b9",
+        "accent": "#6832b8",
+        "trim": "#f4e2b8",
+        "glass": "#d2d2a2",
+        "glassShade": "#315968",
+        "door": "#63452f",
+        "outline": "#263c37",
+        "signPlate": "#173b32",
+        "signText": "#fff8e8"
+      },
+      "sign": {
+        "anchor": {
+          "x": 64,
+          "y": 94
+        },
+        "plate": {
+          "x": 20,
+          "y": 86,
+          "width": 88,
+          "height": 16
+        },
+        "text": "Lâu đài lớp",
+        "fontFamily": "Be Vietnam Pro",
+        "fontSize": 12,
+        "icon": null,
+        "material": "neon",
+        "maxChars": 14
+      },
+      "door": {
+        "x": 57,
+        "y": 104,
+        "width": 14,
+        "height": 24
+      },
+      "questLandmarkId": "castle-hill-lau-dai-lop"
+    },
+    "castle_hill::Phòng học": {
+      "id": "castle_hill::Phòng học",
+      "type": "phong-hoc-castle-hill",
+      "name": "Phòng học",
+      "shortName": "Phòng học",
+      "district": "castle_hill",
+      "spriteKey": "building-castle-hill-phong-hoc",
+      "design": "classroom",
+      "icon": "school",
+      "footprint": {
+        "width": 128,
+        "height": 120,
+        "anchor": "bottom-center"
+      },
+      "parts": {
+        "silhouette": "brick-school",
+        "roof": "gable",
+        "signature": "school-yard-banner",
+        "bodyX": 14,
+        "bodyY": 40,
+        "bodyWidth": 100,
+        "bodyHeight": 80,
+        "roofHeight": 14,
+        "floors": 3,
+        "windowColumns": 4,
+        "windowRows": 3,
+        "detailPattern": 1,
+        "accentStyle": 5,
+        "roofPitch": 12,
+        "effects": [],
+        "districtAccent": "#853ecc"
+      },
+      "palette": {
+        "wall": "#bfabd4",
+        "wallShade": "#74509b",
+        "roof": "#421f84",
+        "roofLight": "#7d5abf",
+        "accent": "#b737c8",
+        "trim": "#f4e2b8",
+        "glass": "#c8dbb3",
+        "glassShade": "#315968",
+        "door": "#63452f",
+        "outline": "#263c37",
+        "signPlate": "#173b32",
+        "signText": "#fff8e8"
+      },
+      "sign": {
+        "anchor": {
+          "x": 64,
+          "y": 86
+        },
+        "plate": {
+          "x": 20,
+          "y": 78,
+          "width": 88,
+          "height": 16
+        },
+        "text": "Phòng học",
+        "fontFamily": "Be Vietnam Pro",
+        "fontSize": 12,
+        "icon": null,
+        "material": "wood",
+        "maxChars": 14
+      },
+      "door": {
+        "x": 57,
+        "y": 96,
+        "width": 14,
+        "height": 24
+      },
+      "questLandmarkId": "castle-hill-phong-hoc"
+    },
+    "castle_hill::Kho vật phẩm": {
+      "id": "castle_hill::Kho vật phẩm",
+      "type": "kho-vat-pham-castle-hill",
+      "name": "Kho vật phẩm",
+      "shortName": "Kho đồ",
+      "district": "castle_hill",
+      "spriteKey": "building-castle-hill-kho-vat-pham",
+      "design": "item-depot",
+      "icon": "box",
+      "footprint": {
+        "width": 128,
+        "height": 112,
+        "anchor": "bottom-center"
+      },
+      "parts": {
+        "silhouette": "warehouse",
+        "roof": "sawtooth",
+        "signature": "crate-stack-loading",
+        "bodyX": 12,
+        "bodyY": 44,
+        "bodyWidth": 104,
+        "bodyHeight": 68,
+        "roofHeight": 20,
+        "floors": 5,
+        "windowColumns": 2,
+        "windowRows": 1,
+        "detailPattern": 2,
+        "accentStyle": 0,
+        "roofPitch": 14,
+        "effects": [],
+        "districtAccent": "#853ecc"
+      },
+      "palette": {
+        "wall": "#c68dc8",
+        "wallShade": "#a657a8",
+        "roof": "#88307e",
+        "roofLight": "#ad43a0",
+        "accent": "#cd479c",
+        "trim": "#f4e2b8",
+        "glass": "#93ca91",
+        "glassShade": "#315968",
+        "door": "#63452f",
+        "outline": "#263c37",
+        "signPlate": "#173b32",
+        "signText": "#fff8e8"
+      },
+      "sign": {
+        "anchor": {
+          "x": 64,
+          "y": 78
+        },
+        "plate": {
+          "x": 20,
+          "y": 70,
+          "width": 88,
+          "height": 16
+        },
+        "text": "Kho đồ",
+        "fontFamily": "Be Vietnam Pro",
+        "fontSize": 12,
+        "icon": null,
+        "material": "neon",
+        "maxChars": 14
+      },
+      "door": {
+        "x": 57,
+        "y": 88,
+        "width": 14,
+        "height": 24
+      },
+      "questLandmarkId": "castle-hill-kho-vat-pham"
+    },
+    "castle_hill::Sân luyện tập": {
+      "id": "castle_hill::Sân luyện tập",
+      "type": "san-luyen-tap-castle-hill",
+      "name": "Sân luyện tập",
+      "shortName": "Sân tập",
+      "district": "castle_hill",
+      "spriteKey": "building-castle-hill-san-luyen-tap",
+      "design": "training-arena",
+      "icon": "target",
+      "footprint": {
+        "width": 128,
+        "height": 108,
+        "anchor": "bottom-center"
+      },
+      "parts": {
+        "silhouette": "arena",
+        "roof": "open-canopy",
+        "signature": "practice-target-banner",
+        "bodyX": 10,
+        "bodyY": 32,
+        "bodyWidth": 108,
+        "bodyHeight": 76,
+        "roofHeight": 16,
+        "floors": 1,
+        "windowColumns": 3,
+        "windowRows": 2,
+        "detailPattern": 3,
+        "accentStyle": 1,
+        "roofPitch": 16,
+        "effects": [],
+        "districtAccent": "#853ecc"
+      },
+      "palette": {
+        "wall": "#a399d1",
+        "wallShade": "#7264af",
+        "roof": "#732e9e",
+        "roofLight": "#8f4bb9",
+        "accent": "#9e57d1",
+        "trim": "#f4e2b8",
+        "glass": "#c9d2a2",
+        "glassShade": "#315968",
+        "door": "#63452f",
+        "outline": "#263c37",
+        "signPlate": "#173b32",
+        "signText": "#fff8e8"
+      },
+      "sign": {
+        "anchor": {
+          "x": 64,
+          "y": 74
+        },
+        "plate": {
+          "x": 20,
+          "y": 66,
+          "width": 88,
+          "height": 16
+        },
+        "text": "Sân tập",
+        "fontFamily": "Be Vietnam Pro",
+        "fontSize": 12,
+        "icon": null,
+        "material": "wood",
+        "maxChars": 14
+      },
+      "door": {
+        "x": 57,
+        "y": 84,
+        "width": 14,
+        "height": 24
+      },
+      "questLandmarkId": "castle-hill-san-luyen-tap"
+    },
+    "hospital_quarter::Bệnh viện": {
+      "id": "hospital_quarter::Bệnh viện",
+      "type": "benh-vien-hospital-quarter",
+      "name": "Bệnh viện",
+      "shortName": "Bệnh viện",
+      "district": "hospital_quarter",
+      "spriteKey": "building-hospital-quarter-benh-vien",
+      "design": "hospital",
+      "icon": "cross",
+      "footprint": {
+        "width": 128,
+        "height": 136,
+        "anchor": "bottom-center"
+      },
+      "parts": {
+        "silhouette": "medical-tower",
+        "roof": "flat-parapet",
+        "signature": "hospital-cross-ambulance",
+        "bodyX": 18,
+        "bodyY": 40,
+        "bodyWidth": 92,
+        "bodyHeight": 96,
+        "roofHeight": 12,
+        "floors": 3,
+        "windowColumns": 4,
+        "windowRows": 3,
+        "detailPattern": 4,
+        "accentStyle": 2,
+        "roofPitch": 10,
+        "effects": [],
+        "districtAccent": "#3eaacc"
+      },
+      "palette": {
+        "wall": "#afc3d0",
+        "wallShade": "#49728d",
+        "roof": "#1b7472",
+        "roofLight": "#5abfbd",
+        "accent": "#324db8",
+        "trim": "#f4e2b8",
+        "glass": "#dbc3b3",
+        "glassShade": "#315968",
+        "door": "#63452f",
+        "outline": "#263c37",
+        "signPlate": "#173b32",
+        "signText": "#fff8e8"
+      },
+      "sign": {
+        "anchor": {
+          "x": 64,
+          "y": 102
+        },
+        "plate": {
+          "x": 20,
+          "y": 94,
+          "width": 88,
+          "height": 16
+        },
+        "text": "Bệnh viện",
+        "fontFamily": "Be Vietnam Pro",
+        "fontSize": 12,
+        "icon": "cross",
+        "material": "metal",
+        "maxChars": 14
+      },
+      "door": {
+        "x": 57,
+        "y": 112,
+        "width": 14,
+        "height": 24
+      },
+      "questLandmarkId": "hospital-quarter-benh-vien"
+    },
+    "hospital_quarter::Hiệu thuốc": {
+      "id": "hospital_quarter::Hiệu thuốc",
+      "type": "hieu-thuoc-hospital-quarter",
+      "name": "Hiệu thuốc",
+      "shortName": "Hiệu thuốc",
+      "district": "hospital_quarter",
+      "spriteKey": "building-hospital-quarter-hieu-thuoc",
+      "design": "pharmacy",
+      "icon": "cross",
+      "footprint": {
+        "width": 128,
+        "height": 136,
+        "anchor": "bottom-center"
+      },
+      "parts": {
+        "silhouette": "compact-pharmacy",
+        "roof": "mansard",
+        "signature": "pharmacy-green-cross-mortar",
+        "bodyX": 16,
+        "bodyY": 64,
+        "bodyWidth": 96,
+        "bodyHeight": 72,
+        "roofHeight": 18,
+        "floors": 3,
+        "windowColumns": 2,
+        "windowRows": 1,
+        "detailPattern": 5,
+        "accentStyle": 3,
+        "roofPitch": 12,
+        "effects": [],
+        "districtAccent": "#3eaacc"
+      },
+      "palette": {
+        "wall": "#92c3b1",
+        "wallShade": "#509b7e",
+        "roof": "#2a7950",
+        "roofLight": "#43ad76",
+        "accent": "#37c6c8",
+        "trim": "#f4e2b8",
+        "glass": "#ca91a7",
+        "glassShade": "#315968",
+        "door": "#63452f",
+        "outline": "#263c37",
+        "signPlate": "#173b32",
+        "signText": "#fff8e8"
+      },
+      "sign": {
+        "anchor": {
+          "x": 64,
+          "y": 102
+        },
+        "plate": {
+          "x": 20,
+          "y": 94,
+          "width": 88,
+          "height": 16
+        },
+        "text": "Hiệu thuốc",
+        "fontFamily": "Be Vietnam Pro",
+        "fontSize": 12,
+        "icon": null,
+        "material": "metal",
+        "maxChars": 14
+      },
+      "door": {
+        "x": 57,
+        "y": 112,
+        "width": 14,
+        "height": 24
+      },
+      "questLandmarkId": "hospital-quarter-hieu-thuoc"
+    },
+    "hospital_quarter::Phòng khám": {
+      "id": "hospital_quarter::Phòng khám",
+      "type": "phong-kham-hospital-quarter",
+      "name": "Phòng khám",
+      "shortName": "Phòng khám",
+      "district": "hospital_quarter",
+      "spriteKey": "building-hospital-quarter-phong-kham",
+      "design": "clinic",
+      "icon": "cross",
+      "footprint": {
+        "width": 128,
+        "height": 128,
+        "anchor": "bottom-center"
+      },
+      "parts": {
+        "silhouette": "clinic-house",
+        "roof": "gable",
+        "signature": "clinic-window-plus",
+        "bodyX": 14,
+        "bodyY": 48,
+        "bodyWidth": 100,
+        "bodyHeight": 80,
+        "roofHeight": 14,
+        "floors": 4,
+        "windowColumns": 3,
+        "windowRows": 2,
+        "detailPattern": 6,
+        "accentStyle": 4,
+        "roofPitch": 14,
+        "effects": [],
+        "districtAccent": "#3eaacc"
+      },
+      "palette": {
+        "wall": "#9dc8cd",
+        "wallShade": "#57a0a8",
+        "roof": "#29758e",
+        "roofLight": "#4b9eb9",
+        "accent": "#478acd",
+        "trim": "#f4e2b8",
+        "glass": "#d2a7a2",
+        "glassShade": "#315968",
+        "door": "#63452f",
+        "outline": "#263c37",
+        "signPlate": "#173b32",
+        "signText": "#fff8e8"
+      },
+      "sign": {
+        "anchor": {
+          "x": 64,
+          "y": 94
+        },
+        "plate": {
+          "x": 20,
+          "y": 86,
+          "width": 88,
+          "height": 16
+        },
+        "text": "Phòng khám",
+        "fontFamily": "Be Vietnam Pro",
+        "fontSize": 12,
+        "icon": null,
+        "material": "neon",
+        "maxChars": 14
+      },
+      "door": {
+        "x": 57,
+        "y": 104,
+        "width": 14,
+        "height": 24
+      },
+      "questLandmarkId": "hospital-quarter-phong-kham"
+    },
+    "hospital_quarter::Trung tâm sức khỏe": {
+      "id": "hospital_quarter::Trung tâm sức khỏe",
+      "type": "trung-tam-suc-khoe-hospital-quarter",
+      "name": "Trung tâm sức khỏe",
+      "shortName": "Sức khỏe",
+      "district": "hospital_quarter",
+      "spriteKey": "building-hospital-quarter-trung-tam-suc-khoe",
+      "design": "wellness-centre",
+      "icon": "heart",
+      "footprint": {
+        "width": 128,
+        "height": 120,
+        "anchor": "bottom-center"
+      },
+      "parts": {
+        "silhouette": "wellness-pavilion",
+        "roof": "curved",
+        "signature": "wellness-garden-water",
+        "bodyX": 12,
+        "bodyY": 52,
+        "bodyWidth": 104,
+        "bodyHeight": 68,
+        "roofHeight": 20,
+        "floors": 5,
+        "windowColumns": 4,
+        "windowRows": 3,
+        "detailPattern": 7,
+        "accentStyle": 5,
+        "roofPitch": 16,
+        "effects": [],
+        "districtAccent": "#3eaacc"
+      },
+      "palette": {
+        "wall": "#a9bcd6",
+        "wallShade": "#6483af",
+        "roof": "#2927a5",
+        "roofLight": "#5b5abf",
+        "accent": "#5759d1",
+        "trim": "#f4e2b8",
+        "glass": "#dbcab3",
+        "glassShade": "#315968",
+        "door": "#63452f",
+        "outline": "#263c37",
+        "signPlate": "#173b32",
+        "signText": "#fff8e8"
+      },
+      "sign": {
+        "anchor": {
+          "x": 64,
+          "y": 86
+        },
+        "plate": {
+          "x": 20,
+          "y": 78,
+          "width": 88,
+          "height": 16
+        },
+        "text": "Sức khỏe",
+        "fontFamily": "Be Vietnam Pro",
+        "fontSize": 12,
+        "icon": null,
+        "material": "wood",
+        "maxChars": 14
+      },
+      "door": {
+        "x": 57,
+        "y": 96,
+        "width": 14,
+        "height": 24
+      },
+      "questLandmarkId": "hospital-quarter-trung-tam-suc-khoe"
+    },
+    "market_town::Tiệm tạp hoá": {
+      "id": "market_town::Tiệm tạp hoá",
+      "type": "tiem-tap-hoa-market-town",
+      "name": "Tiệm tạp hoá",
+      "shortName": "Tạp hoá",
+      "district": "market_town",
+      "spriteKey": "building-market-town-tiem-tap-hoa",
+      "design": "grocery-shop",
+      "icon": "cart",
+      "footprint": {
+        "width": 128,
+        "height": 120,
+        "anchor": "bottom-center"
+      },
+      "parts": {
+        "silhouette": "wooden-shop",
+        "roof": "striped-awning",
+        "signature": "awning-crates-produce",
+        "bodyX": 10,
+        "bodyY": 44,
+        "bodyWidth": 108,
+        "bodyHeight": 76,
+        "roofHeight": 16,
+        "floors": 1,
+        "windowColumns": 2,
+        "windowRows": 1,
+        "detailPattern": 0,
+        "accentStyle": 0,
+        "roofPitch": 10,
+        "effects": [],
+        "districtAccent": "#cc803e"
+      },
+      "palette": {
+        "wall": "#cb8d8b",
+        "wallShade": "#8d4b49",
+        "roof": "#6a253f",
+        "roofLight": "#ad436c",
+        "accent": "#b86c32",
+        "trim": "#f4e2b8",
+        "glass": "#91c8ca",
+        "glassShade": "#315968",
+        "door": "#63452f",
+        "outline": "#263c37",
+        "signPlate": "#173b32",
+        "signText": "#fff8e8"
+      },
+      "sign": {
+        "anchor": {
+          "x": 64,
+          "y": 86
+        },
+        "plate": {
+          "x": 20,
+          "y": 78,
+          "width": 88,
+          "height": 16
+        },
+        "text": "Tạp hoá",
+        "fontFamily": "Be Vietnam Pro",
+        "fontSize": 12,
+        "icon": "cart",
+        "material": "metal",
+        "maxChars": 14
+      },
+      "door": {
+        "x": 57,
+        "y": 96,
+        "width": 14,
+        "height": 24
+      },
+      "questLandmarkId": "market-town-tiem-tap-hoa"
+    },
+    "market_town::Cửa hàng quần áo": {
+      "id": "market_town::Cửa hàng quần áo",
+      "type": "cua-hang-quan-ao-market-town",
+      "name": "Cửa hàng quần áo",
+      "shortName": "Thời trang",
+      "district": "market_town",
+      "spriteKey": "building-market-town-cua-hang-quan-ao",
+      "design": "fashion-shop",
+      "icon": "shirt",
+      "footprint": {
+        "width": 128,
+        "height": 112,
+        "anchor": "bottom-center"
+      },
+      "parts": {
+        "silhouette": "boutique",
+        "roof": "canopy",
+        "signature": "display-mannequins-lamp",
+        "bodyX": 18,
+        "bodyY": 48,
+        "bodyWidth": 92,
+        "bodyHeight": 64,
+        "roofHeight": 12,
+        "floors": 2,
+        "windowColumns": 3,
+        "windowRows": 2,
+        "detailPattern": 1,
+        "accentStyle": 1,
+        "roofPitch": 12,
+        "effects": [],
+        "districtAccent": "#cc803e"
+      },
+      "palette": {
+        "wall": "#c8b6a2",
+        "wallShade": "#9b7750",
+        "roof": "#7e4725",
+        "roofLight": "#b9754b",
+        "accent": "#c8bc37",
+        "trim": "#f4e2b8",
+        "glass": "#a2b9d2",
+        "glassShade": "#315968",
+        "door": "#63452f",
+        "outline": "#263c37",
+        "signPlate": "#173b32",
+        "signText": "#fff8e8"
+      },
+      "sign": {
+        "anchor": {
+          "x": 64,
+          "y": 78
+        },
+        "plate": {
+          "x": 20,
+          "y": 70,
+          "width": 88,
+          "height": 16
+        },
+        "text": "Thời trang",
+        "fontFamily": "Be Vietnam Pro",
+        "fontSize": 12,
+        "icon": null,
+        "material": "wood",
+        "maxChars": 14
+      },
+      "door": {
+        "x": 57,
+        "y": 88,
+        "width": 14,
+        "height": 24
+      },
+      "questLandmarkId": "market-town-cua-hang-quan-ao"
+    },
+    "market_town::Quầy nông sản": {
+      "id": "market_town::Quầy nông sản",
+      "type": "quay-nong-san-market-town",
+      "name": "Quầy nông sản",
+      "shortName": "Nông sản",
+      "district": "market_town",
+      "spriteKey": "building-market-town-quay-nong-san",
+      "design": "produce-market",
+      "icon": "leaf",
+      "footprint": {
+        "width": 128,
+        "height": 108,
+        "anchor": "bottom-center"
+      },
+      "parts": {
+        "silhouette": "market-stall",
+        "roof": "tiled",
+        "signature": "open-produce-stalls",
+        "bodyX": 16,
+        "bodyY": 36,
+        "bodyWidth": 96,
+        "bodyHeight": 72,
+        "roofHeight": 18,
+        "floors": 3,
+        "windowColumns": 4,
+        "windowRows": 3,
+        "detailPattern": 2,
+        "accentStyle": 2,
+        "roofPitch": 14,
+        "effects": [],
+        "districtAccent": "#cc803e"
+      },
+      "palette": {
+        "wall": "#d2d2ad",
+        "wallShade": "#a8a857",
+        "roof": "#849523",
+        "roofLight": "#b0bf5a",
+        "accent": "#97cd47",
+        "trim": "#f4e2b8",
+        "glass": "#b3b3db",
+        "glassShade": "#315968",
+        "door": "#63452f",
+        "outline": "#263c37",
+        "signPlate": "#173b32",
+        "signText": "#fff8e8"
+      },
+      "sign": {
+        "anchor": {
+          "x": 64,
+          "y": 74
+        },
+        "plate": {
+          "x": 20,
+          "y": 66,
+          "width": 88,
+          "height": 16
+        },
+        "text": "Nông sản",
+        "fontFamily": "Be Vietnam Pro",
+        "fontSize": 12,
+        "icon": null,
+        "material": "neon",
+        "maxChars": 14
+      },
+      "door": {
+        "x": 57,
+        "y": 84,
+        "width": 14,
+        "height": 24
+      },
+      "questLandmarkId": "market-town-quay-nong-san"
+    },
+    "market_town::Siêu thị mini": {
+      "id": "market_town::Siêu thị mini",
+      "type": "sieu-thi-mini-market-town",
+      "name": "Siêu thị mini",
+      "shortName": "Siêu thị",
+      "district": "market_town",
+      "spriteKey": "building-market-town-sieu-thi-mini",
+      "design": "supermarket",
+      "icon": "cart",
+      "footprint": {
+        "width": 128,
+        "height": 136,
+        "anchor": "bottom-center"
+      },
+      "parts": {
+        "silhouette": "glass-superstore",
+        "roof": "flat-parapet",
+        "signature": "glass-carts-parking",
+        "bodyX": 14,
+        "bodyY": 56,
+        "bodyWidth": 100,
+        "bodyHeight": 80,
+        "roofHeight": 14,
+        "floors": 4,
+        "windowColumns": 2,
+        "windowRows": 1,
+        "detailPattern": 3,
+        "accentStyle": 3,
+        "roofPitch": 16,
+        "effects": [],
+        "districtAccent": "#cc803e"
+      },
+      "palette": {
+        "wall": "#c69c90",
+        "wallShade": "#af7464",
+        "roof": "#977535",
+        "roofLight": "#ad8843",
+        "accent": "#d1a257",
+        "trim": "#f4e2b8",
+        "glass": "#91beca",
+        "glassShade": "#315968",
+        "door": "#63452f",
+        "outline": "#263c37",
+        "signPlate": "#173b32",
+        "signText": "#fff8e8"
+      },
+      "sign": {
+        "anchor": {
+          "x": 64,
+          "y": 102
+        },
+        "plate": {
+          "x": 20,
+          "y": 94,
+          "width": 88,
+          "height": 16
+        },
+        "text": "Siêu thị",
+        "fontFamily": "Be Vietnam Pro",
+        "fontSize": 12,
+        "icon": "cart",
+        "material": "metal",
+        "maxChars": 14
+      },
+      "door": {
+        "x": 57,
+        "y": 112,
+        "width": 14,
+        "height": 24
+      },
+      "questLandmarkId": "market-town-sieu-thi-mini"
+    },
+    "supermarket_street::Siêu thị mini": {
+      "id": "supermarket_street::Siêu thị mini",
+      "type": "sieu-thi-mini-supermarket-street",
+      "name": "Siêu thị mini",
+      "shortName": "Siêu thị",
+      "district": "supermarket_street",
+      "spriteKey": "building-supermarket-street-sieu-thi-mini",
+      "design": "supermarket",
+      "icon": "cart",
+      "footprint": {
+        "width": 128,
+        "height": 136,
+        "anchor": "bottom-center"
+      },
+      "parts": {
+        "silhouette": "glass-superstore",
+        "roof": "flat-parapet",
+        "signature": "glass-carts-parking",
+        "bodyX": 12,
+        "bodyY": 68,
+        "bodyWidth": 104,
+        "bodyHeight": 68,
+        "roofHeight": 20,
+        "floors": 5,
+        "windowColumns": 3,
+        "windowRows": 2,
+        "detailPattern": 4,
+        "accentStyle": 4,
+        "roofPitch": 10,
+        "effects": [],
+        "districtAccent": "#cca13e"
+      },
+      "palette": {
+        "wall": "#cfcb9b",
+        "wallShade": "#8d8949",
+        "roof": "#6f4920",
+        "roofLight": "#b9844b",
+        "accent": "#8cb832",
+        "trim": "#f4e2b8",
+        "glass": "#a2a5d2",
+        "glassShade": "#315968",
+        "door": "#63452f",
+        "outline": "#263c37",
+        "signPlate": "#173b32",
+        "signText": "#fff8e8"
+      },
+      "sign": {
+        "anchor": {
+          "x": 64,
+          "y": 102
+        },
+        "plate": {
+          "x": 20,
+          "y": 94,
+          "width": 88,
+          "height": 16
+        },
+        "text": "Siêu thị",
+        "fontFamily": "Be Vietnam Pro",
+        "fontSize": 12,
+        "icon": "cart",
+        "material": "metal",
+        "maxChars": 14
+      },
+      "door": {
+        "x": 57,
+        "y": 112,
+        "width": 14,
+        "height": 24
+      },
+      "questLandmarkId": "supermarket-street-sieu-thi-mini"
+    },
+    "supermarket_street::Tiệm bánh": {
+      "id": "supermarket_street::Tiệm bánh",
+      "type": "tiem-banh-supermarket-street",
+      "name": "Tiệm bánh",
+      "shortName": "Tiệm bánh",
+      "district": "supermarket_street",
+      "spriteKey": "building-supermarket-street-tiem-banh",
+      "design": "bakery",
+      "icon": "bread",
+      "footprint": {
+        "width": 128,
+        "height": 128,
+        "anchor": "bottom-center"
+      },
+      "parts": {
+        "silhouette": "bakery-cottage",
+        "roof": "tiled-gable",
+        "signature": "bakery-oven-bread",
+        "bodyX": 10,
+        "bodyY": 52,
+        "bodyWidth": 108,
+        "bodyHeight": 76,
+        "roofHeight": 16,
+        "floors": 1,
+        "windowColumns": 4,
+        "windowRows": 3,
+        "detailPattern": 5,
+        "accentStyle": 5,
+        "roofPitch": 12,
+        "effects": [],
+        "districtAccent": "#cca13e"
+      },
+      "palette": {
+        "wall": "#d7aea7",
+        "wallShade": "#9b5b50",
+        "roof": "#84211f",
+        "roofLight": "#bf5b5a",
+        "accent": "#c88737",
+        "trim": "#f4e2b8",
+        "glass": "#b3d5db",
+        "glassShade": "#315968",
+        "door": "#63452f",
+        "outline": "#263c37",
+        "signPlate": "#173b32",
+        "signText": "#fff8e8"
+      },
+      "sign": {
+        "anchor": {
+          "x": 64,
+          "y": 94
+        },
+        "plate": {
+          "x": 20,
+          "y": 86,
+          "width": 88,
+          "height": 16
+        },
+        "text": "Tiệm bánh",
+        "fontFamily": "Be Vietnam Pro",
+        "fontSize": 12,
+        "icon": null,
+        "material": "wood",
+        "maxChars": 14
+      },
+      "door": {
+        "x": 57,
+        "y": 104,
+        "width": 14,
+        "height": 24
+      },
+      "questLandmarkId": "supermarket-street-tiem-banh"
+    },
+    "supermarket_street::Cửa hàng thực phẩm": {
+      "id": "supermarket_street::Cửa hàng thực phẩm",
+      "type": "cua-hang-thuc-pham-supermarket-street",
+      "name": "Cửa hàng thực phẩm",
+      "shortName": "Thực phẩm",
+      "district": "supermarket_street",
+      "spriteKey": "building-supermarket-street-cua-hang-thuc-pham",
+      "design": "food-store",
+      "icon": "cart",
+      "footprint": {
+        "width": 128,
+        "height": 120,
+        "anchor": "bottom-center"
+      },
+      "parts": {
+        "silhouette": "food-hall",
+        "roof": "hip",
+        "signature": "food-awning-shelves",
+        "bodyX": 18,
+        "bodyY": 56,
+        "bodyWidth": 92,
+        "bodyHeight": 64,
+        "roofHeight": 12,
+        "floors": 2,
+        "windowColumns": 2,
+        "windowRows": 1,
+        "detailPattern": 6,
+        "accentStyle": 0,
+        "roofPitch": 14,
+        "effects": [],
+        "districtAccent": "#cca13e"
+      },
+      "palette": {
+        "wall": "#c1b195",
+        "wallShade": "#a88a57",
+        "roof": "#887530",
+        "roofLight": "#ad9643",
+        "accent": "#c8cd47",
+        "trim": "#f4e2b8",
+        "glass": "#91a6ca",
+        "glassShade": "#315968",
+        "door": "#63452f",
+        "outline": "#263c37",
+        "signPlate": "#173b32",
+        "signText": "#fff8e8"
+      },
+      "sign": {
+        "anchor": {
+          "x": 64,
+          "y": 86
+        },
+        "plate": {
+          "x": 20,
+          "y": 78,
+          "width": 88,
+          "height": 16
+        },
+        "text": "Thực phẩm",
+        "fontFamily": "Be Vietnam Pro",
+        "fontSize": 12,
+        "icon": null,
+        "material": "neon",
+        "maxChars": 14
+      },
+      "door": {
+        "x": 57,
+        "y": 96,
+        "width": 14,
+        "height": 24
+      },
+      "questLandmarkId": "supermarket-street-cua-hang-thuc-pham"
+    },
+    "supermarket_street::Quầy rau củ": {
+      "id": "supermarket_street::Quầy rau củ",
+      "type": "quay-rau-cu-supermarket-street",
+      "name": "Quầy rau củ",
+      "shortName": "Rau củ",
+      "district": "supermarket_street",
+      "spriteKey": "building-supermarket-street-quay-rau-cu",
+      "design": "vegetable-stall",
+      "icon": "leaf",
+      "footprint": {
+        "width": 128,
+        "height": 112,
+        "anchor": "bottom-center"
+      },
+      "parts": {
+        "silhouette": "green-grocer",
+        "roof": "striped-canopy",
+        "signature": "veg-crates-scale",
+        "bodyX": 16,
+        "bodyY": 40,
+        "bodyWidth": 96,
+        "bodyHeight": 72,
+        "roofHeight": 18,
+        "floors": 3,
+        "windowColumns": 3,
+        "windowRows": 2,
+        "detailPattern": 7,
+        "accentStyle": 1,
+        "roofPitch": 16,
+        "effects": [],
+        "districtAccent": "#cca13e"
+      },
+      "palette": {
+        "wall": "#c5caa0",
+        "wallShade": "#a6af64",
+        "roof": "#609e2e",
+        "roofLight": "#7db94b",
+        "accent": "#92d157",
+        "trim": "#f4e2b8",
+        "glass": "#a8a2d2",
+        "glassShade": "#315968",
+        "door": "#63452f",
+        "outline": "#263c37",
+        "signPlate": "#173b32",
+        "signText": "#fff8e8"
+      },
+      "sign": {
+        "anchor": {
+          "x": 64,
+          "y": 78
+        },
+        "plate": {
+          "x": 20,
+          "y": 70,
+          "width": 88,
+          "height": 16
+        },
+        "text": "Rau củ",
+        "fontFamily": "Be Vietnam Pro",
+        "fontSize": 12,
+        "icon": null,
+        "material": "wood",
+        "maxChars": 14
+      },
+      "door": {
+        "x": 57,
+        "y": 88,
+        "width": 14,
+        "height": 24
+      },
+      "questLandmarkId": "supermarket-street-quay-rau-cu"
+    },
+    "harbour_airport::Nhà ga": {
+      "id": "harbour_airport::Nhà ga",
+      "type": "nha-ga-harbour-airport",
+      "name": "Nhà ga",
+      "shortName": "Nhà ga",
+      "district": "harbour_airport",
+      "spriteKey": "building-harbour-airport-nha-ga",
+      "design": "rail-terminal",
+      "icon": "train",
+      "footprint": {
+        "width": 128,
+        "height": 112,
+        "anchor": "bottom-center"
+      },
+      "parts": {
+        "silhouette": "rail-terminal",
+        "roof": "long-terminal",
+        "signature": "rail-clock-platform",
+        "bodyX": 14,
+        "bodyY": 32,
+        "bodyWidth": 100,
+        "bodyHeight": 80,
+        "roofHeight": 14,
+        "floors": 4,
+        "windowColumns": 4,
+        "windowRows": 3,
+        "detailPattern": 0,
+        "accentStyle": 2,
+        "roofPitch": 10,
+        "effects": [],
+        "districtAccent": "#3e90cc"
+      },
+      "palette": {
+        "wall": "#abd2d4",
+        "wallShade": "#498a8d",
+        "roof": "#1b7453",
+        "roofLight": "#5abf9a",
+        "accent": "#327cb8",
+        "trim": "#f4e2b8",
+        "glass": "#dbb5b3",
+        "glassShade": "#315968",
+        "door": "#63452f",
+        "outline": "#263c37",
+        "signPlate": "#173b32",
+        "signText": "#fff8e8"
+      },
+      "sign": {
+        "anchor": {
+          "x": 64,
+          "y": 78
+        },
+        "plate": {
+          "x": 20,
+          "y": 70,
+          "width": 88,
+          "height": 16
+        },
+        "text": "Nhà ga",
+        "fontFamily": "Be Vietnam Pro",
+        "fontSize": 12,
+        "icon": null,
+        "material": "neon",
+        "maxChars": 14
+      },
+      "door": {
+        "x": 57,
+        "y": 88,
+        "width": 14,
+        "height": 24
+      },
+      "questLandmarkId": "harbour-airport-nha-ga"
+    },
+    "harbour_airport::Quầy vé": {
+      "id": "harbour_airport::Quầy vé",
+      "type": "quay-ve-harbour-airport",
+      "name": "Quầy vé",
+      "shortName": "Quầy vé",
+      "district": "harbour_airport",
+      "spriteKey": "building-harbour-airport-quay-ve",
+      "design": "ticket-office",
+      "icon": "ticket",
+      "footprint": {
+        "width": 128,
+        "height": 108,
+        "anchor": "bottom-center"
+      },
+      "parts": {
+        "silhouette": "ticket-kiosk",
+        "roof": "gable",
+        "signature": "ticket-board-window",
+        "bodyX": 12,
+        "bodyY": 40,
+        "bodyWidth": 104,
+        "bodyHeight": 68,
+        "roofHeight": 20,
+        "floors": 5,
+        "windowColumns": 2,
+        "windowRows": 1,
+        "detailPattern": 1,
+        "accentStyle": 3,
+        "roofPitch": 12,
+        "effects": [],
+        "districtAccent": "#3e90cc"
+      },
+      "palette": {
+        "wall": "#8da9c8",
+        "wallShade": "#50739b",
+        "roof": "#2a5979",
+        "roofLight": "#4382ad",
+        "accent": "#3741c8",
+        "trim": "#f4e2b8",
+        "glass": "#caaf91",
+        "glassShade": "#315968",
+        "door": "#63452f",
+        "outline": "#263c37",
+        "signPlate": "#173b32",
+        "signText": "#fff8e8"
+      },
+      "sign": {
+        "anchor": {
+          "x": 64,
+          "y": 74
+        },
+        "plate": {
+          "x": 20,
+          "y": 66,
+          "width": 88,
+          "height": 16
+        },
+        "text": "Quầy vé",
+        "fontFamily": "Be Vietnam Pro",
+        "fontSize": 12,
+        "icon": null,
+        "material": "wood",
+        "maxChars": 14
+      },
+      "door": {
+        "x": 57,
+        "y": 84,
+        "width": 14,
+        "height": 24
+      },
+      "questLandmarkId": "harbour-airport-quay-ve"
+    },
+    "harbour_airport::Bến tàu": {
+      "id": "harbour_airport::Bến tàu",
+      "type": "ben-tau-harbour-airport",
+      "name": "Bến tàu",
+      "shortName": "Bến tàu",
+      "district": "harbour_airport",
+      "spriteKey": "building-harbour-airport-ben-tau",
+      "design": "pier-house",
+      "icon": "anchor",
+      "footprint": {
+        "width": 128,
+        "height": 136,
+        "anchor": "bottom-center"
+      },
+      "parts": {
+        "silhouette": "harbour-pavilion",
+        "roof": "wooden-shed",
+        "signature": "dock-crane-boats",
+        "bodyX": 10,
+        "bodyY": 60,
+        "bodyWidth": 108,
+        "bodyHeight": 76,
+        "roofHeight": 16,
+        "floors": 1,
+        "windowColumns": 3,
+        "windowRows": 2,
+        "detailPattern": 2,
+        "accentStyle": 4,
+        "roofPitch": 14,
+        "effects": [],
+        "districtAccent": "#3e90cc"
+      },
+      "palette": {
+        "wall": "#9a99d1",
+        "wallShade": "#5857a8",
+        "roof": "#3a298e",
+        "roofLight": "#5d4bb9",
+        "accent": "#7f47cd",
+        "trim": "#f4e2b8",
+        "glass": "#d1d2a2",
+        "glassShade": "#315968",
+        "door": "#63452f",
+        "outline": "#263c37",
+        "signPlate": "#173b32",
+        "signText": "#fff8e8"
+      },
+      "sign": {
+        "anchor": {
+          "x": 64,
+          "y": 102
+        },
+        "plate": {
+          "x": 20,
+          "y": 94,
+          "width": 88,
+          "height": 16
+        },
+        "text": "Bến tàu",
+        "fontFamily": "Be Vietnam Pro",
+        "fontSize": 12,
+        "icon": null,
+        "material": "neon",
+        "maxChars": 14
+      },
+      "door": {
+        "x": 57,
+        "y": 112,
+        "width": 14,
+        "height": 24
+      },
+      "questLandmarkId": "harbour-airport-ben-tau"
+    },
+    "harbour_airport::Sân bay": {
+      "id": "harbour_airport::Sân bay",
+      "type": "san-bay-harbour-airport",
+      "name": "Sân bay",
+      "shortName": "Sân bay",
+      "district": "harbour_airport",
+      "spriteKey": "building-harbour-airport-san-bay",
+      "design": "airport",
+      "icon": "plane",
+      "footprint": {
+        "width": 128,
+        "height": 128,
+        "anchor": "bottom-center"
+      },
+      "parts": {
+        "silhouette": "airport-terminal",
+        "roof": "long-flat",
+        "signature": "airport-tower-runway-plane-windsock",
+        "bodyX": 18,
+        "bodyY": 64,
+        "bodyWidth": 92,
+        "bodyHeight": 64,
+        "roofHeight": 12,
+        "floors": 2,
+        "windowColumns": 4,
+        "windowRows": 3,
+        "detailPattern": 3,
+        "accentStyle": 5,
+        "roofPitch": 16,
+        "effects": [],
+        "districtAccent": "#3e90cc"
+      },
+      "palette": {
+        "wall": "#afc8d0",
+        "wallShade": "#649eaf",
+        "roof": "#2751a5",
+        "roofLight": "#5a7bbf",
+        "accent": "#5784d1",
+        "trim": "#f4e2b8",
+        "glass": "#dbbcb3",
+        "glassShade": "#315968",
+        "door": "#63452f",
+        "outline": "#263c37",
+        "signPlate": "#173b32",
+        "signText": "#fff8e8"
+      },
+      "sign": {
+        "anchor": {
+          "x": 64,
+          "y": 94
+        },
+        "plate": {
+          "x": 20,
+          "y": 86,
+          "width": 88,
+          "height": 16
+        },
+        "text": "Sân bay",
+        "fontFamily": "Be Vietnam Pro",
+        "fontSize": 12,
+        "icon": "plane",
+        "material": "metal",
+        "maxChars": 14
+      },
+      "door": {
+        "x": 57,
+        "y": 104,
+        "width": 14,
+        "height": 24
+      },
+      "questLandmarkId": "harbour-airport-san-bay"
+    },
+    "village::Trung tâm nhiệm vụ": {
+      "id": "village::Trung tâm nhiệm vụ",
+      "type": "trung-tam-nhiem-vu-village",
+      "name": "Trung tâm nhiệm vụ",
+      "shortName": "Nhiệm vụ",
+      "district": "village",
+      "spriteKey": "building-village-trung-tam-nhiem-vu",
+      "design": "quest-hall",
+      "icon": "star",
+      "footprint": {
+        "width": 128,
+        "height": 128,
+        "anchor": "bottom-center"
+      },
+      "parts": {
+        "silhouette": "quest-tower",
+        "roof": "ornate",
+        "signature": "quest-emblem-noticeboard",
+        "bodyX": 16,
+        "bodyY": 56,
+        "bodyWidth": 96,
+        "bodyHeight": 72,
+        "roofHeight": 18,
+        "floors": 3,
+        "windowColumns": 2,
+        "windowRows": 1,
+        "detailPattern": 4,
+        "accentStyle": 0,
+        "roofPitch": 10,
+        "effects": [],
+        "districtAccent": "#3ecc79"
+      },
+      "palette": {
+        "wall": "#92c3b5",
+        "wallShade": "#498d7a",
+        "roof": "#256a3a",
+        "roofLight": "#43ad63",
+        "accent": "#32a9b8",
+        "trim": "#f4e2b8",
+        "glass": "#ca91a1",
+        "glassShade": "#315968",
+        "door": "#63452f",
+        "outline": "#263c37",
+        "signPlate": "#173b32",
+        "signText": "#fff8e8"
+      },
+      "sign": {
+        "anchor": {
+          "x": 64,
+          "y": 94
+        },
+        "plate": {
+          "x": 20,
+          "y": 86,
+          "width": 88,
+          "height": 16
+        },
+        "text": "Nhiệm vụ",
+        "fontFamily": "Be Vietnam Pro",
+        "fontSize": 12,
+        "icon": null,
+        "material": "neon",
+        "maxChars": 14
+      },
+      "door": {
+        "x": 57,
+        "y": 104,
+        "width": 14,
+        "height": 24
+      },
+      "questLandmarkId": "village-trung-tam-nhiem-vu"
+    },
+    "village::Quán cà phê": {
+      "id": "village::Quán cà phê",
+      "type": "quan-ca-phe-village",
+      "name": "Quán cà phê",
+      "shortName": "Cà phê",
+      "district": "village",
+      "spriteKey": "building-village-quan-ca-phe",
+      "design": "cafe",
+      "icon": "cup",
+      "footprint": {
+        "width": 128,
+        "height": 120,
+        "anchor": "bottom-center"
+      },
+      "parts": {
+        "silhouette": "cozy-cafe",
+        "roof": "gable",
+        "signature": "cafe-chimney-smoke-tables",
+        "bodyX": 14,
+        "bodyY": 40,
+        "bodyWidth": 100,
+        "bodyHeight": 80,
+        "roofHeight": 14,
+        "floors": 4,
+        "windowColumns": 3,
+        "windowRows": 2,
+        "detailPattern": 5,
+        "accentStyle": 1,
+        "roofPitch": 12,
+        "effects": [
+          "smoke"
+        ],
+        "districtAccent": "#3ecc79"
+      },
+      "palette": {
+        "wall": "#a1cd9d",
+        "wallShade": "#559b50",
+        "roof": "#377e25",
+        "roofLight": "#61b94b",
+        "accent": "#37c867",
+        "trim": "#f4e2b8",
+        "glass": "#cfa2d2",
+        "glassShade": "#315968",
+        "door": "#63452f",
+        "outline": "#263c37",
+        "signPlate": "#173b32",
+        "signText": "#fff8e8"
+      },
+      "sign": {
+        "anchor": {
+          "x": 64,
+          "y": 86
+        },
+        "plate": {
+          "x": 20,
+          "y": 78,
+          "width": 88,
+          "height": 16
+        },
+        "text": "Cà phê",
+        "fontFamily": "Be Vietnam Pro",
+        "fontSize": 12,
+        "icon": "cup",
+        "material": "metal",
+        "maxChars": 14
+      },
+      "door": {
+        "x": 57,
+        "y": 96,
+        "width": 14,
+        "height": 24
+      },
+      "questLandmarkId": "village-quan-ca-phe"
+    },
+    "village::Nhà sinh hoạt": {
+      "id": "village::Nhà sinh hoạt",
+      "type": "nha-sinh-hoat-village",
+      "name": "Nhà sinh hoạt",
+      "shortName": "Sinh hoạt",
+      "district": "village",
+      "spriteKey": "building-village-nha-sinh-hoat",
+      "design": "community-house",
+      "icon": "people",
+      "footprint": {
+        "width": 128,
+        "height": 112,
+        "anchor": "bottom-center"
+      },
+      "parts": {
+        "silhouette": "community-pavilion",
+        "roof": "hip",
+        "signature": "community-porch-bench",
+        "bodyX": 12,
+        "bodyY": 44,
+        "bodyWidth": 104,
+        "bodyHeight": 68,
+        "roofHeight": 20,
+        "floors": 5,
+        "windowColumns": 4,
+        "windowRows": 3,
+        "detailPattern": 6,
+        "accentStyle": 2,
+        "roofPitch": 14,
+        "effects": [],
+        "districtAccent": "#3ecc79"
+      },
+      "palette": {
+        "wall": "#a9d6bc",
+        "wallShade": "#57a879",
+        "roof": "#239563",
+        "roofLight": "#5abf93",
+        "accent": "#47cdb4",
+        "trim": "#f4e2b8",
+        "glass": "#dbb3ca",
+        "glassShade": "#315968",
+        "door": "#63452f",
+        "outline": "#263c37",
+        "signPlate": "#173b32",
+        "signText": "#fff8e8"
+      },
+      "sign": {
+        "anchor": {
+          "x": 64,
+          "y": 78
+        },
+        "plate": {
+          "x": 20,
+          "y": 70,
+          "width": 88,
+          "height": 16
+        },
+        "text": "Sinh hoạt",
+        "fontFamily": "Be Vietnam Pro",
+        "fontSize": 12,
+        "icon": null,
+        "material": "neon",
+        "maxChars": 14
+      },
+      "door": {
+        "x": 57,
+        "y": 88,
+        "width": 14,
+        "height": 24
+      },
+      "questLandmarkId": "village-nha-sinh-hoat"
+    },
+    "village::Bưu điện làng": {
+      "id": "village::Bưu điện làng",
+      "type": "buu-dien-lang-village",
+      "name": "Bưu điện làng",
+      "shortName": "Bưu điện",
+      "district": "village",
+      "spriteKey": "building-village-buu-dien-lang",
+      "design": "village-post",
+      "icon": "mail",
+      "footprint": {
+        "width": 128,
+        "height": 108,
+        "anchor": "bottom-center"
+      },
+      "parts": {
+        "silhouette": "village-post",
+        "roof": "timber-gable",
+        "signature": "village-mailbox-flag",
+        "bodyX": 10,
+        "bodyY": 32,
+        "bodyWidth": 108,
+        "bodyHeight": 76,
+        "roofHeight": 16,
+        "floors": 1,
+        "windowColumns": 2,
+        "windowRows": 1,
+        "detailPattern": 7,
+        "accentStyle": 3,
+        "roofPitch": 16,
+        "effects": [],
+        "districtAccent": "#3ecc79"
+      },
+      "palette": {
+        "wall": "#8bcbc4",
+        "wallShade": "#64afa8",
+        "roof": "#357697",
+        "roofLight": "#4389ad",
+        "accent": "#57acd1",
+        "trim": "#f4e2b8",
+        "glass": "#ca9197",
+        "glassShade": "#315968",
+        "door": "#63452f",
+        "outline": "#263c37",
+        "signPlate": "#173b32",
+        "signText": "#fff8e8"
+      },
+      "sign": {
+        "anchor": {
+          "x": 64,
+          "y": 74
+        },
+        "plate": {
+          "x": 20,
+          "y": 66,
+          "width": 88,
+          "height": 16
+        },
+        "text": "Bưu điện",
+        "fontFamily": "Be Vietnam Pro",
+        "fontSize": 12,
+        "icon": null,
+        "material": "wood",
+        "maxChars": 14
+      },
+      "door": {
+        "x": 57,
+        "y": 84,
+        "width": 14,
+        "height": 24
+      },
+      "questLandmarkId": "village-buu-dien-lang"
+    }
+  }
+}

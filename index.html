@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8"><script src="assets/tiep-core.js?v=1"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tiep — Học tiếng Anh mỗi ngày</title>
+<meta name="description" content="Tiep: góc học tiếng Anh riêng — Listening, Reading, Writing, Speaking, từ vựng và thi thử IELTS.">
+<meta name="theme-color" content="#FF6B6B">
+<link rel="manifest" href="./manifest.webmanifest?v=tiep1">
+<link rel="icon" href="./assets/pwa/icon-192.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="./assets/pwa/icon-192.png">
+<script>
+/* Keep old shared TEST links working (…/?tests=1, …/?skill=reading). */
+(function(){
+ const params=new URLSearchParams(location.search);
+ const skill=params.get('skill');
+ if(params.get('tests')==='1'||['listening','reading','writing','speaking'].includes(skill)){
+  const target=new URL('Tests/',location.href);
+  if(skill&&['listening','reading','writing','speaking'].includes(skill))target.searchParams.set('skill',skill);
+  location.replace(target.href);
+ }
+})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+ --cream:#FFF8F2;--peach:#FFEDE1;--surface:#FFFFFF;
+ --ink:#1B1B3A;--muted:#6B6680;--line:#F2E3D6;
+ --coral:#FF6B6B;--coral-deep:#E8505B;--orange:#FFB347;--teal:#2EC4B6;--teal-deep:#1A9E92;
+ --sunset:linear-gradient(135deg,#FF6B6B 0%,#FF8E53 55%,#FFB347 100%);
+ --shadow:0 1px 2px rgba(27,27,58,.06),0 12px 32px -12px rgba(232,80,91,.28);
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:'Be Vietnam Pro',system-ui,-apple-system,'Segoe UI',sans-serif;background:var(--cream);color:var(--ink);
+ min-height:100vh;-webkit-font-smoothing:antialiased;
+ background-image:radial-gradient(60rem 30rem at 110% -10%,rgba(255,179,71,.22),transparent 60%),radial-gradient(40rem 24rem at -10% 10%,rgba(255,107,107,.14),transparent 60%)}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;z-index:5;backdrop-filter:saturate(1.4) blur(14px);background:rgba(255,248,242,.78);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:900;font-size:26px;letter-spacing:-.04em}
+.logo-mark{width:34px;height:34px;border-radius:11px;background:var(--sunset);display:grid;place-items:center;color:#fff;font-size:19px;box-shadow:var(--shadow)}
+.logo-text{background:var(--sunset);-webkit-background-clip:text;background-clip:text;color:transparent}
+.install{border:1px solid var(--line);background:var(--surface);color:var(--ink);font:700 14px/1 inherit;font-family:inherit;padding:10px 14px;border-radius:999px;cursor:pointer}
+.install.hidden{display:none}
+
+.hero{padding:56px 0 28px;display:grid;grid-template-columns:1.25fr .9fr;gap:32px;align-items:center}
+.kicker{display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--coral-deep);background:#fff;border:1px solid var(--line);padding:7px 12px;border-radius:999px}
+.kicker i{width:8px;height:8px;border-radius:50%;background:var(--teal);box-shadow:0 0 0 4px rgba(46,196,182,.18)}
+h1{font-size:clamp(36px,5.4vw,62px);line-height:1.04;letter-spacing:-.045em;margin:18px 0 14px;font-weight:900}
+h1 span{background:var(--sunset);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:18px;line-height:1.6;color:var(--muted);max-width:34em;margin:0 0 24px}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:700;font-size:15px;padding:11px 16px;border-radius:14px;background:#fff;border:1px solid var(--line);transition:transform .15s,box-shadow .15s,border-color .15s}
+.chip:hover{transform:translateY(-2px);box-shadow:var(--shadow);border-color:#FFD0BD}
+.chip.cta{background:var(--sunset);color:#fff;border:0;box-shadow:var(--shadow)}
+
+.today{background:var(--ink);color:#fff;border-radius:28px;padding:26px;position:relative;overflow:hidden;box-shadow:0 30px 60px -30px rgba(27,27,58,.6)}
+.today::before{content:"";position:absolute;width:260px;height:260px;right:-80px;top:-90px;border-radius:50%;background:var(--sunset);opacity:.9;filter:blur(2px)}
+.today::after{content:"";position:absolute;width:120px;height:120px;right:28px;bottom:-70px;border-radius:50%;background:var(--teal);opacity:.55}
+.today>*{position:relative}
+.today small{font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#FFD9C7;font-size:12px}
+.today h2{font-size:26px;margin:8px 0 6px;letter-spacing:-.03em}
+.today p{margin:0 0 20px;color:#D9D6EA;line-height:1.55}
+.today a{display:inline-flex;gap:8px;align-items:center;background:#fff;color:var(--ink);text-decoration:none;font-weight:800;padding:12px 18px;border-radius:14px}
+.streak{display:flex;gap:6px;margin:0 0 18px}
+.streak b{flex:1;height:8px;border-radius:99px;background:rgba(255,255,255,.18)}
+.streak b.on{background:var(--orange)}
+
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:16px;margin:36px 0 16px}
+.section-head h2{margin:0;font-size:26px;letter-spacing:-.03em}
+.section-head p{margin:4px 0 0;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;padding-bottom:56px}
+.card{position:relative;display:flex;flex-direction:column;gap:14px;text-decoration:none;background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:22px;min-height:220px;transition:transform .18s,box-shadow .18s,border-color .18s;overflow:hidden}
+.card:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:#FFD0BD}
+.card .icon{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;font-size:26px;background:var(--peach)}
+.card.c-coral .icon{background:#FFE3DF}.card.c-orange .icon{background:#FFEED6}.card.c-teal .icon{background:#DDF6F3}
+.card h3{margin:0;font-size:20px;letter-spacing:-.02em}
+.card p{margin:4px 0 0;color:var(--muted);line-height:1.5;font-size:15px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}
+.tags span{font-size:12.5px;font-weight:700;padding:5px 9px;border-radius:99px;background:var(--cream);border:1px solid var(--line);color:#4A4663}
+.go{font-weight:800;color:var(--coral-deep);font-size:15px}
+.card.feature{grid-column:span 2;background:var(--sunset);color:#fff;border:0}
+.card.feature p,.card.feature .go{color:#FFF4EC}
+.card.feature .icon{background:rgba(255,255,255,.22)}
+.card.feature .tags span{background:rgba(255,255,255,.18);border-color:rgba(255,255,255,.3);color:#fff}
+footer{border-top:1px solid var(--line);padding:22px 0 34px;color:var(--muted);font-size:14px}
+footer b{color:var(--ink)}
+@media (max-width:900px){.hero{grid-template-columns:1fr;padding-top:36px}.grid{grid-template-columns:1fr 1fr}.card.feature{grid-column:span 2}}
+@media (max-width:600px){.grid{grid-template-columns:1fr}.card.feature{grid-column:auto}.lead{font-size:16px}.card{min-height:0}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap bar">
+  <a class="logo" href="./" aria-label="Tiep — trang chủ"><span class="logo-mark" aria-hidden="true">T</span><span class="logo-text">Tiep</span></a>
+  <button type="button" id="installAppBtn" class="install hidden" aria-label="Cài Tiep lên điện thoại">⬇ Cài ứng dụng</button>
+ </div>
+</header>
+
+<main class="wrap">
+ <section class="hero">
+  <div>
+   <span class="kicker"><i></i>Góc học tiếng Anh của bạn</span>
+   <h1>Mỗi ngày tiến <span>thêm một chút.</span></h1>
+   <p class="lead">Luyện 4 kỹ năng, xây vốn từ và thi thử IELTS — tất cả ở một chỗ, theo nhịp của riêng bạn.</p>
+   <div class="chips" aria-label="Lối tắt">
+    <a class="chip" href="./Practice/Listening/">🎧 Listening</a>
+    <a class="chip" href="./Practice/Reading/">📖 Reading</a>
+    <a class="chip" href="./Practice/Writing/">✍️ Writing</a>
+    <a class="chip" href="./Practice/Speaking/">🎙️ Speaking</a>
+    <a class="chip cta" href="./Practice/?fromPortal=1">🎯 Bắt đầu luyện tập</a>
+   </div>
+  </div>
+  <aside class="today" aria-labelledby="todayTitle">
+   <small>Thử thách hôm nay</small>
+   <h2 id="todayTitle">Flashcards + Quiz 5 phút</h2>
+   <p id="dailyChallengeSummary">Flashcards · Daily Quiz · Chuỗi 5 ngày</p>
+   <div class="streak" id="streakBar" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b></div>
+   <a href="./Daily-Challenge/" id="dailyChallengeAction">Làm thử thách →</a>
+  </aside>
+ </section>
+
+ <div class="section-head">
+  <div><h2>Khu học tập</h2><p>Chọn nơi bạn muốn bắt đầu hôm nay.</p></div>
+ </div>
+ <section class="grid" aria-label="Các khu học tập">
+  <a class="card feature" href="./Practice/?fromPortal=1">
+   <span class="icon" aria-hidden="true">🎯</span>
+   <div><h3>Luyện tập kỹ năng</h3><p>Hàng trăm bài luyện theo từng dạng câu hỏi Listening, Reading, Writing và Speaking.</p></div>
+   <div class="tags"><span>🎧 Listening</span><span>📖 Reading</span><span>✍️ Writing</span><span>🎙️ Speaking</span><span>🔤 Grammar</span></div>
+   <span class="go">Khám phá bài luyện →</span>
+  </a>
+  <a class="card c-coral" href="./Tests/">
+   <span class="icon" aria-hidden="true">⏱️</span>
+   <div><h3>Thi thử IELTS</h3><p>Đề mô phỏng có đồng hồ, chấm điểm và quy đổi band.</p></div>
+   <div class="tags"><span>Listening</span><span>Reading</span><span>Writing</span></div>
+   <span class="go">Vào phòng thi →</span>
+  </a>
+  <a class="card c-teal" href="./Foundations/?fromPortal=1">
+   <span class="icon" aria-hidden="true">🧩</span>
+   <div><h3>Kiến thức nền tảng</h3><p>Ngữ pháp, thư viện đọc, nghe theo chủ đề và nền tảng Writing.</p></div>
+   <div class="tags"><span>Grammar</span><span>Reading library</span><span>Writing</span></div>
+   <span class="go">Học nền tảng →</span>
+  </a>
+  <a class="card c-orange" href="./Vocabulary-Notebook/">
+   <span class="icon" aria-hidden="true">📒</span>
+   <div><h3>Sổ tay từ vựng</h3><p>Lưu từ mới, nghe phát âm và đặt lịch nhắc ôn.</p></div>
+   <div class="tags"><span>Lưu từ</span><span>Phát âm</span><span>Nhắc ôn</span></div>
+   <span class="go">Mở sổ tay →</span>
+  </a>
+  <a class="card c-teal" href="./Word-Quest/">
+   <span class="icon" aria-hidden="true">🗺️</span>
+   <div><h3>Word Quest</h3><p>Phiêu lưu nhập vai để học từ vựng qua từng vùng đất.</p></div>
+   <div class="tags"><span>Khám phá bản đồ</span><span>Học từ</span></div>
+   <span class="go">Vào game →</span>
+  </a>
+ </section>
+</main>
+
+<footer><div class="wrap"><b>Tiep</b> · Góc học tiếng Anh riêng · Mọi thứ chạy ngay trên trình duyệt của bạn.</div></footer>
+
+<script>
+if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')){
+ addEventListener('load',()=>navigator.serviceWorker.register('./sw.js',{scope:'./',updateViaCache:'none'}).then(r=>r.update()).catch(()=>{}));
+}
+(()=>{ /* install button on phones only */
+ const b=document.getElementById('installAppBtn');if(!b)return;
+ if(matchMedia('(display-mode: standalone)').matches||navigator.standalone===true)return;
+ const ios=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+ const mobile=/Android|iPad|iPhone|iPod/i.test(navigator.userAgent)||ios;
+ let pending=null;
+ if(mobile)b.classList.remove('hidden');
+ addEventListener('beforeinstallprompt',e=>{e.preventDefault();pending=e;b.classList.remove('hidden')});
+ b.addEventListener('click',async()=>{
+  if(pending){const e=pending;pending=null;e.prompt();try{await e.userChoice}catch(_){}return}
+  alert(ios?'Trên iPhone: mở bằng Safari, chạm nút Chia sẻ rồi chọn “Thêm vào Màn hình chính”.':'Trên Android: mở bằng Chrome, chạm ⋮ và chọn “Cài đặt ứng dụng”.');
+ });
+ addEventListener('appinstalled',()=>b.classList.add('hidden'));
+})();
+/* Streak dots mirror the daily-challenge summary text (“Chuỗi n …”). */
+(()=>{
+ const s=document.getElementById('dailyChallengeSummary'),bar=document.getElementById('streakBar');
+ const paint=()=>{const m=(s.textContent||'').match(/Chuỗi(?: hiện tại:)?\s*(\d+)/);const n=m?Math.min(5,+m[1]):0;[...bar.children].forEach((b,i)=>b.classList.toggle('on',i<n))};
+ new MutationObserver(paint).observe(s,{childList:true,characterData:true,subtree:true});paint();
+})();
+</script>
+<script defer src="./assets/daily-challenge-home.js?v=20261216-01"></script>
+</body>
+</html>

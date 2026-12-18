@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8"><script src="../../../assets/tiep-core.js?v=1"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+
+<title>Note Completion</title>
+
+<style>
+:root{
+  --ink:#191733;
+  --muted:#75708F;
+  --line:#FDEADD;
+  --bg:#FEF7F2;
+  --purple:#242151;
+}
+
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  font-family:Inter,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+  color:var(--ink);
+  background:
+    radial-gradient(circle at 8% 0%,rgba(251,138,89,.1),transparent 24%),
+    linear-gradient(180deg,#FFFBF8,#FEF6F1);
+}
+
+.wrap{
+  width:min(1100px,calc(100% - 24px));
+  margin:auto;
+}
+
+.top{
+  position:sticky;
+  top:0;
+  z-index:20;
+  background:rgba(255,255,255,.94);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);
+}
+
+.topin{
+  min-height:62px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+}
+
+.back{
+  color:#34315E;
+  text-decoration:none;
+  border:1px solid var(--line);
+  background:#fff;
+  border-radius:10px;
+  padding:8px 11px;
+  font-size:11px;
+  font-weight:900;
+}
+
+.brand{
+  font-weight:950;
+  color:#1F1C45;
+}
+
+.student{
+  font-size:11px;
+  color:var(--muted);
+  font-weight:800;
+}
+
+main{
+  padding:26px 0 50px;
+}
+
+.hero{
+  padding:24px;
+  border:1px solid rgba(255,255,255,.95);
+  border-radius:22px;
+  background:linear-gradient(120deg,#fff,#FEF9F5 55%,#FEF5EF);
+  box-shadow:0 10px 28px rgba(32,29,71,.06);
+  margin-bottom:16px;
+}
+
+.eyebrow{
+  display:inline-block;
+  font-size:10px;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  color:#FA7A43;
+  font-weight:950;
+}
+
+.hero h1{
+  margin:7px 0 6px;
+  font-size:31px;
+  color:#1F1C45;
+  letter-spacing:-.035em;
+}
+
+.hero p{
+  margin:0;
+  color:var(--muted);
+  font-size:12px;
+}
+
+.head{
+  display:flex;
+  align-items:end;
+  justify-content:space-between;
+  gap:14px;
+  margin:20px 0 11px;
+}
+
+.head h2{
+  margin:0;
+  font-size:22px;
+  color:#1F1C45;
+}
+
+.head p{
+  margin:4px 0 0;
+  color:var(--muted);
+  font-size:11px;
+}
+
+.count{
+  font-size:11px;
+  color:#706C83;
+  font-weight:900;
+}
+
+.grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+}
+
+.card{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  text-decoration:none;
+  color:inherit;
+  padding:14px;
+  border:1px solid var(--line);
+  border-radius:14px;
+  background:#fff;
+  box-shadow:0 5px 14px rgba(32,29,71,.035);
+  transition:.15s ease;
+}
+
+.card:hover{
+  transform:translateY(-2px);
+  border-color:#FBC7BD;
+  box-shadow:0 10px 22px rgba(32,29,71,.08);
+}
+
+.badge{
+  width:42px;
+  height:42px;
+  flex:0 0 42px;
+  border-radius:12px;
+  background:#FEF2EA;
+  color:#F15148;
+  display:grid;
+  place-items:center;
+  font-size:10px;
+  font-weight:950;
+}
+
+.copy{
+  flex:1;
+  min-width:0;
+}
+
+.copy b{
+  display:block;
+  font-size:13px;
+  color:#1F1C45;
+  margin-bottom:3px;
+}
+
+.copy span{
+  display:block;
+  font-size:10.5px;
+  color:var(--muted);
+}
+
+.arrow{
+  color:#A09CB2;
+  font-size:17px;
+}
+
+.empty{
+  grid-column:1/-1;
+  padding:34px;
+  text-align:center;
+  background:#fff;
+  border:1px dashed #DCDBE3;
+  border-radius:14px;
+  color:#7F7B92;
+}
+
+@media(max-width:750px){
+  .grid{grid-template-columns:1fr}
+  .student{display:none}
+}
+</style>
+<link rel="stylesheet" href="../../../assets/practice-catalog-v1.css?v=20261203-practice01"></head>
+
+<body class="sc-practice-catalog">
+
+<header class="top">
+  <div class="wrap topin">
+
+    <a class="back" href="../../">
+      ← Reading
+    </a>
+
+    <div class="brand">
+      Note Completion
+    </div>
+
+    <div class="student" id="studentInfo"></div>
+
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+
+    <div class="eyebrow">
+      Reading Practice
+    </div>
+
+    <h1>
+      Note Completion
+    </h1>
+
+    <p>
+      Chọn một đề để bắt đầu luyện tập.
+    </p>
+
+  </section>
+
+
+  <div class="head">
+
+    <div>
+
+      <h2>
+        Danh sách đề
+      </h2>
+
+      <p>
+        Chọn đề muốn luyện.
+      </p>
+
+    </div>
+
+    <div id="count" class="count">
+      0 đề
+    </div>
+
+  </div>
+
+
+  <section
+    id="grid"
+    class="grid"
+  ></section>
+
+</main>
+
+
+<script>
+
+const TREE=
+(window.TIEP_TREE_URL||(window.TIEP_TREE_URL||'https://api.github.com/repos/quangducngo0111-ops/Test/git/trees/main?recursive=1'));
+
+const ROOT=
+'Practice/Reading/NoteCompletion/';
+
+
+function loadStudent(){
+
+  try{
+
+    const s=
+    JSON.parse(
+      localStorage.getItem('IELTS_PRACTICE_STUDENT')
+      ||
+      'null'
+    );
+
+    if(s?.name && s?.className){
+
+      studentInfo.textContent=
+      `${s.name} · ${s.className}`;
+
+    }
+
+  }catch(e){}
+
+}
+
+
+async function loadExercises(){
+
+  try{
+
+    const response=
+    await fetch(
+      TREE,
+      {cache:'no-store'}
+    );
+
+
+    if(!response.ok){
+      throw new Error(response.status);
+    }
+
+
+    const data=
+    await response.json();
+
+
+    const escaped=
+    ROOT.replace(
+      /[.*+?^${}()|[\]\\]/g,
+      '\\$&'
+    );
+
+
+    const regex=
+    new RegExp(
+      '^'+escaped+'\\d+/index\\.html$',
+      'i'
+    );
+
+
+    const items=
+    data.tree
+
+    .filter(
+      x =>
+      x.type==='blob'
+      &&
+      regex.test(x.path)
+    )
+
+    .map(
+      x=>{
+
+        const folder=
+        x.path
+        .slice(ROOT.length)
+        .split('/')[0];
+
+        return{
+          number:Number(folder),
+          folder,
+          url:'./'+folder+'/'
+        };
+
+      }
+    )
+
+    .sort(
+      (a,b)=>a.number-b.number
+    );
+
+
+    count.textContent=
+    `${items.length} đề`;
+
+
+    if(!items.length){
+
+      grid.innerHTML=
+      `<div class="empty">Chưa có đề trong dạng bài này.</div>`;
+
+      return;
+
+    }
+
+
+    grid.innerHTML=
+    items.map(
+      item=>{
+
+        const n=
+        String(item.number).padStart(2,'0');
+
+        return`
+          <a class="card" href="${item.url}">
+
+            <div class="badge">
+              ${n}
+            </div>
+
+            <div class="copy">
+
+              <b>
+                Note Completion ${n}
+              </b>
+
+              <span>
+                Reading practice
+              </span>
+
+            </div>
+
+            <div class="arrow">
+              →
+            </div>
+
+          </a>
+        `;
+
+      }
+    ).join('');
+
+
+  }catch(err){
+
+    grid.innerHTML=
+    `<div class="empty">Không tải được danh sách đề.</div>`;
+
+  }
+
+}
+
+
+loadStudent();
+loadExercises();
+
+</script>
+
+<script src="../../../Practice/shared/smartcom-ui.js?v=20261203-logicalback01"></script></body>
+</html>

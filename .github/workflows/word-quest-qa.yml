@@ -1,0 +1,41 @@
+name: Word Quest UI and terrain regression
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'Word-Quest/**'
+      - '.github/workflows/word-quest-qa.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser-regression:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install dependencies
+        working-directory: Word-Quest
+        run: npm install --no-audit --no-fund
+      - name: Build Word Quest
+        working-directory: Word-Quest
+        env:
+          VITE_SUPABASE_URL: ${{ secrets.WQ_SUPABASE_URL }}
+          VITE_SUPABASE_ANON_KEY: ${{ secrets.WQ_SUPABASE_ANON_KEY }}
+        run: npm run build
+      - name: Install Playwright Chromium
+        working-directory: Word-Quest
+        run: npx playwright install --with-deps chromium
+      - name: Run HUD and world-boundary regression tests
+        working-directory: Word-Quest
+        run: npm run test:layout
+      - name: Upload screenshots and layout report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: word-quest-regression-${{ github.event.pull_request.number || github.run_number }}
+          path: Word-Quest/docs/screenshots/
+          if-no-files-found: warn
+          retention-days: 14

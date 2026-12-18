@@ -1,0 +1,78 @@
+
+/* Shared Passage 1/2 catalog cards — approved blue gradient concept. */
+html body.sc-passage-catalog-v2 main #grid>a.card{
+ position:relative!important;isolation:isolate;overflow:hidden!important;
+ display:flex!important;flex-direction:column!important;align-items:stretch!important;
+ justify-content:flex-start!important;gap:0!important;min-height:196px!important;height:100%!important;
+ padding:20px 21px 24px!important;border:1px solid #FAAE9F!important;border-radius:22px!important;
+ background:linear-gradient(125deg,#FFFAF7 0%,#FEEFE5 53%,#FCD3CB 100%)!important;
+ box-shadow:0 5px 0 #c7dff366,0 12px 25px #176bad12!important;
+}
+html body.sc-passage-catalog-v2 main #grid>a.card::before{
+ content:"";position:absolute;z-index:-1;pointer-events:none;width:110%;height:90%;
+ right:19%;top:-48%;border-radius:50%;background:#fff5;transform:rotate(-18deg);
+}
+html body.sc-passage-catalog-v2 main #grid>a.card::after{
+ content:"";position:absolute;z-index:-1;pointer-events:none;width:180px;height:54px;
+ right:-24px;bottom:-32px;border-radius:75% 0 0 0;transform:rotate(-12deg);
+ background:linear-gradient(120deg,#F9A493,#F1524A);box-shadow:0 -8px 0 #8acfff70,0 -17px 0 #b2dfff70;
+}
+html body.sc-passage-catalog-v2 main #grid>a.card:hover{
+ border-color:#F25E56!important;transform:translateY(-3px)!important;
+ box-shadow:0 7px 0 #c7dff366,0 17px 28px #176bad20!important;
+}
+html body.sc-passage-catalog-v2 main #grid>a.card .card-top{display:flex!important;margin:0 0 14px!important}
+html body.sc-passage-catalog-v2 main #grid>a.card .badge{
+ display:inline-flex!important;flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;gap:0!important;
+ width:auto!important;min-width:0!important;height:31px!important;min-height:31px!important;padding:0!important;
+ border-radius:999px!important;overflow:hidden!important;border:1px solid #FCCEC5!important;
+ background:linear-gradient(135deg,#FEF5EF,#FDEADD)!important;box-shadow:0 3px 8px #176bad13!important;
+}
+html body.sc-passage-catalog-v2 main #grid>a.card .badge span{
+ display:inline-flex!important;align-items:center!important;padding:0 10px!important;height:100%!important;
+ font-size:10px!important;letter-spacing:.035em!important;font-weight:800!important;color:#312C6D!important;
+}
+html body.sc-passage-catalog-v2 main #grid>a.card .badge strong{
+ display:inline-flex!important;align-items:center!important;justify-content:center!important;
+ height:100%!important;min-width:37px!important;padding:0 9px!important;border-radius:12px 999px 999px 5px!important;
+ background:linear-gradient(140deg,#F36159,#312C6D)!important;color:white!important;
+ font-size:16px!important;font-weight:850!important;font-variant-numeric:tabular-nums;
+}
+html body.sc-passage-catalog-v2 main #grid>a.card .copy{flex:1!important;display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:0!important}
+html body.sc-passage-catalog-v2 main #grid>a.card .copy b{
+ color:#29255B!important;font-size:19px!important;line-height:1.38!important;font-weight:800!important;
+ margin:0 0 11px!important;overflow-wrap:break-word!important;text-wrap:pretty;
+}
+html body.sc-passage-catalog-v2 main #grid>a.card .copy b::after{
+ content:"";display:block;width:34px;height:3px;border-radius:4px;background:#F2584F;margin-top:10px;
+}
+html body.sc-passage-catalog-v2 main #grid>a.card .copy>span{
+ display:flex!important;align-items:flex-start!important;gap:7px!important;max-width:100%!important;
+ font-size:12px!important;line-height:1.5!important;font-weight:500!important;color:#312C6D!important;
+ padding:7px 10px!important;border-radius:11px!important;background:#d6eaffb8!important;
+}
+html body.sc-passage-catalog-v2 main #grid>a.card .copy>span svg{flex:0 0 16px;width:16px;height:16px;margin-top:1px;stroke:#F1524A}
+html body.sc-passage-catalog-v2 main #grid>a.card .copy>span::before{
+ content:"";flex:0 0 15px;width:15px;height:17px;margin-top:1px;
+ background:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231479e6' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='5' y='3' width='14' height='18' rx='3'/%3E%3Cpath d='M9 8h6M9 12h6M9 16h4'/%3E%3C/svg%3E");
+}
+html body.sc-passage-catalog-v2 main #grid>a.card:focus-visible{outline:3px solid #F1524A!important;outline-offset:3px!important}
+html body.sc-passage-catalog-v2 main #grid>a.card.card-pending{opacity:.7;cursor:default!important;transform:none!important}
+@media(max-width:650px){html body.sc-passage-catalog-v2 main #grid>a.card{min-height:174px!important;padding:17px 18px 23px!important}}
+@media(prefers-reduced-motion:reduce){html body.sc-passage-catalog-v2 main #grid>a.card{transition:none!important}}
+
+/* Override legacy fixed badge sizing and flex-basis in all three catalogs. */
+html body.sc-passage-catalog-v2 main #grid>a.card .card-top{width:100%!important;justify-content:flex-start!important;align-items:center!important;flex:0 0 auto!important}
+html body.sc-passage-catalog-v2 main #grid>a.card .card-top>.badge{
+ flex:0 0 auto!important;width:max-content!important;min-width:116px!important;max-width:none!important;
+ height:34px!important;min-height:34px!important;max-height:none!important;
+ white-space:nowrap!important;overflow:hidden!important;box-sizing:border-box!important
+}
+html body.sc-passage-catalog-v2 main #grid>a.card .card-top>.badge>span{
+ flex:0 0 auto!important;width:auto!important;min-width:76px!important;max-width:none!important;
+ white-space:nowrap!important;overflow:visible!important;text-overflow:clip!important;justify-content:center!important;
+}
+html body.sc-passage-catalog-v2 main #grid>a.card .card-top>.badge>strong{
+ flex:0 0 40px!important;width:40px!important;min-width:40px!important;max-width:none!important;
+ white-space:nowrap!important;overflow:visible!important;color:#fff!important;line-height:1!important
+}

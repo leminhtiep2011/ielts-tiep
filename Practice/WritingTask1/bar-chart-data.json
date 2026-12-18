@@ -1,0 +1,862 @@
+{
+  "public-transport-2000-2020": {
+    "title": "Public transport journeys in three cities (2000–2020)",
+    "chartType": "Bar Chart",
+    "dataType": "Dynamic",
+    "orientation": "vertical",
+    "categories": [
+      2000,
+      2010,
+      2020
+    ],
+    "unit": "million journeys",
+    "series": [
+      {
+        "name": "Metro",
+        "values": [
+          30,
+          43,
+          65
+        ]
+      },
+      {
+        "name": "Bus",
+        "values": [
+          55,
+          48,
+          40
+        ]
+      },
+      {
+        "name": "Tram",
+        "values": [
+          12,
+          18,
+          30
+        ]
+      }
+    ],
+    "sourceType": "original",
+    "prompt": "The bar chart compares public transport journeys in three cities using the categories shown. The figures are fictional and were prepared for IELTS Writing Task 1 practice.\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+    "guide": [
+      "Identify the overall rise or fall for each group over the years.",
+      "Compare the categories that grew most and those that declined.",
+      "Group similar trends and select significant contrasts or turning points."
+    ],
+    "overview": "Overall, Metro and Tram increased over the period, while Bus declined. The scale of change differed across the groups."
+  },
+  "energy-production-2005-2025": {
+    "title": "Electricity generation by energy source (2005–2025)",
+    "chartType": "Bar Chart",
+    "dataType": "Dynamic",
+    "orientation": "vertical",
+    "categories": [
+      2005,
+      2015,
+      2025
+    ],
+    "unit": "GWh",
+    "series": [
+      {
+        "name": "Coal",
+        "values": [
+          70,
+          57,
+          32
+        ]
+      },
+      {
+        "name": "Wind",
+        "values": [
+          12,
+          35,
+          69
+        ]
+      },
+      {
+        "name": "Solar",
+        "values": [
+          5,
+          24,
+          61
+        ]
+      },
+      {
+        "name": "Hydropower",
+        "values": [
+          45,
+          47,
+          49
+        ]
+      }
+    ],
+    "sourceType": "original",
+    "prompt": "The bar chart compares electricity generation by energy source using the categories shown. The figures are fictional and were prepared for IELTS Writing Task 1 practice.\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+    "guide": [
+      "Identify the overall rise or fall for each group over the years.",
+      "Compare the categories that grew most and those that declined.",
+      "Group similar trends and select significant contrasts or turning points."
+    ],
+    "overview": "Overall, Wind and Solar and Hydropower increased over the period, while Coal declined. The scale of change differed across the groups."
+  },
+  "graduate-employment-2010-2020": {
+    "title": "Graduate employment sectors (2010–2020)",
+    "chartType": "Bar Chart",
+    "dataType": "Dynamic",
+    "orientation": "vertical",
+    "categories": [
+      2010,
+      2015,
+      2020
+    ],
+    "unit": "thousand graduates",
+    "series": [
+      {
+        "name": "Technology",
+        "values": [
+          18,
+          27,
+          43
+        ]
+      },
+      {
+        "name": "Education",
+        "values": [
+          31,
+          33,
+          35
+        ]
+      },
+      {
+        "name": "Manufacturing",
+        "values": [
+          39,
+          32,
+          25
+        ]
+      }
+    ],
+    "sourceType": "original",
+    "prompt": "The bar chart compares graduate employment sectors using the categories shown. The figures are fictional and were prepared for IELTS Writing Task 1 practice.\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+    "guide": [
+      "Identify the overall rise or fall for each group over the years.",
+      "Compare the categories that grew most and those that declined.",
+      "Group similar trends and select significant contrasts or turning points."
+    ],
+    "overview": "Overall, Technology and Education increased over the period, while Manufacturing declined. The scale of change differed across the groups."
+  },
+  "recycling-methods-2000-2020": {
+    "title": "Waste treatment in one town (2000–2020)",
+    "chartType": "Bar Chart",
+    "dataType": "Dynamic",
+    "orientation": "vertical",
+    "categories": [
+      2000,
+      2010,
+      2020
+    ],
+    "unit": "thousand tonnes",
+    "series": [
+      {
+        "name": "Recycled",
+        "values": [
+          15,
+          30,
+          52
+        ]
+      },
+      {
+        "name": "Landfilled",
+        "values": [
+          65,
+          51,
+          31
+        ]
+      },
+      {
+        "name": "Composted",
+        "values": [
+          8,
+          18,
+          27
+        ]
+      }
+    ],
+    "sourceType": "original",
+    "prompt": "The bar chart compares waste treatment in one town using the categories shown. The figures are fictional and were prepared for IELTS Writing Task 1 practice.\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+    "guide": [
+      "Identify the overall rise or fall for each group over the years.",
+      "Compare the categories that grew most and those that declined.",
+      "Group similar trends and select significant contrasts or turning points."
+    ],
+    "overview": "Overall, Recycled and Composted increased over the period, while Landfilled declined. The scale of change differed across the groups."
+  },
+  "tourism-expenditure-2012-2022": {
+    "title": "Tourist spending in three destinations (2012–2022)",
+    "chartType": "Bar Chart",
+    "dataType": "Dynamic",
+    "orientation": "vertical",
+    "categories": [
+      2012,
+      2017,
+      2022
+    ],
+    "unit": "million dollars",
+    "series": [
+      {
+        "name": "Mountain region",
+        "values": [
+          45,
+          62,
+          85
+        ]
+      },
+      {
+        "name": "Coastal region",
+        "values": [
+          76,
+          81,
+          69
+        ]
+      },
+      {
+        "name": "Historic city",
+        "values": [
+          30,
+          46,
+          60
+        ]
+      }
+    ],
+    "sourceType": "original",
+    "prompt": "The bar chart compares tourist spending in three destinations using the categories shown. The figures are fictional and were prepared for IELTS Writing Task 1 practice.\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+    "guide": [
+      "Identify the overall rise or fall for each group over the years.",
+      "Compare the categories that grew most and those that declined.",
+      "Group similar trends and select significant contrasts or turning points."
+    ],
+    "overview": "Overall, Mountain region and Historic city increased over the period, while Coastal region declined. The scale of change differed across the groups."
+  },
+  "mobile-device-use-2010-2025": {
+    "title": "Use of three digital devices (2010–2025)",
+    "chartType": "Bar Chart",
+    "dataType": "Dynamic",
+    "orientation": "vertical",
+    "categories": [
+      2010,
+      2015,
+      2020,
+      2025
+    ],
+    "unit": "percent of adults",
+    "series": [
+      {
+        "name": "Smartphone",
+        "values": [
+          25,
+          48,
+          73,
+          88
+        ]
+      },
+      {
+        "name": "Tablet",
+        "values": [
+          10,
+          27,
+          42,
+          44
+        ]
+      },
+      {
+        "name": "Desktop",
+        "values": [
+          62,
+          55,
+          42,
+          31
+        ]
+      }
+    ],
+    "sourceType": "original",
+    "prompt": "The bar chart compares use of three digital devices using the categories shown. The figures are fictional and were prepared for IELTS Writing Task 1 practice.\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+    "guide": [
+      "Identify the overall rise or fall for each group over the years.",
+      "Compare the categories that grew most and those that declined.",
+      "Group similar trends and select significant contrasts or turning points."
+    ],
+    "overview": "Overall, Smartphone and Tablet increased over the period, while Desktop declined. The scale of change differed across the groups."
+  },
+  "university-entrants-2010-2020": {
+    "title": "University enrolment across subject areas (2010–2020)",
+    "chartType": "Bar Chart",
+    "dataType": "Dynamic",
+    "orientation": "vertical",
+    "categories": [
+      2010,
+      2015,
+      2020
+    ],
+    "unit": "thousand students",
+    "series": [
+      {
+        "name": "Engineering",
+        "values": [
+          34,
+          43,
+          58
+        ]
+      },
+      {
+        "name": "Arts",
+        "values": [
+          55,
+          51,
+          42
+        ]
+      },
+      {
+        "name": "Business",
+        "values": [
+          41,
+          46,
+          49
+        ]
+      }
+    ],
+    "sourceType": "original",
+    "prompt": "The bar chart compares university enrolment across subject areas using the categories shown. The figures are fictional and were prepared for IELTS Writing Task 1 practice.\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+    "guide": [
+      "Identify the overall rise or fall for each group over the years.",
+      "Compare the categories that grew most and those that declined.",
+      "Group similar trends and select significant contrasts or turning points."
+    ],
+    "overview": "Overall, Engineering and Business increased over the period, while Arts declined. The scale of change differed across the groups."
+  },
+  "food-sales-2015-2025": {
+    "title": "Annual sales of healthy snacks (2015–2025)",
+    "chartType": "Bar Chart",
+    "dataType": "Dynamic",
+    "orientation": "vertical",
+    "categories": [
+      2015,
+      2020,
+      2025
+    ],
+    "unit": "million units",
+    "series": [
+      {
+        "name": "Fruit bars",
+        "values": [
+          20,
+          33,
+          48
+        ]
+      },
+      {
+        "name": "Nuts",
+        "values": [
+          34,
+          38,
+          45
+        ]
+      },
+      {
+        "name": "Chips",
+        "values": [
+          60,
+          54,
+          43
+        ]
+      }
+    ],
+    "sourceType": "original",
+    "prompt": "The bar chart compares annual sales of healthy snacks using the categories shown. The figures are fictional and were prepared for IELTS Writing Task 1 practice.\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+    "guide": [
+      "Identify the overall rise or fall for each group over the years.",
+      "Compare the categories that grew most and those that declined.",
+      "Group similar trends and select significant contrasts or turning points."
+    ],
+    "overview": "Overall, Fruit bars and Nuts increased over the period, while Chips declined. The scale of change differed across the groups."
+  },
+  "library-visits-2010-2020": {
+    "title": "Library visits by age group (2010–2020)",
+    "chartType": "Bar Chart",
+    "dataType": "Dynamic",
+    "orientation": "vertical",
+    "categories": [
+      2010,
+      2015,
+      2020
+    ],
+    "unit": "thousand visits",
+    "series": [
+      {
+        "name": "Under 18",
+        "values": [
+          35,
+          41,
+          48
+        ]
+      },
+      {
+        "name": "18–39",
+        "values": [
+          46,
+          44,
+          50
+        ]
+      },
+      {
+        "name": "40 and over",
+        "values": [
+          28,
+          39,
+          57
+        ]
+      }
+    ],
+    "sourceType": "original",
+    "prompt": "The bar chart compares library visits by age group using the categories shown. The figures are fictional and were prepared for IELTS Writing Task 1 practice.\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+    "guide": [
+      "Identify the overall rise or fall for each group over the years.",
+      "Compare the categories that grew most and those that declined.",
+      "Group similar trends and select significant contrasts or turning points."
+    ],
+    "overview": "Overall, Under 18 and 18–39 and 40 and over increased over the period, while the remaining series did not record a net fall. The scale of change differed across the groups."
+  },
+  "housing-construction-2000-2020": {
+    "title": "Types of new homes built (2000–2020)",
+    "chartType": "Bar Chart",
+    "dataType": "Dynamic",
+    "orientation": "vertical",
+    "categories": [
+      2000,
+      2010,
+      2020
+    ],
+    "unit": "thousand homes",
+    "series": [
+      {
+        "name": "Apartments",
+        "values": [
+          12,
+          22,
+          43
+        ]
+      },
+      {
+        "name": "Detached houses",
+        "values": [
+          38,
+          42,
+          35
+        ]
+      },
+      {
+        "name": "Townhouses",
+        "values": [
+          18,
+          20,
+          27
+        ]
+      }
+    ],
+    "sourceType": "original",
+    "prompt": "The bar chart compares types of new homes built using the categories shown. The figures are fictional and were prepared for IELTS Writing Task 1 practice.\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+    "guide": [
+      "Identify the overall rise or fall for each group over the years.",
+      "Compare the categories that grew most and those that declined.",
+      "Group similar trends and select significant contrasts or turning points."
+    ],
+    "overview": "Overall, Apartments and Townhouses increased over the period, while Detached houses declined. The scale of change differed across the groups."
+  },
+  "sport-participation-schools": {
+    "title": "Sport participation by gender at a fictional school (2025)",
+    "chartType": "Bar Chart",
+    "dataType": "Static",
+    "orientation": "vertical",
+    "categories": [
+      "Football",
+      "Swimming",
+      "Tennis",
+      "Basketball",
+      "Badminton"
+    ],
+    "unit": "percent of pupils",
+    "series": [
+      {
+        "name": "Boys",
+        "values": [
+          55,
+          35,
+          29,
+          42,
+          24
+        ]
+      },
+      {
+        "name": "Girls",
+        "values": [
+          19,
+          48,
+          34,
+          25,
+          45
+        ]
+      }
+    ],
+    "sourceType": "original",
+    "prompt": "The bar chart compares sport participation by gender at a fictional school using the categories shown. The figures are fictional and were prepared for IELTS Writing Task 1 practice.\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+    "guide": [
+      "Identify the highest and lowest bars for each category and each series.",
+      "Organise the detail paragraphs by meaningful similarities or contrasts.",
+      "Use precise figures and comparisons without implying changes over time."
+    ],
+    "overview": "Overall, Girls recorded the highest values in 3 of the 5 categories. The leading group differed between Football (Boys) and Badminton (Girls), highlighting contrasts across the dataset."
+  },
+  "household-spending-cities": {
+    "title": "Monthly household expenditure in three cities (2025)",
+    "chartType": "Bar Chart",
+    "dataType": "Static",
+    "orientation": "vertical",
+    "categories": [
+      "Housing",
+      "Food",
+      "Transport",
+      "Education",
+      "Leisure"
+    ],
+    "unit": "percent of total spending",
+    "series": [
+      {
+        "name": "City A",
+        "values": [
+          36,
+          24,
+          18,
+          12,
+          10
+        ]
+      },
+      {
+        "name": "City B",
+        "values": [
+          29,
+          30,
+          16,
+          13,
+          12
+        ]
+      },
+      {
+        "name": "City C",
+        "values": [
+          43,
+          20,
+          15,
+          12,
+          10
+        ]
+      }
+    ],
+    "sourceType": "original",
+    "prompt": "The bar chart compares monthly household expenditure in three cities using the categories shown. The figures are fictional and were prepared for IELTS Writing Task 1 practice.\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+    "guide": [
+      "Identify the highest and lowest bars for each category and each series.",
+      "Organise the detail paragraphs by meaningful similarities or contrasts.",
+      "Use precise figures and comparisons without implying changes over time."
+    ],
+    "overview": "Overall, City B recorded the highest values in 3 of the 5 categories. The leading group differed between Housing (City C) and Leisure (City B), highlighting contrasts across the dataset."
+  },
+  "popular-holiday-activities": {
+    "title": "Popular holiday activities among two age groups (2025)",
+    "chartType": "Bar Chart",
+    "dataType": "Static",
+    "orientation": "vertical",
+    "categories": [
+      "Sightseeing",
+      "Shopping",
+      "Hiking",
+      "Museums",
+      "Swimming"
+    ],
+    "unit": "percent of respondents",
+    "series": [
+      {
+        "name": "18–34",
+        "values": [
+          51,
+          48,
+          38,
+          26,
+          43
+        ]
+      },
+      {
+        "name": "55+",
+        "values": [
+          62,
+          30,
+          27,
+          49,
+          25
+        ]
+      }
+    ],
+    "sourceType": "original",
+    "prompt": "The bar chart compares popular holiday activities among two age groups using the categories shown. The figures are fictional and were prepared for IELTS Writing Task 1 practice.\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+    "guide": [
+      "Identify the highest and lowest bars for each category and each series.",
+      "Organise the detail paragraphs by meaningful similarities or contrasts.",
+      "Use precise figures and comparisons without implying changes over time."
+    ],
+    "overview": "Overall, 18–34 recorded the highest values in 3 of the 5 categories. The leading group differed between Sightseeing (55+) and Swimming (18–34), highlighting contrasts across the dataset."
+  },
+  "university-facilities-ratings": {
+    "title": "Student satisfaction with campus facilities (2025)",
+    "chartType": "Bar Chart",
+    "dataType": "Static",
+    "orientation": "vertical",
+    "categories": [
+      "Library",
+      "Cafeteria",
+      "Sports centre",
+      "Study spaces",
+      "IT support"
+    ],
+    "unit": "percent satisfied",
+    "series": [
+      {
+        "name": "University A",
+        "values": [
+          87,
+          68,
+          74,
+          81,
+          70
+        ]
+      },
+      {
+        "name": "University B",
+        "values": [
+          78,
+          76,
+          65,
+          72,
+          86
+        ]
+      }
+    ],
+    "sourceType": "original",
+    "prompt": "The bar chart compares student satisfaction with campus facilities using the categories shown. The figures are fictional and were prepared for IELTS Writing Task 1 practice.\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+    "guide": [
+      "Identify the highest and lowest bars for each category and each series.",
+      "Organise the detail paragraphs by meaningful similarities or contrasts.",
+      "Use precise figures and comparisons without implying changes over time."
+    ],
+    "overview": "Overall, University A recorded the highest values in 3 of the 5 categories. The leading group differed between Library (University A) and IT support (University B), highlighting contrasts across the dataset."
+  },
+  "transport-preference-regions": {
+    "title": "Preferred transport methods in three regions (2025)",
+    "chartType": "Bar Chart",
+    "dataType": "Static",
+    "orientation": "vertical",
+    "categories": [
+      "Car",
+      "Bus",
+      "Train",
+      "Bicycle",
+      "Walking"
+    ],
+    "unit": "percent of travellers",
+    "series": [
+      {
+        "name": "Urban",
+        "values": [
+          25,
+          34,
+          28,
+          8,
+          5
+        ]
+      },
+      {
+        "name": "Suburban",
+        "values": [
+          52,
+          22,
+          14,
+          6,
+          6
+        ]
+      },
+      {
+        "name": "Rural",
+        "values": [
+          67,
+          18,
+          5,
+          3,
+          7
+        ]
+      }
+    ],
+    "sourceType": "original",
+    "prompt": "The bar chart compares preferred transport methods in three regions using the categories shown. The figures are fictional and were prepared for IELTS Writing Task 1 practice.\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+    "guide": [
+      "Identify the highest and lowest bars for each category and each series.",
+      "Organise the detail paragraphs by meaningful similarities or contrasts.",
+      "Use precise figures and comparisons without implying changes over time."
+    ],
+    "overview": "Overall, Urban ranked first in 3 of the 5 categories. Rural led both Car and Walking, although the relative sizes of the groups differed across categories."
+  },
+  "job-satisfaction-sectors": {
+    "title": "Workplace satisfaction in four sectors (2025)",
+    "chartType": "Bar Chart",
+    "dataType": "Static",
+    "orientation": "vertical",
+    "categories": [
+      "Pay",
+      "Career growth",
+      "Work-life balance",
+      "Management"
+    ],
+    "unit": "percent satisfied",
+    "series": [
+      {
+        "name": "Technology",
+        "values": [
+          73,
+          79,
+          66,
+          71
+        ]
+      },
+      {
+        "name": "Education",
+        "values": [
+          58,
+          61,
+          74,
+          69
+        ]
+      },
+      {
+        "name": "Retail",
+        "values": [
+          49,
+          55,
+          61,
+          59
+        ]
+      }
+    ],
+    "sourceType": "original",
+    "prompt": "The bar chart compares workplace satisfaction in four sectors using the categories shown. The figures are fictional and were prepared for IELTS Writing Task 1 practice.\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+    "guide": [
+      "Identify the highest and lowest bars for each category and each series.",
+      "Organise the detail paragraphs by meaningful similarities or contrasts.",
+      "Use precise figures and comparisons without implying changes over time."
+    ],
+    "overview": "Overall, Technology ranked first in 3 of the 4 categories. Technology led both Pay and Management, although the relative sizes of the groups differed across categories."
+  },
+  "foreign-languages-students": {
+    "title": "Foreign languages studied at two colleges (2025)",
+    "chartType": "Bar Chart",
+    "dataType": "Static",
+    "orientation": "vertical",
+    "categories": [
+      "English",
+      "Chinese",
+      "Japanese",
+      "French",
+      "German"
+    ],
+    "unit": "percent of enrolled students",
+    "series": [
+      {
+        "name": "College A",
+        "values": [
+          70,
+          32,
+          25,
+          18,
+          12
+        ]
+      },
+      {
+        "name": "College B",
+        "values": [
+          62,
+          47,
+          33,
+          16,
+          9
+        ]
+      }
+    ],
+    "sourceType": "original",
+    "prompt": "The bar chart compares foreign languages studied at two colleges using the categories shown. The figures are fictional and were prepared for IELTS Writing Task 1 practice.\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+    "guide": [
+      "Identify the highest and lowest bars for each category and each series.",
+      "Organise the detail paragraphs by meaningful similarities or contrasts.",
+      "Use precise figures and comparisons without implying changes over time."
+    ],
+    "overview": "Overall, College A ranked first in 3 of the 5 categories. College A led both English and German, although the relative sizes of the groups differed across categories."
+  },
+  "book-sales-genres": {
+    "title": "Books sold by genre at three shops (2025)",
+    "chartType": "Bar Chart",
+    "dataType": "Static",
+    "orientation": "vertical",
+    "categories": [
+      "Fiction",
+      "Science",
+      "History",
+      "Children",
+      "Biography"
+    ],
+    "unit": "hundred copies",
+    "series": [
+      {
+        "name": "Shop A",
+        "values": [
+          65,
+          25,
+          32,
+          48,
+          20
+        ]
+      },
+      {
+        "name": "Shop B",
+        "values": [
+          52,
+          40,
+          27,
+          39,
+          22
+        ]
+      },
+      {
+        "name": "Shop C",
+        "values": [
+          47,
+          31,
+          41,
+          35,
+          28
+        ]
+      }
+    ],
+    "sourceType": "original",
+    "prompt": "The bar chart compares books sold by genre at three shops using the categories shown. The figures are fictional and were prepared for IELTS Writing Task 1 practice.\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+    "guide": [
+      "Identify the highest and lowest bars for each category and each series.",
+      "Organise the detail paragraphs by meaningful similarities or contrasts.",
+      "Use precise figures and comparisons without implying changes over time."
+    ],
+    "overview": "Overall, Shop A recorded the highest values in 2 of the 5 categories. The leading group differed between Fiction (Shop A) and Biography (Shop C), highlighting contrasts across the dataset."
+  }
+}

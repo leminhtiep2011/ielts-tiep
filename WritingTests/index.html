@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><script src="../assets/tiep-core.js?v=1"></script><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#17796F"><title>IELTS Writing Tests · Tiep</title><link rel="stylesheet" href="./writing-test.css?v=20261119-01"></head>
+<body>
+<div id="invalid" class="modal hidden" style="margin:40px auto"><h2>Không tìm thấy đề Writing</h2><p>Vui lòng quay lại danh sách bài thi và chọn đề từ Writing Test 02 đến Writing Test 51.</p><a class="start-btn" style="display:inline-block" href="../?skill=writing">Quay lại</a></div>
+<div id="exam">
+<header class="topbar"><div class="brand"><span id="examTitle">IELTS WRITING TEST</span><small>IELTS Academic · Task 1 &amp; Task 2 · 60 phút</small></div><div class="top-right"><span id="studentInfo"></span><a class="top-back" href="../?skill=writing">← Quay lại</a><div class="timer" id="timer" role="timer">60:00</div></div></header>
+<main class="layout">
+<section class="left" aria-label="Đề Writing">
+<div class="task-tabs" role="tablist" aria-label="Writing Tasks"><button id="task1Tab" class="task-tab active" role="tab" type="button" aria-selected="true">Task 1</button><button id="task2Tab" class="task-tab" role="tab" type="button" aria-selected="false">Task 2</button></div>
+<div id="task1Prompt" class="panel-pad"><div class="task-label">Academic Writing Task 1 · Suggested time: 20 minutes</div><h1>Writing Task 1</h1><p class="prompt" id="task1Text"></p><figure class="visual" id="visual" aria-label="Visual task information"></figure><div class="hint">You should spend about 20 minutes on this task. Write at least <strong>150 words</strong>.</div></div>
+<div id="task2Prompt" class="panel-pad hidden"><div class="task-label">Academic Writing Task 2 · Suggested time: 40 minutes</div><h1>Writing Task 2</h1><p class="prompt" id="task2Text"></p><div class="hint">You should spend about 40 minutes on this task. Write at least <strong>250 words</strong>. Task 2 carries twice the weight of Task 1.</div></div>
+</section>
+<section class="right" aria-label="Viết bài">
+<div class="writer-head"><span class="writer-title" id="writerTitle">Writing Task 1</span><div class="count">Words: <b id="wordCount">0</b> / <span id="wordTarget">150</span></div></div>
+<div class="editor-wrap"><textarea id="task1Essay" aria-label="Write your Task 1 response" spellcheck="true" placeholder="Write your Task 1 response here..."></textarea><textarea class="hidden" id="task2Essay" aria-label="Write your Task 2 response" spellcheck="true" placeholder="Write your Task 2 response here..."></textarea></div>
+</section>
+</main>
+<footer class="bottom-bar"><span class="status" id="bottomStatus">Task 1: 0 / 150 từ · Task 2: 0 / 250 từ</span><button class="submit" type="button" id="submitBtn">Nộp Writing Test</button></footer>
+<div class="overlay" id="intro"><section class="modal" role="dialog" aria-modal="true" aria-labelledby="introTitle"><div class="task-label">IELTS ACADEMIC · WRITING MOCK TEST</div><h2 id="introTitle">Writing Test</h2><p>Bài thi có <strong>2 Tasks trong 60 phút</strong>. Bạn có thể chuyển qua lại giữa hai Task; mỗi Task có word count riêng. Đồng hồ chạy liên tục từ khi bạn bấm bắt đầu.</p><div class="info">Task 1: tối thiểu 150 từ (khoảng 20 phút). Task 2: tối thiểu 250 từ (khoảng 40 phút). Đề và biểu đồ được biên soạn mới để luyện tập, không phải đề thi IELTS chính thức.</div><button type="button" class="start-btn" id="startBtn">Bắt đầu làm bài · 60:00</button></section></div>
+<div class="overlay hidden" id="results"><section class="modal" role="dialog" aria-modal="true" aria-labelledby="resultTitle"><div class="task-label">IELTS WRITING · NỘP BÀI THÀNH CÔNG</div><h2 id="resultTitle">Tổng kết bài làm</h2><p id="resultMessage">Bài viết đã được nộp.</p><div class="results"><div class="result-box"><span>Task 1 · Word count</span><b id="result1">0</b><small>Tối thiểu 150 từ</small></div><div class="result-box"><span>Task 2 · Word count</span><b id="result2">0</b><small>Tối thiểu 250 từ</small></div></div><div class="info"><strong>Trạng thái: Chưa chấm band.</strong> Bài mới được lưu lại, chưa có đánh giá tự động đáng tin cậy hoặc xác nhận của giáo viên.</div><p id="resultSaved"></p><button type="button" class="close-btn" id="backResults">Quay về danh sách Writing Tests</button></section></div>
+</div>
+<script src="./writing-test-data.js?v=20261119-01"></script><script src="../Practice/shared/attempt-history.js?v=20261118-01"></script><script src="./writing-test-engine.js?v=20261119-01"></script>
+<script src="../assets/area-theme-loader.js?v=20261119-portal-category03"></script>
+<script src="../Practice/shared/smartcom-ui.js?v=20261119-parent-palette03"></script></body></html>

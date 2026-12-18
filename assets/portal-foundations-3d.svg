@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="340" height="250" viewBox="0 0 340 250" role="img" aria-label="foundations illustration"><defs>
+<filter id="shadow" x="-35%" y="-35%" width="170%" height="190%"><feDropShadow dx="0" dy="15" stdDeviation="12" flood-color="#23204D" flood-opacity=".20"/></filter>
+<linearGradient id="silver" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#FFF"/><stop offset=".55" stop-color="#FEF4EE"/><stop offset="1" stop-color="#FAAC9C"/></linearGradient>
+<linearGradient id="gold" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#FFEAA8"/><stop offset=".5" stop-color="#F7C76B"/><stop offset="1" stop-color="#D99539"/></linearGradient>
+<linearGradient id="teal" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#88E1D8"/><stop offset=".55" stop-color="#34B4A7"/><stop offset="1" stop-color="#18978A"/></linearGradient>
+<linearGradient id="blue" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#FAAD9D"/><stop offset=".6" stop-color="#F25A52"/><stop offset="1" stop-color="#F14D44"/></linearGradient>
+<linearGradient id="purple" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#FCD9BF"/><stop offset=".5" stop-color="#FB8756"/><stop offset="1" stop-color="#F14F46"/></linearGradient>
+<linearGradient id="green" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#B8F1D1"/><stop offset=".55" stop-color="#47C9BC"/><stop offset="1" stop-color="#25877D"/></linearGradient>
+</defs><ellipse cx="167" cy="221" rx="113" ry="18" fill="#257E75" opacity=".12"/>
+<g filter="url(#shadow)">
+<path d="M66 178h198v26H66q-14-12 0-26Z" fill="url(#purple)" stroke="#F14F47" stroke-width="3"/>
+<path d="M81 181h166v19H81q-12-9 0-19Z" fill="#FFF" opacity=".94"/>
+<path d="M53 149h196v31H53q-14-15 0-31Z" fill="url(#gold)" stroke="#C28B38" stroke-width="3"/>
+<path d="M67 154h167v20H67q-9-10 0-20Z" fill="#FFF"/>
+<path d="M78 115h200v38H78q-13-19 0-38Z" fill="url(#green)" stroke="#2C988D" stroke-width="3"/>
+<path d="M94 120h167v26H94q-10-13 0-26Z" fill="#F9FEFD"/>
+<path d="M103 84h154v33H103q-12-16 0-33Z" fill="url(#blue)" stroke="#F14B43" stroke-width="3"/>
+<path d="M116 89h124v22H116q-9-11 0-22Z" fill="#FFF"/>
+<path d="M57 94 168 45 280 94 168 142Z" fill="#2E2A67" stroke="#242050" stroke-width="5"/>
+<path d="M57 94 168 45 280 94 168 115Z" fill="#F14B42"/>
+<path d="M105 118v29q63 47 126 0v-29" fill="#312C6D"/>
+<path d="M168 95 270 96v73" stroke="#F3C675" stroke-width="7" fill="none" stroke-linecap="round"/>
+<circle cx="270" cy="171" r="8" fill="url(#gold)"/>
+</g></svg>

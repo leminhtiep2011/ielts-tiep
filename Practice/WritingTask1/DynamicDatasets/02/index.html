@@ -1,0 +1,352 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><script src="../../../../assets/tiep-core.js?v=1"></script><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#242151"><title>Dynamic Datasets 02 — Music Sales by Method</title><style>
+:root{--purple:#242151;--violet:#F25951;--text:#25233B;--muted:#716C8A;--line:#FDEADD;--bg:#FEF7F3;--ok:#13756B;--bad:#ba3349}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);font:14px/1.65 Inter,system-ui,"Segoe UI",Arial,sans-serif;color:var(--text)}button,input,textarea,select{font:inherit}button{cursor:pointer}.top{height:60px;background:linear-gradient(100deg,#1C1A3E,#242151);color:#fff;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:0 max(18px,calc((100vw - 1500px)/2));position:sticky;top:0;z-index:30}.top a{color:white;text-decoration:none;border:1px solid #ffffff55;border-radius:9px;padding:7px 12px;font-size:12px}.page{max-width:1500px;margin:auto;padding:22px 18px 60px}.hero{background:linear-gradient(105deg,#fff,#FEF6F1,#FEF4EE);border:1px solid white;padding:22px;border-radius:20px;margin-bottom:16px}.hero h1{margin:3px 0;color:#1F1C46;font-size:27px}.hero p{margin:0;color:var(--muted)}.workspace{display:grid;grid-template-columns:minmax(320px,45fr) minmax(0,55fr);gap:16px;align-items:start}.card{border:1px solid var(--line);border-radius:17px;background:white;padding:20px;min-width:0;box-shadow:0 5px 22px #20124808}.task{position:sticky;top:76px;max-height:calc(100vh - 91px);overflow:auto;overscroll-behavior:contain}.eyebrow{color:#FA7C46;font-size:11px;font-weight:900;letter-spacing:.06em;text-transform:uppercase}.task h2,.practice h2{color:#1F1C46;margin:8px 0}.task-prompt{font-size:13px;white-space:pre-line}.chart{width:100%;height:auto;display:block;border-radius:12px;border:1px solid var(--line);margin:14px 0;cursor:zoom-in}.muted{font-size:12px;color:var(--muted)}.btn{padding:10px 14px;border:1px solid var(--violet);background:var(--violet);border-radius:10px;color:white;font-weight:800}.btn.secondary,.btn.ghost{background:white;color:#2E2A66;border-color:#FCD1C9}.btn:disabled{opacity:.5;cursor:not-allowed}.row{display:flex;gap:9px;flex-wrap:wrap;align-items:center}.field{margin:13px 0}.field label{display:block;font-weight:800;font-size:12px;margin-bottom:5px}input[type=text],textarea,select{width:100%;background:white;border:1px solid #FBC2B7;border-radius:10px;padding:10px;outline:none;color:var(--text)}textarea{min-height:115px;resize:vertical}input:focus,textarea:focus,select:focus{border-color:var(--violet);box-shadow:0 0 0 3px #6544d518}.progress-track{height:8px;background:#FDEADD;border-radius:10px;overflow:hidden;margin:8px 0 13px}.progress-track>div{height:100%;width:0;background:linear-gradient(90deg,#F26058,#F25850)}.step-nav{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 20px}.step-nav button{font-size:11px;border:1px solid var(--line);border-radius:8px;background:#fff;padding:8px 10px;color:#242151;font-weight:800}.step-nav button.active{background:var(--violet);color:white}.step-nav button.done{border-color:#9FE3DC}.step-head{border-bottom:1px solid var(--line);padding-bottom:9px;margin-bottom:16px}.step-head h2{margin:4px 0}.subhead{font-size:15px;font-weight:900;color:#242150;margin:14px 0 7px}.mini{font-size:12px;color:var(--muted)}.question{font-weight:700;margin:6px 0}.quiz-item{padding:13px;border:1px solid var(--line);border-radius:12px;margin:9px 0}.quiz-item legend{font-weight:800;font-size:12px;padding:0 6px}.choice{display:flex;gap:9px;align-items:flex-start;padding:9px 10px;border:1px solid var(--line);border-radius:8px;margin:7px 0;font-size:12px}.choice:has(input:checked){background:#FEF4EE;border-color:#F36760}.choice input{accent-color:#F25951;margin-top:3px}.inline-feedback{font-size:12px;padding:8px 10px;margin-top:8px;background:#FEF9F5;border-radius:8px}.success{color:var(--ok)}.error{color:var(--bad)}.feedback{padding:13px;background:#FFFAF7;border:1px solid #FDEADD;border-radius:11px;margin:10px 0}.feedback h3{margin:0 0 6px;color:#242151}.feedback li{margin:5px 0}.info{background:#FEF7F3;padding:12px;border-radius:11px;font-size:12px;margin:12px 0}.word-table{width:100%;border-collapse:collapse;font-size:12px}.word-table td,.word-table th{padding:8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}.word-table th{background:#FEF7F3}.note-card{padding:12px;border:1px solid #FCD3CB;border-radius:12px;background:#FFFAF7;position:sticky;top:76px;max-height:calc(100vh - 96px);overflow:auto}.note-card h3{font-size:14px;margin:0 0 8px;color:#312C6D}.note-card ul{margin:5px 0;padding-left:18px;font-size:12px}.writing-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(190px,32%);gap:12px;align-items:start}.writing-area{min-width:0}.writing-area textarea{min-height:195px}.draft{margin-top:12px}.actions{display:flex;gap:9px;flex-wrap:wrap;margin:12px 0}.footer-controls{display:flex;justify-content:space-between;margin-top:24px;border-top:1px solid var(--line);padding-top:15px}.flag{padding:7px 9px;border-left:3px solid var(--violet);background:#FFFBF9;border-radius:6px;font-size:12px;margin:7px 0}.flag.bad{border-color:var(--bad)}.flag.warn{border-color:#c88912}.flag.good{border-color:var(--ok)}.tabs{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0}.tabs button{padding:7px 10px;border-radius:8px;background:#fff;border:1px solid #FCE1CC;color:#312C6D}.tabs button.active{background:#F1534B;color:white}.example{white-space:pre-wrap;background:#FFFAF7;padding:15px;border:1px solid var(--line);border-radius:12px;font-size:13px}.zoom{position:fixed;inset:0;background:#141328ed;display:none;align-items:center;justify-content:center;padding:36px 18px;z-index:90}.zoom.show{display:flex}.zoom img{max-width:98vw;max-height:90vh;object-fit:contain;background:#fff}.zoom button{position:absolute;right:15px;top:10px;background:white;border:0;padding:7px 13px;border-radius:9px;font-size:22px}@media(max-width:1050px){.workspace{grid-template-columns:1fr}.task{position:relative;top:auto;max-height:60vh}.writing-layout{grid-template-columns:1fr}.note-card{position:static;max-height:250px}}@media(max-width:600px){.page{padding:12px 10px}.top{padding:0 10px}.top strong{font-size:11px}.card{padding:14px}.hero h1{font-size:23px}}
+
+.note-chip{display:inline-flex;margin:3px;padding:5px 8px;border-radius:7px;background:#FEF3EB;font-size:12px}.analysis-opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}.analysis-opts label{border:1px solid var(--line);padding:9px;border-radius:9px;font-size:12px}.analysis-opts label:has(input:checked){background:#FEF6F0;border-color:#F36760}.quiz-help{font-size:11px;color:var(--muted)}.mini-input{max-width:145px}.note-card dl{font-size:12px}.note-card dt{font-weight:800;margin-top:8px}.note-card dd{margin:2px 0 8px}.mini-card{padding:12px;border:1px solid var(--line);border-radius:10px;margin:10px 0}.mini-card strong{display:block}.positive{color:var(--ok)}.question-answer{font-size:12px;margin:8px 0}.writing-area{min-width:0}.content-area{width:100%}.step-head{scroll-margin-top:75px}.navrow{display:flex;justify-content:space-between;gap:7px;flex-wrap:wrap}.status{font-size:11px;color:var(--muted)}
+</style><style id="music-analysis-guide-style">
+.analysis-guide{display:block;margin:4px 0 22px;padding:20px 22px;border:1px solid #FCCEC5;border-radius:15px;background:linear-gradient(150deg,#FEF9F6,#fff);color:#302C6B}
+.analysis-guide[hidden]{display:none!important}
+.analysis-guide-label{color:#312C6D;font-weight:900;font-size:11px;letter-spacing:.08em}
+.analysis-guide h3{font-size:20px;margin:6px 0 8px;color:#29255B}
+.analysis-guide>p{font-size:13px;margin:0 0 15px;line-height:1.7}
+.analysis-guide-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.analysis-guide-grid>div{background:#fff;border:1px solid #FDEADD;border-radius:11px;padding:14px}
+.analysis-guide-grid b{color:#312C6D;font-size:13px}
+.analysis-guide-grid p{font-size:12.5px;line-height:1.7;margin:7px 0 0}
+.analysis-guide-plan{margin-top:14px;padding:13px 15px;border-left:4px solid #F15047;background:#FEF3EB;border-radius:9px;font-size:13px;line-height:1.7}
+@media(max-width:650px){.analysis-guide{padding:16px}.analysis-guide-grid{grid-template-columns:1fr}}
+.note-line{padding:10px 0;border-bottom:1px solid #FDEADD;font-size:12px}.note-line strong{display:block;color:#312C6D;font-size:12px;margin-bottom:3px}.note-line div{line-height:1.65}.note-card .btn{margin-top:13px}.subhead{margin-top:20px}.feedback[hidden]{display:none!important}</style></head><body>
+<header class="top"><a href="../">← Dynamic Datasets</a><strong>✍️ Writing Task 1 · Dynamic Datasets 02</strong><span id="userLabel"></span></header>
+<main class="page"><div class="hero"><span class="eyebrow">IELTS Writing Task 1 · Line Graph</span><h1>Music Sales by Method</h1><p>Phân tích dữ liệu, luyện từ vựng và thực hành viết từng đoạn.</p></div>
+<div class="workspace"><aside class="card task"><span class="eyebrow">Đề bài</span><h2>Music Sales by Method</h2><p class="task-prompt">The graph below shows the percentage of total music sales by different methods between 2011 and 2018.</p><img class="chart" id="chart" src="./chart.png" alt="Line graph: percentage of total music sales by Streams, Downloads and CDs purchased, 2011–2018" title="Bấm vào biểu đồ để xem lớn"><p class="muted">Nhấn ảnh để phóng to. Đơn vị là <b>% tổng doanh số</b>, không phải số đĩa hay số lượt tải.</p><p class="muted">Đọc trực tiếp biểu đồ trước khi dùng số liệu; không tự điền các giá trị chưa được xác minh.</p></aside>
+<section class="card practice"><div id="welcome"><h2>Bắt đầu bài học 02</h2><p class="muted">Bài làm và kết quả kiểm tra được tự động lưu trên trình duyệt.</p><div class="field"><label>Họ và tên</label><input type="text" id="studentName" placeholder="Nguyễn Văn A"></div><div class="field"><label>Lớp</label><input type="text" id="studentClass" placeholder="11A1"></div><p id="startError" class="error"></p><button class="btn" id="startButton">Bắt đầu học →</button></div>
+<div id="practice" hidden><span class="eyebrow" id="progressText"></span><div class="progress-track"><div id="progress"></div></div><nav id="nav" class="step-nav"></nav><div class="step-head"><span class="eyebrow" id="stepSection"></span><h2 id="stepTitle"></h2></div><div id="stepRoot" aria-live="polite"></div><div class="footer-controls"><button class="btn ghost" id="backButton">← Bước trước</button><button class="btn secondary" id="nextButton">Bước tiếp →</button></div><p class="status" id="saveStatus">Tự động lưu trên thiết bị</p></div></section></div></main>
+<div class="zoom" id="zoom"><button id="closeZoom" aria-label="Đóng">×</button><img src="./chart.png" alt="Music sales graph enlarged"></div>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), KEY='DYNAMIC_DATASETS_02_GUIDED_V8';
+const TITLES=['Phân tích biểu đồ','Học & viết Introduction','Học & viết Overview','Học & viết Body 1','Học & viết Body 2','Bài hoàn chỉnh'];
+const PARTS={1:'intro',2:'overview',3:'body1',4:'body2',5:'full'};
+const WORDS={
+  intro:[['the line graph / the chart','biểu đồ đường / biểu đồ','Nêu loại biểu đồ trong câu mở đầu.'],['shows / illustrates / compares','thể hiện / minh họa / so sánh','Chú ý chủ ngữ số ít: the chart shows.'],['the percentage of total music sales','tỷ lệ phần trăm tổng doanh số âm nhạc','Không nhầm thành số lượng bán ra.'],['music sales / sales of recorded music','doanh số âm nhạc','Tùy văn cảnh mà chọn diễn đạt tương đương.'],['Streams / Downloads / CDs purchased','ba phương thức trên biểu đồ','Streams là nhãn đường xanh; music streaming là cách diễn đạt về phương thức.'],['three methods / different formats','ba phương thức / các định dạng khác nhau','Chỉ dùng khi đối tượng được nói rõ.'],['between 2011 and 2018 / from 2011 to 2018','giai đoạn 2011–2018','Hai giới từ phải đi thành cặp hợp lý.'],['proportion / percentage','tỷ lệ phần trăm','The chart gives percentages, not absolute sales.'],['account for','chiếm (một tỷ lệ)','Streams accounted for a share of sales; streaming accounted for a share of sales cũng đúng theo ngữ cảnh.'],['sales by method','doanh số theo phương thức','A neutral description of the three methods.'],['over the period','trong giai đoạn','Use with 2011–2018.']],
+  overview:[['upward trend','xu hướng tăng','Use only where the graph supports it.'],['downward trend','xu hướng giảm','Use only where the graph supports it.'],['overtake','vượt qua','Only if two lines cross on the graph.'],['remain dominant','tiếp tục chiếm ưu thế','Check start and end before using.']],
+  body1:[['stand at','ở mức','Give the corresponding percentage.'],['fall from … to …','giảm từ … xuống …','Both values must be on the chart.'],['decline steadily','giảm đều','Use only with a consistently declining series.'],['percentage points','điểm phần trăm','For a change in percentage values.']],
+  body2:[['rise from … to …','tăng từ … lên …','Both percentages need checking.'],['surpass / overtake','vượt qua','Check where lines cross.'],['peak at','đạt đỉnh ở','Do not invent the peak value.'],['by the end of the period','vào cuối giai đoạn','Refers to 2018.']]
+};
+const QUIZZES={
+ intro:[
+ ['Cách diễn đạt đúng loại dữ liệu của biểu đồ?',['the percentage of total music sales','the number of songs sold','the amount of music listeners'],0,'Biểu đồ đo tỷ trọng (%) tổng doanh số âm nhạc theo các phương thức.'],
+ ['Chọn câu mở đầu đúng ngữ pháp.',['The line graph illustrates the percentage of total music sales ...','The line graph illustrate the percentage of total music sales ...','The line graph illustrating the percentage of total music sales ...'],0,'The line graph là chủ ngữ số ít, dùng illustrates.'],
+ ['Giai đoạn nào được mô tả?',['between 2011 and 2018','between 2011 to 2018','from 2011 and 2018'],0,'Dùng between ... and ... hoặc from ... to ... .'],
+ ['Cách paraphrase phù hợp?',['the proportions of total music sales from streams, downloads and CD purchases','the number of streams, downloads and CDs','the reasons why consumers bought CDs'],0,'Chú ý đối tượng là tỷ lệ doanh số, không phải số lần sử dụng hay nguyên nhân.']
+ ],
+ overview:[
+ ['Xu hướng chung của Streams là gì?',['Tăng rõ rệt và dẫn đầu ở cuối giai đoạn','Giảm đều từ 2011','Không đổi trong cả kỳ'],0,'Streams tăng từ khoảng 5% lên hơn 40%.'],
+ ['CDs purchased thay đổi ra sao?',['Giảm liên tục','Tăng mạnh','Tăng rồi giảm'],0,'CDs purchased giảm đều qua các năm.'],
+ ['Downloads có diễn biến nào nổi bật?',['Tăng tới khoảng 2014 rồi giảm','Tăng liên tục','Giảm đều từ đầu tới cuối'],0,'Downloads đạt đỉnh khoảng năm 2014 trước khi đi xuống.'],
+ ['Overview nên ưu tiên gì?',['Các xu hướng chính và thay đổi thứ hạng','Liệt kê toàn bộ tỷ lệ mỗi năm','Giải thích nguyên nhân người dùng đổi thói quen'],0,'Overview cần đặc điểm nổi bật; không suy diễn nguyên nhân.']
+ ],
+ body1:[
+ ['Downloads đạt đỉnh vào khoảng năm nào?',['2014','2011','2018'],0,'Đường đỏ đạt mức cao nhất khoảng 44% năm 2014.'],
+ ['CDs purchased thay đổi từ khoảng bao nhiêu tới bao nhiêu?',['Từ 55% xuống 25%','Từ 25% lên 55%','Từ 35% lên 45%'],0,'Đường xanh lá giảm từ khoảng 55% xuống 25%.'],
+ ['Giảm từ 55% xuống 25% là giảm bao nhiêu?',['30 percentage points','30 percent','25 percentage points'],0,'Khi lấy hiệu hai tỷ lệ phần trăm, dùng percentage points.'],
+ ['Diễn đạt xu hướng trong quá khứ đúng cách nào?',['CD sales fell steadily over the period.','CD sales fall steadily over the period.','CD sales was fell steadily over the period.'],0,'Số liệu 2011–2018 dùng thì quá khứ đơn.']
+ ],
+ body2:[
+ ['Tỷ trọng Streams từ 2011 đến 2018 thay đổi ra sao?',['Từ khoảng 5% lên khoảng 42%','Từ khoảng 42% xuống 5%','Giữ nguyên 30%'],0,'Đường xanh dương tăng liên tục từ 5% lên hơn 40%.'],
+ ['Streams vượt CDs purchased vào khoảng khi nào?',['Khoảng 2016–2017','Ngay từ 2011','Sau năm 2018'],0,'Hai đường giao nhau quanh 2016–2017 trên hình.'],
+ ['Streams vượt Downloads vào khoảng khi nào?',['Khoảng năm 2017','Năm 2011','Năm 2014'],0,'Đường xanh dương vượt đường đỏ quanh 2017.'],
+ ['Chọn cấu trúc so sánh đúng.',['Streams overtook downloads around 2017.','Streams were more higher than downloads in 2017.','Streams overtook than downloads in 2017.'],0,'Overtook + tân ngữ, không thêm than.']
+ ]
+};
+const ANALYSIS=[
+ ['Biểu đồ thể hiện đại lượng nào?',['Tỷ lệ phần trăm tổng doanh số âm nhạc theo phương thức','Số lượng bài hát được nghe','Doanh thu tính bằng triệu USD'],0,'Trục tung thể hiện phần trăm tổng doanh số, không phải số lượng hoặc doanh thu tuyệt đối.'],
+ ['Biểu đồ mô tả giai đoạn nào?',['2011–2018','2011–2028','2001–2018'],0,'Đọc năm đầu và năm cuối trên trục ngang: 2011 và 2018.'],
+ ['Xu hướng nổi bật của Streams là gì?',['Tăng liên tục và kết thúc ở vị trí cao nhất','Giảm trong toàn giai đoạn','Luôn cao nhất kể từ năm 2011'],0,'Streams tăng từ khoảng 5% lên hơn 40% và dẫn đầu ở cuối giai đoạn.'],
+ ['Downloads thay đổi như thế nào?',['Tăng lên đỉnh khoảng năm 2014 rồi giảm','Giảm liên tục từ năm 2011','Luôn ổn định ở mức 35%'],0,'Downloads tăng từ khoảng 35% lên gần 45% năm 2014 trước khi giảm xuống khoảng 30% năm 2018.'],
+ ['Xu hướng chung của CDs purchased là gì?',['Giảm đều từ mức cao nhất ban đầu','Tăng đều và kết thúc ở mức cao nhất','Không thay đổi suốt giai đoạn'],0,'CDs giảm từ khoảng 55% xuống khoảng 25% trong giai đoạn 2011–2018.'],
+ ['Cách nhóm ý Body nào phù hợp?',['Body 1: CDs và Downloads; Body 2: Streams và đối chiếu','Body 1: Giải thích nguyên nhân thị trường; Body 2: Dự đoán 2025','Chỉ mô tả Streams vì tăng nhiều nhất'],0,'Có thể nhóm CDs và Downloads ở Body 1, sau đó trình bày sự gia tăng của Streams và điểm vượt lên ở Body 2.']
+];
+function fresh(){return {started:false,name:'',className:'',step:0,analysis:{},notes:{streaming:'',downloads:'',cds:'',turning:'',bodyPlan:''},quiz:{},passed:{},drafts:{intro:'',overview:'',body1:'',body2:'',full:''},reviews:{},mode:'corrected'}}
+let state=fresh();try{let s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&typeof s==='object')state={...fresh(),...s,notes:{...fresh().notes,...s.notes},drafts:{...fresh().drafts,...s.drafts},quiz:s.quiz||{},passed:s.passed||{}}}catch{}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state));$('saveStatus').textContent='✓ Đã lưu trên trình duyệt'}catch{$('saveStatus').textContent='Không thể lưu trên trình duyệt'}}
+function h(x){return String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function wordCount(s){return (s.trim().match(/\b[\w]+(?:['’][\w]+)?\b/g)||[]).length}
+function setStep(i){state.step=Math.max(0,Math.min(5,i));save();render();document.querySelector('.practice').scrollIntoView({block:'start',behavior:'smooth'})}
+function quizHTML(key,questions,values){return questions.map((q,i)=>`<fieldset class="quiz-item" id="quiz_${key}_${i}"><legend>Câu ${i+1}. ${h(q[0])}</legend>${q[1].map((o,j)=>`<label class="choice"><input type="radio" name="${key}_${i}" value="${j}" ${String(values?.[i])===String(j)?'checked':''}><span>${h(o)}</span></label>`).join('')}<div class="inline-feedback" id="fb_${key}_${i}" hidden></div></fieldset>`).join('')}
+function bindQuiz(key,questions,container){const values=key==='analysis'?state.analysis:(state.quiz[key]||{});container.querySelectorAll(`input[name^="${key}_"]`).forEach(input=>{input.onchange=()=>{const i=Number(input.name.split('_')[1]);values[i]=Number(input.value);if(key!=='analysis')state.quiz[key]=values;else state.analysis=values;state.passed[key]=false;container.querySelectorAll(`[id^="fb_${key}_"]`).forEach(e=>e.hidden=true);save()}})}
+function markQuiz(key,questions){const values=key==='analysis'?state.analysis:state.quiz[key]||{};let ok=0;questions.forEach((q,i)=>{const correct=Number(values[i])===q[2];ok+=correct?1:0;const box=$(`fb_${key}_${i}`);box.hidden=false;box.innerHTML=correct?'<span class="success">✓ Chính xác</span>':`<span class="error">✗ Cần xem lại.</span> ${h(q[3]||'Đáp án đúng: '+q[1][q[2]])}`});state.passed[key]=ok===questions.length;save();const s=$('quizSummary');if(s){s.hidden=false;s.innerHTML=`<strong>${ok}/${questions.length} câu đúng.</strong> ${state.passed[key]?'Đã hoàn thành, có thể tiếp tục.':'Xem phản hồi từng câu và thử lại.'}`;}updateNav()}
+function renderAnalysis(root){
+ root.innerHTML='<p class="question">Quan sát biểu đồ bên trái và chọn đáp án chính xác cho 6 câu hỏi. Phần phân tích giúp xác định đơn vị, thời gian, xu hướng và cách nhóm ý trước khi viết.</p>'+
+ quizHTML('analysis',ANALYSIS,state.analysis)+
+ '<div class="actions"><button class="btn" type="button" id="markAnalysis">Kiểm tra phân tích</button></div><div class="feedback" id="quizSummary" hidden></div>'+
+ '<div class="info">Sau khi phân tích, chuyển sang Introduction → Overview → Body 1 → Body 2 để luyện viết từng phần.</div>';
+ bindQuiz('analysis',ANALYSIS,root);
+ $('markAnalysis').onclick=()=>markQuiz('analysis',ANALYSIS);
+ if(state.passed.analysis){const sum=$('quizSummary');sum.hidden=false;sum.textContent='✓ Đã hoàn thành 6/6 câu hỏi phân tích. Có thể chuyển sang Introduction.'}
+}
+function noteHTML(){
+ const key=PARTS[state.step];
+ const items={
+  intro:{title:'📘 Ghi chú Introduction',lead:'Chỉ paraphrase đề bài; chưa mô tả xu hướng hoặc nêu số liệu chi tiết.',rows:[
+   ['Biểu đồ','the line graph / the chart'],
+   ['Chủ đề','the percentage of total music sales by method'],
+   ['Ba phương thức','Streams, Downloads and CDs purchased (music streaming có thể dùng khi nói về phương thức)'],
+   ['Thời gian','between 2011 and 2018 / from 2011 to 2018'],
+   ['Lưu ý','Biểu đồ thể hiện phần trăm tổng doanh số, không phải số lượt tải']
+  ]},
+  overview:{title:'📈 Ghi chú Overview',lead:'Nhận xét xu hướng chung và điểm tương phản; hạn chế số liệu chi tiết.',rows:[
+   ['Streams','Tăng liên tục, từ thấp nhất đầu giai đoạn lên cao nhất cuối giai đoạn'],
+   ['CDs purchased','Giảm đều trong suốt giai đoạn'],
+   ['Downloads','Tăng đến đỉnh khoảng năm 2014, rồi giảm'],
+   ['Điểm nổi bật','Streams vượt các phương thức còn lại về cuối kỳ'],
+   ['Từ vựng','overall; increased; declined; overtook; in contrast']
+  ]},
+  body1:{title:'📝 Ghi chú Body 1 · Downloads & CDs',lead:'Mô tả hai đường đỏ và xanh lá theo thứ tự thời gian; các số chỉ mang tính xấp xỉ từ hình.',rows:[
+   ['Downloads','2011 ≈ 35%; 2014 ≈ 44% (đỉnh); 2018 ≈ 30%'],
+   ['CDs purchased','2011 ≈ 55%; 2014 ≈ 35%; 2018 ≈ 25%'],
+   ['So sánh','Downloads vượt CDs khoảng 2013, rồi giữ tỷ lệ cao hơn tới cuối kỳ'],
+   ['Cấu trúc','rose from … to …; peaked at; fell to; declined steadily'],
+   ['Thì và đơn vị','Quá khứ đơn; tỷ lệ %; ghi about/approximately cho số đọc từ biểu đồ']
+  ]},
+  body2:{title:'📝 Ghi chú Body 2 · Streams',lead:'Mô tả đường xanh dương và điểm giao với hai phương thức còn lại.',rows:[
+   ['Streams','2011 ≈ 5%; 2014 ≈ 15%; 2016 ≈ 27%; 2018 ≈ 42%'],
+   ['Xu hướng','Tăng liên tục; nhanh hơn trong nửa sau của giai đoạn'],
+   ['Điểm vượt','Vượt CDs khoảng 2016–2017 và Downloads khoảng 2017'],
+   ['So sánh cuối kỳ','Streams ≈ 42%, Downloads ≈ 30%, CDs ≈ 25%'],
+   ['Cấu trúc','rose from … to …; overtook; by the end of the period']
+  ]},
+  full:{title:'🗂️ Ghi chú bài hoàn chỉnh',lead:'Đối chiếu nội dung trước khi nộp bản 150 từ trở lên.',rows:[
+   ['Introduction','Loại biểu đồ, phần trăm doanh số theo phương thức, 2011–2018'],
+   ['Overview','Streams tăng; CDs giảm; Downloads tăng rồi giảm'],
+   ['Body 1','CDs & Downloads, có số liệu và mốc chính'],
+   ['Body 2','Streams và các điểm vượt lên'],
+   ['Kiểm tra','4 đoạn, khoảng 150 từ trở lên, thì quá khứ đơn, không suy diễn nguyên nhân']
+  ]}
+ };
+ const item=items[key]||items.full;
+ return '<aside class="note-card"><h3>'+h(item.title)+'</h3><p class="mini">'+h(item.lead)+'</p>'+
+ item.rows.map(([label,value])=>'<div class="note-line"><strong>'+h(label)+'</strong><div>'+h(value)+'</div></div>').join('')+
+ '<button type="button" class="btn secondary" id="editNotes">Xem phân tích</button></aside>';
+}
+// Same three-part lesson flow as International Conferences (01):
+// vocabulary -> quiz -> paragraph writing, adapted to percentage data.
+function renderLearning(root,step){
+ const key=PARTS[step],items=WORDS[key],questions=QUIZZES[key];
+ root.innerHTML='<h3 class="subhead">1. Học từ vựng & cấu trúc</h3>'+
+ '<table class="word-table"><thead><tr><th>Từ / cụm từ</th><th>Nghĩa</th><th>Cách dùng</th></tr></thead><tbody>'+
+ items.map(x=>'<tr><td><b>'+h(x[0])+'</b></td><td>'+h(x[1])+'</td><td>'+h(x[2])+'</td></tr>').join('')+'</tbody></table>'+
+ '<h3 class="subhead">2. Kiểm tra trước khi viết</h3>'+
+ '<p class="mini">Chọn đáp án và kiểm tra để nhận phản hồi. Phần viết luôn ở bên dưới để có thể luyện tập ngay.</p>'+
+ quizHTML(key,questions,state.quiz[key]||{})+
+ '<div class="actions"><button class="btn secondary" id="checkQuiz">Kiểm tra từ vựng</button></div>'+
+ '<div class="feedback" id="quizSummary" hidden></div><div id="writeUnlock"></div>';
+ bindQuiz(key,questions,root);
+ $('checkQuiz').onclick=()=>{markQuiz(key,questions)};
+ renderWriter();
+}
+function renderWriter(){
+ const key=PARTS[state.step];if(!key||key==='full')return;
+ const target=$('writeUnlock');
+ const prompt={
+  intro:'Viết 1 câu Introduction: giới thiệu biểu đồ đường, tỷ lệ % tổng doanh số âm nhạc theo 3 phương thức và giai đoạn 2011–2018. Không nêu xu hướng.',
+  overview:'Viết khoảng 2 câu Overview: Streams tăng, CDs giảm, Downloads tăng rồi giảm. Nêu thay đổi thứ hạng; không cần nhiều số liệu.',
+  body1:'Viết Body 1 về Downloads và CDs purchased. Dùng các mốc quan trọng đầu kỳ, đỉnh Downloads khoảng năm 2014 và cuối kỳ. Các giá trị đọc từ hình nên dùng khoảng/xấp xỉ.',
+  body2:'Viết Body 2 về Streams, nêu mức đầu khoảng 5%, mức cuối khoảng 42%, so sánh các điểm vượt CDs và Downloads.'
+ };
+ target.innerHTML='<h3 class="subhead">3. Thực hành viết '+h(TITLES[state.step])+'</h3>'+
+ '<p class="question">'+h(prompt[key])+'</p>'+
+ '<div class="writing-layout"><div class="writing-area">'+
+ '<textarea id="draft" rows="8" spellcheck="true" placeholder="Nhập đoạn '+h(TITLES[state.step])+' bằng tiếng Anh...">'+h(state.drafts[key]||'')+'</textarea>'+
+ '<div class="actions"><button class="btn" id="checkWriting">Kiểm tra đoạn viết</button></div><div id="writingFeedback"></div></div>'+
+ noteHTML()+'</div>';
+ $('draft').oninput=e=>{state.drafts[key]=e.target.value;delete state.reviews[key];$('writingFeedback').innerHTML='';save()};
+ $('checkWriting').onclick=()=>reviewWriting(key);
+ $('editNotes').onclick=()=>setStep(0);
+ if(state.reviews[key])drawReview(key);
+}
+function base_checkText(t,part){const issues=[],add=(level,title,detail)=>issues.push({level,title,detail});if(!t.trim()){add('bad','Chưa có bài viết','Hãy viết nội dung trước khi kiểm tra.');return issues}
+if(/\b(?:2010|2001|2019|2020|2021|2025)\b/.test(t))add('warn','Kiểm tra thời gian','Đề cho giai đoạn 2011–2018. Kiểm tra xem năm khác có phải lỗi gõ hay không.');
+if(/\b(?:number of sales|millions? of (?:songs?|albums?|people)|total number of CDs)\b/i.test(t))add('warn','Kiểm tra đơn vị','Biểu đồ thể hiện tỷ lệ % tổng doanh số theo phương thức, không phải số lượng tuyệt đối.');
+if(/\b(?:the graph|the chart)\s+(?:show|illustrate|compare)\b/i.test(t))add('bad','Chủ ngữ – động từ','The graph/chart là số ít: shows / illustrates / compares.');
+if(/\b(?:the figures|the methods)\s+(?:shows|was|illustrates)\b/i.test(t))add('bad','Chủ ngữ – động từ','The figures/methods là số nhiều.');
+if(/\b(?:a|an)\s+(?:percentages|methods|figures|sales)\b/i.test(t))add('bad','Mạo từ và số nhiều','Không dùng a/an trước danh từ số nhiều hoặc sales.');
+if(/\b(?:an)\s+(?:sharp|steady|significant|dramatic)\s+(?:rise|fall|increase|decrease)\b/i.test(t))add('bad','Mạo từ a/an','Dùng a sharp/steady/significant/dramatic rise hoặc fall.');
+if(/\b(?:streams|streaming|downloads|cds)\s+(?:account|represent)\s+for\b/i.test(t))add('warn','Cấu trúc account for','Với số liệu 2011–2018, dùng quá khứ đơn: “Streams accounted for …” hoặc “Streaming accounted for …”.');
+if(/\b(?:more higher|more lower|most highest)\b/i.test(t))add('bad','So sánh kép','Dùng higher, lower hoặc highest.');
+if(/\b(?:rised|falled|decreaced|streeming|donwloads|percentange|proprotion)\b/i.test(t))add('bad','Chính tả / dạng động từ','Kiểm tra rose, fell, decreased, streaming, downloads, percentage, proportion.');
+if(/\b(?:rise|fall|increase|decrease)\s+to\s+by\b/i.test(t))add('bad','Giới từ số liệu','Dùng “rose to X” hoặc “rose by X”, không dùng “to by”.');
+if(/\b(?:increased|fell|declined|rose)\s+(?:at)\s+\d/i.test(t))add('warn','Giới từ','Kiểm tra “increased to X”, “fell to X”; “stood at X”.');
+if(/\b(?:a lot of|very big)\s+(?:changes|increase|decrease)\b/i.test(t))add('warn','Độ tự nhiên','Có thể cân nhắc substantial/considerable changes, a sharp rise hoặc decline nếu dữ liệu phù hợp.');
+if(/\b(?:because|due to|thanks to)\b/i.test(t))add('warn','Suy luận nguyên nhân','Không giải thích lý do nếu biểu đồ không cung cấp.');
+if(part==='intro'&&!/2011|2018/.test(t))add('warn','Đề cập thời gian','Introduction nên nhắc giai đoạn 2011–2018.');
+if(/\bmusic sale\b(?!s)/i.test(t))add('warn','Danh từ sales','Khi nói doanh số nói chung, viết “music sales”, không dùng “music sale”.');
+if(part==='intro'&&!/(?:streams?\b|streaming|download|cds|methods|ways)/i.test(t))add('warn','Đối tượng','Nêu đối tượng là các phương thức bán nhạc.');
+if(part==='overview'&&!/overall|in general|on the whole/i.test(t))add('warn','Overview','Có thể dùng tín hiệu tóm tắt như Overall.');
+if(part==='overview'&&!/(?:streams?\b|streaming|download|cds)/i.test(t))add('warn','Xu hướng','Đề cập các phương thức chính hoặc tương phản nổi bật.');
+if(part==='full'){const paras=t.split(/\n\s*\n/).map(s=>s.trim()).filter(Boolean);if(paras.length!==4)add('warn','Bố cục',`Nhận thấy ${paras.length} đoạn; nên viết 4 đoạn, ngăn nhau bằng một dòng trống.`);if(wordCount(t)<150)add('warn','Độ dài',`Hiện có ${wordCount(t)} từ; yêu cầu tối thiểu 150 từ.`);for(const s of ['streams?\\b|streaming','download','CD'])if(!new RegExp(s,'i').test(t))add('warn','Độ bao phủ',`Chưa nhận diện được ${s} trong bài.`)}
+if(/\b(?:sales|figures|proportions)\s+(?:was|has)\b/i.test(t))add('bad','Hòa hợp số nhiều','Sales/figures/proportions là chủ ngữ số nhiều.');
+if(/[A-Za-z]\s{2,}[A-Za-z]/.test(t))add('warn','Khoảng trắng','Có khoảng trắng thừa.');if(!/[.!?]\s*$/.test(t))add('warn','Dấu kết câu','Thêm dấu kết câu nếu cần.');
+if(!issues.length)add('good','Chưa phát hiện lỗi theo quy tắc','Hãy tự đối chiếu mọi con số và điểm giao với biểu đồ. Bộ chấm không hiểu toàn diện ngữ cảnh.');return issues}
+function drawReview(key){const box=$('writingFeedback');if(!box)return;const items=state.reviews[key]||[];box.innerHTML=`<div class="feedback"><h3>Nhận xét ${h(key==='full'?'bài hoàn chỉnh':TITLES[state.step])}</h3><p class="mini">${wordCount(state.drafts[key]||'')} từ · ${items.filter(i=>i.level==='bad').length} lỗi theo quy tắc · ${items.filter(i=>i.level==='warn').length} lưu ý</p>${items.map(x=>`<div class="flag ${x.level}"><strong>${h(x.title)}</strong><div>${h(x.detail)}</div></div>`).join('')}<p class="mini">Kiểm tra offline có thể bỏ sót lỗi. Các tỷ lệ, xu hướng và mốc giao nhau phải đối chiếu biểu đồ; không phải chấm band IELTS.</p></div>`}
+function reviewWriting(key){state.reviews[key]=checkText(state.drafts[key]||'',key);save();drawReview(key)}
+const CORRECTIONS=[[/\bthe (graph|chart) show\b/gi,'the $1 shows'],[/\bmore higher\b/gi,'higher'],[/\bmore lower\b/gi,'lower'],[/\brised\b/gi,'rose'],[/\bfalled\b/gi,'fell'],[/\bstreeming\b/gi,'streaming'],[/\bdonwloads\b/gi,'downloads'],[/\bpercentange\b/gi,'percentage']];
+function corrected(s){let o=s;CORRECTIONS.forEach(([p,v])=>o=o.replace(p,v));return o.trim()}
+function improved(s){return corrected(s).replace(/\bwent up\b/gi,'rose').replace(/\bwent down\b/gi,'fell').replace(/\ba lot of changes\b/gi,'considerable changes')}
+const MODEL=[
+ 'The line graph compares the proportions of total music sales accounted for by streams, downloads and CD purchases between 2011 and 2018.',
+ 'Overall, the share of sales from streams rose steadily to become the largest by the end of the period, whereas purchases of CDs declined continuously. Downloads initially gained popularity but then fell after reaching a peak in the middle of the period.',
+ 'In 2011, CDs represented approximately 55% of total sales, compared with about 35% for downloads. The share of CDs then fell steadily to roughly 25% in 2018. By contrast, downloads increased to a peak of around 44% in 2014, overtaking CDs earlier in the period, before gradually declining to approximately 30% by 2018.',
+ 'The share of streams showed the most substantial overall growth, rising from just 5% in 2011 to roughly 42% in 2018. Its share climbed particularly quickly in the later years, passing the proportion for CDs around 2016–2017 and overtaking downloads around 2017. By the end of the period, streams had become the leading method.'
+];
+function renderFull(root){
+ const draft=state.drafts.full||'';
+ root.innerHTML='<p class="question">Ghép Introduction, Overview, Body 1 và Body 2 thành một bài IELTS Writing Task 1 hoàn chỉnh (tối thiểu 150 từ).</p>'+
+ '<div class="writing-layout"><div class="writing-area">'+
+ '<div class="actions"><button class="btn secondary" id="merge">Ghép 4 đoạn đã viết</button><button class="btn secondary" id="export">Tải bài (.txt)</button></div>'+
+ '<textarea id="fullDraft" rows="14" spellcheck="true" style="min-height:360px">'+h(draft)+'</textarea>'+
+ '<div class="mini" id="wordCount">'+wordCount(draft)+' từ</div>'+
+ '<div class="actions"><button class="btn" id="checkFull">Kiểm tra bài hoàn chỉnh</button></div><div id="writingFeedback"></div>'+
+ '<div class="feedback"><h3>Bài tham khảo</h3><p class="mini">Chỉ mở sau khi tự viết. Phần sửa lỗi dựa trên quy tắc; bài mẫu dùng số liệu xấp xỉ đọc từ biểu đồ, không phải kết quả chấm IELTS bằng AI.</p>'+
+ '<div class="tabs">'+[['corrected','Sửa lỗi'],['improved','Diễn đạt tốt hơn'],['model','Bài tham khảo']].map(([v,n])=>'<button data-mode="'+v+'" class="'+(state.mode===v?'active':'')+'">'+n+'</button>').join('')+'</div>'+
+ '<button class="btn secondary" id="generate">Tạo bản tham khảo</button><div id="generated"></div></div></div>'+noteHTML()+'</div>';
+ const area=$('fullDraft');
+ area.oninput=e=>{state.drafts.full=e.target.value;delete state.reviews.full;$('writingFeedback').innerHTML='';$('generated').innerHTML='';$('wordCount').textContent=wordCount(area.value)+' từ';save()};
+ $('merge').onclick=()=>{
+  const blocks=['intro','overview','body1','body2'].map(k=>(state.drafts[k]||'').trim()).filter(Boolean);
+  if(state.drafts.full.trim()&&!confirm('Thay bài hiện tại bằng 4 đoạn đã viết?'))return;
+  state.drafts.full=blocks.join('\n\n');area.value=state.drafts.full;
+  $('wordCount').textContent=wordCount(area.value)+' từ';save();
+ };
+ $('checkFull').onclick=()=>reviewWriting('full');
+ $('export').onclick=exportTxt;
+ $('editNotes').onclick=()=>setStep(0);
+ root.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{state.mode=b.dataset.mode;save();root.querySelectorAll('[data-mode]').forEach(x=>x.classList.toggle('active',x===b))});
+ $('generate').onclick=generateModel;
+ if(state.reviews.full)drawReview('full');
+}
+function generateModel(){const t=state.drafts.full;if(!t.trim()){$('generated').innerHTML='<p class="error">Hãy viết bài trước khi tạo bản tham khảo.</p>';return}let out=state.mode==='corrected'?corrected(t):state.mode==='improved'?improved(t):MODEL.join('\n\n');$('generated').innerHTML=`<div class="example">${h(out)}</div><button class="btn secondary" id="copyText">Sao chép</button><p class="mini">${state.mode==='model'?'Đây là bài tham khảo theo biểu đồ; các giá trị đọc từ hình có thể là số xấp xỉ.':'Hệ thống chỉ sửa được các lỗi có quy tắc; hãy tiếp tục tự rà soát.'}</p>`;$('copyText').onclick=()=>navigator.clipboard?.writeText(out)}
+function exportTxt(){const content=`Dynamic Datasets 02 — Music Sales by Method\nStudent: ${state.name}\nClass: ${state.className}\n\n${state.drafts.full}`;const url=URL.createObjectURL(new Blob([content],{type:'text/plain;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='Dynamic_Datasets_02_Music_Sales.txt';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+function updateNav(){const nav=$('nav');nav.innerHTML=TITLES.map((t,i)=>`<button class="${state.step===i?'active':''} ${i===0?state.passed.analysis:state.passed[PARTS[i]]?'done':''}" data-step="${i}">${i+1}. ${h(t)}</button>`).join('');nav.querySelectorAll('button').forEach(b=>b.onclick=()=>setStep(+b.dataset.step));$('progress').style.width=((state.step+1)/6*100)+'%';$('progressText').textContent=`Bước ${state.step+1}/6`}
+function render(){if(!state.started){$('welcome').hidden=false;$('practice').hidden=true;$('studentName').value=state.name;$('studentClass').value=state.className;return}$('welcome').hidden=true;$('practice').hidden=false;$('userLabel').textContent=state.name;$('stepTitle').textContent=TITLES[state.step];$('stepSection').textContent='IELTS Writing Task 1 · Music Sales';updateNav();const root=$('stepRoot');if(state.step===0)renderAnalysis(root);else if(state.step===5)renderFull(root);else renderLearning(root,state.step);$('backButton').disabled=state.step===0;$('nextButton').disabled=state.step===5;save()}
+$('startButton').onclick=()=>{const name=$('studentName').value.trim();if(!name){$('startError').textContent='Vui lòng nhập họ và tên.';return}state.started=true;state.name=name;state.className=$('studentClass').value.trim();save();render()};$('backButton').onclick=()=>setStep(state.step-1);$('nextButton').onclick=()=>setStep(state.step+1);$('chart').onclick=()=>$('zoom').classList.add('show');$('closeZoom').onclick=()=>$('zoom').classList.remove('show');$('zoom').onclick=e=>{if(e.target===$('zoom'))$('zoom').classList.remove('show')};document.addEventListener('keydown',e=>{if(e.key==='Escape')$('zoom').classList.remove('show')});
+// ===== V8: Handout-aligned vocabulary + context-aware offline grammar =====
+const HANDOUT_WORDS={
+ intro:[
+ ['Graphic type','The line graph / the chart','Loại biểu đồ; không chép nguyên cả câu.'],
+ ['Verb','shows / presents / illustrates','The line graph = chủ ngữ số ít → shows / presents / illustrates.'],
+ ['Description','the number of / the figure for / data on','Dùng number khi đếm; proportion/percentage khi nói tỷ lệ.'],
+ ['Scope','between ... and ... / from ... to ...','Đọc đúng mốc thời gian trong biểu đồ.']
+ ],
+ overview:[
+ ['Upward trends','increase / rise / climb / go up','Động từ diễn đạt tăng; chọn mức độ theo biểu đồ.'],
+ ['Downward trends','decrease / fall / decline / drop / go down','Động từ diễn đạt giảm.'],
+ ['Steady trends','remain steady / remain constant / stay the same / plateau','Chỉ dùng nếu thật sự ổn định.'],
+ ['Fluctuations','fluctuate / show fluctuations / experience fluctuations','Dao động theo thời gian.'],
+ ['Overall changes','experience a significant increase / a noticeable decline','Collocation học trên lớp; cần phù hợp xu hướng thực tế.']
+ ],
+ body1:[
+ ['Upward – số liệu','rose to ... / rose from ... to ... / rose by ...','to = mức cuối, from...to = 2 mức, by = lượng thay đổi.'],
+ ['Downward – số liệu','fell to ... / fell from ... to ... / fell by ...','Không hoán đổi to và by.'],
+ ['Degree','slight / slightly; moderate / moderately','Tính từ trước danh từ; trạng từ bổ nghĩa động từ.'],
+ ['Degree','significant / significantly; considerable / considerably; substantial / substantially','Chọn mức độ theo biên độ thực tế.'],
+ ['Period','at the beginning of the period / during the period','Đầu kỳ / trong kỳ.'],
+ ['Peak and low','reach a peak of ... / reach a low of ...','Kiểm tra giá trị cực trị trên biểu đồ.']
+ ],
+ body2:[
+ ['Comparison','A surpassed B / A exceeded B','Chỉ dùng khi dữ liệu cho thấy A vượt B.'],
+ ['Comparison','A was higher than B / A was the lowest','So sánh số liệu, không tự suy ra nguyên nhân.'],
+ ['Upward – degree','climbed considerably / increased significantly','Adverb sau động từ; đúng xu hướng thực tế.'],
+ ['Peak','reached its highest point at ... / reached a high of ...','Phân biệt cực đại với mức cuối kỳ.'],
+ ['Time expressions','throughout the period / at the end of the period / over the period','throughout đòi hỏi xu hướng kéo dài xuyên suốt.'],
+ ['Stability','levelled out at ... / remained steady','Không dùng ổn định nếu liên tục biến động lớn.']
+ ]
+};
+WORDS.intro = [
+ ['The line graph / the chart','Loại biểu đồ (Graphic type)','Sử dụng trong phần mở đầu.'],
+ ['shows / presents / illustrates / compares','Thể hiện / trình bày / minh họa / so sánh','Chủ ngữ số ít: the chart shows / compares.'],
+ ['the percentage of / the proportion of','Tỷ lệ phần trăm / tỷ trọng','Đúng đơn vị của biểu đồ; không dùng the number of.'],
+ ['total music sales / music sales','Tổng doanh số âm nhạc / doanh số âm nhạc','Giữ ý nghĩa là doanh số, không chuyển thành số bài hát.'],
+ ['Streams / Downloads / CDs purchased','Phát nhạc trực tuyến / tải nhạc / mua CD','Tên ba nhóm trên biểu đồ; streaming là danh từ chỉ phương thức.'],
+ ['different methods / different formats','Các phương thức khác nhau / các định dạng khác nhau','Dùng đúng ngữ cảnh phương thức bán nhạc.'],
+ ['between 2011 and 2018 / from 2011 to 2018','Giai đoạn 2011–2018','Không kết hợp between ... to ... .'],
+ ['over the period','Trong khoảng thời gian','Thích hợp để nói về toàn giai đoạn.']
+];
+for(const stage of ['overview','body1','body2']){
+ const existing=new Set(WORDS[stage].map(w=>w[0].toLowerCase()));
+ for(const [topic,expression,usage] of HANDOUT_WORDS[stage]){
+  if(existing.has(expression.toLowerCase()))continue;
+  WORDS[stage].push([expression,topic+' — '+usage,usage]);
+ }
+}
+// Music Sales quizzes are dataset-specific and use percentage/proportion throughout.
+const curriculumVersion='MUSIC_SALES_PERCENT_V9';
+if(state.curriculumVersion!==curriculumVersion){
+ for(const stage of ['intro','overview','body1','body2']){state.quiz[stage]={};state.passed[stage]=false}
+ state.curriculumVersion=curriculumVersion;
+ save();
+}
+const GRAMMAR_LEXICON={
+ 'comparision':'comparison','conferenses':'conferences','conferance':'conference',
+ 'informations':'information','comparision':'comparison','increasement':'increase',
+ 'significanly':'significantly','sligtly':'slightly','substancial':'substantial',
+ 'declinned':'declined','fluctation':'fluctuation','fluctuaction':'fluctuation',
+ 'appproximately':'approximately','amout':'amount','ammount':'amount',
+ 'precentage':'percentage','percentange':'percentage','percenatge':'percentage',
+ 'illustrats':'illustrates','compair':'compare','becouse':'because',
+ 'streeming':'streaming','donwloads':'downloads','dowloads':'downloads'
+};
+function handoutExtra(text,part,dataset){
+ const found=[];const seen=new Set();
+ const push=(level,title,detail)=>{const id=title+'|'+detail;if(!seen.has(id)){seen.add(id);found.push({level,title,detail})}};
+ const t=String(text||'');if(!t.trim())return found;
+ const apply=(regex,title,message,level='bad')=>{if(regex.test(t))push(level,title,message)};
+ for(const token of t.match(/\b[A-Za-z]+\b/g)||[]){const fix=GRAMMAR_LEXICON[token.toLowerCase()];if(fix)push('bad','Chính tả: '+token,'Kiểm tra “'+token+'” → “'+fix+'”.')}
+ apply(/\b(?:the\s+)?(?:line\s+graph|bar\s+graph|pie\s+chart|chart|graph|table)\s+(?:compare|present|show|illustrate|depict)\b/i,'Chủ ngữ – động từ','The line graph/chart là số ít: compares / presents / shows / illustrates.');
+ apply(/\bbetween\s+(?:19\d{2}|20\d{2})\s+to\s+(?:19\d{2}|20\d{2})\b/i,'Cặp giới từ chỉ thời gian','Dùng “between X and Y” hoặc “from X to Y”, không dùng “between X to Y”.');
+ apply(/\bfrom\s+(?:19\d{2}|20\d{2})\s+and\s+(?:19\d{2}|20\d{2})\b/i,'Cặp giới từ chỉ thời gian','Dùng “from X to Y” hoặc “between X and Y”.');
+ apply(/\b(?:the\s+)?(?:line\s+graph|chart|table)\s+(?:is\s+)?(?:comparing|showing|illustrating)\s+the\s+(?:figure|number|percentage)\s+for\b/i,'Introduction – cách diễn đạt','Cấu trúc V-ing có thể đúng ở một số câu, nhưng dạng đơn giản “The graph compares/shows...” thường rõ ràng hơn.','warn');
+
+ apply(/\b(?:conferences?|sales|streaming|downloads?|CDs)\s+(?:holding|holded|happening)\b/i,'Bổ nghĩa danh từ / bị động','“conferences held”, “conferences that took place”; không viết “conferences holding” khi chỉ hội nghị được tổ chức.');
+ apply(/\b(?:figure|number|percentage|proportion|amount)\s+for\b[^.!?\n]{0,55}\b(?:were|have|are)\b/i,'Hòa hợp chủ ngữ – động từ','“The figure/number/percentage” số ít: was / has / is.');
+ apply(/\b(?:figures|conferences|cities|methods|percentages)\s+(?:was|has|is)\b/i,'Hòa hợp chủ ngữ – động từ','Chủ ngữ số nhiều: were / have / are.');
+ apply(/\b(?:a|an)\s+(?:conferences|cities|methods|percentages|figures)\b/i,'Mạo từ và danh từ đếm được','Không đặt a/an trước danh từ số nhiều.');
+ apply(/\b(?:a)\s+(?:increase|upward\s+trend)\b/i,'Mạo từ','Viết “an increase” hoặc “an upward trend”.');
+ apply(/\b(?:an)\s+(?:significant|slight|moderate|considerable|substantial|steep)\b/i,'Mạo từ','Viết “a significant/slight/moderate/considerable/substantial/steep ...”.');
+ apply(/\b(?:experience|experienced)\s+(?:significant|slight|considerable|substantial|noticeable)\s+(?:increase|decrease|decline|rise|fall)\b/i,'Thiếu mạo từ trong collocation','Dùng “experienced a significant increase”, “experienced a slight decline”, ...');
+ apply(/\b(?:experience|experienced)\s+(?:significantly|slightly|considerably|substantially)\s+(?:increase|decrease|decline)\b/i,'Collocation: adjective + noun','“Experienced a significant increase” (không dùng trạng từ đứng trước danh từ increase).');
+ apply(/\b(?:increase|increased|rise|rose|decrease|decreased|fall|fell|decline|declined|climb|climbed)\s+(?:significant|slight|considerable|substantial|steep|noticeable)\b/i,'Trạng từ chỉ mức độ','Động từ cần trạng từ: rose significantly, fell slightly, declined considerably.');
+ apply(/\b(?:there\s+was|there\s+is)\s+(?:a|an)\s+(?:significantly|slightly|considerably|substantially|steeply)\s+(?:increase|decrease|decline|rise|fall)\b/i,'Tính từ chỉ mức độ','Viết “a significant increase”, “a slight decrease” thay vì trạng từ + danh từ.');
+ apply(/\b(?:rose|fell|increased|decreased|declined|climbed|dropped)\s+to\s+by\b/i,'Giới từ chỉ số liệu','“Rose to 30” là mức đạt tới; “rose by 10” là lượng tăng.');
+ apply(/\b(?:rose|fell|increased|decreased|declined|climbed|dropped)\s+by\s+to\b/i,'Giới từ chỉ số liệu','Không dùng “by to”; chọn rose by X hoặc rose to Y.');
+ apply(/\b(?:rose|fell|increased|decreased|declined|climbed|dropped)\s+from\s+\d+(?:\.\d+)?\s+by\s+\d+/i,'Giới từ từ mức đầu đến mức cuối','Muốn nêu hai mức, dùng from X to Y; “by” chỉ mức thay đổi.');
+ apply(/\b(?:reach|reached)\s+(?:a|its)\s+(?:peak|high|low|highest\s+point|lowest\s+point)\s+by\s+\d/i,'Giới từ mức cực trị','“Reached a peak of X” / “reached its highest point at X”.');
+ apply(/\b(?:more\s+higher|more\s+lower|more\s+cheaper|more\s+greater)\b/i,'So sánh kép','Higher/lower/cheaper/greater đã là dạng so sánh hơn.');
+ apply(/\b(?:surpassed|exceeded)\s+than\b/i,'Động từ so sánh','Surpassed/exceeded + object, không thêm than.');
+ apply(/\b(?:remain|remained|stayed)\s+(?:steadily|constantly|stably)\b/i,'Collocation trạng thái','“Remained steady/constant”, “stayed the same”; dùng tính từ, không dùng trạng từ.');
+ apply(/\b(?:levelled|leveled)\s+out\s+by\s+\d/i,'Level out + at','“Levelled out at X” khi đường xu hướng chững ở mức X.');
+ apply(/\b(?:peak|peaked)\s+(?:of|to)\s+\d/i,'Cấu trúc đạt đỉnh','“Peaked at X”, “reached a peak of X”.','warn');
+ apply(/\b(?:increased|rose|climbed|fell|declined|decreased)\s+(?:in|on)\s+(?:19\d\d|20\d\d)\s+to\s+\d/i,'Diễn đạt số liệu','Kiểm tra xem “in YEAR” là mốc thời gian hay “to NUMBER” là mức cuối; đặt giới từ rõ ràng.','warn');
+ apply(/\b(?:increased|decreased|rose|fell|declined|climbed)\s+very\s+(?:large|big|much)\b/i,'Collocation mức độ','Dùng “increased significantly/considerably”, nhưng chỉ khi biểu đồ thực sự có biến động đáng kể.','warn');
+ if(part==='intro'){
+  apply(/\b(?:holding|holded)\b/i,'Introduction – sai cấu trúc','Với “conferences”, dùng “held” hoặc “that took place”.');
+  apply(/\b(?:significant\s+increase|dramatic\s+decrease|rose\s+sharply)\b/i,'Introduction – nội dung','Introduction chỉ paraphrase đề; để xu hướng cho Overview.','warn');
+ }
+ if(part==='overview'){
+  apply(/\b(?:because|due\s+to|owing\s+to)\b/i,'Task Achievement – suy diễn nguyên nhân','Không nêu nguyên nhân nếu biểu đồ không cung cấp.','warn');
+ }
+ if(dataset===1){
+   if(/\b2001\b/.test(t))push('bad','Sai mốc thời gian: 2001','Biểu đồ kết thúc năm 2010, không phải 2001. Sửa 2001 → 2010.');
+   if(/\b(?:proportion|percentage|percent)\b/i.test(t))push('warn','Đơn vị cần kiểm tra','Bài 01 là “the number of conferences”; không mô tả dữ liệu này thành tỷ lệ phần trăm nếu không có căn cứ.');
+   if(/\b(?:conferences|meetings)\s+holding\b/i.test(t))push('bad','Cấu trúc “conferences holding”','Cần quá khứ phân từ “held”, không dùng V-ing theo nghĩa bị động.');
+ }else{
+   if(/\b(?:number\s+of\s+(?:music\s+)?sales|number\s+of\s+downloads)\b/i.test(t))push('warn','Sai loại dữ liệu','Bài 02 mô tả percentage/proportion of total music sales, không phải số lượng tuyệt đối.');
+   if(/\b(?:2001|2020|2010|2019)\b/.test(t))push('bad','Mốc thời gian ngoài đề','Biểu đồ bài 02 cho giai đoạn 2011–2018.');
+ }
+ return found;
+}
+
+function checkText(text,part){const base=base_checkText(text,part);const extra=handoutExtra(text,part,2);const duplicate=new Set(extra.map(x=>x.title+"|"+x.detail));return [...extra,...base.filter(x=>!duplicate.has(x.title+"|"+x.detail))];}
+
+render();
+</script><script src="../../../../Practice/shared/smartcom-ui.js?v=20261203-interior-all01"></script>
+</body></html>

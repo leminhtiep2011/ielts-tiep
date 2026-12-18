@@ -1,0 +1,157 @@
+{
+  "worldWidth": 80,
+  "worldHeight": 60,
+  "tileSize": 32,
+  "walkSpeed": 150,
+  "villageCenter": {
+    "x": 40,
+    "y": 30
+  },
+  "villageSquare": {
+    "width": 16,
+    "height": 12
+  },
+  "nearestDistrictMaxSeconds": 6,
+  "farthestDistrictMaxSeconds": 20,
+  "desktopTilesWide": 20,
+  "mobileTilesWide": 14,
+  "roadGids": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+  ],
+  "districts": [
+    {
+      "key": "school_district",
+      "name": "Khu trường học",
+      "topic": "education",
+      "center": {
+        "x": 40,
+        "y": 10
+      },
+      "entrance": {
+        "x": 40,
+        "y": 14
+      },
+      "onRing": true
+    },
+    {
+      "key": "office_row",
+      "name": "Phố văn phòng",
+      "topic": "work",
+      "center": {
+        "x": 54,
+        "y": 16
+      },
+      "entrance": {
+        "x": 51,
+        "y": 18
+      },
+      "onRing": true
+    },
+    {
+      "key": "tech_park",
+      "name": "Công viên công nghệ",
+      "topic": "technology",
+      "center": {
+        "x": 60,
+        "y": 30
+      },
+      "entrance": {
+        "x": 56,
+        "y": 30
+      },
+      "onRing": true
+    },
+    {
+      "key": "green_valley",
+      "name": "Thung lũng xanh",
+      "topic": "environment",
+      "center": {
+        "x": 54,
+        "y": 44
+      },
+      "entrance": {
+        "x": 51,
+        "y": 42
+      },
+      "onRing": true
+    },
+    {
+      "key": "castle_hill",
+      "name": "Đồi lâu đài",
+      "topic": "castle",
+      "center": {
+        "x": 40,
+        "y": 50
+      },
+      "entrance": {
+        "x": 40,
+        "y": 46
+      },
+      "onRing": true
+    },
+    {
+      "key": "hospital_quarter",
+      "name": "Khu sức khỏe",
+      "topic": "health",
+      "center": {
+        "x": 26,
+        "y": 44
+      },
+      "entrance": {
+        "x": 29,
+        "y": 42
+      },
+      "onRing": true
+    },
+    {
+      "key": "market_town",
+      "name": "Phố chợ",
+      "topic": "shopping",
+      "center": {
+        "x": 20,
+        "y": 30
+      },
+      "entrance": {
+        "x": 24,
+        "y": 30
+      },
+      "onRing": true
+    },
+    {
+      "key": "supermarket_street",
+      "name": "Phố thực phẩm",
+      "topic": "food",
+      "center": {
+        "x": 26,
+        "y": 16
+      },
+      "entrance": {
+        "x": 29,
+        "y": 18
+      },
+      "onRing": true
+    },
+    {
+      "key": "harbour_airport",
+      "name": "Cảng và sân bay",
+      "topic": "travel",
+      "center": {
+        "x": 10,
+        "y": 40
+      },
+      "entrance": {
+        "x": 13,
+        "y": 39
+      },
+      "onRing": false
+    }
+  ]
+}

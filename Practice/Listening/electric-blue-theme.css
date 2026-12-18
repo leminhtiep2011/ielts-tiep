@@ -1,0 +1,29 @@
+/* Tiep Practice · Electric Blue visual system. Core pages and Listening Part 3. */
+:root{--sc-electric:#F36159;--sc-blue:#F14D44;--sc-deep:#29255B;--sc-ink:#201D46;--sc-ice:#FEF7F3;--sc-border:#FDEADD;--sc-blue-soft:#FEF1E9}
+body.sc-electric-blue{color:var(--sc-ink)!important;background:radial-gradient(circle at 4% 0%,#FDEADD,transparent 35%),radial-gradient(circle at 92% 9%,#FEF1E8,transparent 34%),linear-gradient(150deg,#FFFBF8,#FEF5EF)!important}
+body.sc-electric-blue .hero{background:linear-gradient(117deg,#FFFBF9,#FEF4EE 58%,#FDECE1)!important;border-color:#FEEEE3!important;color:#29255B!important}
+body.sc-electric-blue .hero h1,body.sc-electric-blue .hero h2,body.sc-electric-blue .card strong,body.sc-electric-blue .card b,body.sc-electric-blue .section h2,body.sc-electric-blue .panel h2,body.sc-electric-blue .cam-pane h2,body.sc-electric-blue .cam-group h3,body.sc-electric-blue .cam-group h4{color:var(--sc-deep)!important}
+body.sc-electric-blue .tag,body.sc-electric-blue .eyebrow,body.sc-electric-blue .count,body.sc-electric-blue .pill{background:#FEEDE2!important;color:#312C6D!important;border-color:#FCD5CD!important}
+body.sc-electric-blue .card,body.sc-electric-blue .panel,body.sc-electric-blue .cam-pane,body.sc-electric-blue .cam-audio,body.sc-electric-blue .cam-group,body.sc-electric-blue .question{border-color:#FDEADD!important;box-shadow:0 9px 24px rgba(49,44,109,.075)!important}
+body.sc-electric-blue .card:hover{border-color:#F36D66!important;box-shadow:0 15px 30px rgba(241,76,67,.14)!important}
+body.sc-electric-blue .primary,body.sc-electric-blue .primary-link,body.sc-electric-blue .submit,body.sc-electric-blue .cam-submit,body.sc-electric-blue .nav-submit,body.sc-electric-blue .cam-audio-main{background:linear-gradient(105deg,#F14F47,#F25D55)!important;color:white!important;border-color:#F14D44!important}
+body.sc-electric-blue .go,body.sc-electric-blue .softbtn,body.sc-electric-blue .back{background:#FEF1E9!important;color:#312C6D!important;border-color:#FCD4CC!important}
+body.sc-electric-blue .progress i,body.sc-electric-blue #progressBar,body.sc-electric-blue .progress-track span{background:linear-gradient(90deg,#F1534A,#F3665F)!important}
+body.sc-electric-blue .cam-pair-option:has(input:checked),body.sc-electric-blue .letter-grid button.selected,body.sc-electric-blue .nav-grid button.filled,body.sc-electric-blue .cam-actions button.is-answered{background:#FDEADE!important;border-color:#F36159!important;color:#312C6D!important}
+body.sc-electric-blue input:focus-visible,body.sc-electric-blue select:focus-visible,body.sc-electric-blue button:focus-visible,body.sc-electric-blue a:focus-visible{outline:3px solid #F36159!important;outline-offset:3px}
+body.sc-electric-blue .cam-guide{background:#FEF3EB!important;color:#2D2965!important;border-color:#FCD1C8!important}
+body.sc-electric-blue .cam-review,body.sc-electric-blue .cam-note,body.sc-electric-blue .cam-evidence{border-color:#FCD3CB!important;background:#FEF9F5!important}
+body.sc-electric-blue .cam-pair-letter,body.sc-electric-blue .cam-qnumber,body.sc-electric-blue .rownum{color:#312C6D!important}
+body.sc-electric-blue .top{background:linear-gradient(105deg,#312C6D,#F14C43,#F2574E)!important;color:#fff!important}
+body.sc-electric-blue .top .brand{color:#fff!important}
+body.sc-electric-blue .top .back{color:#312C6D!important}
+body.sc-electric-blue .top .back{background:#FEF9F6!important;color:#312C6D!important;border-color:#FCCCC2!important}
+body.sc-electric-blue .symbol{box-shadow:0 8px 18px rgba(241,75,67,.14)!important}
+body.sc-electric-blue .footer{color:#F2544C!important}
+body.sc-electric-blue .cam-audio-timeline,body.sc-electric-blue input[type=range]{accent-color:#F14F47!important}
+body.sc-electric-blue .hero p{color:#F14B42!important}
+
+/* Unified soft blue instead of purple in older Listening widgets. */
+body.sc-electric-blue .cam-pair-letter,body.sc-electric-blue .cam-qnumber{background:#FEF1E9!important;border-color:#FBC5BB!important;color:#312C6D!important}
+body.sc-electric-blue .cam-pair-option input[type=checkbox],body.sc-electric-blue input[type=radio]{accent-color:#F15148!important}
+body.sc-electric-blue .cam-note,body.sc-electric-blue .cam-pair-group{border-color:#FCD2CA!important}

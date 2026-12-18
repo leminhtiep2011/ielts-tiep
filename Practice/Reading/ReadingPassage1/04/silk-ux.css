@@ -1,0 +1,253 @@
+/* The story of silk: clean IELTS notes and compact judgement questions.
+   Scoped to this exercise; no changes to answer keys or other lessons. */
+body.silk-reading .passageSource .passage-paragraph{
+  text-align:justify!important;
+  text-align-last:left!important;
+  line-height:1.85!important;
+  hyphens:auto;
+  overflow-wrap:break-word;
+  margin-bottom:20px!important;
+}
+body.silk-reading .questionSource .question-section{
+  padding:0 0 18px;
+}
+body.silk-reading .silk-questions-intro{
+  margin:4px 0 17px;padding:17px 18px;background:#FEF6F1;
+  border:1px solid #FDEADD;border-radius:16px;color:#272451;
+}
+body.silk-reading .silk-questions-intro h3{
+  color:#272458;margin:0 0 7px;font-size:17px;line-height:1.35;
+}
+body.silk-reading .silk-questions-intro p{
+  margin:5px 0;font-size:13px;line-height:1.7;color:#423F51;
+}
+body.silk-reading .silk-questions-intro .silk-answer-rule{
+  margin-top:10px;display:inline-flex;align-items:center;gap:6px;
+  padding:6px 10px;border-radius:9px;font-size:11px;font-weight:850;
+  background:#FDEADD;color:#312C6D;letter-spacing:.02em
+}
+body.silk-reading .silk-note-sheet{
+  background:#fff;border:1px solid #FCDFC9;border-radius:18px;
+  padding:24px clamp(13px,2.3vw,24px);
+  box-shadow:0 7px 22px rgba(37,34,82,.04);
+}
+body.silk-reading .silk-note-sheet h4{
+  margin:0 0 18px;text-align:center;color:#201D48;
+  font-size:18px;letter-spacing:.04em;font-weight:900;
+}
+body.silk-reading .silk-note-sheet h5{
+  margin:18px 0 10px;font-size:14px;color:#2E2A66;
+  border-bottom:1px solid #FDECE0;padding-bottom:8px;font-weight:900;
+}
+body.silk-reading .silk-note-line,
+body.silk-reading .silk-note-static{
+  position:relative;font:14px/2.2 Inter,system-ui,sans-serif;
+  padding:5px 8px 5px 12px;color:#363442;border-radius:10px;
+  overflow-wrap:anywhere;
+}
+body.silk-reading .silk-note-line:nth-child(even){background:#FFFBF8}
+body.silk-reading .silk-note-line:focus-within{background:#FEF4EE;box-shadow:inset 0 0 0 1px #FCE0CB}
+body.silk-reading .silk-note-line.silk-subline,
+body.silk-reading .silk-note-static.silk-subline{padding-left:28px}
+body.silk-reading .silk-note-line .qcopy{display:block;line-height:2.2!important;font-weight:450}
+body.silk-reading .silk-note-static{color:#534F65}
+body.silk-reading .silk-note-line .silk-answer-wrap{
+  display:inline-flex;vertical-align:middle;align-items:center;
+  padding:2px 5px 2px 3px;max-width:100%;gap:4px;
+  border:1px solid #F9C196;border-radius:9px;background:white;
+  white-space:nowrap;margin:0 3px;box-shadow:0 2px 7px #25124c0b
+}
+body.silk-reading .silk-answer-wrap .silk-answer-index{
+  flex:none;min-width:22px;height:23px;border-radius:6px;
+  background:#FEF1E8;color:#312C6D;font:850 12px/23px system-ui;text-align:center
+}
+body.silk-reading .silk-answer-wrap .inline-answer{
+  width:clamp(80px,10vw,135px)!important;min-width:0!important;
+  height:29px!important;min-height:0!important;margin:0!important;
+  padding:4px 6px!important;display:inline-block!important;
+  border:0!important;border-radius:4px!important;box-shadow:none!important;
+  font:600 13px/1.4 system-ui!important;color:#252251;background:white;
+}
+body.silk-reading .silk-answer-wrap .inline-answer:focus{outline:2px solid #FA804C!important;outline-offset:1px}
+body.silk-reading .silk-answer-wrap .inline-answer::placeholder{color:#9A96AC;font-size:11px}
+body.silk-reading .silk-note-line .review{margin:8px 2px 12px;padding:10px 12px;background:#FFFAF6;border-radius:10px}
+body.silk-reading .silk-tfng-legend{
+  display:flex;flex-wrap:wrap;gap:7px;margin-top:12px
+}
+body.silk-reading .silk-tfng-legend span{
+  border:1px solid #FCE2CF;background:#fff;border-radius:8px;
+  padding:6px 10px;font-size:11px;color:#3B3861
+}
+body.silk-reading .silk-tfng-legend b{color:#312C6D}
+body.silk-reading .question-card.silk-judgement{
+  margin:0 0 10px!important;padding:13px 15px!important;
+  border:1px solid #FDEADD!important;border-radius:15px!important;
+  box-shadow:0 3px 9px rgba(30,28,65,.03)!important;background:#fff!important
+}
+body.silk-reading .silk-judgement .question-row{
+  display:grid!important;grid-template-columns:32px minmax(0,1fr) 156px;
+  align-items:center!important;gap:10px!important;min-width:0
+}
+body.silk-reading .silk-judgement .qcopy{
+  min-width:0;font-size:13px!important;line-height:1.6!important;
+  color:#383644!important;padding:0!important;font-weight:450!important
+}
+body.silk-reading .silk-judgement .qno{
+  width:29px!important;min-width:29px!important;height:29px!important;
+  display:grid!important;place-items:center!important;margin:0!important;
+  border-radius:9px!important;font-size:12px!important
+}
+body.silk-reading .question-card.silk-judgement select.choice-dropdown{
+  display:block!important;width:156px!important;max-width:100%!important;
+  min-height:37px!important;margin:0!important;padding:7px 26px 7px 10px!important;
+  border:1px solid #FBCDAA!important;border-radius:9px!important;
+  background-color:#fff!important;font:700 12px system-ui!important;
+  color:#312C6D!important;cursor:pointer
+}
+body.silk-reading .question-card.silk-judgement select.choice-dropdown:focus{
+  outline:2px solid #FB8756!important;outline-offset:2px!important
+}
+body.silk-reading .question-card.silk-judgement .review{
+  margin:12px 0 0;padding:10px;border-radius:10px
+}
+body.silk-reading .source mark.user-highlight,
+body.silk-reading .questionSource mark.user-highlight{
+  background:var(--sc-highlight-color,#fff29a)!important;
+  box-decoration-break:clone;-webkit-box-decoration-break:clone;
+  border-radius:3px;color:inherit!important
+}
+body.silk-reading .source mark.user-highlight[style*="background-color"]{
+  box-shadow:inset 0 -1px 0 #ffffff75!important
+}
+/* Shared Reading Library dictionary opens on a word double click. Hide its
+   intermediate menu so it does not compete with the highlight popup. */
+body.silk-reading #sc-word-menu{display:none!important}
+body.silk-reading .sc-lexeme{padding:0!important;margin:0!important;cursor:text}
+body.silk-reading .sc-lexeme:hover{background:#e8defeaa;cursor:help}
+@media(max-width:1080px){
+ body.silk-reading .silk-judgement .question-row{grid-template-columns:30px minmax(0,1fr) 132px;gap:7px!important}
+ body.silk-reading .question-card.silk-judgement select.choice-dropdown{width:132px!important;font-size:11px!important}
+}
+@media(max-width:610px){
+ body.silk-reading .silk-note-sheet{padding:16px 11px}
+ body.silk-reading .silk-note-line,body.silk-reading .silk-note-static{padding-left:5px;font-size:13px}
+ body.silk-reading .silk-note-line.silk-subline,body.silk-reading .silk-note-static.silk-subline{padding-left:14px}
+ body.silk-reading .silk-answer-wrap .inline-answer{width:90px!important}
+ body.silk-reading .silk-judgement .question-row{grid-template-columns:28px minmax(0,1fr);gap:8px!important}
+ body.silk-reading .question-card.silk-judgement select.choice-dropdown{grid-column:2;width:156px!important;justify-self:start}
+}
+
+/* 2026-11-26: one unified answer field — number and text share a single border.
+   Override the generic Cambridge input focus border and inset box shadow. */
+body.silk-reading .silk-note-line .silk-answer-wrap{
+  box-sizing:border-box!important;
+  display:inline-flex!important;
+  align-items:center!important;
+  gap:6px!important;
+  padding:3px 8px 3px 4px!important;
+  border:1px solid #FBCDA9!important;
+  border-radius:10px!important;
+  background:#fff!important;
+  box-shadow:none!important;
+  vertical-align:middle!important;
+  transition:border-color .15s ease,box-shadow .15s ease;
+}
+body.silk-reading .silk-note-line .silk-answer-wrap:focus-within{
+  border-color:#FA7D48!important;
+  box-shadow:0 0 0 3px rgba(250,125,72,.14)!important;
+}
+body.silk-reading .silk-note-line .silk-answer-wrap input.inline-answer,
+body.silk-reading .silk-note-line .silk-answer-wrap input.inline-answer:hover,
+body.silk-reading .silk-note-line .silk-answer-wrap input.inline-answer:focus,
+body.silk-reading .silk-note-line .silk-answer-wrap input.inline-answer:focus-visible{
+  box-sizing:border-box!important;
+  display:inline-block!important;
+  width:clamp(86px,9vw,125px)!important;
+  min-width:0!important;
+  max-width:100%!important;
+  height:30px!important;
+  margin:0!important;
+  padding:3px 4px!important;
+  border:0!important;
+  border-bottom:0!important;
+  border-radius:0!important;
+  outline:0!important;
+  box-shadow:none!important;
+  background:transparent!important;
+  text-align:left!important;
+  color:#262356!important;
+  font-size:13px!important;
+  font-weight:650!important;
+  vertical-align:middle!important;
+}
+
+/* The progress indicator is a complete, aligned card, not a cut-off strip. */
+body.silk-reading .hero{
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr) minmax(310px,370px);
+  align-items:center!important;
+  column-gap:28px!important;
+  padding:15px 18px!important;
+  border-radius:18px!important;
+}
+body.silk-reading .hero > div:first-child{min-width:0}
+body.silk-reading .hero .progressWrap{
+  box-sizing:border-box!important;
+  width:100%!important;
+  min-width:0!important;
+  max-width:370px!important;
+  justify-self:end!important;
+  align-self:center!important;
+  margin:0!important;
+  padding:13px 15px!important;
+  border:1px solid #FCD5CD!important;
+  border-radius:13px!important;
+  background:rgba(255,255,255,.9)!important;
+  box-shadow:0 3px 13px rgba(45,41,99,.07)!important;
+}
+body.silk-reading .hero .progressLabel{
+  display:flex!important;
+  justify-content:space-between!important;
+  align-items:center!important;
+  gap:12px!important;
+  min-width:0!important;
+  margin:0 0 9px!important;
+  font-size:12px!important;
+  line-height:1.35!important;
+  color:#F14C44!important;
+}
+body.silk-reading .hero .progressLabel span:first-child{
+  font-weight:800!important;
+  white-space:nowrap!important;
+}
+body.silk-reading .hero .progressLabel #progress{
+  font-weight:850!important;
+  color:#312C6D!important;
+  text-align:right!important;
+  white-space:nowrap!important;
+}
+body.silk-reading .hero .progressTrack{
+  display:block!important;
+  width:100%!important;
+  height:9px!important;
+  margin:0!important;
+  border-radius:999px!important;
+  overflow:hidden!important;
+  background:#FDEADD!important;
+}
+body.silk-reading .hero .progressTrack #progressFill{
+  display:block!important;
+  height:100%!important;
+  border-radius:999px!important;
+  background:linear-gradient(90deg,#F1534A,#F14D44)!important;
+}
+@media(max-width:780px){
+  body.silk-reading .hero{grid-template-columns:minmax(0,1fr)!important;gap:14px!important}
+  body.silk-reading .hero .progressWrap{justify-self:stretch!important;max-width:none!important}
+}
+@media(max-width:610px){
+  body.silk-reading .silk-note-line .silk-answer-wrap input.inline-answer,
+  body.silk-reading .silk-note-line .silk-answer-wrap input.inline-answer:focus{
+    width:90px!important;
+  }
+}

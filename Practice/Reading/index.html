@@ -1,0 +1,333 @@
+
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><script src="../../assets/tiep-core.js?v=1"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reading Practice · Tiep</title>
+
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(circle at 3% 0,#FDEADD,transparent 40%),linear-gradient(125deg,#fff7eb,#FEF5EF);color:#252152;font:15px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif}
+a{text-decoration:none;color:inherit}
+header{background:#ffffffee;border-bottom:2px solid #FDEADD;padding:15px max(18px,calc((100% - 1160px)/2));display:flex;justify-content:space-between;align-items:center;gap:12px;font-weight:900;color:#312C6D}
+header a{border-radius:12px;border:1px solid #FCDFC8;background:white;padding:8px 12px;font-size:12px}
+main{max-width:1160px;padding:26px 16px 80px;margin:auto}
+.hero{background:linear-gradient(110deg,#312C6D,#FA814D);border:4px solid white;box-shadow:0 12px 0 #ad9ad947,0 24px 36px #4321811c;border-radius:28px;padding:35px;color:white}
+.hero small{font-size:11px;font-weight:900;letter-spacing:2px;color:#ffdb88}
+.hero h1{font-size:clamp(30px,5vw,46px);line-height:1.15;margin:11px 0}
+.hero p{color:#FEF3EB;max-width:700px;font-size:14px}
+.section{display:flex;justify-content:space-between;align-items:end;gap:15px;margin:32px 0 15px}
+.section h2{margin:0;font-size:24px;color:#312C6D}
+.section p{margin:4px 0;color:#787391;font-size:12px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px}
+.card{display:flex;flex-direction:column;gap:12px;min-height:210px;background:#fffefa;border:3px solid white;border-radius:24px;padding:20px;box-shadow:0 7px 0 #bba7df42,0 18px 32px #4f388b18;transition:transform .16s}
+.card:hover{transform:translateY(-5px);border-color:#FBD4B7}
+.icon{font-size:32px;background:#FEF2EA;width:64px;height:64px;display:grid;place-items:center;border-radius:18px}
+.card b{color:#2C2863;font-size:19px}
+.card p{color:#716C8A;font-size:12px;margin:0;line-height:1.55}
+.go{margin-top:auto;align-self:flex-end;border-radius:20px;background:#FEF0E6;padding:6px 13px;color:#312C6D;font-size:12px;font-weight:900}
+@media(max-width:950px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.grid{grid-template-columns:1fr}.hero{padding:24px}.card{min-height:165px}}
+</style>
+
+<link rel="stylesheet" href="../Listening/electric-blue-theme.css?v=20261118-electric01">
+<link data-sc-site-theme="1" rel="stylesheet" href="../../assets/site-electric-blue.css?v=20261118-blue02">
+<link data-sc-unified-style rel="stylesheet" href="../../Practice/shared/smartcom-ui.css?v=20261121-center-nav22">
+<link rel="stylesheet" href="../../assets/practice-catalog-v1.css?v=20261203-practice01">
+<link rel="stylesheet" href="./reading-blue-ui.css?v=20261204-hub02">
+
+<style id="reading-hub-v2">
+html body.sc-reading-hub-v2 main .rh-grid{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:16px!important}
+html body.sc-reading-hub-v2 main .rh-types{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+html body.sc-reading-hub-v2 main .rh-section{margin:26px 0 13px!important}
+html body.sc-reading-hub-v2 main .rh-section h2{font-size:22px!important;color:#252152!important}
+html body.sc-reading-hub-v2 main .rh-grid>a.rh-card{position:relative!important;isolation:isolate;overflow:hidden!important;display:flex!important;flex-direction:column!important;align-items:stretch!important;justify-content:flex-start!important;gap:9px!important;padding:19px 20px 24px!important;min-height:184px!important;height:100%!important;border:1px solid #FAB1A3!important;border-radius:22px!important;background:linear-gradient(125deg,#FFFBF8,#FEF0E6 58%,#FDEADD)!important;box-shadow:0 5px 0 #c7dff366,0 12px 25px #176bad12!important}
+html body.sc-reading-hub-v2 main .rh-grid>a.rh-card::before{content:"";position:absolute;z-index:-1;pointer-events:none;width:110%;height:90%;right:19%;top:-48%;border-radius:50%;background:#fff6;transform:rotate(-18deg)}
+html body.sc-reading-hub-v2 main .rh-grid>a.rh-card::after{content:"";position:absolute;z-index:-1;pointer-events:none;width:158px;height:50px;right:-25px;bottom:-30px;border-radius:75% 0 0 0;transform:rotate(-12deg);background:linear-gradient(120deg,#F9A493,#F1524A);box-shadow:0 -8px 0 #8acfff70,0 -17px 0 #b2dfff70}
+html body.sc-reading-hub-v2 main .rh-grid>a.rh-card:hover{transform:translateY(-3px)!important;border-color:#F25E56!important}
+html body.sc-reading-hub-v2 main .rh-top{display:flex;justify-content:space-between;align-items:center;width:100%}
+html body.sc-reading-hub-v2 main .rh-grid>a.rh-card .rh-icon{position:relative;display:grid!important;place-items:center!important;flex:0 0 53px!important;width:53px!important;height:53px!important;border-radius:16px!important;background:linear-gradient(145deg,#fff,#FDEADD)!important;color:#312C6D!important;border:1px solid #fff!important;box-shadow:0 4px 12px #1479e61c!important}
+html body.sc-reading-hub-v2 main .rh-grid>a.rh-card .rh-icon svg{width:30px!important;height:30px!important;stroke:#312C6D!important}
+html body.sc-reading-hub-v2 main .rh-index{position:absolute;right:-5px;bottom:-3px;display:grid;place-items:center;width:23px;height:23px;border:2px solid #FEF3EB;border-radius:50%;background:#F1524A;color:white;font-size:9px;font-weight:800}
+html body.sc-reading-hub-v2 main .rh-arrow{display:grid;place-items:center;width:27px;height:27px;border-radius:50%;color:#312C6D;background:#ffffff90}
+html body.sc-reading-hub-v2 main .rh-arrow svg{width:17px;height:17px}
+html body.sc-reading-hub-v2 main .rh-grid>a.rh-card b{font-size:18px!important;line-height:1.35!important;color:#29255B!important;margin:3px 0 0!important}
+html body.sc-reading-hub-v2 main .rh-grid>a.rh-card p{font-size:12px!important;line-height:1.6!important;color:#312C6D!important;margin:0!important}
+html body.sc-reading-hub-v2 main .rh-grid>a.rh-card:focus-visible{outline:3px solid #F1524A!important;outline-offset:3px}
+@media(max-width:1050px){html body.sc-reading-hub-v2 main .rh-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media(max-width:560px){html body.sc-reading-hub-v2 main .rh-grid{grid-template-columns:1fr!important}html body.sc-reading-hub-v2 main .rh-grid>a.rh-card{min-height:155px!important}}
+@media(prefers-reduced-motion:reduce){html body.sc-reading-hub-v2 main .rh-card{transition:none!important}}
+</style>
+
+<style id="reading-hub-color-v4">
+html body.sc-reading-hub-v2 main .rh-grid>a.rh-card{background:linear-gradient(135deg,#FEF7F2 0%,#FDEADE 48%,#FBC4B9 100%)!important;border:1px solid #FAA998!important;box-shadow:0 5px 0 #c5dff477,0 12px 26px #165c9820,inset 0 1px 0 #ffffffb0!important;border-radius:22px!important}
+html body.sc-reading-hub-v2 main .rh-grid>a.rh-card::before{background:linear-gradient(120deg,#ffffffbb,#ffffff15)!important}
+html body.sc-reading-hub-v2 main .rh-grid>a.rh-card::after{background:linear-gradient(120deg,#F36A62,#F15148)!important;box-shadow:0 -8px 0 #78c8ff80,0 -17px 0 #b1dcff90!important}
+html body.sc-reading-hub-v2 main .rh-grid>a.rh-card .rh-icon{background:linear-gradient(145deg,#F3655D,#F1524A)!important;color:white!important;border:1px solid #ffffffaa!important;box-shadow:0 5px 12px #1479e630,inset 0 1px 0 #ffffff55!important}
+html body.sc-reading-hub-v2 main .rh-grid>a.rh-card .rh-icon svg{stroke:white!important}
+html body.sc-reading-hub-v2 main .rh-grid>a.rh-card .rh-index{background:#312C6D!important;color:white!important;border-color:#FEF5EF!important}
+html body.sc-reading-hub-v2 main .rh-grid>a.rh-card .rh-arrow{background:#ffffffb0!important;color:#312C6D!important;border:1px solid #FBC1B5!important}
+html body.sc-reading-hub-v2 main .rh-grid>a.rh-card b{color:#29255B!important}
+html body.sc-reading-hub-v2 main .rh-grid>a.rh-card p{color:#312C6D!important}
+html body.sc-reading-hub-v2 main .rh-grid>a.rh-card:hover{border-color:#F25C55!important;box-shadow:0 7px 0 #c5dff477,0 16px 30px #165c9829!important}
+html body.sc-reading-hub-v2 main .rh-grid>a.rh-card:hover .rh-arrow{background:#F1524A!important;color:white!important;border-color:#F1524A!important}
+</style>
+
+</head>
+
+<body class="sc-electric-blue sc-practice-catalog sc-reading-blue sc-reading-hub-v2">
+
+<header class="sc-unified-header">
+<div class="sc-unified-inner">
+<a class="sc-unified-home" href="../../">Trang chủ</a>
+<div class="sc-unified-brand">
+<span class="sc-unified-brand-mark" aria-hidden="true">T</span>
+<span class="sc-unified-brand-copy">
+<strong>TIEP</strong>
+<small>Học tiếng Anh mỗi ngày</small>
+</span>
+</div>
+<div class="sc-unified-user">
+<span class="sc-unified-user-name" data-sc-shared-student></span>
+<a class="sc-unified-change" href="../../?changeStudent=1">Đổi học sinh</a>
+</div>
+</div>
+</header>
+
+<main>
+
+<section class="hero">
+<small>TIEP · READING HUB</small>
+<h1>Read. Explore. Improve!</h1>
+<p>Chọn dạng bài hoặc Passage để luyện kỹ năng đọc hiểu, xử lý thông tin và tìm đáp án.</p>
+</section>
+
+<div class="section rh-section">
+<div>
+<h2>Luyện theo Passage</h2>
+<p>Luyện từng bài đọc hoặc bộ 3 Passage.</p>
+</div>
+</div>
+
+<section class="grid rh-grid rh-passages" aria-label="Luyện theo Passage">
+
+<a href="./ReadingPassage1/" class="card rh-card">
+<div class="rh-top">
+<span class="icon rh-icon" data-sc-reading-icon="1" aria-hidden="true">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+<path d="M12 6v15M3 18V4c4-1 7 0 9 3 2-3 5-4 9-3v14c-4-1-7 0-9 3-2-3-5-4-9-3Z"/>
+</svg>
+<span class="rh-index">01</span>
+</span>
+<span class="rh-arrow" aria-hidden="true">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+<path d="m9 6 6 6-6 6"/>
+</svg>
+</span>
+</div>
+<b>Reading Passage 1</b>
+<p>Luyện Passage 1 với các bài đọc và câu hỏi cơ bản.</p>
+</a>
+
+<a href="./ReadingPassage2/" class="card rh-card">
+<div class="rh-top">
+<span class="icon rh-icon" data-sc-reading-icon="1" aria-hidden="true">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+<path d="M12 6v15M3 18V4c4-1 7 0 9 3 2-3 5-4 9-3v14c-4-1-7 0-9 3-2-3-5-4-9-3Z"/>
+<path d="M6 9h3m6 0h3M6 13h3m6 0h3"/>
+</svg>
+<span class="rh-index">02</span>
+</span>
+<span class="rh-arrow" aria-hidden="true">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+<path d="m9 6 6 6-6 6"/>
+</svg>
+</span>
+</div>
+<b>Reading Passage 2</b>
+<p>Luyện Passage 2 với câu hỏi học thuật nâng cao.</p>
+</a>
+
+<a href="./ReadingPassage3/" class="card rh-card">
+<div class="rh-top">
+<span class="icon rh-icon" data-sc-reading-icon="1" aria-hidden="true">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+<path d="M12 6v15M3 18V4c4-1 7 0 9 3 2-3 5-4 9-3v14c-4-1-7 0-9 3-2-3-5-4-9-3Z"/>
+<path d="M15 8h3m-3 4h3m-12-4h3m-3 4h3m-3 4h3"/>
+</svg>
+<span class="rh-index">03</span>
+</span>
+<span class="rh-arrow" aria-hidden="true">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+<path d="m9 6 6 6-6 6"/>
+</svg>
+</span>
+</div>
+<b>Reading Passage 3</b>
+<p>Luyện Passage 3 với lập luận và suy luận.</p>
+</a>
+
+<a href="./ReadingPractice3Passages/" class="card rh-card">
+<div class="rh-top">
+<span class="icon rh-icon" data-sc-reading-icon="1" aria-hidden="true">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+<path d="m12 3 9 5-9 5-9-5 9-5ZM3 12l9 5 9-5M3 16l9 5 9-5"/>
+</svg>
+</span>
+<span class="rh-arrow" aria-hidden="true">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+<path d="m9 6 6 6-6 6"/>
+</svg>
+</span>
+</div>
+<b>Reading 3 Passages</b>
+<p>Làm bộ luyện 3 bài đọc liên tiếp.</p>
+</a>
+
+</section>
+
+<div class="section rh-section">
+<div>
+<h2>Luyện theo dạng câu hỏi</h2>
+<p>Tập trung vào từng kỹ năng xử lý câu hỏi.</p>
+</div>
+</div>
+
+<section class="grid rh-grid rh-types" aria-label="Luyện theo dạng câu hỏi">
+
+<a href="./TrueFalseNotGiven/" class="card rh-card">
+<div class="rh-top">
+<span class="icon rh-icon" data-sc-reading-icon="1" aria-hidden="true">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+<rect x="3" y="3" width="18" height="18" rx="4"/>
+<path d="m7 12 3 3 7-7"/>
+</svg>
+</span>
+<span class="rh-arrow" aria-hidden="true">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+<path d="m9 6 6 6-6 6"/>
+</svg>
+</span>
+</div>
+<b>True / False / Not Given</b>
+<p>Xác định thông tin đúng, sai hoặc không được đề cập.</p>
+</a>
+
+<a href="./Matching%20Headings/" class="card rh-card">
+<div class="rh-top">
+<span class="icon rh-icon" data-sc-reading-icon="1" aria-hidden="true">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+<rect x="3" y="3" width="18" height="18" rx="3"/>
+<path d="M7 8h10M7 12h7M7 16h10"/>
+</svg>
+</span>
+<span class="rh-arrow" aria-hidden="true">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+<path d="m9 6 6 6-6 6"/>
+</svg>
+</span>
+</div>
+<b>Matching Headings</b>
+<p>Ghép tiêu đề phù hợp với nội dung từng đoạn.</p>
+</a>
+
+<!-- NEW CARD: MATCHING INFORMATION -->
+<a href="./Matching%20Information/" class="card rh-card">
+<div class="rh-top">
+<span class="icon rh-icon" data-sc-reading-icon="1" aria-hidden="true">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+<path d="M4 5h6M4 12h6M4 19h6"/>
+<path d="M14 5h6M14 19h6"/>
+<path d="M10 5h2a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-2"/>
+</svg>
+</span>
+<span class="rh-arrow" aria-hidden="true">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+<path d="m9 6 6 6-6 6"/>
+</svg>
+</span>
+</div>
+<b>Matching Information</b>
+<p>Ghép thông tin với đoạn văn chứa thông tin tương ứng.</p>
+</a>
+<!-- END NEW CARD -->
+
+<a href="./NoteCompletion/" class="card rh-card">
+<div class="rh-top">
+<span class="icon rh-icon" data-sc-reading-icon="1" aria-hidden="true">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+<path d="M14 3H5v18h14V8l-5-5ZM14 3v5h5M8 12h8M8 16h5"/>
+</svg>
+</span>
+<span class="rh-arrow" aria-hidden="true">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+<path d="m9 6 6 6-6 6"/>
+</svg>
+</span>
+</div>
+<b>Note Completion</b>
+<p>Điền từ vào ghi chú dựa trên bài đọc.</p>
+</a>
+
+<a href="./SummaryCompletion/" class="card rh-card">
+<div class="rh-top">
+<span class="icon rh-icon" data-sc-reading-icon="1" aria-hidden="true">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+<path d="M14 3H5v18h14V8l-5-5ZM14 3v5h5M8 12h8M8 16h5"/>
+</svg>
+</span>
+<span class="rh-arrow" aria-hidden="true">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+<path d="m9 6 6 6-6 6"/>
+</svg>
+</span>
+</div>
+<b>Summary Completion</b>
+<p>Hoàn thành phần tóm tắt dựa trên thông tin trong bài đọc.</p>
+</a>
+
+<a href="./TableCompletion/" class="card rh-card">
+<div class="rh-top">
+<span class="icon rh-icon" data-sc-reading-icon="1" aria-hidden="true">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+<rect x="3" y="4" width="18" height="16" rx="3"/>
+<path d="M3 9h18M3 14h18M10 9v11"/>
+</svg>
+</span>
+<span class="rh-arrow" aria-hidden="true">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+<path d="m9 6 6 6-6 6"/>
+</svg>
+</span>
+</div>
+<b>Table Completion</b>
+<p>Hoàn thành bảng thông tin trong bài đọc.</p>
+</a>
+
+<a href="./ShortAnswerQuestions/" class="card rh-card">
+<div class="rh-top">
+<span class="icon rh-icon" data-sc-reading-icon="1" aria-hidden="true">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+<path d="M20 11a8 8 0 0 1-8 8H5l-2 2v-7a8 8 0 1 1 17-3Z"/>
+<path d="M8 11h8m-8 4h5"/>
+</svg>
+</span>
+<span class="rh-arrow" aria-hidden="true">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+<path d="m9 6 6 6-6 6"/>
+</svg>
+</span>
+</div>
+<b>Short Answer Questions</b>
+<p>Trả lời ngắn từ thông tin trong đoạn văn.</p>
+</a>
+
+</section>
+
+</main>
+
+<script src="../../Practice/shared/smartcom-ui.js?v=20261203-logicalback01"></script>
+
+</body>
+</html>

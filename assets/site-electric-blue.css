@@ -1,0 +1,90 @@
+/* Tiep Electric Blue system · site-wide design tokens · 2026-11-18.
+   Navy + electric blue with mint and warm amber accents. No purple palette. */
+:root{
+ --sc-brand:#F1524A;--sc-brand-strong:#312C6D;--sc-electric:#F36159;
+ --sc-accent:#17BFAE;--sc-warm:#FFB547;--sc-ink:#252152;
+ --sc-deep:#312C6D;--sc-muted:#F14C44;--sc-ice:#FEF8F4;
+ --sc-soft:#FEF0E7;--sc-line:#FDEADD;
+ --purple:#F1524A;--purple2:#F36159;--violet:#F15249;
+ --p:#29255B;--a:#F1524A;--blue:#F1524A;
+ --bg:#FEF8F4;--line:#FDEADD;--ink:#252152;
+ --sc-light:#FEF0E7;--sc-practice:#F1524A;--practice:#F1524A;
+ --primary:#F1524A;--primary-dark:#312C6D;
+ --accent:#17BFAE;--accent-color:#17BFAE;
+ accent-color:#F1524A;
+}
+html{scrollbar-color:#FBC1B6 #FEF9F5}
+body{color:var(--sc-ink);background:#FEF9F5}
+:where(body:not(.sc-no-global-theme)) {--purple:#F1524A;--purple2:#F36159;--violet:#F15249;--p:#29255B;--a:#F1524A;--bg:#FEF8F4;--line:#FDEADD;--ink:#252152}
+:where(body,main,.page,.wrap,.workspace,.layout){scrollbar-color:#FBC0B4 #FEF9F6}
+/* Page surfaces */
+body:not(.sc-no-global-theme){background:radial-gradient(circle at 0% 4%,#FEF1E8 0,transparent 35%),radial-gradient(circle at 99% 0%,#FDEADD 0,transparent 31%),linear-gradient(160deg,#FFFBF8,#FEF5EF)!important}
+:where(.hero,.hero-card,.banner,.intro-banner,.page-hero,.welcome-banner):not(.sc-preserve-colors){background:linear-gradient(115deg,#FFFBF9 0%,#FEF3EB 63%,#FDEBDF 100%)!important;border-color:#FDEADD!important;box-shadow:0 10px 28px #19599C12!important;color:#29255B!important}
+:where(.hero,.hero-card,.banner,.intro-banner,.page-hero,.welcome-banner) :where(h1,h2,h3,strong,p,span):not(.tag):not(.badge){color:#29255B!important}
+:where(.card,.panel,.question,.practice,.task,.tile,.exercise-card,.lesson-card,.chart-item,.form-card,.sheet,.box,.cam-pane,.cam-group,.cam-audio,.cam-note,.cam-guide):not(.sc-preserve-colors){border-color:#FDEADD!important;box-shadow:0 7px 25px #205D9910}
+:where(.card,.panel,.question,.practice,.task,.tile,.exercise-card,.lesson-card,.chart-item):hover{border-color:#FCC8BD}
+:where(h1,h2,h3,h4,.card strong,.card b,.panel h2,.question h3,.section-title,.side-title,.step-head h2,.task h2,.practice h2){color:#29255B!important}
+/* Navigation dark areas */
+:where(.top,.topbar,.main-header,.app-header,.site-header,.exam-header,.test-header,header.top,header.dark):not(.sc-preserve-colors){background:linear-gradient(105deg,#312C6D,#F14C43,#F2574E)!important;color:white!important}
+:where(.top,.topbar,.main-header,.app-header,.site-header,.exam-header,.test-header,header.top,header.dark) :where(span,strong,h1,h2):not(.pill){color:#fff!important}
+:where(.top,.topbar,.main-header,.app-header,.site-header,.exam-header,.test-header,header.top,header.dark) :where(a,button):not(.btn):not(.pill){color:#fff!important}
+:where(.top,.topbar,.main-header,.app-header,.site-header,.exam-header,.test-header,header.top,header.dark) :where(.back,.back-link,.back-button,.softbtn){background:#FEF9F6!important;color:#312C6D!important;border:1px solid #FCCDC4!important;box-shadow:0 2px 7px #0C56871A!important}
+:where(.top,.topbar,.main-header,.app-header,.site-header,.exam-header,.test-header,header.top,header.dark) :where(.back,.back-link,.back-button,.softbtn):hover{background:#FEF0E7!important;color:#2E2A68!important}
+/* Links, controls, chips */
+a:not(.btn):not(.primary-link){text-decoration-color:#F3655E}
+:where(.tag,.eyebrow,.pill,.badge,.label,.count,.section-label):not(.sc-preserve-colors){background:#FEEEE3!important;color:#312C6D!important;border-color:#FCD3CB!important}
+:where(.btn,.button,.primary,.primary-link,.submit,.nav-submit,.cam-submit,.go,.start-btn,.action-primary):not(.secondary):not(.ghost):not(.outline):not([disabled]){border-color:#F14E46!important}
+:where(button.primary,button.submit,.btn:not(.secondary):not(.ghost):not(.outline),.primary-link,.nav-submit,.cam-submit,.action-primary){background:linear-gradient(110deg,#312C6D,#F25D55)!important;color:white!important}
+:where(button.secondary,.btn.secondary,.btn.ghost,.btn.outline,.filter,.softbtn,.tab,.chip){border-color:#FBC3B8!important;background:#FEF3EB!important;color:#312C6D!important}
+:where(button.active,.tab.active,.filter.active,.selected,.is-active)[aria-pressed="true"],:where(.filter.active,.step-nav button.active,.tab.active){background:#F1524A!important;color:#fff!important;border-color:#F1524A!important}
+:where(input,textarea,select){accent-color:#F1524A}
+:where(input,textarea,select):focus-visible,:where(button,a):focus-visible{outline:3px solid #F36962!important;outline-offset:2px}
+:where(.progress-track span,.progress-fill,.progress>div,.progress i,.progress-bar-fill){background:linear-gradient(90deg,#F1524A,#F3655E)!important}
+:where(.hint,.note,.callout,.info,.feedback):not(.error):not(.warning):not(.success):not(.sc-preserve-colors){border-color:#FCD1C8;background:#FEF6F0;color:#312C6D}
+:where(.success,.correct,.good){--sc-state:#0E9F91}
+:where(.error,.incorrect,.bad){--sc-state:#C54858}
+/* Main skill icon tokens */
+:where(.card,.skill-card,.skill) .symbol{color:#312C6D}
+:where(.skill-listening,.listening-card){--skill-color:#F2574F;--tint:#FDEDE2}
+:where(.skill-reading,.reading-card){--skill-color:#F14E45;--tint:#FDEBDF}
+:where(.skill-writing,.writing-card){--skill-color:#F3A837;--tint:#FFF2D9}
+:where(.skill-speaking,.speaking-card){--skill-color:#12BCAB;--tint:#E0F9F6}
+/* Persistent quick access UI */
+#sc-quick-shell .sc-quick-trigger,
+#sc-quick-shell .sc-capsule-button,
+#sc-quick-shell .sc-capsule-toggle{background:linear-gradient(120deg,#312C6D,#F25D55)!important;color:#fff!important;border-color:#FDEADD!important;box-shadow:0 6px 0 #312C6D,0 12px 26px #0B63B745!important}
+#sc-quick-shell .sc-quick-panel,#sc-quick-shell .sc-capsule-panel{border-color:#FCD1C8!important;box-shadow:0 16px 52px #17578630!important}
+#sc-quick-shell :where(.sc-quick-item,.sc-quick-link,.sc-quick-heading){color:#29255B!important}
+#sc-quick-shell .sc-quick-panel a:hover{background:#FEF2EA!important}
+/* Legacy purple SVG paths, including hand-drawn progress illustrations and charts. */
+svg [fill="#312C6D" i],svg [fill="#2D2964" i],svg [fill="#242151" i],svg [fill="#F25951" i],svg [fill="#F3645C" i],svg [fill="#FB8857" i]{fill:#F14C44!important}
+svg [fill="#F9BB8C" i],svg [fill="#FB8857" i],svg [fill="#FB8958" i]{fill:#F26058!important}
+svg [stroke="#312C6D" i],svg [stroke="#242151" i],svg [stroke="#F25951" i]{stroke:#312C6D!important}
+::selection{background:#FCCAC0;color:#262254}
+
+/* 2026-11-18 premium global finishing layer for legacy learning folders.
+   Existing task and game logic stays untouched. */
+body:not(.sc-no-global-theme){
+ font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+}
+body:not(.sc-no-global-theme) :where(.card,.tile,.panel,.lesson-card,.cam-pane,.cam-group,.cam-audio,.exercise-card,.article-card,.question-card){
+ border-radius:18px;
+}
+body:not(.sc-no-global-theme) :where(.card,.tile,.panel,.lesson-card,.cam-pane,.cam-group,.cam-audio,.exercise-card,.article-card,.question-card):not(.sc-preserve-colors){
+ box-shadow:0 9px 25px rgba(45,41,101,.065);
+}
+body:not(.sc-no-global-theme) :where(button,a,input,select,textarea):focus-visible{
+ outline:3px solid #FB8553!important;outline-offset:3px!important;
+}
+body:not(.sc-no-global-theme) :where(.card,.tile,.panel,.lesson-card,.article-card) :where(h2,h3,h4){
+ letter-spacing:-.025em;
+}
+/* Floating AssistiveTouch uses neutral translucent glass, not section colors. */
+#sc-quick-shell.sc-capsule .sc-capsule-frame{
+ background:linear-gradient(155deg,rgba(255,255,255,.45),rgba(153,150,169,.45) 50%,rgba(95,91,114,.55))!important;
+ border:1.5px solid rgba(255,255,255,.77)!important;
+ box-shadow:inset 0 2px 8px rgba(255,255,255,.5),0 5px 18px rgba(36,34,62,.20)!important;
+}
+#sc-note-button{
+ border:3px solid #FFF!important;
+}

@@ -1,0 +1,1776 @@
+<!DOCTYPE html>
+<html lang="vi"><head><script src="../../../../assets/tiep-core.js?v=1"></script><script>/* Hide identity overlays until login state is resolved, before first paint. */(function(){document.documentElement.classList.add('sc-auth-loading');try{var p=JSON.parse(localStorage.getItem('IELTS_PRACTICE_STUDENT')||'null');if(p&&String(p.name||'').trim()&&String(p.className||'').trim())document.documentElement.classList.add('sc-auth-identified')}catch(e){}document.addEventListener('DOMContentLoaded',function(){document.documentElement.classList.remove('sc-auth-loading')})})();</script><style>html.sc-auth-loading #start,html.sc-auth-loading #startScreen{visibility:hidden!important}html.sc-auth-identified #start,html.sc-auth-identified #startScreen{display:none!important}</style><script>/* Prevent the student form from flashing during page initialization. */try{var scStudent=JSON.parse(localStorage.getItem('IELTS_PRACTICE_STUDENT')||'null');if(scStudent&&String(scStudent.name||'').trim()&&String(scStudent.className||'').trim())document.documentElement.classList.add('sc-student-ready')}catch(e){}</script><style>html.sc-student-ready #start,html.sc-student-ready #startScreen{display:none!important}</style><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><title>Listening Part 3 02 — College grants and scholarships</title><style>
+
+:root{
+  --purple:#242151;
+  --purple2:#F14B42;
+  --blue:#F2564E;
+  --ink:#212036;
+  --muted:#75708F;
+  --line:#FDEADD;
+  --bg:#FEF7F2;
+  --good:#168479;
+  --bad:#b83345;
+  --soft:#FFFAF7;
+}
+
+*{
+  box-sizing:border-box;
+}
+
+html{
+  scroll-behavior:smooth;
+}
+
+html,
+body{
+  margin:0;
+
+  min-height:100%;
+
+  font-family:
+    Inter,
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    Arial,
+    sans-serif;
+
+  color:var(--ink);
+
+  background:
+    radial-gradient(
+      circle at 6% 0%,
+      rgba(251,131,80,.08),
+      transparent 23%
+    ),
+    radial-gradient(
+      circle at 94% 0%,
+      rgba(242,93,85,.08),
+      transparent 23%
+    ),
+    var(--bg);
+}
+
+button,
+input,
+select{
+  font:inherit;
+}
+
+button{
+  cursor:pointer;
+}
+
+.hidden{
+  display:none !important;
+}
+
+
+/* =========================================================
+   HEADER
+========================================================= */
+
+.top{
+  position:sticky;
+
+  top:0;
+
+  z-index:30;
+
+  background:
+    linear-gradient(
+      100deg,
+      #1C193E,
+      #242151,
+      #312C6D
+    );
+
+  color:#fff;
+
+  box-shadow:
+    0 8px 22px
+    rgba(36,33,81,.14);
+}
+
+.topin{
+  width:
+    min(
+      1180px,
+      calc(100% - 18px)
+    );
+
+  min-height:62px;
+
+  margin:auto;
+
+  display:flex;
+
+  align-items:center;
+
+  justify-content:
+    space-between;
+
+  gap:10px;
+}
+
+.left{
+  display:flex;
+
+  align-items:center;
+
+  gap:9px;
+
+  min-width:0;
+}
+
+.back{
+  color:#fff;
+
+  text-decoration:none;
+
+  border:
+    1px solid
+    rgba(255,255,255,.25);
+
+  padding:
+    7px 10px;
+
+  border-radius:9px;
+
+  font-size:11px;
+
+  font-weight:900;
+
+  white-space:nowrap;
+}
+
+.brand{
+  font-weight:950;
+
+  white-space:nowrap;
+
+  overflow:hidden;
+
+  text-overflow:ellipsis;
+}
+
+.student{
+  font-size:11px;
+
+  font-weight:800;
+
+  background:
+    rgba(255,255,255,.1);
+
+  border:
+    1px solid
+    rgba(255,255,255,.18);
+
+  padding:
+    7px 10px;
+
+  border-radius:999px;
+}
+
+.timer{
+  font-variant-numeric:
+    tabular-nums;
+
+  font-size:19px;
+
+  font-weight:950;
+
+  background:
+    rgba(255,255,255,.13);
+
+  padding:
+    8px 11px;
+
+  border-radius:9px;
+}
+
+
+/* =========================================================
+   PAGE
+========================================================= */
+
+.page{
+  width:
+    min(
+      1180px,
+      calc(100% - 18px)
+    );
+
+  margin:auto;
+
+  padding:
+    18px 0 70px;
+}
+
+.hero{
+  display:flex;
+
+  align-items:end;
+
+  justify-content:
+    space-between;
+
+  gap:18px;
+
+  margin-bottom:13px;
+
+  padding:
+    18px 20px;
+
+  border:
+    1px solid
+    var(--line);
+
+  border-radius:15px;
+
+  background:#fff;
+
+  box-shadow:
+    0 6px 18px
+    rgba(32,29,71,.035);
+}
+
+.hero h1{
+  margin:0;
+
+  color:#1F1C45;
+
+  font-size:27px;
+
+  letter-spacing:-.03em;
+}
+
+.hero p{
+  margin:
+    4px 0 0;
+
+  color:var(--muted);
+
+  font-size:11.5px;
+}
+
+
+/* =========================================================
+   PROGRESS
+========================================================= */
+
+.progress-wrap{
+  min-width:260px;
+}
+
+.progress-row{
+  display:flex;
+
+  justify-content:
+    space-between;
+
+  gap:10px;
+
+  margin-bottom:5px;
+
+  color:var(--muted);
+
+  font-size:10.5px;
+
+  font-weight:850;
+}
+
+.progress{
+  height:7px;
+
+  background:#FDEADD;
+
+  border-radius:999px;
+
+  overflow:hidden;
+}
+
+.progress i{
+  display:block;
+
+  width:0;
+
+  height:100%;
+
+  background:
+    linear-gradient(
+      90deg,
+      var(--purple2),
+      var(--blue)
+    );
+
+  transition:
+    width .2s ease;
+}
+
+
+/* =========================================================
+   AUDIO
+========================================================= */
+
+.audio-panel{
+  margin-bottom:12px;
+
+  padding:
+    14px 15px;
+
+  border:
+    1px solid
+    var(--line);
+
+  border-radius:15px;
+
+  background:#fff;
+
+  box-shadow:
+    0 6px 18px
+    rgba(32,29,71,.04);
+}
+
+.audio-head{
+  display:flex;
+
+  align-items:center;
+
+  justify-content:
+    space-between;
+
+  gap:12px;
+}
+
+.audio-title{
+  display:flex;
+
+  align-items:center;
+
+  gap:10px;
+}
+
+.audio-icon{
+  width:38px;
+
+  height:38px;
+
+  border-radius:11px;
+
+  background:#FEF2EA;
+
+  color:#F14B42;
+
+  display:grid;
+
+  place-items:center;
+
+  font-size:18px;
+}
+
+.audio-title b{
+  display:block;
+
+  color:#1F1C45;
+
+  font-size:12px;
+}
+
+.audio-title span{
+  display:block;
+
+  margin-top:2px;
+
+  color:var(--muted);
+
+  font-size:10px;
+}
+
+.audio-time{
+  font-size:11px;
+
+  font-weight:950;
+
+  color:#242151;
+
+  font-variant-numeric:
+    tabular-nums;
+}
+
+.audio-controls{
+  display:grid;
+
+  grid-template-columns:
+    auto
+    auto
+    minmax(120px,1fr)
+    auto
+    auto
+    auto;
+
+  align-items:center;
+
+  gap:8px;
+
+  margin-top:12px;
+}
+
+.audio-btn{
+  min-height:36px;
+
+  padding:
+    0 10px;
+
+  border:
+    1px solid
+    #E0DFE6;
+
+  border-radius:9px;
+
+  background:#fff;
+
+  color:#29255C;
+
+  font-size:11px;
+
+  font-weight:900;
+}
+
+.audio-btn:hover{
+  background:#FEF9F6;
+}
+
+.audio-btn.primary{
+  width:42px;
+
+  padding:0;
+
+  background:#242151;
+
+  color:#fff;
+
+  border-color:#242151;
+
+  font-size:14px;
+}
+
+.seek{
+  width:100%;
+
+  min-width:0;
+
+  accent-color:#F14B42;
+}
+
+.speed-wrap,
+.volume-wrap{
+  display:flex;
+
+  align-items:center;
+
+  gap:5px;
+
+  color:#75708F;
+
+  font-size:9.5px;
+
+  font-weight:850;
+
+  white-space:nowrap;
+}
+
+.speed-wrap select{
+  padding:
+    7px 6px;
+
+  border:
+    1px solid
+    #FCCDC4;
+
+  border-radius:8px;
+
+  background:#fff;
+
+  color:#2A265D;
+
+  font-weight:900;
+}
+
+.volume{
+  width:80px;
+
+  accent-color:#F14B42;
+}
+
+.practice-note{
+  margin-top:8px;
+
+  padding:
+    7px 9px;
+
+  background:#FFFAF7;
+
+  border-radius:8px;
+
+  color:#75708F;
+
+  font-size:9.7px;
+
+  line-height:1.5;
+}
+
+
+/* =========================================================
+   PAPER
+========================================================= */
+
+.paper{
+  border:
+    1px solid
+    var(--line);
+
+  border-radius:16px;
+
+  background:#fff;
+
+  overflow:hidden;
+
+  box-shadow:
+    0 8px 24px
+    rgba(32,29,71,.045);
+}
+
+.paper-inner{
+  padding:
+    22px 28px 28px;
+}
+
+
+/* =========================================================
+   QUESTIONS
+========================================================= */
+
+.question-block{
+  width:
+    min(
+      880px,
+      100%
+    );
+
+  margin:
+    0 auto 14px;
+
+  padding:
+    19px 21px;
+
+  border:
+    1px solid
+    #FCD5CE;
+
+  border-radius:12px;
+
+  background:#fff;
+
+  transition:
+    border-color .15s ease,
+    background .15s ease;
+}
+
+.question-title{
+  margin:
+    0 0 5px;
+
+  color:#1F1C45;
+
+  font-size:14px;
+
+  font-weight:950;
+}
+
+.question-instruction{
+  margin:
+    0 0 16px;
+
+  color:#66627A;
+
+  font-size:11px;
+
+  line-height:1.55;
+}
+
+.section-heading{
+  margin:
+    0 0 12px;
+
+  color:#1F1C45;
+
+  font-size:14px;
+
+  font-weight:950;
+}
+
+.main-question{
+  margin-bottom:14px;
+
+  color:#343240;
+
+  font-size:12.5px;
+
+  font-weight:900;
+
+  line-height:1.6;
+}
+
+.qno{
+  display:inline-flex;
+
+  align-items:center;
+
+  justify-content:center;
+
+  min-width:31px;
+
+  height:24px;
+
+  margin-right:5px;
+
+  padding:
+    0 6px;
+
+  border-radius:6px;
+
+  background:#FEF2EA;
+
+  color:#312C6D;
+
+  font-size:10px;
+
+  font-weight:950;
+}
+
+
+/* =========================================================
+   OPTIONS — FIXED
+========================================================= */
+
+.options{
+  display:grid;
+
+  gap:7px;
+}
+
+.option{
+  display:grid;
+
+  grid-template-columns:
+    20px 24px minmax(0,1fr);
+
+  align-items:start;
+
+  gap:7px;
+
+  width:100%;
+
+  padding:
+    10px 12px;
+
+  border:
+    1px solid
+    #FDEADD;
+
+  border-radius:9px;
+
+  background:#fff;
+
+  cursor:pointer;
+
+  transition:
+    border-color .12s ease,
+    background .12s ease,
+    transform .12s ease;
+}
+
+.option:hover{
+  border-color:#FBCFAE;
+
+  background:#FFFDFB;
+}
+
+.option.selected{
+  border-color:#F25B53;
+
+  background:#FEF6F0;
+}
+
+.option input{
+  width:15px;
+
+  height:15px;
+
+  margin:
+    2px 0 0;
+
+  accent-color:#F14B42;
+}
+
+.option input:disabled{
+  cursor:not-allowed;
+}
+
+.letter{
+  color:#322E6B;
+
+  font-size:11.5px;
+
+  font-weight:950;
+
+  line-height:1.5;
+}
+
+.option-text{
+  min-width:0;
+
+  color:#3A3847;
+
+  font-size:11.5px;
+
+  line-height:1.5;
+
+  overflow-wrap:anywhere;
+}
+
+.question-block.submitted-correct{
+  border-color:#95E0D9;
+
+  background:#FBFFFF;
+}
+
+.question-block.submitted-wrong{
+  border-color:#e9b8bf;
+
+  background:#fffdfd;
+}
+
+
+/* =========================================================
+   REVIEW
+========================================================= */
+
+.review-list{
+  width:
+    min(
+      880px,
+      100%
+    );
+
+  margin:
+    16px auto 0;
+}
+
+.inline-review{
+  margin-top:10px;
+
+  padding:13px;
+
+  border:
+    1px solid
+    #f0d0d5;
+
+  border-left:
+    4px solid
+    var(--bad);
+
+  border-radius:9px;
+
+  background:#fffafb;
+
+  font-size:11px;
+
+  line-height:1.6;
+}
+
+.review-title{
+  margin-bottom:7px;
+
+  color:#1F1C45;
+
+  font-weight:950;
+}
+
+.review-row{
+  display:grid;
+
+  grid-template-columns:
+    120px 1fr;
+
+  gap:
+    5px 8px;
+
+  margin:
+    4px 0;
+}
+
+.review-label{
+  color:var(--muted);
+
+  font-weight:800;
+}
+
+.review-user{
+  color:var(--bad);
+
+  font-weight:900;
+}
+
+.review-correct{
+  color:var(--good);
+
+  font-weight:900;
+}
+
+.explain-box{
+  margin-top:11px;
+
+  padding:11px;
+
+  border:
+    1px solid
+    #FDEADD;
+
+  border-radius:9px;
+
+  background:#FFFAF7;
+}
+
+.explain-label{
+  margin-bottom:4px;
+
+  color:#75708F;
+
+  font-size:9.5px;
+
+  font-weight:950;
+
+  text-transform:uppercase;
+}
+
+.explain-text{
+  padding:
+    8px 9px;
+
+  border:
+    1px solid
+    #FDEADD;
+
+  border-radius:7px;
+
+  background:#fff;
+
+  line-height:1.65;
+}
+
+.transcript-evidence{
+  position:relative;
+
+  margin-top:5px;
+
+  padding:
+    10px 36px 10px 10px;
+
+  border:
+    1px solid
+    #FDEADD;
+
+  border-left:
+    3px solid
+    #F25E56;
+
+  border-radius:7px;
+
+  background:#FEF5EF;
+
+  color:#312C6D;
+
+  line-height:1.65;
+
+  cursor:pointer;
+
+  transition:.15s ease;
+}
+
+.transcript-evidence:hover{
+  background:#FEF0E6;
+
+  transform:
+    translateY(-1px);
+}
+
+.transcript-evidence::after{
+  content:"▶";
+
+  position:absolute;
+
+  right:12px;
+
+  top:50%;
+
+  transform:
+    translateY(-50%);
+
+  color:#F14B42;
+
+  font-size:13px;
+
+  font-weight:950;
+}
+
+.evidence-help{
+  margin-top:5px;
+
+  color:#7F7B92;
+
+  font-size:9.5px;
+}
+
+.review-actions{
+  display:flex;
+
+  flex-wrap:wrap;
+
+  gap:7px;
+
+  margin-top:8px;
+}
+
+.review-btn{
+  padding:
+    7px 9px;
+
+  border:
+    1px solid
+    #FCD1C8;
+
+  border-radius:8px;
+
+  background:#fff;
+
+  color:#312C6D;
+
+  font-size:10px;
+
+  font-weight:900;
+}
+
+.review-btn:hover{
+  background:#FEF7F2;
+}
+
+.conclusion{
+  margin-top:8px;
+
+  padding:
+    8px 9px;
+
+  border:
+    1px solid
+    #bde5ce;
+
+  border-radius:7px;
+
+  background:#f2fff8;
+
+  color:#126B62;
+
+  font-weight:900;
+}
+
+
+/* =========================================================
+   TRANSCRIPT
+========================================================= */
+
+.transcript-panel{
+  width:
+    min(
+      880px,
+      100%
+    );
+
+  margin:
+    18px auto 0;
+
+  border:
+    1px solid
+    var(--line);
+
+  border-radius:12px;
+
+  background:#fff;
+
+  overflow:hidden;
+}
+
+.transcript-head{
+  display:flex;
+
+  align-items:center;
+
+  justify-content:
+    space-between;
+
+  gap:10px;
+
+  padding:
+    12px 14px;
+
+  border-bottom:
+    1px solid
+    var(--line);
+
+  background:#FFFBF9;
+}
+
+.transcript-head b{
+  color:#242151;
+
+  font-size:12px;
+}
+
+.transcript-head span{
+  color:#7F7B92;
+
+  font-size:9.5px;
+}
+
+.transcript-body{
+  max-height:560px;
+
+  overflow:auto;
+
+  padding:
+    12px 14px;
+
+  scroll-behavior:smooth;
+}
+
+.tline{
+  padding:
+    8px 9px;
+
+  border-radius:8px;
+
+  color:#494658;
+
+  font-size:11px;
+
+  line-height:1.7;
+
+  transition:.25s ease;
+}
+
+.tline + .tline{
+  margin-top:2px;
+}
+
+.speaker{
+  margin-right:6px;
+
+  color:#242151;
+
+  font-weight:950;
+}
+
+.answer-word{
+  padding:
+    1px 3px;
+
+  border-radius:3px;
+
+  background:#fff0a3;
+
+  color:#2A2750;
+
+  font-weight:950;
+}
+
+.tline.cue{
+  cursor:pointer;
+}
+
+.tline.cue:hover{
+  background:#FEF9F6;
+}
+
+.tline.transcript-focus{
+  background:#fff1a8;
+
+  box-shadow:
+    0 0 0 3px
+    rgba(245,190,35,.22),
+    0 0 18px
+    rgba(245,190,35,.30);
+
+  animation:
+    transcriptPulse .85s ease 2;
+}
+
+@keyframes transcriptPulse{
+
+  50%{
+    box-shadow:
+      0 0 0 6px
+      rgba(245,190,35,.30),
+      0 0 24px
+      rgba(245,190,35,.55);
+  }
+
+}
+
+
+/* =========================================================
+   HIGHLIGHT + NOTE
+========================================================= */
+
+mark.user-highlight{
+  padding:0;
+
+  border-radius:3px;
+
+  background:#fff29a;
+
+  color:inherit;
+
+  cursor:pointer;
+}
+
+.note-anchor{
+  border-bottom:
+    2px dotted
+    #e28b19;
+
+  border-radius:2px;
+
+  background:#ffe6a6;
+
+  cursor:pointer;
+}
+
+.selection-menu{
+  position:fixed;
+
+  z-index:90;
+
+  display:none;
+
+  gap:5px;
+
+  padding:6px;
+
+  border-radius:10px;
+
+  background:#1F1C45;
+
+  box-shadow:
+    0 12px 30px
+    rgba(26,24,59,.22);
+}
+
+.selection-menu.show{
+  display:flex;
+}
+
+.selection-menu button{
+  padding:
+    7px 9px;
+
+  border:0;
+
+  border-radius:7px;
+
+  background:#fff;
+
+  color:#2C285E;
+
+  font-size:10.5px;
+
+  font-weight:900;
+
+  white-space:nowrap;
+}
+
+.selection-menu button.danger{
+  background:#fff1f3;
+
+  color:#a31e31;
+}
+
+
+/* =========================================================
+   BOTTOM NAV
+========================================================= */
+
+.bottom{
+  position:sticky;
+
+  bottom:0;
+
+  z-index:20;
+
+  width:
+    min(
+      1180px,
+      calc(100% - 18px)
+    );
+
+  margin:auto;
+
+  padding:
+    9px 0 7px;
+
+  display:flex;
+
+  align-items:center;
+
+  gap:10px;
+
+  background:
+    linear-gradient(
+      to top,
+      var(--bg) 76%,
+      rgba(254,247,242,.86)
+    );
+}
+
+.nav{
+  display:flex;
+
+  flex-wrap:wrap;
+
+  gap:5px;
+
+  flex:1;
+}
+
+.nav button{
+  width:34px;
+
+  height:31px;
+
+  padding:0;
+
+  border:
+    1px solid
+    var(--line);
+
+  border-radius:7px;
+
+  background:#fff;
+
+  font-size:10px;
+
+  font-weight:900;
+}
+
+.nav button.answered{
+  border-color:#FCD0C7;
+
+  background:#FEF1E8;
+}
+
+.nav button.correct{
+  border-color:#88DCD4 !important;
+
+  background:#dff0e7 !important;
+
+  color:#126B62;
+}
+
+.nav button.wrong{
+  border-color:#f0b5bd !important;
+
+  background:#f4ddd8 !important;
+
+  color:#9b2838;
+}
+
+.submit,
+.btn{
+  padding:
+    10px 15px;
+
+  border:0;
+
+  border-radius:9px;
+
+  background:
+    linear-gradient(
+      100deg,
+      var(--purple),
+      var(--purple2)
+    );
+
+  color:#fff;
+
+  font-weight:900;
+}
+
+.submit:disabled{
+  opacity:.55;
+
+  cursor:not-allowed;
+}
+
+
+/* =========================================================
+   START + RESULT
+========================================================= */
+
+.start,
+.overlay{
+  position:fixed;
+
+  inset:0;
+
+  z-index:120;
+
+  display:grid;
+
+  place-items:center;
+
+  padding:18px;
+
+  background:
+    rgba(17,15,37,.64);
+}
+
+.overlay{
+  z-index:110;
+}
+
+.start-card,
+.result{
+  width:
+    min(
+      500px,
+      100%
+    );
+
+  max-height:88vh;
+
+  overflow:auto;
+
+  padding:22px;
+
+  border-radius:19px;
+
+  background:#fff;
+
+  box-shadow:
+    0 24px 70px
+    rgba(20,18,45,.28);
+}
+
+.start-card h2{
+  margin:
+    5px 0 6px;
+
+  color:#1F1C45;
+}
+
+.start-card p{
+  margin:
+    0 0 14px;
+
+  color:var(--muted);
+
+  font-size:11.5px;
+}
+
+.field{
+  margin:
+    9px 0;
+}
+
+.field label{
+  display:block;
+
+  margin-bottom:5px;
+
+  font-size:10.5px;
+
+  font-weight:900;
+}
+
+.field input{
+  width:100%;
+
+  padding:10px;
+
+  border:
+    1px solid
+    #D9D7E0;
+
+  border-radius:9px;
+
+  outline:none;
+}
+
+.field input:focus{
+  border-color:#F25B53;
+
+  box-shadow:
+    0 0 0 3px
+    rgba(241,75,66,.08);
+}
+
+.start-card .btn{
+  width:100%;
+
+  margin-top:10px;
+}
+
+.score{
+  margin:
+    7px 0;
+
+  color:#1F1C45;
+
+  font-size:38px;
+
+  font-weight:950;
+}
+
+.result h2{
+  margin:
+    0 0 5px;
+
+  color:#1F1C45;
+}
+
+.result p{
+  margin:
+    4px 0;
+
+  color:#75708F;
+
+  font-size:11px;
+
+  line-height:1.55;
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media(max-width:800px){
+
+  .audio-controls{
+    grid-template-columns:
+      auto
+      auto
+      1fr
+      auto;
+  }
+
+  .speed-wrap{
+    grid-column:
+      1 / 3;
+  }
+
+  .volume-wrap{
+    grid-column:
+      3 / 5;
+
+    justify-content:flex-end;
+  }
+
+}
+
+
+@media(max-width:700px){
+
+  .hero{
+    flex-direction:column;
+
+    align-items:stretch;
+  }
+
+  .progress-wrap{
+    min-width:0;
+  }
+
+  .paper-inner{
+    padding:
+      15px 9px 22px;
+  }
+
+  .student{
+    display:none;
+  }
+
+  .brand{
+    font-size:11px;
+  }
+
+  .timer{
+    font-size:15px;
+  }
+
+  .question-block{
+    padding:
+      15px 12px;
+  }
+
+  .option{
+    grid-template-columns:
+      18px 20px minmax(0,1fr);
+
+    padding:
+      9px 9px;
+  }
+
+  .option-text{
+    font-size:11px;
+  }
+
+  .review-row{
+    grid-template-columns:1fr;
+  }
+
+}
+
+
+
+/* ===== PRACTICE 02: FLOW-CHART INPUTS ===== */
+.flow-box{width:min(880px,100%);margin:0 auto 14px;padding:19px 21px;border:1px solid #FCD5CE;border-radius:12px;background:#fff}
+.flow-title{margin:0 0 5px;color:#1F1C45;font-size:14px;font-weight:950;text-align:center}
+.flow-instruction{margin:0 auto 16px;color:#66627A;font-size:11px;line-height:1.55;text-align:center;max-width:760px}
+.flow-box .section-heading{text-align:center;margin-bottom:14px}
+.flow-steps{display:grid;gap:7px;max-width:760px;margin:0 auto}
+.flow-step{display:flex;align-items:center;justify-content:center;gap:9px;padding:11px 14px;border:1px solid #FDEADD;border-radius:9px;background:#FFFDFB;font-size:11.5px;line-height:1.5;text-align:center}
+.flow-arrow{text-align:center;color:#F25B53;font-weight:950;font-size:16px;line-height:1;padding:2px 0}
+.flow-num{flex:0 0 26px;height:24px;border-radius:6px;background:#FEF2EA;color:#312C6D;display:grid;place-items:center;font-size:10px;font-weight:950}
+.gap-input{width:260px;min-width:180px;max-width:300px;flex:0 1 300px;padding:8px 10px;border:1px solid #FBC1B5;border-radius:8px;background:#fff;color:#212036;outline:none;font-size:11.5px;text-align:center}
+.gap-input:focus{border-color:#F25B53;box-shadow:0 0 0 3px rgba(241,75,66,.08)}
+.flow-step.submitted-correct{border-color:#95E0D9;background:#FBFFFF}
+.flow-step.submitted-wrong{border-color:#e9b8bf;background:#fffdfd}
+@media(max-width:700px){.flow-title,.flow-instruction,.flow-box .section-heading{text-align:left}.flow-steps{max-width:none}.flow-step{justify-content:flex-start;align-items:flex-start;flex-wrap:wrap;text-align:left}.gap-input{min-width:100%;max-width:none;width:100%;flex:1 0 100%;text-align:left}}
+</style>
+<link rel="stylesheet" href="../../listening-unified-theme.css?v=20261112-01"><link rel="stylesheet" href="../../listening-modern-compat.css?v=20261116-v2"><link rel="stylesheet" href="../../listening-learning-tools.css?v=20261116-v6"><link rel="stylesheet" href="../../electric-blue-theme.css?v=20261118-01"><link data-sc-site-theme="1" rel="stylesheet" href="../../../../assets/site-electric-blue.css?v=20261118-blue02"></head>
+<body class="listening-unified sc-listening-modern sc-electric-blue">
+<audio id="practiceAudio" preload="metadata" src="./Cam8-Test4-Section3.mp3"></audio>
+<div id="start" class="start"><div class="start-card"><div style="font-size:10px;font-weight:950;letter-spacing:.1em;color:#FA7A43;">LISTENING PRACTICE</div><h2>Part 3 · Practice 02</h2><p>College grants and scholarships · Questions 21–30</p><div class="field"><label>Họ và tên</label><input id="studentName" placeholder="Nguyễn Văn A"></div><div class="field"><label>Lớp</label><input id="studentClass" placeholder="11A1"></div><button class="btn" onclick="startPractice()">Bắt đầu luyện</button><div id="startError" style="margin-top:7px;color:#b83345;font-size:10.5px;"></div></div></div>
+<div id="resultOverlay" class="overlay hidden"><div class="result"><div style="font-size:10px;font-weight:950;letter-spacing:.1em;color:#FA7A43;">PRACTICE RESULT</div><h2>Listening Part 3</h2><p id="resultStudent"></p><div class="score" id="resultScore">0 / 10</div><p id="resultPercent"></p><p>Sau khi đóng cửa sổ này, hệ thống chỉ chữa những câu em làm chưa đúng.</p><button class="btn" onclick="closeResult()" style="width:100%;margin-top:10px;">Xem chữa bài</button></div></div>
+<header class="top"><div class="topin"><div class="left"><a class="back" href="../">← Listening Part 3</a><div class="brand">🎧 Listening Part 3 · 02</div></div><div class="student" id="studentInfo"></div><div class="timer" id="timer">00:00</div></div></header>
+<main class="page"><section class="hero"><div><h1>Listening Part 3 · Practice 02</h1><p>College grants and scholarships · Questions 21–30</p></div><div class="progress-wrap"><div class="progress-row"><span>Tiến độ</span><span id="progressText">0/10 câu đã trả lời</span></div><div class="progress"><i id="progressBar"></i></div></div></section>
+<section class="audio-panel"><div class="audio-head"><div class="audio-title"><div class="audio-icon">🎧</div><div><b id="audioStatusTitle">Audio luyện tập</b><span id="audioStatusText">Có thể nghe lại, tua và đổi tốc độ tùy ý</span></div></div><div class="audio-time" id="audioTime">00:00 / 00:00</div></div><div class="audio-controls"><button class="audio-btn primary" id="playPauseBtn" onclick="togglePlay()">▶</button><button class="audio-btn" onclick="skipAudio(-10)">−10s</button><input class="seek" id="seekBar" type="range" min="0" max="100" value="0" step="0.1" oninput="seekPreview(this.value)" onchange="seekCommit(this.value)"><button class="audio-btn" onclick="skipAudio(10)">+10s</button><div class="speed-wrap"><span>Tốc độ</span><select id="speedSelect" onchange="setSpeed(this.value)"><option value="0.5">0.5×</option><option value="0.75">0.75×</option><option value="1" selected>1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option><option value="2">2×</option></select></div><div class="volume-wrap"><span>Âm lượng</span><input class="volume" id="volumeSlider" type="range" min="0" max="1" step="0.05" value="1" oninput="setVolume(this.value)"></div></div><div class="practice-note">Đây là chế độ luyện tập: em có thể dừng, nghe lại, tua ±10 giây, kéo thanh audio và đổi tốc độ. Sau khi nộp, nhấn vào transcript hoặc phần chữa để nghe lại đúng đoạn chứa đáp án.</div></section>
+<section class="paper"><div class="paper-inner" id="questionsRoot">
+<section class="question-block" id="questionGroup21">
+  <div class="question-title">Questions 21 and 22</div>
+  <p class="question-instruction"><b>Choose TWO letters, A–E.</b></p>
+  <div class="main-question"><span class="qno">21–22</span> In which TWO ways is Dan financing his course?</div>
+  <div class="options"><label class="option"><input type="checkbox" name="pair21" value="A" onchange="pairChanged('21-22')"><span class="letter">A</span><span class="option-text">He is receiving money from the government.</span></label><label class="option"><input type="checkbox" name="pair21" value="B" onchange="pairChanged('21-22')"><span class="letter">B</span><span class="option-text">His family are willing to help him.</span></label><label class="option"><input type="checkbox" name="pair21" value="C" onchange="pairChanged('21-22')"><span class="letter">C</span><span class="option-text">The college is giving him a small grant.</span></label><label class="option"><input type="checkbox" name="pair21" value="D" onchange="pairChanged('21-22')"><span class="letter">D</span><span class="option-text">His local council is supporting him for a limited period.</span></label><label class="option"><input type="checkbox" name="pair21" value="E" onchange="pairChanged('21-22')"><span class="letter">E</span><span class="option-text">A former employer is providing partial funding.</span></label></div>
+</section>
+<section class="question-block" id="questionGroup23">
+  <div class="question-title">Questions 23 and 24</div>
+  <p class="question-instruction"><b>Choose TWO letters, A–E.</b></p>
+  <div class="main-question"><span class="qno">23–24</span> Which TWO reasons does Jeannie give for deciding to leave some college clubs?</div>
+  <div class="options"><label class="option"><input type="checkbox" name="pair23" value="A" onchange="pairChanged('23-24')"><span class="letter">A</span><span class="option-text">She is not sufficiently challenged.</span></label><label class="option"><input type="checkbox" name="pair23" value="B" onchange="pairChanged('23-24')"><span class="letter">B</span><span class="option-text">The activity interferes with her studies.</span></label><label class="option"><input type="checkbox" name="pair23" value="C" onchange="pairChanged('23-24')"><span class="letter">C</span><span class="option-text">She does not have enough time.</span></label><label class="option"><input type="checkbox" name="pair23" value="D" onchange="pairChanged('23-24')"><span class="letter">D</span><span class="option-text">The activity is too demanding physically.</span></label><label class="option"><input type="checkbox" name="pair23" value="E" onchange="pairChanged('23-24')"><span class="letter">E</span><span class="option-text">She does not think she is any good at the activity.</span></label></div>
+</section>
+<section class="question-block"><div class="question-title">Questions 25 and 26</div><p class="question-instruction">Choose the correct letter, <b>A, B or C.</b></p></section>
+<section class="question-block" id="question25"><div class="main-question"><span class="qno">25</span> What does Dan say about the seminars on the course?</div><div class="options"><label class="option"><input type="radio" name="q25" value="A" onchange="singleChanged(25)"><span class="letter">A</span><span class="option-text">The other students do not give him a chance to speak.</span></label><label class="option"><input type="radio" name="q25" value="B" onchange="singleChanged(25)"><span class="letter">B</span><span class="option-text">The seminars make him feel inferior to the other students.</span></label><label class="option"><input type="radio" name="q25" value="C" onchange="singleChanged(25)"><span class="letter">C</span><span class="option-text">The preparation for seminars takes too much time.</span></label></div></section>
+<section class="question-block" id="question26"><div class="main-question"><span class="qno">26</span> What does Jeannie say about the tutorials on the course?</div><div class="options"><label class="option"><input type="radio" name="q26" value="A" onchange="singleChanged(26)"><span class="letter">A</span><span class="option-text">They are an inefficient way of providing guidance.</span></label><label class="option"><input type="radio" name="q26" value="B" onchange="singleChanged(26)"><span class="letter">B</span><span class="option-text">They are more challenging than she had expected.</span></label><label class="option"><input type="radio" name="q26" value="C" onchange="singleChanged(26)"><span class="letter">C</span><span class="option-text">They are helping her to develop her study skills.</span></label></div></section>
+<section class="flow-box" id="flowBlock">
+  <div class="flow-title">Questions 27–30</div>
+  <p class="flow-instruction">Complete the flow-chart below. Choose <b>NO MORE THAN TWO WORDS AND/OR A NUMBER</b> for each answer.</p>
+  <div class="section-heading">Advice on exam preparation</div>
+  <div class="flow-steps">
+    <div class="flow-step"><span class="flow-num">1</span><span>Make sure you know the exam requirements</span></div><div class="flow-arrow">↓</div>
+    <div class="flow-step"><span class="flow-num">2</span><span>Find some past papers</span></div><div class="flow-arrow">↓</div>
+    <div class="flow-step" id="question27"><span class="flow-num">3</span><span>Work out your <b>27</b></span><input class="gap-input" id="q27" autocomplete="off" oninput="textChanged(27)" aria-label="Question 27"><span>for revision and write them on a card</span></div><div class="flow-arrow">↓</div>
+    <div class="flow-step" id="question28"><span class="flow-num">4</span><span>Make a <b>28</b></span><input class="gap-input" id="q28" autocomplete="off" oninput="textChanged(28)" aria-label="Question 28"><span>and keep it in view</span></div><div class="flow-arrow">↓</div>
+    <div class="flow-step" id="question29"><span class="flow-num">5</span><span>Divide revision into <b>29</b></span><input class="gap-input" id="q29" autocomplete="off" oninput="textChanged(29)" aria-label="Question 29"><span>for each day</span></div><div class="flow-arrow">↓</div>
+    <div class="flow-step" id="question30"><span class="flow-num">6</span><span>Write one <b>30</b></span><input class="gap-input" id="q30" autocomplete="off" oninput="textChanged(30)" aria-label="Question 30"><span>about each topic</span></div><div class="flow-arrow">↓</div>
+    <div class="flow-step"><span class="flow-num">7</span><span>Practise writing some exam answers</span></div>
+  </div>
+</section>
+<div id="reviewList" class="review-list"></div>
+<div id="transcriptPanel" class="transcript-panel hidden"><div class="transcript-head"><b>📝 Full transcript</b><span>Nhấn vào dòng có đáp án để nghe lại</span></div><div class="transcript-body" id="transcriptRoot"><div class="tline"><span class="speaker">NARRATOR:</span> Section three. You will hear two students called Dan and Jeannie, discussing their studies at university.</div>
+<div class="tline"><span class="speaker">NARRATOR:</span> First, you have some time to look at questions 21 to 26.</div>
+<div class="tline"><span class="speaker">NARRATOR:</span> Now listen carefully and answer questions 21 to 26.</div>
+<div class="tline"><span class="speaker">DAN:</span> Hi Jeannie, how’s it going?</div>
+<div class="tline"><span class="speaker">JEANNIE:</span> Oh, hello Dan. Pretty well, thanks. Have you managed to get the money for the course yet?</div>
+<div class="tline"><span class="speaker">DAN:</span> Yes, that’s all sorted out now, thanks. It took long enough, though. It was practically a year ago that I applied to my local council for a grant, and it took them six months to turn me down.</div>
+<div class="tline"><span class="speaker">JEANNIE:</span> That’s really slow.</div>
+<div class="tline cue" id="transcript-q21-22" onclick="playSegment('21-22',true)"><span class="speaker">DAN:</span> And I thought I was eligible for government funding, but it seems I was mistaken. So then I asked the boss of the company I used to work for if they would sponsor me, and much to my surprise, he said they’d <span class="answer-word">make a contribution</span>.</div>
+<div class="tline"><span class="speaker">JEANNIE:</span> But what about college grants and scholarships? There must be some you could apply for.</div>
+<div class="tline cue" onclick="playSegment('21-22',true)"><span class="speaker">DAN:</span> Yes, there are, but they’re all so small that I decided to leave them until I was desperate. And in fact, I didn’t need to apply. My parents had been saying that, as I already had a job, I ought to support myself through college. But in the end they <span class="answer-word">took pity on me</span>, so now I’ve just about got enough.</div>
+<div class="tline"><span class="speaker">JEANNIE:</span> That’s good.</div>
+<div class="tline"><span class="speaker">DAN:</span> So now I can put a bit of effort into meeting people. Haven’t had time so far. Any suggestions?</div>
+<div class="tline"><span class="speaker">JEANNIE:</span> What about joining some college clubs?</div>
+<div class="tline"><span class="speaker">DAN:</span> Oh right. You joined several, didn’t you?</div>
+<div class="tline"><span class="speaker">JEANNIE:</span> Yes. I’m in the drama club. It’s our first performance next week, so we’re rehearsing frantically, and I’ve got behind with my work. But it’s worth it. I’m hoping to be in the spring production too.</div>
+<div class="tline"><span class="speaker">DAN:</span> I’ve never liked acting. Are you doing anything else?</div>
+<div class="tline cue" id="transcript-q23-24" onclick="playSegment('23-24',true)"><span class="speaker">JEANNIE:</span> I enjoyed singing when I was at school, so I joined a group when I came to college. I don’t think the conductor stretches us enough, though, so I’ll give up after the next concert.</div>
+<div class="tline cue" onclick="playSegment('23-24',true)"><span class="speaker">JEANNIE:</span> And I also joined the debating society. It’s fun, but with all the rehearsing I’m doing, <span class="answer-word">something has to go</span>, and I’m afraid that’s the one.</div>
+<div class="tline"><span class="speaker">DAN:</span> Do you do any sports?</div>
+<div class="tline"><span class="speaker">JEANNIE:</span> Yes. I’m in one of the hockey teams. I’m not very good, but I’d really miss it if I stopped. I decided to try tennis when I came to college, and I’m finding it pretty tough going. I’m simply not fit enough.</div>
+<div class="tline"><span class="speaker">DAN:</span> Nor me. I think I’ll give that a miss.</div>
+<div class="tline"><span class="speaker">JEANNIE:</span> I’m hoping it’ll help me to build up my stamina, but it’ll probably be a long haul.</div>
+<div class="tline"><span class="speaker">DAN:</span> Good luck.</div>
+<div class="tline"><span class="speaker">JEANNIE:</span> Thanks.</div>
+<div class="tline"><span class="speaker">DAN:</span> How are you finding the course?</div>
+<div class="tline"><span class="speaker">JEANNIE:</span> I wish we had more seminars.</div>
+<div class="tline cue" id="transcript-q25" onclick="playSegment('25',true)"><span class="speaker">DAN:</span> What? I’d have thought we had more than enough already. All those people saying clever things that I could never think of. It’s quite interesting, but I <span class="answer-word">wonder if I’m clever enough</span> to be doing this course.</div>
+<div class="tline"><span class="speaker">JEANNIE:</span> I find it helpful to listen to the other people. I like the way we’re exploring the subject and working towards getting insight into it.</div>
+<div class="tline"><span class="speaker">DAN:</span> How do you get on with your tutor? I don’t think I’m on the same wavelength as mine, so I feel I’m not getting anything out of the tutorials. It would be more productive to read a book instead.</div>
+<div class="tline cue" id="transcript-q26" onclick="playSegment('26',true)"><span class="speaker">JEANNIE:</span> Oh, mine’s very demanding. She gives me lots of <span class="answer-word">feedback and advice</span>, so I’ve got much <span class="answer-word">better at writing essays</span>. And she’s helping me <span class="answer-word">plan my revision</span> for the end of year exams.</div>
+<div class="tline"><span class="speaker">DAN:</span> Do tell me, I always struggle with revision.</div>
+<div class="tline"><span class="speaker">NARRATOR:</span> Before you hear the rest of the discussion, you have some time to look at questions 27 to 30.</div>
+<div class="tline"><span class="speaker">NARRATOR:</span> Now listen and answer questions 27 to 30.</div>
+<div class="tline"><span class="speaker">JEANNIE:</span> Well, the first thing is to find out exactly what’s required in the exams.</div>
+<div class="tline"><span class="speaker">DAN:</span> Would it help to get hold of some past papers?</div>
+<div class="tline"><span class="speaker">JEANNIE:</span> Yes. They’ll help to make it clear.</div>
+<div class="tline"><span class="speaker">DAN:</span> Right, I’ll do that. Then what?</div>
+<div class="tline cue" id="transcript-q27" onclick="playSegment('27',true)"><span class="speaker">JEANNIE:</span> Then you can sort out your <span class="answer-word">revision priorities</span>, based on what’s most likely to come up. I put these on a card and read them through regularly.</div>
+<div class="tline"><span class="speaker">DAN:</span> Uh-huh.</div>
+<div class="tline cue" id="transcript-q28" onclick="playSegment('28',true)"><span class="speaker">JEANNIE:</span> But that isn’t enough in itself. You also need a <span class="answer-word">timetable</span> to see how you can fit everything in, in the time available. Then keep it in front of you while you’re studying.</div>
+<div class="tline"><span class="speaker">DAN:</span> I’ve done that before, but it hasn’t helped me.</div>
+<div class="tline cue" id="transcript-q29" onclick="playSegment('29',true)"><span class="speaker">JEANNIE:</span> Maybe you need to do something different every day. So if you break down your revision into <span class="answer-word">small tasks</span> and allocate them to specific days, there’s more incentive to tackle them. With big topics, you’re more likely to put off starting.</div>
+<div class="tline"><span class="speaker">DAN:</span> Good idea.</div>
+<div class="tline cue" id="transcript-q30" onclick="playSegment('30',true)"><span class="speaker">JEANNIE:</span> And as I revise each topic, I write a <span class="answer-word">single paragraph</span> about it. Then later I can read it through quickly, and it helps fix things in my mind.</div>
+<div class="tline"><span class="speaker">DAN:</span> That’s brilliant.</div>
+<div class="tline"><span class="speaker">JEANNIE:</span> I also write answers to questions for the exam practice. It’s hard to make myself do it though.</div>
+<div class="tline"><span class="speaker">DAN:</span> Well, I’ll try. Thanks a lot Jeannie, that’s a great help.</div>
+<div class="tline"><span class="speaker">JEANNIE:</span> No problem.</div>
+<div class="tline"><span class="speaker">DAN:</span> See you around.</div>
+<div class="tline"><span class="speaker">JEANNIE:</span> Bye.</div>
+<div class="tline"><span class="speaker">NARRATOR:</span> That is the end of section three. You now have half a minute to check your answers.</div></div></div>
+</div></section></main>
+<div class="bottom"><div class="nav" id="nav"><button id="nav21" onclick="goQ(21)">21</button><button id="nav22" onclick="goQ(22)">22</button><button id="nav23" onclick="goQ(23)">23</button><button id="nav24" onclick="goQ(24)">24</button><button id="nav25" onclick="goQ(25)">25</button><button id="nav26" onclick="goQ(26)">26</button><button id="nav27" onclick="goQ(27)">27</button><button id="nav28" onclick="goQ(28)">28</button><button id="nav29" onclick="goQ(29)">29</button><button id="nav30" onclick="goQ(30)">30</button></div><button class="submit" id="submitButton" onclick="submitPractice()">Nộp bài</button></div>
+<div id="selectionMenu" class="selection-menu"><button id="menuHighlight" type="button">🖍 Highlight</button><button id="menuNote" type="button">📝 Take note</button></div>
+<script>
+const RESULT_ENDPOINT='';
+const ATTEMPT_KEY='PRACTICE_LISTENING_PART3_02_V1';
+const COMPLETED_KEY=`${ATTEMPT_KEY}_completed`;
+const NUMBERS=[21,22,23,24,25,26,27,28,29,30];
+const PAIR_KEYS={'21-22':['B','E'],'23-24':['A','C']};
+const SINGLE_KEYS={25:'B',26:'C'};
+const TEXT_KEYS={27:['priorities'],28:['timetable'],29:['tasks','small tasks'],30:['paragraph','single paragraph']};
+const DISPLAY_KEY={'21-22':'B, E','23-24':'A, C',25:'B',26:'C',27:'priorities',28:'timetable',29:'(small) tasks',30:'(single) paragraph'};
+const QUESTION_TEXT={
+'21-22':'In which TWO ways is Dan financing his course?',
+'23-24':'Which TWO reasons does Jeannie give for deciding to leave some college clubs?',
+25:'What does Dan say about the seminars on the course?',
+26:'What does Jeannie say about the tutorials on the course?',
+27:'Work out your ______ for revision and write them on a card.',
+28:'Make a ______ and keep it in view.',
+29:'Divide revision into ______ for each day.',
+30:'Write one ______ about each topic.'};
+const TRANSCRIPT_SNIPPET={
+'21-22':'Dan says his former employer agreed to “make a contribution”. He later explains that his parents “took pity on” him, so family support provides the rest.',
+'23-24':'Jeannie says the singing conductor does not “stretch us enough”, and she leaves debating because with all the rehearsing, “something has to go”.',
+25:'Dan says other students keep saying clever things he could never think of and wonders whether he is “clever enough” for the course.',
+26:'Jeannie says her tutor gives feedback and advice; she has become much better at writing essays and is getting help planning revision.',
+27:'“Then you can sort out your revision priorities ... I put these on a card.”',
+28:'“You also need a timetable ... Then keep it in front of you while you’re studying.”',
+29:'“Break down your revision into small tasks and allocate them to specific days.”',
+30:'“As I revise each topic, I write a single paragraph about it.”'};
+const EXPLANATION={
+'21-22':'Đáp án đúng là <b>B</b> và <b>E</b>. Chính quyền địa phương đã từ chối grant, Dan không nhận government funding và cũng chưa cần xin college grant. Nguồn tiền thực tế đến từ gia đình và công ty cũ đóng góp một phần.',
+'23-24':'Đáp án đúng là <b>A</b> và <b>C</b>. Jeannie bỏ nhóm hát vì conductor không tạo đủ thử thách; cô bỏ debating society vì lịch rehearsing khiến cô không còn đủ thời gian.',
+25:'Đáp án đúng là <b>B</b>. Dan nghe các sinh viên khác nói nhiều ý thông minh mà mình không nghĩ ra được và tự hỏi liệu mình có đủ giỏi để học khóa này hay không.',
+26:'Đáp án đúng là <b>C</b>. Jeannie nhận nhiều feedback/advice, viết essay tốt hơn và được tutor giúp lập kế hoạch revision — tức tutorials đang phát triển study skills.',
+27:'Đáp án là <b>priorities</b>. Jeannie khuyên xác định revision priorities rồi viết chúng lên một tấm card.',
+28:'Đáp án là <b>timetable</b>. Jeannie nói cần một timetable và giữ nó trước mặt khi học.',
+29:'Đáp án chấp nhận <b>tasks</b> hoặc <b>small tasks</b>. Jeannie khuyên chia revision thành các nhiệm vụ nhỏ cho từng ngày.',
+30:'Đáp án chấp nhận <b>paragraph</b> hoặc <b>single paragraph</b>. Jeannie viết một đoạn ngắn cho mỗi topic để ôn nhanh sau đó.'};
+const CUES={
+'21-22':{start:72,end:112},'23-24':{start:126,end:174},25:{start:184,end:211},26:{start:211,end:239},
+27:{start:289,end:306},28:{start:304,end:319},29:{start:319,end:339},30:{start:336,end:349}
+};
+let startedAt=0,submitted=false,segmentEnd=null,seekPreviewing=false,savedSelection=null,savedZone=null,menuMode='selection',menuTarget=null,menuZone=null;
+const $=id=>document.getElementById(id);
+const practiceAudio=$('practiceAudio');
+const studentName=$('studentName'),studentClass=$('studentClass'),studentInfo=$('studentInfo'),startError=$('startError'),start=$('start'),timer=$('timer');
+const audioTime=$('audioTime'),playPauseBtn=$('playPauseBtn'),seekBar=$('seekBar'),progressText=$('progressText'),progressBar=$('progressBar');
+const questionGroup21=$('questionGroup21'),questionGroup23=$('questionGroup23'),reviewList=$('reviewList'),transcriptPanel=$('transcriptPanel'),transcriptRoot=$('transcriptRoot');
+const audioStatusTitle=$('audioStatusTitle'),audioStatusText=$('audioStatusText'),resultStudent=$('resultStudent'),resultScore=$('resultScore'),resultPercent=$('resultPercent'),resultOverlay=$('resultOverlay'),submitButton=$('submitButton'),questionsRoot=$('questionsRoot');
+const selectionMenu=document.getElementById('selectionMenu');
+const menuHighlight=document.getElementById('menuHighlight');
+const menuNote=document.getElementById('menuNote');
+function fmt(sec){sec=Math.max(0,Math.floor(Number(sec)||0));return `${String(Math.floor(sec/60)).padStart(2,'0')}:${String(sec%60).padStart(2,'0')}`}
+function readStudent(){try{return JSON.parse(localStorage.getItem('IELTS_PRACTICE_STUDENT')||'null')}catch(e){return null}}
+function prefill(){const s=readStudent();if(s?.name)studentName.value=s.name;if(s?.className)studentClass.value=s.className;if(s?.name)studentInfo.textContent=s.name+(s.className?` · ${s.className}`:'');restoreMarkup();restoreAnswers()}
+function startPractice(){const name=studentName.value.trim(),className=studentClass.value.trim();if(!name||!className){startError.textContent='Vui lòng nhập họ tên và lớp.';return}localStorage.setItem('IELTS_PRACTICE_STUDENT',JSON.stringify({name,className}));studentInfo.textContent=`${name} · ${className}`;start.classList.add('hidden');startedAt=Date.now();timerLoop()}
+function timerLoop(){if(!startedAt||submitted)return;timer.textContent=fmt((Date.now()-startedAt)/1000);setTimeout(timerLoop,500)}
+function togglePlay(){segmentEnd=null;if(practiceAudio.paused)practiceAudio.play().catch(()=>{});else practiceAudio.pause()}
+function skipAudio(delta){segmentEnd=null;practiceAudio.currentTime=Math.max(0,Math.min(practiceAudio.duration||Infinity,practiceAudio.currentTime+delta))}
+function seekPreview(value){seekPreviewing=true;if(practiceAudio.duration)audioTime.textContent=`${fmt(practiceAudio.duration*Number(value)/100)} / ${fmt(practiceAudio.duration)}`}
+function seekCommit(value){if(practiceAudio.duration){segmentEnd=null;practiceAudio.currentTime=practiceAudio.duration*Number(value)/100}seekPreviewing=false}
+function setSpeed(v){practiceAudio.playbackRate=Number(v)||1}
+function setVolume(v){practiceAudio.volume=Number(v)}
+practiceAudio.addEventListener('play',()=>playPauseBtn.textContent='❚❚');
+practiceAudio.addEventListener('pause',()=>playPauseBtn.textContent='▶');
+practiceAudio.addEventListener('loadedmetadata',()=>audioTime.textContent=`${fmt(practiceAudio.currentTime)} / ${fmt(practiceAudio.duration)}`);
+practiceAudio.addEventListener('timeupdate',()=>{if(segmentEnd!==null&&practiceAudio.currentTime>=segmentEnd){practiceAudio.pause();segmentEnd=null}if(!seekPreviewing&&practiceAudio.duration){seekBar.value=String(practiceAudio.currentTime/practiceAudio.duration*100);audioTime.textContent=`${fmt(practiceAudio.currentTime)} / ${fmt(practiceAudio.duration)}`}});
+function pairName(key){return key==='21-22'?'pair21':'pair23'}
+function pairStorageKey(key){return `${ATTEMPT_KEY}_pair${key}`}
+function getPair(key){try{const x=JSON.parse(localStorage.getItem(pairStorageKey(key))||'[]');return Array.isArray(x)?x:[]}catch(e){return[]}}
+function setPair(key,v){localStorage.setItem(pairStorageKey(key),JSON.stringify(v))}
+function pairChanged(key){if(submitted)return;const name=pairName(key),selected=[...document.querySelectorAll(`input[name="${name}"]:checked`)];if(selected.length>2){selected[selected.length-1].checked=false;alert('Chỉ chọn TWO đáp án.')}setPair(key,[...document.querySelectorAll(`input[name="${name}"]:checked`)].map(x=>x.value));updateOptionUI();updateProgress();updateNav()}
+function singleChanged(n){if(submitted)return;const x=document.querySelector(`input[name="q${n}"]:checked`);localStorage.setItem(`${ATTEMPT_KEY}_q${n}`,x?x.value:'');updateOptionUI();updateProgress();updateNav()}
+function getSingle(n){return localStorage.getItem(`${ATTEMPT_KEY}_q${n}`)||''}
+function textChanged(n){if(submitted)return;localStorage.setItem(`${ATTEMPT_KEY}_q${n}`,document.getElementById(`q${n}`).value);updateProgress();updateNav()}
+function getText(n){return localStorage.getItem(`${ATTEMPT_KEY}_q${n}`)||''}
+function restoreAnswers(){['21-22','23-24'].forEach(key=>{const values=getPair(key),name=pairName(key);document.querySelectorAll(`input[name="${name}"]`).forEach(x=>x.checked=values.includes(x.value))});[25,26].forEach(n=>{const v=getSingle(n);const x=document.querySelector(`input[name="q${n}"][value="${v}"]`);if(x)x.checked=true});[27,28,29,30].forEach(n=>{const x=document.getElementById(`q${n}`);if(x)x.value=getText(n)});updateOptionUI();updateProgress();updateNav()}
+function updateOptionUI(){document.querySelectorAll('.option').forEach(o=>o.classList.toggle('selected',!!o.querySelector('input')?.checked))}
+function answeredCount(){const p1=Math.min(getPair('21-22').length,2),p2=Math.min(getPair('23-24').length,2),s=[25,26].filter(n=>!!getSingle(n)).length,t=[27,28,29,30].filter(n=>!!getText(n).trim()).length;return p1+p2+s+t}
+function updateProgress(){const n=answeredCount();progressText.textContent=`${n}/10 câu đã trả lời`;progressBar.style.width=`${n/10*100}%`}
+function updateNav(){NUMBERS.forEach(n=>{const b=document.getElementById('nav'+n);if(!b)return;let ok=false;if(n<=22){const c=getPair('21-22').length;ok=n===21?c>=1:c>=2}else if(n<=24){const c=getPair('23-24').length;ok=n===23?c>=1:c>=2}else if(n<=26)ok=!!getSingle(n);else ok=!!getText(n).trim();b.classList.toggle('answered',ok)})}
+function goQ(n){let target;if(n<=22)target=questionGroup21;else if(n<=24)target=questionGroup23;else target=document.getElementById('question'+n);target?.scrollIntoView({behavior:'smooth',block:'center'})}
+function sameSet(a,b){return a.length===b.length&&[...a].sort().join(',')===[...b].sort().join(',')}
+function pairScore(a,b){return a.filter(x=>b.includes(x)).length}
+function normAnswer(v){return String(v||'').toLowerCase().trim().replace(/[.,;:!?]/g,'').replace(/\s+/g,' ')}
+function textCorrect(n,v){const x=normAnswer(v);return TEXT_KEYS[n].some(k=>normAnswer(k)===x)}
+async function submitPractice(){if(submitted)return;const n=answeredCount();if(n<10&&!confirm(`Bạn mới trả lời ${n}/10 câu. Vẫn nộp bài?`))return;submitted=true;practiceAudio.pause();submitButton.disabled=true;localStorage.setItem(COMPLETED_KEY,'1');reviewList.innerHTML='';let score=0;const answers={};
+for(const [key,first] of [['21-22',21],['23-24',23]]){const v=getPair(key);answers[key]=v;score+=pairScore(v,PAIR_KEYS[key]);markPairResult(first,first+1,v,PAIR_KEYS[key]);if(!sameSet(v,PAIR_KEYS[key]))renderReview(key,v.length?v.join(', '):'Chưa trả lời')}
+[25,26].forEach(n=>{const v=getSingle(n);answers[n]=v;const ok=v===SINGLE_KEYS[n];if(ok)score++;markSingleResult(n,ok);if(!ok)renderReview(n,v||'Chưa trả lời')});
+[27,28,29,30].forEach(n=>{const v=getText(n);answers[n]=v;const ok=textCorrect(n,v);if(ok)score++;markTextResult(n,ok);if(!ok)renderReview(n,v||'Chưa trả lời')});
+document.querySelectorAll('#questionsRoot input').forEach(x=>x.disabled=true);transcriptPanel.classList.remove('hidden');bindContextActions('transcript');audioStatusTitle.textContent='Chế độ chữa bài';audioStatusText.textContent='Có thể tua tự do hoặc nhấn transcript/giải thích để nghe đúng đoạn chứa đáp án.';const durationSeconds=Math.floor((Date.now()-startedAt)/1000),student=readStudent();resultStudent.textContent=student?`${student.name} · ${student.className}`:'';resultScore.textContent=`${score} / 10`;resultPercent.textContent=`${Math.round(score/10*100)}% đúng · Thời gian ${fmt(durationSeconds)}`;resultOverlay.classList.remove('hidden');
+const body=new URLSearchParams({mode:'PRACTICE',name:student?.name||'',className:student?.className||'',skill:'Listening',practiceType:'Part 3',practiceId:'02',score:String(score),total:'10',durationSeconds:String(durationSeconds),details:JSON.stringify({title:'College grants and scholarships - Listening Part 3 Practice 02',source:'Cambridge IELTS 8 Test 4 Section 3',audio:'Cam8-Test4-Section3.mp3',answers,correctAnswers:{'21-22':['B','E'],'23-24':['A','C'],25:'B',26:'C',27:'priorities',28:'timetable',29:'(small) tasks',30:'(single) paragraph'}}),submittedAt:new Date().toISOString()});try{await fetch(RESULT_ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/x-www-form-urlencoded;charset=UTF-8'},body:body.toString()})}catch(e){console.warn('Không gửi được kết quả Practice:',e)}}
+function markPairResult(first,second,selected,correct){const fully=sameSet(selected,correct),count=pairScore(selected,correct);[first,second].forEach((n,i)=>{const b=document.getElementById('nav'+n);b?.classList.remove('answered');b?.classList.add(i<count?'correct':'wrong')});const block=first===21?questionGroup21:questionGroup23;block?.classList.add(fully?'submitted-correct':'submitted-wrong')}
+function markSingleResult(n,ok){const b=document.getElementById('nav'+n);b?.classList.remove('answered');b?.classList.add(ok?'correct':'wrong');document.getElementById('question'+n)?.classList.add(ok?'submitted-correct':'submitted-wrong')}
+function markTextResult(n,ok){const b=document.getElementById('nav'+n);b?.classList.remove('answered');b?.classList.add(ok?'correct':'wrong');document.getElementById('question'+n)?.classList.add(ok?'submitted-correct':'submitted-wrong')}
+function renderReview(number,user){reviewList.insertAdjacentHTML('beforeend',`<div class="inline-review"><div class="review-title">${String(number).includes('-')?`Questions ${number}`:`Question ${number}`}</div><div class="review-row"><div class="review-label">Đáp án em chọn</div><div class="review-user">${escapeHTML(user||'Chưa trả lời')}</div></div><div class="review-row"><div class="review-label">Đáp án đúng</div><div class="review-correct">${DISPLAY_KEY[number]}</div></div><div class="explain-box"><div class="explain-label">Original prompt</div><div class="explain-text">${QUESTION_TEXT[number]}</div><div class="explain-label" style="margin-top:10px">Transcript</div><div class="transcript-evidence" onclick="reviewCue('${number}')">${TRANSCRIPT_SNIPPET[number]}<div class="evidence-help">Nhấn để tua tới đúng đoạn audio và mở dòng transcript tương ứng</div></div><div class="review-actions"><button class="review-btn" type="button" onclick="playSegment('${number}',false)">▶ Nghe đoạn chứa đáp án</button><button class="review-btn" type="button" onclick="showTranscriptCue('${number}')">📝 Xem trong transcript</button></div><div class="explain-label" style="margin-top:10px">Phân tích</div><div class="explain-text">${EXPLANATION[number]}</div><div class="conclusion">Kết luận: ${DISPLAY_KEY[number]}</div></div></div>`)}
+function reviewCue(n){showTranscriptCue(n);playSegment(n,true)}
+function playSegment(n,keep=false){const cue=CUES[n];if(!cue)return;segmentEnd=cue.end;practiceAudio.currentTime=cue.start;practiceAudio.play().catch(()=>{});audioStatusTitle.textContent=`Đang nghe lại ${String(n).includes('-')?'Questions ':'Question '}${n}`;audioStatusText.textContent=`Đoạn ${fmt(cue.start)} – ${fmt(cue.end)} · tốc độ ${practiceAudio.playbackRate}×`;if(keep)showTranscriptCue(n)}
+function transcriptId(n){if([21,22,'21','22','21-22'].includes(n))return'transcript-q21-22';if([23,24,'23','24','23-24'].includes(n))return'transcript-q23-24';return'transcript-q'+n}
+function showTranscriptCue(n){transcriptPanel.classList.remove('hidden');document.querySelectorAll('.tline.transcript-focus').forEach(x=>x.classList.remove('transcript-focus'));const line=document.getElementById(transcriptId(n));if(!line)return;line.classList.add('transcript-focus');line.scrollIntoView({behavior:'smooth',block:'center'});line.style.animation='none';void line.offsetWidth;line.style.animation=''}
+function closeResult(){resultOverlay.classList.add('hidden');const first=reviewList.querySelector('.inline-review');(first||transcriptPanel).scrollIntoView({behavior:'smooth',block:first?'center':'start'})}
+function zoneRoot(z){return z==='transcript'?transcriptRoot:questionsRoot}
+function markupKey(z){return `${ATTEMPT_KEY}_markup_${z}`}
+function saveMarkup(z){if(submitted||z==='transcript')return;const root=zoneRoot(z);if(root)localStorage.setItem(markupKey(z),root.innerHTML)}
+function restoreMarkup(){const markup=localStorage.getItem(markupKey('questions'));if(markup)questionsRoot.innerHTML=markup;bindContextActions('questions');bindContextActions('transcript')}
+function resetMenu(){menuMode='selection';menuTarget=menuZone=null;menuHighlight.style.display='';menuNote.style.display='';menuHighlight.textContent='🖍 Highlight';menuNote.textContent='📝 Take note';menuHighlight.classList.remove('danger');menuNote.classList.remove('danger')}
+function hideMenu(){selectionMenu.classList.remove('show');resetMenu()}
+function showMenu(rect){selectionMenu.classList.add('show');requestAnimationFrame(()=>{const w=selectionMenu.offsetWidth||180,h=selectionMenu.offsetHeight||40;selectionMenu.style.left=Math.min(innerWidth-w-10,Math.max(10,rect.left+rect.width/2-w/2))+'px';let top=rect.top-h-8;if(top<8)top=rect.bottom+8;selectionMenu.style.top=top+'px'})}
+function captureSelection(zone){const sel=getSelection();if(!sel||!sel.rangeCount||sel.isCollapsed)return;const range=sel.getRangeAt(0),root=zoneRoot(zone);if(!root||!root.contains(range.commonAncestorContainer))return;const common=range.commonAncestorContainer.nodeType===1?range.commonAncestorContainer:range.commonAncestorContainer.parentElement;if(common?.closest('button,input,select'))return;savedSelection=range.cloneRange();savedZone=zone;resetMenu();showMenu(range.getBoundingClientRect())}
+function clearSelection(){const s=getSelection();s?.removeAllRanges();savedSelection=savedZone=null}
+function addHighlight(){if(menuMode==='delete-highlight'){removeMark();return}if(!savedSelection||!savedZone)return;try{const range=savedSelection.cloneRange(),mark=document.createElement('mark');mark.className='user-highlight';mark.appendChild(range.extractContents());range.insertNode(mark);saveMarkup(savedZone);clearSelection();hideMenu()}catch(e){alert('Hãy chọn một đoạn chữ ngắn hơn.')}}
+function addNote(){if(menuMode==='delete-note'){removeMark();return}if(!savedSelection||!savedZone)return;const note=prompt('Nhập ghi chú:');if(note===null||!note.trim())return;try{const range=savedSelection.cloneRange(),span=document.createElement('span');span.className='note-anchor';span.dataset.note=span.title=note.trim();span.appendChild(range.extractContents());range.insertNode(span);saveMarkup(savedZone);clearSelection();hideMenu()}catch(e){alert('Hãy chọn một đoạn chữ ngắn hơn.')}}
+function showDeleteMenu(target,zone,type){menuTarget=target;menuZone=zone;clearSelection();if(type==='highlight'){menuMode='delete-highlight';menuHighlight.textContent='✕ Xóa highlight';menuHighlight.classList.add('danger');menuNote.style.display='none'}else{menuMode='delete-note';menuNote.textContent='✕ Xóa note';menuNote.classList.add('danger');menuHighlight.style.display='none'}showMenu(target.getBoundingClientRect())}
+function removeMark(){if(!menuTarget)return;const parent=menuTarget.parentNode;while(menuTarget.firstChild)parent.insertBefore(menuTarget.firstChild,menuTarget);menuTarget.remove();parent.normalize();saveMarkup(menuZone);hideMenu()}
+function bindContextActions(zone){const root=zoneRoot(zone);if(!root||root.dataset.contextBound==='1')return;root.dataset.contextBound='1';root.addEventListener('mouseup',()=>setTimeout(()=>captureSelection(zone),0));root.addEventListener('touchend',()=>setTimeout(()=>captureSelection(zone),120));root.addEventListener('click',e=>{const h=e.target.closest('mark.user-highlight'),n=e.target.closest('.note-anchor');if(h){e.stopPropagation();showDeleteMenu(h,zone,'highlight')}else if(n){e.stopPropagation();showDeleteMenu(n,zone,'note')}})}
+menuHighlight.addEventListener('click',addHighlight);menuNote.addEventListener('click',addNote);document.addEventListener('mousedown',e=>{if(!selectionMenu.contains(e.target)&&!e.target.closest('.user-highlight')&&!e.target.closest('.note-anchor'))hideMenu()});
+function escapeHTML(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+prefill();bindContextActions('questions');bindContextActions('transcript');updateOptionUI();updateProgress();updateNav();
+</script><script src="../../../../assets/student-entry.js?v=20261109-v1"></script>
+<script src="../../listening-unified-layout.js?v=20261112-v1"></script>
+<script>/* Standalone Listening pages should reuse the portal identity without another start modal. */(function(){try{var s=JSON.parse(localStorage.getItem('IELTS_PRACTICE_STUDENT')||'null');if(!s||!String(s.name||'').trim()||!String(s.className||'').trim())return;if(new URLSearchParams(location.search).get('fromPortal')==='1')return;var name=document.getElementById('studentName'),cls=document.getElementById('studentClass');if(!name||!cls||typeof window.startPractice!=='function')return;name.value=s.name;cls.value=s.className;setTimeout(function(){var gate=document.getElementById('start');if(gate&&!gate.classList.contains('hidden'))window.startPractice()},0)}catch(e){console.warn('Listening student prefill:',e)}})();</script><script src="../../listening-learning-tools.js?v=20261116-v6"></script>
+<script src="../../../../Practice/shared/smartcom-ui.js?v=20261203-interior-all01"></script>
+</body></html>

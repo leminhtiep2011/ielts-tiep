@@ -1,0 +1,1035 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head><script src="../../../../assets/tiep-core.js?v=1"></script><script>/* Hide identity overlays until login state is resolved, before first paint. */(function(){document.documentElement.classList.add('sc-auth-loading');try{var p=JSON.parse(localStorage.getItem('IELTS_PRACTICE_STUDENT')||'null');if(p&&String(p.name||'').trim()&&String(p.className||'').trim())document.documentElement.classList.add('sc-auth-identified')}catch(e){}document.addEventListener('DOMContentLoaded',function(){document.documentElement.classList.remove('sc-auth-loading')})})();</script><style>html.sc-auth-loading #start,html.sc-auth-loading #startScreen,html.sc-auth-loading #startModal{visibility:hidden!important}html.sc-auth-identified #start,html.sc-auth-identified #startScreen,html.sc-auth-identified #startModal{display:none!important}</style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Listening Part 3 + 4 — Practice 01</title>
+<style>
+:root{
+ --purple:#242151;--purple2:#F14B42;--blue:#F2564E;
+ --ink:#212036;--muted:#75708F;--line:#FDEADD;
+ --bg:#FEF7F2;--good:#168479;--bad:#b83345
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+ margin:0;color:var(--ink);
+ font-family:Inter,system-ui,"Segoe UI",Arial,sans-serif;
+ background:radial-gradient(circle at 6% 0%,#FDEDE2,transparent 25%),var(--bg)
+}
+button,input,select{font:inherit}
+button{cursor:pointer}
+.hidden{display:none!important}
+.top{
+ position:sticky;top:0;z-index:30;color:white;
+ background:linear-gradient(100deg,#1C193E,#242151,#312C6D);
+ box-shadow:0 8px 22px #28126024
+}
+.topin{
+ width:min(1180px,calc(100% - 18px));min-height:62px;margin:auto;
+ display:flex;align-items:center;justify-content:space-between;gap:12px
+}
+.back{
+ text-decoration:none;color:white;border:1px solid #ffffff44;
+ padding:8px 11px;border-radius:9px;font-size:11px;font-weight:900
+}
+.brand{font-size:13px;font-weight:950}
+.student{font-size:11px;font-weight:800}
+.timer{font-size:19px;font-weight:950;font-variant-numeric:tabular-nums}
+.page{width:min(1180px,calc(100% - 18px));margin:auto;padding:18px 0 85px}
+.hero,.audio-panel,.paper{
+ background:white;border:1px solid var(--line);border-radius:15px;
+ box-shadow:0 6px 18px #23194b0a;margin-bottom:13px
+}
+.hero{
+ display:flex;align-items:center;justify-content:space-between;
+ gap:15px;padding:18px 20px
+}
+.hero h1{font-size:26px;color:#1F1C45;margin:0 0 5px}
+.hero p{margin:0;font-size:12px;color:var(--muted)}
+.progress-wrap{min-width:230px}
+.progress-row{
+ display:flex;justify-content:space-between;
+ font-size:11px;color:var(--muted);font-weight:850;margin-bottom:7px
+}
+.progress{height:8px;background:#FDEADD;border-radius:99px;overflow:hidden}
+.progress i{
+ display:block;height:100%;width:0;
+ background:linear-gradient(90deg,var(--purple2),var(--blue));transition:.2s
+}
+.audio-panel{padding:15px}
+.audio-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.audio-title{display:flex;align-items:center;gap:10px}
+.audio-icon{
+ width:38px;height:38px;border-radius:11px;background:#FEF2EA;
+ display:grid;place-items:center;font-size:18px
+}
+.audio-title b{font-size:13px;color:#1F1C45}
+.audio-title span{display:block;margin-top:3px;font-size:11px;color:var(--muted)}
+.audio-time{font-weight:900;font-size:12px;color:var(--purple)}
+.audio-controls{
+ display:grid;grid-template-columns:auto auto minmax(90px,1fr) auto auto auto;
+ align-items:center;gap:8px;margin-top:12px
+}
+.audio-btn{
+ min-height:36px;padding:0 10px;border:1px solid #E0DFE6;
+ border-radius:9px;background:#fff;color:#29255C;font-size:11px;font-weight:900
+}
+.audio-btn.primary{background:var(--purple);color:white;font-size:15px;min-width:42px}
+.seek{width:100%;min-width:0;accent-color:var(--purple2)}
+.speed,.volume{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--muted)}
+.speed select{border:1px solid var(--line);border-radius:8px;padding:7px}
+.volume input{width:75px;accent-color:var(--purple2)}
+.audio-tabs{display:flex;gap:8px;margin:0 0 12px}
+.audio-tabs button{
+ border:1px solid #FDEADD;border-radius:9px;background:white;
+ padding:9px 13px;font-size:12px;font-weight:900;color:#F14B42
+}
+.audio-tabs button.active{background:var(--purple);color:white}
+.audio-note{margin-top:9px;background:#FFFAF7;padding:9px;border-radius:8px;color:var(--muted);font-size:11px}
+.paper{overflow:hidden}
+.paper-inner{padding:23px 28px}
+.part-heading{
+ margin:8px auto 16px;max-width:880px;
+ padding:15px;background:#FEF7F2;border-radius:11px;
+ color:var(--purple);font-weight:950;font-size:17px
+}
+.question-block{
+ max-width:880px;margin:0 auto 14px;padding:19px 21px;
+ border:1px solid #FCD5CE;border-radius:12px;background:white;
+ scroll-margin-top:90px
+}
+.question-title{color:#1F1C45;font-size:15px;font-weight:950;margin-bottom:6px}
+.instruction{color:#66627A;font-size:12px;line-height:1.6;margin-bottom:15px}
+.main-question{font-size:13px;font-weight:850;line-height:1.6;margin:12px 0}
+.qno{
+ display:inline-flex;align-items:center;justify-content:center;
+ background:#FEF2EA;color:#312C6D;border-radius:6px;
+ padding:4px 8px;font-size:11px;font-weight:950;margin-right:5px
+}
+.options{display:grid;gap:7px}
+.option{
+ display:grid;grid-template-columns:20px 25px minmax(0,1fr);
+ gap:7px;align-items:start;padding:10px 12px;
+ border:1px solid #FDEADD;border-radius:9px;cursor:pointer
+}
+.option:hover{border-color:#FBCFAE;background:#FFFDFB}
+.option.selected{border-color:#F25B53;background:#FEF6F0}
+.option input{accent-color:#F14B42;margin-top:3px}
+.letter{font-size:12px;font-weight:950;color:#322E6B}
+.option-text{font-size:12px;line-height:1.55}
+.flow-box{border:1px solid #FDEADD;border-radius:12px;background:#FFFBF9;padding:16px}
+.flow-option-list{
+ display:grid;grid-template-columns:1fr 1fr;gap:8px;
+ padding:14px;background:#FEF9F6;border-radius:9px;font-size:12px;line-height:1.6
+}
+.flow-step{
+ display:flex;flex-direction:column;align-items:center;gap:8px;
+ text-align:center;margin:13px 0
+}
+.flow-step .stage{
+ width:min(100%,470px);padding:13px;border:1px solid #FCD1C9;
+ background:white;border-radius:10px
+}
+.flow-step select{
+ width:min(100%,310px);padding:10px;border-radius:9px;
+ border:1px solid #FBCFAE;background:white;color:#242151
+}
+.flow-arrow{font-size:26px;color:#F25B53}
+.notes{padding:15px 18px;border:1px solid #FCE2CE;border-radius:11px}
+.notes h3{font-size:14px;color:#242151;margin:19px 0 10px}
+.notes h2{text-align:center;color:#242151;font-size:17px}
+.notes ul{padding-left:20px}
+.notes li{font-size:13px;line-height:2.4;margin-bottom:8px}
+.ans{
+ width:135px;max-width:95%;padding:7px 9px;
+ border:1px solid #FAC7A0;border-bottom:2px solid #F25B53;
+ border-radius:8px;background:#FFFAF7;color:#242151
+}
+.ans:focus{outline:2px solid #FAA999}
+.submitted-correct{border-color:#95E0D9;background:#FBFFFF}
+.submitted-wrong{border-color:#e9b8bf;background:#fffdfd}
+.ans.correct{background:#eafff3;border-color:#168479}
+.ans.wrong{background:#fff0f2;border-color:#b83345}
+.review{
+ margin-top:12px;padding:13px;border:1px solid #f0d0d5;
+ border-left:4px solid var(--bad);border-radius:9px;background:#fffafb;
+ font-size:12px;line-height:1.7
+}
+.review b{color:#242151}
+.review strong{color:var(--good)}
+.evidence{
+ margin-top:9px;padding:10px;border-radius:8px;background:#FEF5EF;
+ border-left:3px solid #F25E56;color:#312C6D
+}
+.explanation{margin-top:9px;padding:10px;background:#FFFAF7;border-radius:8px}
+.transcript-panel{
+ max-width:880px;margin:20px auto;border:1px solid var(--line);
+ border-radius:12px;overflow:hidden
+}
+.transcript-head{
+ padding:13px;background:#FFFBF9;color:#242151;font-size:13px;font-weight:950
+}
+.transcript-body{max-height:540px;overflow:auto;padding:15px}
+.tline{
+ padding:9px 10px;margin-bottom:4px;border-radius:8px;
+ line-height:1.85;font-size:12px;scroll-margin-top:30px
+}
+.tline.focus{background:#fff1a8;box-shadow:0 0 0 3px #f5be2340}
+.tline b{color:var(--purple)}
+mark.answer-word{background:#fff0a3;border-radius:3px;padding:1px 3px;font-weight:900}
+mark.user-highlight{background:#fff29a;cursor:pointer}
+.note-anchor{background:#ffe6a6;border-bottom:2px dotted #e28b19;cursor:pointer}
+.selection-menu{
+ display:none;position:fixed;z-index:90;gap:5px;padding:6px;
+ background:#1F1C45;border-radius:10px;box-shadow:0 12px 30px #19124144
+}
+.selection-menu button{
+ background:white;border:0;border-radius:7px;padding:8px;
+ color:#2C285E;font-size:11px;font-weight:900
+}
+.bottom{
+ position:sticky;bottom:0;z-index:25;display:flex;align-items:center;gap:10px;
+ width:min(1180px,calc(100% - 18px));margin:auto;
+ padding:10px 0;background:#f5f7fbef
+}
+.nav{display:flex;flex-wrap:wrap;gap:5px;flex:1}
+.nav button{
+ width:35px;height:33px;border:1px solid var(--line);background:white;
+ border-radius:7px;font-size:11px;font-weight:900
+}
+.nav button.answered{background:#FEF1E8;border-color:#FCD0C7}
+.nav button.correct{background:#dff0e7;border-color:#88DCD4;color:#126B62}
+.nav button.wrong{background:#f4ddd8;border-color:#f0b5bd;color:#9b2838}
+.btn{
+ padding:11px 15px;border:0;border-radius:9px;
+ background:linear-gradient(100deg,var(--purple),var(--purple2));
+ color:white;font-weight:900
+}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+.start,.overlay{
+ position:fixed;inset:0;z-index:120;display:grid;place-items:center;
+ padding:18px;background:#100c28a6
+}
+.overlay{z-index:110}
+.modal-card{
+ width:min(490px,100%);max-height:88vh;overflow:auto;
+ padding:23px;background:white;border-radius:19px;
+ box-shadow:0 24px 70px #120a5348
+}
+.modal-card h2{margin:8px 0;color:#1F1C45}
+.modal-card p{font-size:12px;color:var(--muted);line-height:1.6}
+.field{margin:12px 0}
+.field label{display:block;margin-bottom:5px;font-size:12px;font-weight:900}
+.field input{width:100%;padding:11px;border:1px solid #D9D7E0;border-radius:9px}
+.score{font-size:38px;font-weight:950;color:#242151;margin:12px 0}
+@media(max-width:800px){
+ .hero{flex-direction:column;align-items:stretch}
+ .progress-wrap{min-width:0}
+ .audio-controls{grid-template-columns:auto auto 1fr auto}
+ .speed,.volume{grid-column:span 2}
+ .paper-inner{padding:14px 9px}
+ .question-block{padding:15px 12px}
+ .flow-option-list{grid-template-columns:1fr}
+ .student{display:none}
+ .brand{font-size:11px}
+ .timer{font-size:15px}
+}
+</style>
+<link rel="stylesheet" href="../../listening-unified-theme.css?v=20261112-01">
+<link rel="stylesheet" href="../../listening-modern-compat.css?v=20261116-v2"><link rel="stylesheet" href="../../listening-learning-tools.css?v=20261116-v6"><link data-sc-site-theme="1" rel="stylesheet" href="../../../../assets/site-electric-blue.css?v=20261118-blue02"></head>
+<body class="listening-unified sc-listening-modern">
+
+<audio id="audio3" preload="metadata" src="./part3.mp3"></audio>
+<audio id="audio4" preload="metadata" src="./part4.mp3"></audio>
+
+<div class="start" id="startModal">
+ <div class="modal-card">
+  <div style="font-size:11px;font-weight:950;color:#FA7A43">LISTENING PRACTICE</div>
+  <h2>Part 3 + 4 · Practice 01</h2>
+  <p>Food Safety & Cruise Ship Industry · Questions 21–40</p>
+  <div class="field">
+   <label for="studentName">Họ và tên</label>
+   <input id="studentName" placeholder="Nguyễn Văn A">
+  </div>
+  <div class="field">
+   <label for="studentClass">Lớp</label>
+   <input id="studentClass" placeholder="11A1">
+  </div>
+  <button class="btn" id="startBtn" style="width:100%">Bắt đầu luyện</button>
+  <p id="startError" style="color:#b83345"></p>
+ </div>
+</div>
+
+<div class="overlay hidden" id="resultModal">
+ <div class="modal-card">
+  <div style="font-size:11px;font-weight:950;color:#FA7A43">PRACTICE RESULT</div>
+  <h2>Listening Part 3 + 4</h2>
+  <p id="resultName"></p>
+  <div class="score" id="resultScore"></div>
+  <p id="resultPercent"></p>
+  <p>Sau khi đóng cửa sổ, hệ thống sẽ chữa những câu chưa đúng và hiển thị transcript.</p>
+  <button class="btn" id="closeResult" style="width:100%">Xem chữa bài</button>
+ </div>
+</div>
+
+<header class="top">
+ <div class="topin">
+  <div style="display:flex;align-items:center;gap:10px">
+   <a class="back" href="../">← Part 3 + 4</a>
+   <div class="brand">🎧 Listening Part 3 + 4 · 01</div>
+  </div>
+  <div class="student" id="studentInfo"></div>
+  <div class="timer" id="timer">00:00</div>
+ </div>
+</header>
+
+<main class="page">
+ <section class="hero">
+  <div>
+   <h1>Listening Part 3 + 4 · Practice 01</h1>
+   <p>Food Safety · Student Project · Cruise Ship Industry</p>
+  </div>
+  <div class="progress-wrap">
+   <div class="progress-row">
+    <span>Tiến độ</span>
+    <span id="progressText">0/20 câu đã trả lời</span>
+   </div>
+   <div class="progress"><i id="progressBar"></i></div>
+  </div>
+ </section>
+
+ <section class="audio-panel">
+  <div class="audio-tabs">
+   <button class="active" id="choose3">🎧 Audio Part 3</button>
+   <button id="choose4">🎧 Audio Part 4</button>
+  </div>
+  <div class="audio-head">
+   <div class="audio-title">
+    <div class="audio-icon">🎧</div>
+    <div>
+     <b id="audioTitle">Audio Part 3</b>
+     <span>Nghe lại, tua và đổi tốc độ tùy ý</span>
+    </div>
+   </div>
+   <div class="audio-time" id="audioTime">00:00 / 00:00</div>
+  </div>
+  <div class="audio-controls">
+   <button class="audio-btn primary" id="playBtn">▶</button>
+   <button class="audio-btn" id="back10">−10s</button>
+   <input class="seek" type="range" min="0" max="100" value="0" step=".1" id="seek">
+   <button class="audio-btn" id="next10">+10s</button>
+   <div class="speed">
+    Tốc độ
+    <select id="speed">
+     <option value=".5">0.5×</option>
+     <option value=".75">0.75×</option>
+     <option value="1" selected>1×</option>
+     <option value="1.25">1.25×</option>
+     <option value="1.5">1.5×</option>
+     <option value="2">2×</option>
+    </select>
+   </div>
+   <div class="volume">
+    Âm lượng
+    <input id="volume" type="range" min="0" max="1" value="1" step=".05">
+   </div>
+  </div>
+  <div class="audio-note">
+   Part 3 và Part 4 sử dụng hai audio riêng nhưng thuộc cùng một bài luyện 20 câu.
+   Khi chuyển Part, audio cũ sẽ tạm dừng.
+  </div>
+ </section>
+
+ <section class="paper">
+  <div class="paper-inner" id="questionsRoot">
+
+   <div class="part-heading" id="part3Heading">PART 3 · QUESTIONS 21–30</div>
+
+   <section class="question-block" id="group21">
+    <div class="question-title">Questions 21 and 22</div>
+    <p class="instruction"><b>Choose TWO letters, A–E.</b></p>
+    <div class="main-question">
+     <span class="qno">21–22</span>
+     Which TWO facts in the sessions on food safety were new information for Nadia and Fergus?
+    </div>
+    <div class="options" data-pair="21-22"></div>
+   </section>
+
+   <section class="question-block" id="group23">
+    <div class="question-title">Questions 23 and 24</div>
+    <p class="instruction"><b>Choose TWO letters, A–E.</b></p>
+    <div class="main-question">
+     <span class="qno">23–24</span>
+     Which TWO features of a project aiming to prevent food fraud impressed Fergus?
+    </div>
+    <div class="options" data-pair="23-24"></div>
+   </section>
+
+   <section class="question-block" id="group25">
+    <div class="question-title">Questions 25 and 26</div>
+    <p class="instruction"><b>Choose TWO letters, A–E.</b></p>
+    <div class="main-question">
+     <span class="qno">25–26</span>
+     Which TWO topics do both students recommend should be included in the course?
+    </div>
+    <div class="options" data-pair="25-26"></div>
+   </section>
+
+   <section class="question-block" id="group27">
+    <div class="question-title">Questions 27–30</div>
+    <p class="instruction">
+     Complete the flow-chart below. Choose FOUR answers from the box and
+     write the correct letter, A–F, next to Questions 27–30.
+    </p>
+    <div class="flow-option-list" id="flowChoices"></div>
+    <h3 style="color:#242151;text-align:center">
+     Student project: developing a new food product
+    </h3>
+    <div class="flow-box" id="flowRoot"></div>
+   </section>
+
+   <div class="part-heading" id="part4Heading">PART 4 · QUESTIONS 31–40</div>
+
+   <section class="question-block" id="group31">
+    <div class="question-title">Questions 31–40</div>
+    <p class="instruction">
+     Complete the notes below.<br>
+     Write <b>ONE WORD ONLY</b> for each answer.
+    </p>
+    <div class="notes">
+     <h2>Challenges facing the cruise ship industry</h2>
+
+     <h3>Problems with overtourism</h3>
+     <ul>
+      <li><input class="ans" id="q31" placeholder="31" aria-label="Answer 31"> is one of the worst problems.</li>
+      <li>A tourist <input class="ans" id="q32" placeholder="32" aria-label="Answer 32"> is being introduced in some cities to reduce numbers, e.g. Barcelona.</li>
+      <li>Bruges: action was taken to limit day trips from the nearby port because the city was becoming a 'theme park' (e.g. many shops were only stocking <input class="ans" id="q33" placeholder="33" aria-label="Answer 33"> and souvenirs).</li>
+      <li>Dubrovnik: limits the number of tourists by managing the <input class="ans" id="q34" placeholder="34" aria-label="Answer 34"> of cruise ship arrivals.</li>
+     </ul>
+
+     <h3>Problems of perception</h3>
+     <ul>
+      <li>Cruises are generally associated with the elderly.</li>
+      <li>There is an assumption about the <input class="ans" id="q35" placeholder="35" aria-label="Answer 35"> of cruises.</li>
+      <li>People think there may be too many <input class="ans" id="q36" placeholder="36" aria-label="Answer 36">.</li>
+     </ul>
+
+     <h3>Solutions</h3>
+     <p>Cruise lines are attracting younger customers by:</p>
+     <ul>
+      <li>becoming more sustainable e.g. using hybrid engines.</li>
+      <li>having a wide range of activities e.g. boxing, <input class="ans" id="q37" placeholder="37" aria-label="Answer 37"> and well-being programmes.</li>
+      <li>offering a diverse selection of food including <input class="ans" id="q38" placeholder="38" aria-label="Answer 38"> options.</li>
+      <li>providing reliable <input class="ans" id="q39" placeholder="39" aria-label="Answer 39">.</li>
+      <li>improving marketing on social media with high quality <input class="ans" id="q40" placeholder="40" aria-label="Answer 40">.</li>
+     </ul>
+    </div>
+   </section>
+
+   <div class="transcript-panel hidden" id="transcriptPanel">
+    <div class="transcript-head">📜 FULL TRANSCRIPT · PART 3</div>
+    <div class="transcript-body" id="transcript3"></div>
+    <div class="transcript-head">📜 FULL TRANSCRIPT · PART 4</div>
+    <div class="transcript-body" id="transcript4"></div>
+   </div>
+  </div>
+ </section>
+</main>
+
+<div class="bottom">
+ <div class="nav" id="nav"></div>
+ <button class="btn" id="submitBtn">Nộp bài</button>
+</div>
+
+<div class="selection-menu" id="selectionMenu">
+ <button id="highlightBtn">Highlight</button>
+ <button id="noteBtn">Ghi chú</button>
+</div>
+
+<script>
+'use strict';
+
+const $=id=>document.getElementById(id);
+const KEY='LISTENING_PART_3_4_PRACTICE_01_V1';
+const LETTERS=['A','B','C','D','E','F'];
+
+const PAIRS={
+ '21-22':{
+  answers:['B','E'],
+  options:[
+   'the amount of plastic in the ocean',
+   'the number of diseases caused by contaminated food',
+   'the amount of food that is wasted',
+   'the number of people who are obese',
+   'the result of treating animals with antibiotics'
+  ],
+  explanation:'Hai thông tin mới là số bệnh do thực phẩm không an toàn và tác động của kháng sinh trong chuỗi thực phẩm.',
+  evidence:'But I hadn’t realised that unsafe food causes more than 200 different diseases. ... I had no idea about that either.'
+ },
+ '23-24':{
+  answers:['C','D'],
+  options:[
+   'the new technology it used',
+   'the publicity it received',
+   'the use of multiple tests on food items',
+   'the variety of dietary requirements included',
+   'the way information was made widely accessible'
+  ],
+  explanation:'Fergus đánh giá cao việc xét đến nhiều nhóm có yêu cầu ăn uống khác nhau và kiểm nghiệm thực phẩm tại nhiều giai đoạn.',
+  evidence:'people with special religious rules, as well as vegetarians and vegans ... these tests were carried out at different stages in the food’s journey'
+ },
+ '25-26':{
+  answers:['A','C'],
+  options:[
+   'sustainable fishing',
+   'targeted nutrition',
+   'global differences in consumption',
+   'sustainable agriculture',
+   'digital technology and food'
+  ],
+  explanation:'Cả hai đồng tình bổ sung ngành thủy sản bền vững và sự đa dạng thói quen ăn uống trên thế giới.',
+  evidence:'the seafood industry, where stocks are in danger of being overexploited ... What about sessions on the variety of food and eating habits around the world?'
+ }
+};
+
+const FLOW_OPTIONS={
+ A:'This was challenging but enjoyable.',
+ B:'This led to some disagreement.',
+ C:'This was easy to decide on.',
+ D:'This was helped by the guidelines provided.',
+ E:'This seemed like an unnecessary stage.',
+ F:'This involved selecting a new ingredient.'
+};
+const FLOW=[
+ {n:27,title:'Initial aim',answer:'C',
+  evidence:'We made up our minds about that pretty quickly.',
+  explanation:'Việc chọn mục tiêu/sản phẩm ban đầu được quyết định nhanh chóng.'},
+ {n:28,title:'Literature review',answer:'D',
+  evidence:'the handout with advice for the project was very useful here.',
+  explanation:'Tài liệu hướng dẫn đã hỗ trợ thực hiện literature review.'},
+ {n:29,title:'Product development',answer:'F',
+  evidence:'We really made the right choice when we finally decided to use jackfruit.',
+  explanation:'Giai đoạn này liên quan đến việc chọn jackfruit làm nguyên liệu mới.'},
+ {n:30,title:'Product production',answer:'A',
+  evidence:'we just moved on and kept adapting it and in the end it turned out fine and we had a lot of fun.',
+  explanation:'Quá trình sản xuất khó nhưng cũng mang lại niềm vui.'}
+];
+
+const WORDS={
+ 31:{answers:['pollution'],explanation:'Pollution là một trong các mối đe dọa lớn nhất.',evidence:'Pollution, for example, is among the greatest threats to many popular tourist destinations.'},
+ 32:{answers:['tax'],explanation:'Barcelona áp dụng khoản thuế đối với khách du lịch bằng tàu biển.',evidence:'Several cities, such as Barcelona, have responded by imposing a tax ...'},
+ 33:{answers:['chocolate'],explanation:'Các cửa hàng bán chocolate và đồ lưu niệm phục vụ du khách.',evidence:'selling chocolate, which Belgium is famous for, and other souvenirs.'},
+ 34:{answers:['timing'],explanation:'Dubrovnik quản lý thời điểm tàu cập cảng.',evidence:'control the timing of all cruise ship entries to the city’s port.'},
+ 35:{answers:['cost'],explanation:'Chi phí là yếu tố khiến nhóm du khách trẻ e ngại.',evidence:'cost is also a major factor in putting younger groups off going on a cruise.'},
+ 36:{answers:['rules'],explanation:'Du khách nghĩ trên tàu có nhiều quy định về ăn mặc và hành vi.',evidence:'cruises have lots of rules about what to wear and how to behave.'},
+ 37:{answers:['diving'],explanation:'Các hoạt động mới bao gồm diving expeditions.',evidence:'most offer diving expeditions.'},
+ 38:{answers:['vegan'],explanation:'Nhà hàng phục vụ những món ăn thuần chay.',evidence:'Vegan dishes are standard, for example.'},
+ 39:{answers:['wifi'],explanation:'Wi-Fi đáng tin cậy giúp khách giữ liên lạc và làm việc.',evidence:'companies have to guarantee wifi that can be relied upon at all times.'},
+ 40:{answers:['videos'],explanation:'Các hãng đầu tư sản xuất video chất lượng cao trên mạng xã hội.',evidence:'produce first rate videos for social media channels.'}
+};
+
+const TRANSCRIPT_3=[
+ ['TUTOR',`Thanks for coming along, Nadia and Fergus. So this is a chance for you to give us some feedback about different aspects of your course. What would you like to begin with?`,[]],
+ ['NADIA',`I've enjoyed the sessions on food safety. There was some information there that I found really surprising, although some was stuff I knew already, like the rise in rates of obesity.`,[]],
+ ['FERGUS',`Yeah, that's been in the news a lot. But I hadn't realised that unsafe food causes more than 200 different diseases.`,[21,22]],
+ ['NADIA',`No, I'd no idea it was that many. And speaking of diseases, I knew resistance to antibiotics is on the increase, but I didn't know why...`,[]],
+ ['FERGUS',`...that it's partly because when animals are treated with antibiotics then consumed by humans, the antibiotics get into the food chain. I had no idea about that either.`,[21,22]],
+ ['NADIA',`Then the sessions provided a lot of information about plastic pollution from food packaging in the ocean, but I think that most of us were already aware of that.`,[]],
+ ['FERGUS',`Yeah. But I thought we could have done more on how much food is thrown away unnecessarily through fear of it being out of date, that was only mentioned in passing.`,[]],
+ ['TUTOR',`OK, I'll bear that in mind. What did you think about the sessions from visiting lecturers, Fergus?`,[]],
+ ['FERGUS',`For me the most interesting one was about that project to prevent companies giving incorrect information to consumers about food.`,[]],
+ ['TUTOR',`Ah, food fraud, yes.`,[]],
+ ['FERGUS',`I thought it was really good to address a problem that's faced by so many different groups – people with special religious rules, as well as vegetarians and vegans.`,[23,24]],
+ ['NADIA',`And those with allergies.`,[]],
+ ['FERGUS',`Yeah. And another thing, we've had effective ways of analysing DNA for some time now and these can easily be applied to analysing food. But what the researchers succeeded in doing was to ensure that these tests were carried out at different stages in the food's journey from the producer to the consumer.`,[23,24]],
+ ['NADIA',`So they knew that the food actually came from the place it was supposed to, and had the ingredients it was meant to.`,[]],
+ ['FERGUS',`Exactly. So customers can be confident about what they buy.`,[]],
+ ['NADIA',`And the researchers had a good system for publicising their findings too.`,[]],
+ ['FERGUS',`Well, I thought there were some problems with that, actually.`,[]],
+ ['TUTOR',`OK. And do you have any recommendations for new topics that we could include in the course?`,[]],
+ ['NADIA',`Well, I'm interested in how crop yields can be increased without damaging the environment.`,[]],
+ ['FERGUS',`But we've already done quite a bit on that – but not so much on the seafood industry, where stocks are in danger of being overexploited as a food source unless we can find ways of keeping stocks up.`,[25,26]],
+ ['NADIA',`Yes, that'd be a good topic. And I'm interested in the idea of a personalised approach to diet, now we have the technology to analyse exactly what individuals need.`,[]],
+ ['FERGUS',`That sounds more like a medical topic than food science.`,[]],
+ ['NADIA',`OK. What about sessions on the variety of food and eating habits around the world? That's very relevant nowadays.`,[25,26]],
+ ['FERGUS',`Yes, I think the whole class would be interested in that.`,[]],
+ ['NADIA',`Then there's technological stuff, things like 3D printing of food and smart packaging.`,[]],
+ ['FERGUS',`Mmm – maybe too specialist.`,[]],
+ ['TUTOR',`Now, I'm particularly interested in your project – the one where you developed a new food product. So talk me through the stages... first you had to decide on your initial aim.`,[]],
+ ['FERGUS',`We decided we wanted to create something people could eat on the go rather than in a restaurant.`,[]],
+ ['NADIA',`Yeah so we chose falafel, which was originally a Middle Eastern snack.`,[]],
+ ['FERGUS',`We made up our minds about that pretty quickly. I know some students found it a lot harder to choose, and wasted a lot of time.`,[27]],
+ ['NADIA',`Then we had to do the literature review. We hadn't done one of these before so the handout with advice for the project was very useful here.`,[28]],
+ ['FERGUS',`Yes, especially the advice on how to present the information. Then product development, actually deciding what we'd use to make the falafel, and for me the interesting thing about that was that we wanted it to be something a bit different from an ordinary falafel.`,[29]],
+ ['NADIA',`We really made the right choice when we finally decided to use jackfruit, even though it wasn't something that either of us had ever tasted before.`,[29]],
+ ['FERGUS',`Yeah, like the name tells you, it's a fruit but actually it's really good in savoury dishes. The product production, working out how to make the falafel, was harder than I expected because I'd never made them before.`,[30]],
+ ['NADIA',`It was mostly trial and error. We started off with the basic recipe and then experimented and when it went wrong...`,[]],
+ ['FERGUS',`...which it did a lot of the time...`,[]],
+ ['NADIA',`...we just moved on and kept adapting it and in the end it turned out fine and we had a lot of fun.`,[30]],
+ ['FERGUS',`We did!`,[]],
+ ['TUTOR',`Thank you. Well, your project was a very good ....`,[]]
+];
+
+const TRANSCRIPT_4=[
+ [`For my presentation today I'm going to talk about some of the issues facing the cruise ship industry and then some ways these can be addressed. The cruise ship industry has partly been responsible for the effects of overtourism in recent decades. Overtourism occurs in places where excessive numbers of tourists cause significant problems. Pollution, for example, is among the greatest threats to many popular tourist destinations.`,[31]],
+ [`Of course, for many places it's a difficult balance to achieve. They want to promote their city or island as a desirable tourist destination, but at the same time, are unable to cope with thousands of cruise ship passengers on a daily basis. The trouble is, excessive tourism is destroying the beauty spots and places of interest that people come to visit. Several cities, such as Barcelona, have responded by imposing a tax which all visitors to the city from cruise ships have to pay. But as it's only a couple of euros, many green campaigners think it won't deter enough people to make any difference.`,[32]],
+ [`Bruges is another city which became impossible to navigate at times because of the huge numbers of cruise passengers arriving on day trips from the port of Zeebrugge. The city was becoming like a 'theme park', with shops only catering for tourists, selling chocolate, which Belgium is famous for, and other souvenirs. The local council took action to limit cruise passengers to a more manageable level.`,[33]],
+ [`Dubrovnik had to limit the numbers of cruise ships after it became extremely popular as a cruise ship destination when it featured in a hugely successful TV series. What it does now is control the timing of all cruise ship entries to the city's port. However, many people feel this measure does not go far enough.`,[34]],
+ [`Cruise ships may be unpopular in some of their destinations but they also have an image problem. They've always been perceived as a safe holiday for the elderly, with not much on offer for families or young couples. A recent survey showed that cost is also a major factor in putting younger groups off going on a cruise. But what they don't realise is that compared to other types of package holidays, cruises can actually be good value, as all activities and drinks are often included. And another perception is that cruises have lots of rules about what to wear and how to behave. But these days, most cruises are no longer very formal and behind the times.`,[35,36]],
+ [`So what solutions are there for cruise lines to overcome some of these problems? How can they appeal to younger customers? Well one selling point is that cruise ships are becoming more sustainable. New ships are built with hybrid engines with large batteries which means ships do not have to keep their engines running while docked.`,[]],
+ [`Cruise lines are also designing ships specially for those in the age range of 21 to 45. The décor in these feels contemporary and there are a range of activities on board that you wouldn't find on a more traditional cruise. There's even a boxing ring on one ship, and most offer diving expeditions. But there's also a huge focus on well-being with a variety of sessions of different kinds.`,[37]],
+ [`Food is always a very important part of any cruise and cruise ships have had to radically update their menus to suit the tastes of their younger customers. Vegan dishes are standard, for example. The restaurants on board have also gone paperless with menus available on screen.`,[38]],
+ [`Unlike older generations who went on cruises largely to get away from everything, younger people expect to be able to keep in touch with friends and family. Many people going on longer cruises also spend time working, so companies have to guarantee wifi that can be relied upon at all times.`,[39]],
+ [`My grandparents used to love looking through cruise brochures, even when they weren't planning on going on a cruise. Until very recently TV ads for cruises always felt dated and aimed at retirees. Cruise lines have been slow to adopt the power of social media but that's all changing. Leading cruise lines now employ top agencies to produce first rate videos for social media channels.`,[40]],
+ [`It will be interesting to see whether ...`,[]]
+];
+
+let state={
+ started:false,
+ name:'',className:'',
+ answers:{},submitted:false,
+ elapsed:0,part:3
+};
+try{
+ const saved=JSON.parse(localStorage.getItem(KEY)||'null');
+ if(saved)state={...state,...saved,answers:saved.answers||{}};
+}catch(e){}
+
+const norm=s=>String(s||'').trim().toLowerCase().replace(/\s+/g,' ');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({
+ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+}[c]));
+const mmss=s=>{
+ s=Math.max(0,Math.floor(Number(s)||0));
+ return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
+};
+function save(){
+ try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}
+}
+
+function groupFor(n){
+ if(n<=22)return '21-22';
+ if(n<=24)return '23-24';
+ if(n<=26)return '25-26';
+ return null;
+}
+function selectedPair(key){
+ const values=[];
+ const [a,b]=key.split('-').map(Number);
+ if(state.answers[a])values.push(state.answers[a]);
+ if(state.answers[b]&&state.answers[b]!==state.answers[a])values.push(state.answers[b]);
+ return values;
+}
+function answerFor(n){return state.answers[n]||''}
+function isCorrect(n){
+ const pair=groupFor(n);
+ if(pair){
+  const [a,b]=pair.split('-').map(Number);
+  const actual=[answerFor(a),answerFor(b)].filter(Boolean);
+  const expected=PAIRS[pair].answers;
+  // Hai vị trí của câu TWO letters được chấm không phụ thuộc thứ tự.
+  return actual.length===2&&actual.includes(expected[n===a?0:1]) ||
+    (actual.length===2&&
+     actual.every(x=>expected.includes(x))&&
+     (n===a||n===b));
+ }
+ if(n<=30)return answerFor(n)===FLOW.find(x=>x.n===n).answer;
+ return WORDS[n].answers.includes(norm(answerFor(n)));
+}
+function score(){
+ let total=0;
+ for(let n=21;n<=40;n++)if(isCorrect(n))total++;
+ return total;
+}
+function answeredCount(){
+ let total=0;
+ for(let n=21;n<=40;n++)if(String(answerFor(n)).trim())total++;
+ return total;
+}
+
+function renderPairs(){
+ Object.entries(PAIRS).forEach(([key,data])=>{
+  const root=document.querySelector(`[data-pair="${key}"]`);
+  const chosen=selectedPair(key);
+  root.innerHTML=data.options.map((text,i)=>{
+   const letter=LETTERS[i];
+   return `<label class="option ${chosen.includes(letter)?'selected':''}">
+    <input type="checkbox" value="${letter}" data-key="${key}"
+      ${chosen.includes(letter)?'checked':''}
+      ${state.submitted?'disabled':''}>
+    <span class="letter">${letter}</span>
+    <span class="option-text">${esc(text)}</span>
+   </label>`;
+  }).join('');
+ });
+}
+
+function renderFlow(){
+ $('flowChoices').innerHTML=Object.entries(FLOW_OPTIONS)
+  .map(([letter,text])=>`<div><b>${letter}</b> &nbsp; ${esc(text)}</div>`).join('');
+ $('flowRoot').innerHTML=FLOW.map((item,i)=>`
+  <div class="flow-step">
+   <div class="stage"><b>${esc(item.title)}</b></div>
+   <select data-flow="${item.n}" aria-label="Answer ${item.n}" ${state.submitted?'disabled':''}>
+    <option value="">${item.n} — Chọn đáp án</option>
+    ${Object.keys(FLOW_OPTIONS).map(letter=>`
+     <option value="${letter}" ${answerFor(item.n)===letter?'selected':''}>
+      ${letter}
+     </option>`).join('')}
+   </select>
+  </div>
+  ${i<3?'<div class="flow-arrow" style="text-align:center">↓</div>':''}
+ `).join('');
+}
+
+function renderWords(){
+ for(let n=31;n<=40;n++){
+  const input=$('q'+n);
+  input.value=answerFor(n);
+  input.disabled=state.submitted;
+  input.classList.remove('correct','wrong');
+  if(state.submitted)input.classList.add(isCorrect(n)?'correct':'wrong');
+ }
+}
+
+function renderNav(){
+ $('nav').innerHTML=Array.from({length:20},(_,i)=>{
+  const n=i+21;
+  const cls=state.submitted?(isCorrect(n)?'correct':'wrong'):
+   (answerFor(n)?'answered':'');
+  return `<button data-jump="${n}" class="${cls}" title="Câu ${n}">${n}</button>`;
+ }).join('');
+}
+
+function updateProgress(){
+ const n=answeredCount();
+ $('progressText').textContent=`${n}/20 câu đã trả lời`;
+ $('progressBar').style.width=(n/20*100)+'%';
+ renderNav();
+ save();
+}
+
+function setPair(key,letter,checked){
+ if(state.submitted)return;
+ let chosen=selectedPair(key);
+ if(checked){
+  if(chosen.length>=2){
+   alert('Chỉ chọn TWO letters cho nhóm câu này.');
+   renderPairs();
+   return;
+  }
+  chosen.push(letter);
+ }else chosen=chosen.filter(x=>x!==letter);
+ const [a,b]=key.split('-').map(Number);
+ state.answers[a]=chosen[0]||'';
+ state.answers[b]=chosen[1]||'';
+ renderPairs();
+ updateProgress();
+}
+
+function transcriptMarkup(text,questionNumbers){
+ let result=esc(text);
+ const terms={
+ 31:'Pollution',32:'tax',33:'chocolate',34:'timing',
+ 35:'cost',36:'rules',37:'diving',38:'Vegan',39:'wifi',40:'videos'
+ };
+ if(state.submitted){
+  for(const n of questionNumbers){
+   if(terms[n]){
+    const re=new RegExp(`\\b(${terms[n]})\\b`,'i');
+    result=result.replace(re,'<mark class="answer-word">$1</mark>');
+   }
+  }
+ }
+ return result;
+}
+function renderTranscript(){
+ $('transcript3').innerHTML=TRANSCRIPT_3.map(([speaker,text,nums],i)=>`
+  <div class="tline" id="line3_${i}" data-questions="${nums.join(',')}">
+    <b>${speaker}:</b> ${transcriptMarkup(text,nums)}
+  </div>`).join('');
+ $('transcript4').innerHTML=TRANSCRIPT_4.map(([text,nums],i)=>`
+  <div class="tline" id="line4_${i}" data-questions="${nums.join(',')}">
+   ${transcriptMarkup(text,nums)}
+  </div>`).join('');
+}
+
+function explanationFor(n){
+ const pair=groupFor(n);
+ if(pair)return PAIRS[pair];
+ if(n<=30)return FLOW.find(x=>x.n===n);
+ return WORDS[n];
+}
+function correctAnswer(n){
+ const pair=groupFor(n);
+ if(pair)return PAIRS[pair].answers.join(', ');
+ if(n<=30)return FLOW.find(x=>x.n===n).answer;
+ return WORDS[n].answers.join(' / ');
+}
+function reviewHTML(n){
+ if(isCorrect(n))return '';
+ const x=explanationFor(n);
+ const user=answerFor(n)||'—';
+ return `<div class="review">
+   <b>Câu ${n} — Chưa đúng</b>
+   <div>Em trả lời: <span style="color:#b83345">${esc(user)}</span></div>
+   <div>Đáp án đúng: <strong>${esc(correctAnswer(n))}</strong></div>
+   <div class="explanation">${esc(x.explanation)}</div>
+   <div class="evidence">${esc(x.evidence)}</div>
+   <button class="audio-btn" data-evidence="${n}" style="margin-top:9px">
+    📜 Xem vị trí trong transcript
+   </button>
+  </div>`;
+}
+function clearReviews(){
+ document.querySelectorAll('.review').forEach(x=>x.remove());
+ document.querySelectorAll('.question-block').forEach(x=>
+  x.classList.remove('submitted-correct','submitted-wrong'));
+}
+function renderReviews(){
+ clearReviews();
+ const groups=[
+  {id:'group21',nums:[21,22]},
+  {id:'group23',nums:[23,24]},
+  {id:'group25',nums:[25,26]},
+  {id:'group27',nums:[27,28,29,30]},
+  {id:'group31',nums:[31,32,33,34,35,36,37,38,39,40]}
+ ];
+ for(const g of groups){
+  const el=$(g.id);
+  const wrong=g.nums.filter(n=>!isCorrect(n));
+  el.classList.add(wrong.length?'submitted-wrong':'submitted-correct');
+  if(wrong.length)el.insertAdjacentHTML('beforeend',wrong.map(reviewHTML).join(''));
+ }
+ $('transcriptPanel').classList.remove('hidden');
+ renderTranscript();
+}
+
+function submit(){
+ if(state.submitted)return;
+ const count=answeredCount();
+ if(count<20&&!confirm(`Mới làm ${count}/20 câu. Vẫn nộp bài?`))return;
+ state.submitted=true;
+ save();
+ renderPairs();
+ renderFlow();
+ renderWords();
+ renderNav();
+ renderReviews();
+ $('submitBtn').disabled=true;
+ $('submitBtn').textContent='Đã nộp bài';
+ $('resultName').textContent=state.name+' · '+state.className;
+ $('resultScore').textContent=score()+' / 20';
+ $('resultPercent').textContent='Tỷ lệ đúng: '+Math.round(score()/20*100)+'%';
+ $('resultModal').classList.remove('hidden');
+ const payload={kind:'Practice',skill:'Listening',title:document.title,exerciseId:'Listening Part 3+4 · 01',path:location.pathname,score:score(),total:20,answers:state.answers,durationSeconds:state.elapsed||0};
+ if(window.SmartcomHistory?.report)window.SmartcomHistory.report(payload);
+ else window.dispatchEvent(new CustomEvent('sc:attempt-completed',{detail:payload}));
+}
+
+const audios={3:$('audio3'),4:$('audio4')};
+let currentAudio=state.part===4?4:3;
+function activeAudio(){return audios[currentAudio]}
+function syncAudio(){
+ const a=activeAudio();
+ $('playBtn').textContent=a.paused?'▶':'Ⅱ';
+ $('audioTime').textContent=mmss(a.currentTime)+' / '+mmss(a.duration);
+ $('seek').value=a.duration?((a.currentTime/a.duration)*100):0;
+}
+function chooseAudio(part){
+ for(const a of Object.values(audios))a.pause();
+ currentAudio=part;
+ state.part=part;
+ $('choose3').classList.toggle('active',part===3);
+ $('choose4').classList.toggle('active',part===4);
+ $('audioTitle').textContent='Audio Part '+part;
+ syncAudio();
+ save();
+}
+$('choose3').onclick=()=>chooseAudio(3);
+$('choose4').onclick=()=>chooseAudio(4);
+$('playBtn').onclick=async()=>{
+ const a=activeAudio();
+ try{
+  if(a.paused)await a.play();else a.pause();
+ }catch(e){
+  alert('Không mở được audio. Kiểm tra file part'+currentAudio+'.mp3 trong cùng thư mục.');
+ }
+ syncAudio();
+};
+$('back10').onclick=()=>{activeAudio().currentTime=Math.max(0,activeAudio().currentTime-10)};
+$('next10').onclick=()=>{
+ const a=activeAudio();a.currentTime=Math.min(a.duration||Infinity,a.currentTime+10);
+};
+$('seek').oninput=e=>{
+ const a=activeAudio();
+ if(a.duration)a.currentTime=a.duration*Number(e.target.value)/100;
+};
+$('speed').onchange=e=>Object.values(audios).forEach(a=>a.playbackRate=Number(e.target.value));
+$('volume').oninput=e=>Object.values(audios).forEach(a=>a.volume=Number(e.target.value));
+for(const a of Object.values(audios)){
+ a.addEventListener('timeupdate',syncAudio);
+ a.addEventListener('loadedmetadata',syncAudio);
+ a.addEventListener('play',syncAudio);
+ a.addEventListener('pause',syncAudio);
+ a.addEventListener('ended',syncAudio);
+}
+
+function focusTranscript(n){
+ const part=n<=30?3:4;
+ if(!state.submitted)return;
+ $('transcriptPanel').classList.remove('hidden');
+ const selector=part===3?'#transcript3 .tline':'#transcript4 .tline';
+ const line=[...document.querySelectorAll(selector)].find(el=>
+  (el.dataset.questions||'').split(',').map(Number).includes(n));
+ if(!line)return;
+ line.scrollIntoView({behavior:'smooth',block:'center'});
+ document.querySelectorAll('.tline.focus').forEach(x=>x.classList.remove('focus'));
+ line.classList.add('focus');
+ setTimeout(()=>line.classList.remove('focus'),3500);
+}
+function jump(n){
+ let target;
+ if(n<=22)target=$('group21');
+ else if(n<=24)target=$('group23');
+ else if(n<=26)target=$('group25');
+ else if(n<=30)target=$('group27');
+ else target=$('q'+n);
+ target?.scrollIntoView({behavior:'smooth',block:'center'});
+ if(n<=30)chooseAudio(3);else chooseAudio(4);
+}
+
+const menu=$('selectionMenu');
+let selectedRange=null;
+function selectionZone(node){
+ const parent=node?.nodeType===1?node:node?.parentElement;
+ return parent?.closest('#questionsRoot');
+}
+document.addEventListener('mouseup',()=>{
+ const s=window.getSelection();
+ if(!s||s.isCollapsed||!s.toString().trim()){
+  menu.style.display='none';return;
+ }
+ const range=s.getRangeAt(0);
+ if(!selectionZone(range.commonAncestorContainer))return;
+ selectedRange=range.cloneRange();
+ const rect=range.getBoundingClientRect();
+ menu.style.left=Math.max(8,Math.min(window.innerWidth-180,rect.left))+'px';
+ menu.style.top=Math.max(8,rect.top-48)+'px';
+ menu.style.display='flex';
+});
+function annotate(kind){
+ if(!selectedRange)return;
+ try{
+  const el=document.createElement(kind==='highlight'?'mark':'span');
+  el.className=kind==='highlight'?'user-highlight':'note-anchor';
+  if(kind==='note'){
+   const note=prompt('Nhập ghi chú:');
+   if(!note)return;
+   el.title=note;
+   el.dataset.note=note;
+  }
+  selectedRange.surroundContents(el);
+ }catch(e){
+  alert('Hãy chọn một đoạn văn bản ngắn, không kéo qua nhiều ô hoặc phần tử.');
+ }
+ menu.style.display='none';
+ window.getSelection()?.removeAllRanges();
+ selectedRange=null;
+}
+$('highlightBtn').onmousedown=e=>e.preventDefault();
+$('noteBtn').onmousedown=e=>e.preventDefault();
+$('highlightBtn').onclick=()=>annotate('highlight');
+$('noteBtn').onclick=()=>annotate('note');
+
+$('questionsRoot').addEventListener('change',e=>{
+ const input=e.target;
+ if(input.matches('[data-key]')){
+  setPair(input.dataset.key,input.value,input.checked);
+ }else if(input.matches('[data-flow]')){
+  state.answers[input.dataset.flow]=input.value;
+  updateProgress();
+ }
+});
+for(let n=31;n<=40;n++){
+ $('q'+n).addEventListener('input',e=>{
+  state.answers[n]=e.target.value;
+  updateProgress();
+ });
+ $('q'+n).addEventListener('keydown',e=>{
+  if(e.key==='Enter'&&n<40){
+   e.preventDefault();$('q'+(n+1)).focus();
+  }
+ });
+}
+
+document.addEventListener('click',e=>{
+ const nav=e.target.closest('[data-jump]');
+ if(nav){jump(Number(nav.dataset.jump));return}
+ const evidence=e.target.closest('[data-evidence]');
+ if(evidence){focusTranscript(Number(evidence.dataset.evidence));return}
+ const mark=e.target.closest('.note-anchor');
+ if(mark){
+  const newNote=prompt('Sửa ghi chú:',mark.dataset.note||'');
+  if(newNote!==null){mark.dataset.note=newNote;mark.title=newNote}
+ }
+});
+
+$('startBtn').onclick=()=>{
+ const name=$('studentName').value.trim();
+ const className=$('studentClass').value.trim();
+ if(!name||!className){
+  $('startError').textContent='Vui lòng nhập đầy đủ họ tên và lớp.';
+  return;
+ }
+ state.started=true;
+ state.name=name;state.className=className;
+ $('startModal').classList.add('hidden');
+ $('studentInfo').textContent=name+' · '+className;
+ try{
+  localStorage.setItem('IELTS_PRACTICE_STUDENT',JSON.stringify({name,className}));
+ }catch(e){}
+ save();
+};
+$('submitBtn').onclick=submit;
+$('closeResult').onclick=()=>{
+ $('resultModal').classList.add('hidden');
+ const firstWrong=Array.from({length:20},(_,i)=>i+21).find(n=>!isCorrect(n));
+ if(firstWrong)jump(firstWrong);
+};
+
+function initialize(){
+ renderPairs();
+ renderFlow();
+ renderWords();
+ renderTranscript();
+ updateProgress();
+ chooseAudio(currentAudio);
+ $('timer').textContent=mmss(state.elapsed);
+ $('studentName').value=state.name;
+ $('studentClass').value=state.className;
+ if(state.started){
+  $('startModal').classList.add('hidden');
+  $('studentInfo').textContent=state.name+' · '+state.className;
+ }
+ if(state.submitted){
+  $('submitBtn').disabled=true;
+  $('submitBtn').textContent='Đã nộp bài';
+  renderReviews();
+ }
+ setInterval(()=>{
+  if(!state.started||state.submitted)return;
+  state.elapsed++;
+  $('timer').textContent=mmss(state.elapsed);
+  if(state.elapsed%5===0)save();
+ },1000);
+}
+initialize();
+</script>
+<script src="../../listening-unified-layout.js?v=20261112-v1"></script>
+<script src="../../listening-learning-tools.js?v=20261116-v6"></script><script>/* Reuse portal student profile; no duplicate start form. */(function(){try{var p=JSON.parse(localStorage.getItem('IELTS_PRACTICE_STUDENT')||'null');if(!p||!p.name||!p.className)return;var a=document.getElementById('studentName'),b=document.getElementById('studentClass'),modal=document.getElementById('startModal'),start=document.getElementById('startBtn');if(!a||!b||!modal||!start||modal.classList.contains('hidden'))return;a.value=p.name;b.value=p.className;start.click()}catch(e){console.warn('Listening student restore:',e)}})();</script><script src="../../../../Practice/shared/attempt-history.js?v=20261120-unified04"></script>
+<script src="../../../../Practice/shared/smartcom-ui.js?v=20261203-interior-all01"></script>
+</body>
+</html>

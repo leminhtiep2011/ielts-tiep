@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><script src="../assets/tiep-core.js?v=1"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#FEF7F3">
+<title>Thử thách hàng ngày · Tiep</title>
+<link rel="stylesheet" href="./daily.css?v=20261216-01">
+</head>
+<body>
+<header class="daily-topbar">
+ <a class="daily-brand" href="../"><span class="brand-mark">T</span><span><b>TIEP</b><small>HỌC TIẾNG ANH MỖI NGÀY</small></span></a>
+ <div class="daily-user"><span class="user-dot"></span><span id="student-label">Nhà học tập</span><a href="../">Trang chủ ↗</a></div>
+</header>
+<main class="daily-main">
+ <section class="daily-hero">
+  <div class="hero-decor decor-one"></div><div class="hero-decor decor-two"></div><div class="hero-decor decor-three"></div>
+  <div class="daily-hero-copy">
+   <span class="daily-kicker">✦ DAILY CHALLENGE</span>
+   <h1>Thử thách <em>hôm nay!</em></h1>
+   <p>Mỗi ngày một chút từ vựng. Ôn tập ngắn, nhớ lâu hơn và xây dựng thói quen học tiếng Anh đều đặn.</p>
+   <div class="hero-meta"><span id="today-date">Hôm nay</span><span>·</span><span>10 câu hỏi / ngày</span><span>·</span><span>5 ngày liên tiếp</span></div>
+  </div>
+  <div class="daily-hero-streak">
+   <div class="streak-flame">🔥</div>
+   <span>YOUR DAILY STREAK</span>
+   <strong id="streak-number">0 <small>ngày</small></strong>
+   <p id="streak-caption">Bắt đầu chuỗi học tập hôm nay.</p>
+   <div class="streak-meter"><i id="streak-meter-fill"></i></div>
+   <b>Mục tiêu 5 ngày</b>
+  </div>
+ </section>
+
+ <section class="week-card" aria-label="Tiến độ 5 ngày">
+  <div class="week-card-heading"><div><span class="section-kicker">KEEP YOUR MOMENTUM</span><h2>Chuỗi học tập 5 ngày</h2></div><span class="week-hint" id="week-hint">Hoàn thành Daily Quiz để đánh dấu hôm nay.</span></div>
+  <div class="week-days" id="week-days"></div>
+ </section>
+
+ <section class="daily-home" id="daily-home">
+  <div class="section-heading"><div><span class="section-kicker">CHOOSE YOUR ACTIVITY</span><h2>Hôm nay bạn muốn học gì?</h2><p>Hai hoạt động ngắn, có thể hoàn thành trong vài phút.</p></div><div class="today-best" id="today-best">Chưa làm thử thách hôm nay</div></div>
+  <div class="activity-grid">
+   <article class="activity-card flash-card">
+    <div class="activity-icon">🃏</div><span class="activity-label">REMEMBER WORDS</span>
+    <h3>Flashcards</h3><p>Lật thẻ để xem nghĩa, cách phát âm và ví dụ. Có thể ôn thêm những từ đã lưu trong Sổ tay từ vựng.</p>
+    <div class="activity-tags"><span>📖 10 từ hôm nay</span><span>🔊 Nghe phát âm</span><span>⭐ Đánh dấu đã thuộc</span></div>
+    <button id="open-flashcards" class="activity-button">Bắt đầu Flashcards →</button>
+   </article>
+   <article class="activity-card quiz-card-home">
+    <div class="activity-icon">⚡</div><span class="activity-label">TEST YOUR KNOWLEDGE</span>
+    <h3>Daily Quiz</h3><p>10 câu hỏi trắc nghiệm được thay đổi mỗi ngày. Xem giải thích ngay sau mỗi câu và lưu kết quả tốt nhất.</p>
+    <div class="activity-tags"><span>📝 10 câu hỏi</span><span>⏱️ 3–5 phút</span><span>🔥 Tính chuỗi 5 ngày</span></div>
+    <button id="open-quiz" class="activity-button">Làm Daily Quiz →</button>
+   </article>
+  </div>
+  <p class="local-note">Tiến độ thử thách được lưu trên trình duyệt và thiết bị hiện tại. Khi đổi thiết bị, dữ liệu này chưa tự đồng bộ.</p>
+ </section>
+
+ <section class="activity-view" id="flash-view" hidden>
+  <div class="view-heading"><button class="back-button" data-back>← Thử thách hôm nay</button><span class="section-kicker">FLASHCARDS</span></div>
+  <div class="flash-layout">
+   <div class="flash-info"><span class="section-kicker">WORD REVIEW</span><h2>Ghi nhớ từng từ</h2><p>Thử tự đoán nghĩa trước khi lật thẻ. Nhấn biểu tượng loa để nghe cách phát âm tiếng Anh.</p><div class="flash-counter"><strong id="flash-count">1 / 10</strong><span id="flash-known-count">0 từ đã thuộc</span></div><div class="flash-progress"><i id="flash-progress-fill"></i></div></div>
+   <div class="flash-stage">
+    <button id="flash-speak" class="speak-button" type="button" aria-label="Nghe phát âm">🔊</button>
+    <button id="flash-card" class="flash-card-face" type="button" aria-label="Lật thẻ từ vựng">
+     <span class="flash-card-top" id="flash-card-top">TỪ VỰNG HÔM NAY</span>
+     <strong id="flash-word">affordable</strong>
+     <span id="flash-pron" class="flash-pron">/əˈfɔːdəbl/</span>
+     <span id="flash-pos" class="flash-pos">adjective</span>
+     <span id="flash-divider" class="flash-divider"></span>
+     <span id="flash-meaning" class="flash-meaning" hidden>có giá phải chăng</span>
+     <span id="flash-example" class="flash-example" hidden>This area offers affordable housing.</span>
+     <span id="flash-tap-hint" class="flash-tap-hint">Chạm để xem nghĩa →</span>
+    </button>
+    <div class="flash-controls"><button type="button" id="flash-prev" class="ghost-button">← Trước</button><button type="button" id="flash-known" class="known-button">✓ Đã thuộc</button><button type="button" id="flash-next" class="ghost-button">Tiếp →</button></div>
+   </div>
+  </div>
+ </section>
+
+ <section class="activity-view" id="quiz-view" hidden>
+  <div class="view-heading"><button class="back-button" data-back>← Thử thách hôm nay</button><span class="section-kicker">DAILY QUIZ · 10 QUESTIONS</span></div>
+  <div class="quiz-shell">
+   <div class="quiz-topline"><div><span class="section-kicker">TODAY'S VOCABULARY</span><h2>Kiểm tra nhanh kiến thức</h2></div><strong id="quiz-progress-label">Câu 1 / 10</strong></div>
+   <div class="quiz-progress"><i id="quiz-progress-fill"></i></div>
+   <div class="quiz-question"><span id="quiz-topic" class="quiz-topic">VOCABULARY</span><h3 id="quiz-prompt">What does “affordable” mean?</h3><p id="quiz-example" class="quiz-example"></p></div>
+   <div class="quiz-options" id="quiz-options"></div>
+   <div class="quiz-feedback" id="quiz-feedback" hidden><strong id="feedback-title"></strong><p id="feedback-copy"></p></div>
+   <div class="quiz-bottom"><span id="quiz-score-live">Đúng: 0</span><button type="button" id="quiz-next" class="activity-button" disabled>Câu tiếp theo →</button></div>
+  </div>
+ </section>
+
+ <section class="activity-view" id="done-view" hidden>
+  <div class="done-card"><div class="done-medal">🏆</div><span class="section-kicker">DAILY CHALLENGE COMPLETE</span><h2>Hoàn thành thử thách hôm nay!</h2><p id="done-message">Bạn đã hoàn thành 10 câu hỏi.</p><div class="done-score"><strong id="done-score">0/10</strong><span>Điểm hôm nay</span></div><div class="done-best" id="done-best">Điểm tốt nhất: 0/10</div><div class="done-actions"><button type="button" id="review-answers" class="ghost-button">Ôn lại Flashcards</button><button type="button" id="finish-home" class="activity-button">Quay lại thử thách →</button></div></div>
+ </section>
+ <footer class="daily-footer"><a href="../">Tiep</a><span>Học đều mỗi ngày, tiến bộ từng bước.</span></footer>
+</main>
+<script defer src="./app.js?v=20261216-01"></script>
+</body></html>

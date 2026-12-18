@@ -1,0 +1,19 @@
+/* One consistent green/mint identity for the entire Foundations folder tree. */
+html body.sc-foundation-green-theme{--fg-primary:#247A72;--fg-deep:#195E57;--fg-muted:#526f68;--fg-soft:#e1f5eb;--fg-border:#D0F1EE;background:radial-gradient(ellipse at 0 0,#DFF6F4,transparent 55%),radial-gradient(ellipse at 100% 0,#FEF1E8,transparent 50%),#F3FCFB!important;color:#195751!important}
+html body.sc-foundation-green-theme :is(header,.topbar,.page-header){background:rgba(255,255,255,.94)!important;border-color:var(--fg-border)!important;color:var(--fg-deep)!important}
+html body.sc-foundation-green-theme :is(header a,.back,.return,.breadcrumb a){color:var(--fg-primary)!important}
+html body.sc-foundation-green-theme main :is(.hero,.pre-hero,.lesson-hero,.page-hero){background:linear-gradient(115deg,#fff 20%,#e8f8ef 75%,#FEF2EA)!important;border:1px solid var(--fg-border)!important;border-radius:24px!important;box-shadow:0 8px 24px #276d5010!important;color:var(--fg-deep)!important}
+html body.sc-foundation-green-theme main :is(.hero,.pre-hero,.lesson-hero,.page-hero) :is(h1,h2,strong){color:var(--fg-deep)!important}
+html body.sc-foundation-green-theme main :is(.hero,.pre-hero,.lesson-hero,.page-hero) p{color:var(--fg-muted)!important}
+html body.sc-foundation-green-theme main :is(h1,h2,h3,.section-title,.heading){color:var(--fg-deep)!important}
+html body.sc-foundation-green-theme main :is(.card,.panel,.lesson,.topic-card,.task-card,.question-card,.content-card,.practice-card,.read-card,.unit-card,.step-card){background:#fff!important;border-color:var(--fg-border)!important;border-radius:19px!important;box-shadow:0 5px 0 #b8dfcf45,0 9px 24px #275e490a!important}
+html body.sc-foundation-green-theme main :is(.card,.panel,.lesson,.topic-card,.task-card,.question-card,.content-card,.practice-card,.read-card,.unit-card,.step-card) :is(h2,h3,strong,b){color:var(--fg-deep)!important}
+html body.sc-foundation-green-theme main :is(.card,.panel,.lesson,.topic-card,.task-card,.question-card,.content-card,.practice-card,.read-card,.unit-card,.step-card) p{color:var(--fg-muted)!important}
+html body.sc-foundation-green-theme main :is(.tag,.pill,.badge,.chip,.step,.pre-tag,.go){background:var(--fg-soft)!important;color:#176A62!important;border-color:#C6EEEA!important}
+html body.sc-foundation-green-theme main :is(button,.button,a.button,.primary,[type=submit]){border-radius:11px!important}
+html body.sc-foundation-green-theme main :is(button.primary,.button.primary,.primary,[type=submit]){background:linear-gradient(135deg,#21867C,#35B6A9)!important;border-color:#21867C!important;color:#fff!important;box-shadow:0 5px 12px #21866e20!important}
+html body.sc-foundation-green-theme main :is(input,select,textarea){border-color:#C6EEEA!important;border-radius:11px!important}
+html body.sc-foundation-green-theme main :is(input,select,textarea):focus{outline:2px solid #65D2C7!important;border-color:#35B6A9!important}
+html body.sc-foundation-green-theme main :is(.ico,.icon,.pre-icon,.topic-icon){background:linear-gradient(145deg,#f5fffa,#D7F3F0)!important;color:#26877D!important;border-radius:15px!important}
+html body.sc-foundation-green-theme main a:hover{border-color:#8FDFD7}
+@media(prefers-reduced-motion:reduce){html body.sc-foundation-green-theme *{scroll-behavior:auto!important;transition:none!important}}

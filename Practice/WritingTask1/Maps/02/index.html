@@ -1,0 +1,378 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><script src="../../../../assets/tiep-core.js?v=1"></script><meta name="viewport" content="width=device-width,initial-scale=1"><title>Maps 02 · Brookside (2000–2009)</title><style>
+:root{--ink:#1F1C45;--muted:#6C6784;--border:#FDEADD;--purple:#F2544C}*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,Arial,sans-serif;color:#22203B;background:linear-gradient(120deg,#FFFBF8,#FEF7F3)}header{position:sticky;top:0;z-index:9;background:#ffffffee;border-bottom:1px solid var(--border);padding:13px max(16px,calc((100% - 1280px)/2));display:flex;justify-content:space-between;align-items:center;gap:12px}header a{color:#312C6D;text-decoration:none;font-weight:800;font-size:13px}.shell{max-width:1280px;margin:auto;padding:26px 14px 70px}.hero,.pane{background:white;border:1px solid var(--border);border-radius:22px;padding:22px;box-shadow:0 10px 24px #2b24520a}.hero{background:linear-gradient(105deg,#fff,#FEF6F0,#FEF6F0);margin-bottom:16px}.hero h1{margin:7px 0 6px;color:var(--ink);font-size:clamp(25px,3vw,34px)}.tag{font-size:11px;color:var(--purple);font-weight:900;letter-spacing:.08em}p{line-height:1.65}.muted,small{color:var(--muted)}.layout{display:grid;grid-template-columns:minmax(0,1.07fr) minmax(0,0.93fr);gap:16px;align-items:start}.sticky{position:sticky;top:83px}.map{display:block;width:100%;max-height:none;object-fit:contain;background:white;border:1px solid var(--border);border-radius:12px;cursor:zoom-in}.nav{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:15px}.nav button{flex:1;min-width:115px}.pane h2{color:var(--ink);margin-top:0}.card{background:#FFFCFA;border:1px solid #FDEADD;border-radius:13px;padding:14px;margin:12px 0}.pill{border-radius:999px;padding:5px 9px;font-size:11px;font-weight:900;color:#FA763D;background:#FEF2EA}button{border:1px solid #FCDFC8;background:white;border-radius:9px;padding:10px 12px;cursor:pointer;font-weight:750;color:#312C6D}button.primary,.nav button.active{background:var(--purple);color:white;border-color:var(--purple)}button:disabled{opacity:.46;cursor:not-allowed}button:hover:not(:disabled){filter:brightness(.96)}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:12px 0}.row>*{flex-shrink:0}.vocab{display:grid;gap:8px}.word{background:#fff;border:1px solid #FDEADD;border-radius:12px;padding:12px}.word strong{color:#262254}.word em{display:block;color:#6C6784;font-style:normal;font-size:13px;margin-top:5px}.q{border:1px solid #FDEADD;border-radius:12px;margin:10px 0;padding:12px}.q legend{font-weight:800}.q label{display:block;padding:6px;border-radius:7px;font-size:14px;cursor:pointer}.q label:hover{background:#FEF4EE}.status{padding:10px 12px;background:#FEF7F3;border-radius:9px;margin:10px 0}.success{background:#E6F8F6;color:#176059}.error{background:#fff0f0;color:#912b39}textarea{width:100%;padding:13px;font:inherit;line-height:1.65;border:1px solid #FBBDB1;border-radius:11px;resize:vertical;min-height:155px}textarea:focus{outline:2px solid #FAAA9A}.hidden{display:none}.criteria{margin:10px 0 14px;padding-left:20px}.criteria li{margin:5px 0}details{border:1px solid #FDEADD;border-radius:10px;padding:11px;margin-top:12px}summary{cursor:pointer;font-weight:800}.progress{height:7px;border-radius:99px;background:#FDEADD;overflow:hidden;margin-top:13px}.progress div{height:100%;background:#F25E56;transition:width .2s}.lightbox{position:fixed;inset:0;z-index:100;display:none;background:#000c;overflow:auto;padding:30px 10px}.lightbox.show{display:grid;place-items:center}.lightbox img{max-width:95vw;max-height:none;background:white}.lightbox button{position:fixed;right:15px;top:12px;z-index:101}@media(max-width:850px){.layout{grid-template-columns:1fr}.sticky{position:static}.nav button{min-width:105px}.hero,.pane{padding:15px}header{position:static}}
+/* Common navigation across Maps 01–06 */
+.maps-header{position:sticky;top:0;z-index:90;width:100%;padding:0 20px;background:rgba(255,255,255,.96);border-bottom:1px solid #FDEADD;backdrop-filter:blur(12px)}
+.maps-header-inner{max-width:1280px;margin:auto;min-height:72px;display:flex;justify-content:space-between;align-items:center;gap:14px}
+.maps-brand{font-size:16px;font-weight:850;line-height:1.4;color:#1F1C45!important;text-decoration:none!important}
+.maps-brand span{font-size:13px;font-weight:700;color:#6F6A87}
+.maps-back{display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;padding:10px 16px;border:1px solid #FDEADD;border-radius:12px;background:#fff;color:#242151!important;font-size:13px;font-weight:850;text-decoration:none!important;min-height:42px}
+.maps-back:hover{border-color:#FAC49A;background:#FFFAF7}
+@media(max-width:640px){.maps-header{padding:0 12px}.maps-header-inner{min-height:60px}.maps-brand{font-size:13px}.maps-brand span{display:none}.maps-back{font-size:12px;padding:8px 11px}}
+@media(min-width:851px){.layout>.sticky{min-width:0}.layout>.pane{min-width:0}.map{height:auto;max-height:none}}
+
+.review-box{background:#FFFAF7;border:1px solid #FDEADD;border-radius:12px;margin:12px 0;padding:12px 16px;font-size:13px;line-height:1.65}.review-box p{margin:5px 0}.quiz-choice-saved{border-color:#F36159!important;background:#FEF6F1}.map-quiz-card{border:1px solid #FDEADD;border-radius:13px;padding:14px;margin:12px 0}.map-quiz-card label{display:block;margin:9px 0}.tense-box{background:#FEF8F4;padding:14px;border-radius:12px;margin:12px 0}.map-note{font-size:12px;color:#736E8A}.lesson-action{margin:10px 0;display:flex;gap:9px;flex-wrap:wrap}
+/* Free Maps writing assistant */
+.assistant-panel{margin:20px 0;padding:20px;border:1px solid #FDEADD;border-radius:17px;background:#FFFDFB}.assistant-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}.assistant-tabs button.active{background:#FA7E49;color:white;border-color:#FA7E49}.assistant-output{white-space:pre-wrap;background:white;padding:17px;border:1px solid #FDEADD;border-radius:12px;line-height:1.8;min-height:110px}.assistant-explain{font-size:13px;color:#6E6985}.inline-review{margin:12px 0;padding:13px;border:1px solid #FDEADD;border-radius:12px;background:#FFFCFA}.inline-review p{margin:7px 0}.lesson-notes{background:#FFFCFA;border:1px solid #FDEADD;border-radius:14px;padding:14px;max-height:65vh;overflow-y:auto;position:sticky;top:80px}.lesson-notes h4{margin:0 0 6px}.lesson-notes ul{padding-left:20px;margin:7px 0}.writing-columns{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(230px,0.85fr);gap:15px;align-items:start}.writing-columns .write-col{min-width:0}.quiz-result{font-size:12px;display:block;margin:5px 0 10px;padding:7px 10px;border-radius:8px;background:#FEF6F1}.quiz-result.bad{background:#fff2ef}.map-tools{display:flex;justify-content:flex-end;gap:8px;margin-top:10px}@media(max-width:900px){.writing-columns{grid-template-columns:1fr}.lesson-notes{position:static;max-height:230px}}
+
+/* Fixed independent scrolling for the left map, consistent with Maps 01 */
+@media (min-width:851px){
+ .layout>.pane.sticky{position:sticky;top:83px;height:calc(100dvh - 100px);max-height:calc(100dvh - 100px);overflow-y:auto;overscroll-behavior-y:contain;scrollbar-gutter:stable;scroll-behavior:smooth;min-height:0}
+ .layout>.pane.sticky .map{height:auto;max-height:none;width:100%;object-fit:contain}
+}
+@media (max-width:850px){
+ .layout>.pane.sticky{position:relative;top:auto;max-height:65dvh;overflow-y:auto;overscroll-behavior-y:contain;scrollbar-gutter:stable}
+}
+
+/* ===== MATCH MAPS 01: left map scroll panel ===== */
+.layout{grid-template-columns:minmax(0,1.07fr) minmax(0,.93fr);align-items:start}
+.layout > .pane.sticky{
+  min-width:0;box-sizing:border-box;
+  overflow-x:hidden;overflow-y:auto;
+  overscroll-behavior-y:contain;
+  scrollbar-gutter:stable;
+  scrollbar-width:thin;
+  scrollbar-color:#FAA897 #FEF5EF;
+  scroll-behavior:smooth;
+}
+.layout > .pane.sticky::-webkit-scrollbar{width:9px}
+.layout > .pane.sticky::-webkit-scrollbar-track{background:#FEF5EF;border-radius:12px}
+.layout > .pane.sticky::-webkit-scrollbar-thumb{background:#FAA897;border-radius:12px;border:2px solid #FEF5EF}
+.layout > .pane.sticky img.map{
+  display:block;box-sizing:border-box;
+  width:100%;max-width:100%;min-width:0;
+  height:auto!important;max-height:none!important;
+  object-fit:contain;object-position:center;
+}
+.layout > .pane.sticky p{max-width:100%;min-width:0}
+@media(min-width:851px){
+ .layout > .pane.sticky{
+   position:sticky;top:72px;
+   height:auto;min-height:0;
+   max-height:calc(100dvh - 88px);
+ }
+}
+@media(max-width:850px){
+ .layout{grid-template-columns:1fr}
+ .layout > .pane.sticky{
+   position:relative;top:auto;height:auto;
+   max-height:65dvh;
+ }
+}
+
+</style></head><body><!-- unified maps header --><header class="maps-header"><div class="maps-header-inner"><a class="maps-brand" href="../../../">🎯 Kho Luyện Tập <span>/ Writing Task 1 / Maps</span></a><a class="maps-back" href="../">← Danh sách Maps</a></div></header><div class="shell"><div class="hero"><span class="tag">MAPS · BÀI 02</span><h1>Brookside (2000–2009)</h1><div class="progress"><div id="progressbar"></div></div></div><div class="layout"><div class="pane sticky"><b>🗺️ Đề bài</b><p>The maps show the changes to Brookside between 2000 and 2009.</p><small>Summarise the information by selecting and reporting the main features, and make comparisons where relevant.</small><p><img class="map" src="./Brookside-map.svg?v=20261204" alt="Map diagram for Brookside" onclick="openMap()"></p><small>Nhấn vào bản đồ để phóng to.</small></div><div class="pane"><div class="nav" id="stepnav"></div><div id="page"></div></div></div></div><div class="lightbox" id="zoom" onclick="closeMap()"><button onclick="closeMap()">Đóng ✕</button><img src="./Brookside-map.svg?v=20261204" alt="Enlarged map"></div><script>
+const LESSON={"n": 2, "name": "Brookside (2000–2009)", "short": "Brookside", "prompt": "The maps show the changes to Brookside between 2000 and 2009.", "unchanged": ["River", "School", "Green reserve (partly retained)", "Northern housing area"], "changes": ["Old storage yards → parking area / office block", "Heritage quarter → college campus", "Culture hub → cinema complex", "Western housing area → retail centre", "Southern housing area removed", "Industrial zone expanded", "Lake → smaller pond"], "intro": "The two maps illustrate how Brookside changed between 2000 and 2009.", "overview": "Overall, Brookside underwent extensive redevelopment, with a number of public and commercial facilities replacing older areas. The industrial zone also expanded considerably, whereas the river and school remained in place.", "body1": "In 2000, Brookside contained housing areas in the north-west, west and south. Old storage yards and the heritage quarter stood near the northern residential neighbourhood, while an culture hub and a school were located further south. Green reserve, including a lake, occupied the eastern side, and an industrial zone was situated in the south-east.", "body2": "By 2009, the old storage yards had been replaced by a parking area and office block, and a college campus had taken the place of the heritage quarter. The culture hub had become a cinema complex, while the western housing area had been converted into a retail centre. The southern housing area had disappeared and the industrial zone had expanded significantly. The lake had become a smaller pond, although part of the green reserve, the school and the river remained.", "vocabulary": [[["show", "illustrate", "Diễn đạt lại động từ mô tả sơ đồ"], ["changes", "transformations", "Các thay đổi theo thời gian"], ["the maps below", "the two maps", "Chỉ hai bản đồ được cung cấp"], ["from ... to ...", "between ... and ...", "Cách diễn đạt khoảng thời gian"], ["between 2000 and 2009", "over the nine-year period", "Không đổi năm thành 20 năm"], ["Brookside", "the Brookside area", "Tên địa danh"]], [["underwent redevelopment", "trải qua quá trình tái phát triển", "Dùng cho Overview"], ["remained unchanged", "vẫn không thay đổi", "Nhấn mạnh đặc điểm giữ nguyên"], ["was replaced by", "được thay thế bằng", "Đặc điểm cũ thành công trình mới"], ["new facilities", "cơ sở vật chất mới", "Khái quát các công trình được bổ sung"], ["redevelopment", "tái phát triển", "Mô tả nhiều công trình mới"], ["expanded considerably", "mở rộng đáng kể", "Dùng cho industrial zone"]], [["was situated", "được đặt tại", "Mô tả vị trí quá khứ"], ["to the north of", "về phía bắc của", "Vị trí tương đối"], ["along", "dọc theo", "Mô tả vị trí đường, sông"], ["occupied", "chiếm vị trí", "Mô tả công trình và đất"], ["old storage yards", "nhà kho bỏ hoang", "Ở phía bắc"], ["green reserve", "khu rừng", "Phía đông"]], [["has been converted into", "đã được chuyển đổi thành", "Mô tả công năng thay đổi"], ["has been constructed", "đã được xây dựng", "Thêm công trình mới"], ["has been removed", "đã bị loại bỏ", "Loại bỏ đặc điểm cũ"], ["while", "trong khi", "Nối hai thay đổi tương phản"], ["gave way to", "nhường chỗ cho", "Dùng khi bị thay thế"], ["industrial zone", "khu công nghiệp", "Mở rộng đáng kể"]]]};
+const KEY='IELTS_MAPS_LESSON_'+LESSON.n+'_V3';
+let state={answers:{},passed:{},step:0,phase:{}};
+try{const old=JSON.parse(localStorage.getItem(KEY)||'{}');state={...state,...old,answers:old.answers||{},passed:old.passed||{},phase:old.phase||{}}}catch(e){}
+const names=['Phân tích','Introduction','Overview','Body 1','Body 2','Bài hoàn chỉnh'];
+const $=x=>document.getElementById(x);
+function save(){localStorage.setItem(KEY,JSON.stringify(state))}
+function escapeHTML(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function go(n){state.step=n;save();render();window.scrollTo({top:0,behavior:'smooth'})}
+function vocab(n){return LESSON.vocabulary[n-1]}
+function stage(n){return state.phase[n]||'learn'}
+function setStage(n,x){state.phase[n]=x;save();render()}
+function next(n){if(n===5)return;go(n+1)}
+function render(){
+ $('stepnav').innerHTML=names.map((s,i)=>`<button class="${state.step===i?'active':''}" onclick="go(${i})">${i}. ${s}${state.passed[i]?' ✓':''}</button>`).join('');
+ $('progressbar').style.width=(Object.keys(state.passed).length/4*100)+'%';
+ $('page').innerHTML=state.step===0?analysis():state.step===5?final():lesson(state.step);
+ document.querySelectorAll('textarea[data-answer]').forEach(el=>{el.value=state.answers[el.dataset.answer]||'';el.addEventListener('input',()=>{state.answers[el.dataset.answer]=el.value;save();updateCount(el)}) ; updateCount(el)});
+}
+function analysis(){return `<h2>Bước 1 · Phân tích bản đồ</h2><p>Quan sát hai thời điểm và phân nhóm thông tin trước khi viết. Không tự suy diễn sự thay đổi không thể hiện trên bản đồ.</p><div class="card"><h3>Những gì giữ nguyên?</h3><ul>${LESSON.unchanged.map(x=>`<li>${escapeHTML(x)}</li>`).join('')}</ul></div><div class="card"><h3>Những gì thay đổi?</h3><ul>${LESSON.changes.map(x=>`<li>${escapeHTML(x)}</li>`).join('')}</ul></div><p class="muted">Hãy thử tự xác định từng vị trí trên bản đồ, sau đó chuyển sang Introduction.</p><button class="primary" onclick="next(0)">Tiếp tục học Introduction →</button>`}
+function lesson(n){const part=names[n],phase=stage(n),rows=vocab(n),prompt=n===1?'Paraphrase đề bài bằng một câu.':n===2?'Nêu 2 thay đổi nổi bật nhất, không liệt kê chi tiết.':n===3?'Mô tả sơ đồ ban đầu theo trình tự vị trí rõ ràng.':'Mô tả sơ đồ sau và so sánh với trước.';
+ let top=`<h2>Bước ${n+1} · ${part}</h2><p>${prompt}</p><div class="row"><span class="pill">1. Học từ</span><span>→</span><span class="pill">2. Kiểm tra</span><span>→</span><span class="pill">3. Viết</span></div>`;
+ if(phase==='learn')return top+`<h3>Học từ vựng & cấu trúc</h3><p class="muted">Học từng cặp diễn đạt và cách dùng. Sau khi học, làm bài kiểm tra để mở khóa viết.</p><div class="vocab">${rows.map((r,i)=>`<div class="word"><strong>${i+1}. ${escapeHTML(r[0])}</strong><p style="margin:5px 0">${escapeHTML(r[1])}</p><em>${escapeHTML(r[2])}</em></div>`).join('')}</div><div class="row"><button class="primary" onclick="setStage(${n},'quiz')">Đã học → Kiểm tra từ vựng</button></div>`;
+ if(phase==='quiz')return top+quiz(n,rows);
+ return top+`<div class="status success">✓ Đã vượt qua bài kiểm tra từ vựng của phần này.</div><h3>Thực hành viết ${part}</h3><p class="muted">Dựa vào bản đồ và từ vựng vừa học để tự diễn đạt, tránh sao chép mẫu.</p><ul class="criteria">${(n===1?['Chỉ giới thiệu đối tượng và mốc thời gian','Không thêm chi tiết hay nhận xét']:n===2?['Nêu mức độ thay đổi chung','Chỉ ra đặc điểm nổi bật hoặc không đổi','Không liệt kê toàn bộ công trình']:n===3?['Giới thiệu tình trạng ban đầu','Mô tả theo một trình tự nhất quán','Sử dụng giới từ vị trí chính xác']:['Dùng đúng cấu trúc thay thế / bổ sung','Giữ cùng trật tự miêu tả với Body 1','Nêu cả thay đổi và đặc điểm còn nguyên']).map(x=>`<li>${x}</li>`).join('')}</ul><textarea data-answer="${part}" placeholder="Write your ${part} here..." rows="${n<3?5:11}"></textarea><p class="muted" id="counter-${part.replaceAll(' ','')}"></p><div class="row"><button onclick="setStage(${n},'learn')">Ôn lại từ vựng</button><button class="primary" onclick="next(${n})">Lưu và sang bước tiếp →</button></div><details><summary>Gợi ý bài viết tham khảo (chỉ xem sau khi tự viết)</summary><p>${escapeHTML(LESSON[part==='Introduction'?'intro':part==='Overview'?'overview':part==='Body 1'?'body1':'body2'])}</p></details>`;
+}
+function quiz(n,rows){
+ const questions=rows.slice(0,6);
+ return `<h3>Kiểm tra từ vựng – ${questions.length} câu</h3><p>Chọn nghĩa hoặc cách diễn đạt tương ứng với từng cụm từ.</p><div id="quizlist">${questions.map((r,i)=>{
+ const choices=[{text:r[1],isCorrect:true},{text:rows[(i+2)%rows.length][1],isCorrect:false},{text:rows[(i+4)%rows.length][1],isCorrect:false}];
+ const shuffled=[choices[(i+1)%3],choices[(i+2)%3],choices[i%3]];
+ return `<div class="q"><b>Câu ${i+1}: ${escapeHTML(r[0])}</b>${shuffled.map((choice,j)=>`<label><input type="radio" name="q${i}" value="${choice.isCorrect?'1':'0'}" onchange="clearQuizFeedback()"> ${escapeHTML(choice.text)}</label>`).join('')}</div>`;
+ }).join('')}</div><div id="quizfeedback" aria-live="polite"></div><div class="row"><button onclick="setStage(${n},'learn')">← Ôn từ vựng</button><button class="primary" onclick="grade(${n})">Nộp kiểm tra</button></div>`;
+}
+function clearQuizFeedback(){const el=$('quizfeedback');if(el)el.textContent='Đã thay đổi đáp án. Nhấn “Nộp kiểm tra” để chấm lại.';}
+function grade(n){
+ const rows=vocab(n).slice(0,6), total=rows.length, wrong=[];let unanswered=0;
+ rows.forEach((r,i)=>{const selected=document.querySelector(`input[name="q${i}"]:checked`);if(!selected)unanswered++;else if(selected.value!=='1')wrong.push(i);});
+ const el=$('quizfeedback');
+ if(unanswered){el.innerHTML=`<div class="status error">Bạn còn ${unanswered} câu chưa trả lời. Hãy hoàn thành tất cả câu hỏi.</div>`;return;}
+ if(!wrong.length){state.passed[n]=true;state.phase[n]='write';save();render();return;}
+ const lines=rows.map((r,i)=>`<div style="margin:6px 0"><b>Câu ${i+1}: ${wrong.includes(i)?'✕ Chưa đúng':'✓ Đúng'}</b>${wrong.includes(i)?` — Đáp án: ${escapeHTML(r[1])}`:''}</div>`).join('');
+ el.innerHTML=`<div class="status error"><b>Đúng ${total-wrong.length}/${total} câu.</b>${lines}<p>Chọn lại đáp án và kiểm tra lần nữa.</p></div>`;
+}
+function updateCount(el){const words=(el.value.trim().match(/\S+/g)||[]).length;const target=$('counter-'+el.dataset.answer.replaceAll(' ',''));if(target)target.textContent=words+' từ đã viết'}
+function final(){const sections=['Introduction','Overview','Body 1','Body 2'];let draft=sections.map(s=>state.answers[s]||'').filter(Boolean).join('\n\n');return `<h2>Bước 6 · Bài hoàn chỉnh</h2><p>Ghép 4 phần đã viết, đọc soát và chỉnh sửa. IELTS Writing Task 1 yêu cầu tối thiểu 150 từ.</p><div class="status">${sections.map(s=>`${s}: ${state.answers[s]?.trim()?'Đã viết':'Chưa viết'}`).join(' · ')}</div><textarea data-answer="Final" rows="19" placeholder="Nhấn Ghép bài để tổng hợp 4 đoạn"></textarea><div class="row"><button class="primary" onclick="assemble()">Ghép 4 phần</button><button onclick="copyFinal()">Sao chép bài</button><button onclick="checkFinal()">Kiểm tra sơ bộ</button></div><div id="finalFeedback"></div><details><summary>Bài viết tham khảo</summary><p style="white-space:pre-line">${escapeHTML([LESSON.intro,LESSON.overview,LESSON.body1,LESSON.body2].join('\n\n'))}</p></details>`}
+function assemble(){state.answers.Final=['Introduction','Overview','Body 1','Body 2'].map(s=>state.answers[s]||'').filter(Boolean).join('\n\n');save();render()}
+function copyFinal(){navigator.clipboard?.writeText(state.answers.Final||'').then(()=>alert('Đã sao chép'))}
+function checkFinal(){const a=(state.answers.Final||'').trim(),cnt=(a.match(/\S+/g)||[]).length;$('finalFeedback').innerHTML=`<div class="status ${cnt>=150?'success':'error'}">${cnt} từ · ${cnt>=150?'Đạt yêu cầu độ dài tối thiểu.':'Cần ít nhất 150 từ.'} Đây chỉ là kiểm tra số từ, chưa phải AI chấm IELTS.</div>`}
+function openMap(){$('zoom').classList.add('show')};function closeMap(){$('zoom').classList.remove('show')};
+
+
+const SPELL_MAP={"illustates":"illustrates","illusrates":"illustrates","illustarte":"illustrate","changges":"changes","chage":"change","becuase":"because","wihch":"which","recieve":"receive","seperated":"separated","seperate":"separate","facilites":"facilities","facilites":"facilities","developement":"development","enviroment":"environment","additonal":"additional","addtional":"additional","surronding":"surrounding","surounding":"surrounding","commmunity":"community","constucted":"constructed","construced":"constructed","replacd":"replaced","demolised":"demolished","situeted":"situated","locatted":"located","therefor":"therefore","signficant":"significant","accomodation":"accommodation","comercial":"commercial","resturant":"restaurant","warehosue":"warehouse","residental":"residential","wich":"which","lighhouse":"lighthouse","houeses":"houses","becouse":"because"};
+function tidyEnglish(s){return String(s||'').replace(/\r\n?/g,'\n').replace(/\u00a0/g,' ')}
+function wordTotal(s){return (tidyEnglish(s).match(/[A-Za-z]+(?:['’\-][A-Za-z]+)*/g)||[]).length}
+function passageBlocks(s){return tidyEnglish(s).trim().split(/\n\s*\n+/).map(x=>x.trim()).filter(Boolean)}
+function localReview(text,section){
+ const t=tidyEnglish(text).trim(),lower=t.toLowerCase(),msg=[];
+ const seen=new Set();let points=0;
+ if(!t)return ['Bạn chưa viết nội dung để kiểm tra.'];
+ const miss=[...t.matchAll(/\b[A-Za-z]+\b/g)];
+ for(const m of miss){const expected=SPELL_MAP[m[0].toLowerCase()];if(expected&&!seen.has(m[0].toLowerCase())){msg.push('Chính tả cần xem lại: “'+m[0]+'” → “'+expected+'”.');seen.add(m[0].toLowerCase())}}
+ const patterns=[[/\b(the|these|two) maps? illustrates\b/i,'Chủ ngữ số nhiều “maps” đi với “illustrate”, không phải “illustrates”.'],[/\b(a|the) map illustrate\b/i,'“A/The map” là chủ ngữ số ít, thường đi với “illustrates”.'],[/\b(has|have) been (build|replace|construct|remove|convert)\b/i,'Sau “has/have been” cần quá khứ phân từ: built/replaced/constructed/removed/converted.'],[/\bthere (is|was) (many|several|two|three|four)\b/i,'Danh từ số nhiều thường dùng “there are/were”.'],[/\b(a|an) (facilities|buildings|roads|houses)\b/i,'Danh từ số nhiều không đi trực tiếp sau “a/an”.'],[/\b(in|on|at) the (north|south|east|west) of\b/i,'Kiểm tra giới từ vị trí: “in the north of” (bên trong khu vực), “to the north of” (so với mốc).'],[/\bhas been build\b/i,'Dạng bị động đúng là “has been built”.'],[/\bwas been\b/i,'Không dùng “was been”; cân nhắc “was” hoặc “has been”.'],[/\bmore (developed|larger|bigger) than before than\b/i,'Cấu trúc so sánh đang bị lặp “than”.']];
+ for(const [re,tip] of patterns)if(re.test(t))msg.push('Ngữ pháp cần kiểm tra: '+tip);
+ if(/\b(very beautiful|wonderful|better now|i think|in my opinion)\b/i.test(t))msg.push('Task 1 nên mô tả khách quan, tránh nhận xét cảm tính.');
+ if(section==='Introduction'){
+ if(!/\b(map|maps|plan|plans|diagram|diagrams|layout|layouts)\b/i.test(t))msg.push('Introduction nên nêu loại sơ đồ/bản đồ.');
+ if(/[.!?][^\s]*\s+\S/.test(t))msg.push('Introduction thường chỉ cần một câu rõ ràng.');
+ if(/\b(beautiful|more convenient|successful)\b/i.test(t))msg.push('Introduction không cần đánh giá sự thay đổi.');
+ }
+ if(section==='Overview'){
+ if(!/\b(overall|in general|generally|on the whole)\b/i.test(t))msg.push('Có thể mở Overview bằng “Overall,” để làm rõ ý khái quát.');
+ if(wordTotal(t)<15)msg.push('Overview còn ngắn; hãy chọn 2 ý nổi bật nhất.');
+ }
+ if(section==='Body 1' && !/\b(was|were|stood|lay|had|occupied|contained|ran|featured)\b/i.test(t))msg.push('Body 1 mô tả bản đồ cũ: kiểm tra cách dùng thì quá khứ đơn.');
+ if(section==='Body 2' && !/\b(has|have|is|are|now|today|was|were|replaced|built|constructed|added|remained)\b/i.test(t))msg.push('Body 2 cần mô tả rõ những thay đổi tới thời điểm sau.');
+ if(section==='Final'){
+ const n=wordTotal(t), p=passageBlocks(t);
+ msg.unshift(`Số từ: ${n}. ${n>=150?'Đạt yêu cầu tối thiểu 150 từ.':'Cần viết ít nhất 150 từ.'}`);
+ if(p.length!==4)msg.push(`Hệ thống nhận diện ${p.length} đoạn (ngăn bằng một dòng trống). IELTS Task 1 thường trình bày 4 đoạn: Introduction, Overview, Body 1, Body 2.`);
+ if(!/\b(overall|in general|on the whole)\b/i.test(t))msg.push('Chưa thấy tín hiệu Overview rõ ràng.');
+ }
+ if(!msg.some(x=>x.startsWith('Chính tả')||x.startsWith('Ngữ pháp')))msg.push('Chưa phát hiện lỗi chính tả/ngữ pháp thuộc bộ quy tắc hiện có; điều này không bảo đảm bài viết hoàn toàn chính xác.');
+ msg.push('Đây là góp ý tự động theo quy tắc, không phải đánh giá band IELTS hay chấm AI.');return msg;
+}
+function reviewBox(id,text,section){return `<div class="review-box" id="${id}">${localReview(text,section).map(x=>`<p>${escapeHTML(x)}</p>`).join('')}</div>`}
+
+const ANALYSIS_CHOICES=[
+ ['Cách viết Task 1 nên tập trung vào điều gì?', 'Các đặc điểm chính và so sánh có căn cứ','Ý kiến cá nhân về nơi nào đẹp hơn','Dự đoán nguyên nhân thay đổi'],
+ ['Khi mô tả đặc điểm giữ nguyên, cần làm gì?','Chỉ chọn đặc điểm có mặt trên cả hai bản đồ','Mọi thứ trông tương tự đều chắc chắn giữ nguyên','Chỉ chọn công trình mới'],
+ ['Đối với thay đổi giữa hai sơ đồ, điều gì phù hợp?','Nêu công trình được thêm/thay thế hoặc thay đổi vị trí','Khẳng định nguyên nhân phát triển dân số','Kể cảm nghĩ của người dân'],
+ ['Bố cục Body 1 và Body 2 nên như thế nào?','Giữ một trình tự vị trí nhất quán','Đổi thứ tự tùy ý trong từng câu','Luôn liệt kê toàn bộ công trình']
+];
+ANALYSIS_CHOICES.unshift(
+ ['Đặc điểm nào được giữ lại trên cả hai sơ đồ?',String(LESSON.unchanged[0]||'Đặc điểm không đổi'),String(LESSON.changes[0]||'Đã thay đổi'),String(LESSON.changes[1]||'Đã xây dựng mới')],
+ ['Thay đổi nào được thể hiện trên hai sơ đồ?',String(LESSON.changes[0]||'Có thay đổi'),String(LESSON.unchanged[0]||'Không thay đổi'),String(LESSON.unchanged[1]||'Không thay đổi')]
+);
+function analysis(){
+ const selected=state.analysisSelections||{};
+ return `<h2>Bước 1 · Phân tích bản đồ</h2><p>Quan sát hai bản đồ rồi trả lời câu hỏi dưới đây.</p>${ANALYSIS_CHOICES.map((q,i)=>`<fieldset class="map-quiz-card"><legend><b>Câu ${i+1}.</b> ${escapeHTML(q[0])}</legend>${q.slice(1).map((v,j)=>`<label><input type="radio" name="a_${i}" value="${j}" ${Number(selected[i])===j?'checked':''} onchange="setAnalysisAnswer(${i},${j})"> ${escapeHTML(v)}</label>`).join('')}</fieldset>`).join('')}<button class="primary" onclick="gradeAnalysis()">Kiểm tra phân tích</button><div id="analysisFeedback" aria-live="polite">${state.analysisFeedback||''}</div><details><summary>Xem thông tin đối chiếu trên bản đồ</summary><div class="card"><h3>Đặc điểm còn lại</h3><ul>${LESSON.unchanged.map(x=>`<li>${escapeHTML(x)}</li>`).join('')}</ul><h3>Những thay đổi</h3><ul>${LESSON.changes.map(x=>`<li>${escapeHTML(x)}</li>`).join('')}</ul></div></details><div class="lesson-action"><button class="primary" onclick="next(0)">Tiếp tục →</button></div>`;
+}
+function setAnalysisAnswer(i,j){state.analysisSelections??={};state.analysisSelections[i]=j;state.analysisFeedback='';save();const el=$('analysisFeedback');if(el)el.innerHTML='';}
+function gradeAnalysis(){let ok=0, unanswered=0;const rows=[];ANALYSIS_CHOICES.forEach((q,i)=>{const v=state.analysisSelections?.[i];if(v===undefined){unanswered++;return}if(Number(v)===0)ok++;rows.push(`<div>Câu ${i+1}: ${Number(v)===0?'✓ Đúng':'✕ Chưa đúng — '+escapeHTML(q[1])}</div>`)});state.analysisFeedback=`<div class="review-box"><b>${unanswered?`Còn ${unanswered} câu chưa chọn`:`Đúng ${ok}/${ANALYSIS_CHOICES.length} câu`}</b>${rows.join('')}</div>`;save();$('analysisFeedback').innerHTML=state.analysisFeedback;}
+const originalLesson=lesson;
+lesson=function(n){const phase=stage(n),part=names[n];let html=originalLesson(n);
+ if(phase==='quiz')return html;
+ if(phase==='write'){
+ const tenses=n===1?'Introduction: hiện tại đơn (“illustrate”, “show”); có thể dùng hiện tại hoàn thành khi diễn đạt sự thay đổi đến nay.':n===2?'Overview: hiện tại hoàn thành cho sự thay đổi đến hiện tại; quá khứ đơn nếu cả hai mốc đều đã kết thúc.':n===3?'Body 1: quá khứ đơn để mô tả hiện trạng ở mốc đầu.':'Body 2: hiện tại hoàn thành để mô tả thay đổi đến nay; hiện tại đơn cho đặc điểm đang tồn tại. Với hai mốc quá khứ, dùng quá khứ đơn.';
+ html=html.replace(/<h3>Thực hành viết/,`<div class="tense-box"><b>Thì nên sử dụng</b><p>${escapeHTML(tenses)}</p></div><h3>Thực hành viết`);
+ html=html.replace(/<div class="row"><button onclick="setStage\(\$\{n\},'learn'\)">/,`<div class="lesson-action"><button type="button" onclick="reviewPart(${n})">Kiểm tra đoạn viết</button></div><div id="partReview"></div><div class="row"><button onclick="setStage(${n},'learn')">`);
+ }
+ return html;
+};
+function reviewPart(n){const k=names[n],s=state.answers[k]||'';$('partReview').innerHTML=reviewBox('partReviewBody',s,k)}
+const originalQuiz=quiz;
+quiz=function(n,rows){let html=originalQuiz(n,rows);return html.replace(/<div id="quizfeedback"/,`<p class="map-note">Đáp án được lưu trên thiết bị để bạn có thể quay lại ôn tập.</p><div id="quizfeedback"`)};
+function persistQuiz(n){state.quizSelections??={};state.quizSelections[n]??={};const choices=document.querySelectorAll('#quizlist input[type="radio"]');for(const input of choices){input.addEventListener('change',()=>{state.quizSelections[n][input.name]=input.value;save();clearQuizFeedback()});if(state.quizSelections[n][input.name]===input.value)input.checked=true;}}
+const originalRender=render;
+render=function(){originalRender();if(state.step>=1&&state.step<=4&&stage(state.step)==='quiz')persistQuiz(state.step);};
+function grade(n){const rows=vocab(n).slice(0,6),wrong=[];let unanswered=0;rows.forEach((r,i)=>{const v=document.querySelector(`input[name="q${i}"]:checked`);if(!v)unanswered++;else if(v.value!=='1')wrong.push(i)});const el=$('quizfeedback');const results=rows.map((r,i)=>{const v=document.querySelector(`input[name="q${i}"]:checked`);return `<div>Câu ${i+1}: ${!v?'Chưa chọn':v.value==='1'?'✓ Đúng':`✕ Chưa đúng. Đáp án: ${escapeHTML(r[1])}`}</div>`}).join('');if(unanswered||wrong.length){el.innerHTML=`<div class="review-box"><b>Đúng ${rows.length-unanswered-wrong.length}/${rows.length} câu</b>${results}<p>Kiểm tra lại để tiếp tục.</p></div>`;return}state.passed[n]=true;state.phase[n]='write';save();render();}
+function checkFinal(){const a=state.answers.Final||'';$('finalFeedback').innerHTML=reviewBox('finalReviewBody',a,'Final')}
+function assemble(){state.answers.Final=['Introduction','Overview','Body 1','Body 2'].map(s=>(state.answers[s]||'').trim()).filter(Boolean).join('\n\n');save();render()}
+
+render();
+
+/* Learning progression, saved answers, reviews, and offline personalized writing. */
+(function(){
+const esc=escapeHTML;
+const parts=['Introduction','Overview','Body 1','Body 2'];
+const skillsKey='maps-free-v4-'+LESSON.n;
+let extras={};try{extras=JSON.parse(localStorage.getItem(skillsKey)||'{}')||{}}catch(e){}
+extras.selections=extras.selections||{};extras.analysis=extras.analysis||{};
+function persist(){try{localStorage.setItem(skillsKey,JSON.stringify(extras))}catch(e){}}
+function tokens(s){return (String(s||'').match(/\b[A-Za-z]+(?:[-’'][A-Za-z]+)*\b/g)||[]).length}
+function findIssues(value,part){
+ let s=String(value||'').replace(/\r\n?/g,'\n'),issues=[],seen=new Set();
+ const add=(type,reason,fix)=>{const key=type+'|'+reason;if(!seen.has(key)){issues.push({type,reason,fix});seen.add(key)}};
+ if(!s.trim()){add('Thiếu nội dung','Hãy viết đoạn trước khi kiểm tra.','');return issues}
+ const spell={'illustates':'illustrates','illusrates':'illustrates','recieve':'receive','seperated':'separated','facilites':'facilities','developement':'development','enviroment':'environment','additonal':'additional','constucted':'constructed','replacd':'replaced','situeted':'situated','locatted':'located','comercial':'commercial','residental':'residential','warehosue':'warehouse','becouse':'because','lighhouse':'lighthouse','relatviely':'relatively','villge':'village','openned':'opened','resturant':'restaurant','restaraunt':'restaurant','industral':'industrial','residencial':'residential','unversity':'college campus','accomodation':'accommodation','facillities':'facilities','constuction':'construction','apartement':'apartment'};
+ for(const m of s.matchAll(/\b[A-Za-z]+\b/g)){let word=m[0].toLowerCase();if(spell[word])add('Chính tả','“'+m[0]+'” có thể bị viết sai.','Dùng “'+spell[word]+'”.')}
+ const rules=[
+ [/\bthe (two )?maps illustrates\b/i,'Chủ ngữ maps là số nhiều.','The (two) maps illustrate'],
+ [/\bthe maps shows\b/i,'Chủ ngữ maps là số nhiều.','the maps show'],
+ [/\b(the village|the park|the island|the bookstore|brookside|the area) have (changed|undergone|become)\b/i,'Chủ ngữ số ít đi với has.','has + past participle'],
+ [/\b(twenty|twenty-one|nine|thirty|20|21|9|30) year ago\b/i,'Sau số lớn hơn một dùng years.','... years ago'],
+ [/\b(have|has|had) been (build|replace|remove|construct|convert|add|expand|develop)\b/i,'Cấu trúc bị động cần quá khứ phân từ (V3).','has/have been + built/replaced/removed/constructed/converted/added/expanded/developed'],
+ [/\b(have|has) unchanged\b/i,'“Unchanged” là tính từ, không đứng sau have/has như một động từ.','have/has remained unchanged'],
+ [/\b(there was|there is) (many|several|two|three|four)\b/i,'There is/was không đi với danh từ số nhiều.','There are/were'],
+ [/\b(several|many|numerous) (house|building|facility|road|tree|shop)\b/i,'Danh từ đếm được phải dùng số nhiều sau several/many.','houses/buildings/facilities/roads/trees/shops'],
+ [/\b(a|an) (houses|buildings|facilities|roads|shops)\b/i,'Mạo từ a/an không đi với danh từ số nhiều.','Bỏ a/an hoặc đổi danh từ về số ít'],
+ [/\b(was|is) (relatively |very |quite )?(small |large |modern )?(coastal |public |residential )?(village|park|island|building|centre|center|area)\b/i,'Danh từ đếm được số ít thường cần mạo từ.','was/is a ...'],
+ [/\bthere (was|is) (new|old|large|small) (school|building|park|restaurant|hotel|shop|bridge)\b/i,'Thiếu a/an trước danh từ đếm được số ít.','there was/is a ...'],
+ [/\b(a|an) (old|new|small|large) (fort|school|park|building|shop|bridge) (located|situated)\b/i,'Thiếu động từ to be trong mệnh đề mô tả vị trí.','was located / was situated'],
+ [/\b(the|a) (school|bridge|park|shop|road) (are|were)\b/i,'Chủ ngữ số ít cần is/was.','is/was'],
+ [/\b(book|map|house|building|facility) are\b/i,'Chủ ngữ số ít không đi với are; kiểm tra số nhiều.','books/maps/houses/buildings/facilities are hoặc a book/map/house/building/facility is'],
+ [/\b(was|were) been\b/i,'Không dùng was/were been.','was/were hoặc has/have been'],
+ [/\breally recommend\b/i,'Có collocation tự nhiên hơn (không phải lỗi ngữ pháp).','highly recommend'],
+ [/\b(a lot of changes)\b/i,'Trong Task 1 có thể dùng cách diễn đạt trang trọng hơn.','numerous changes / substantial changes']
+ ];
+ for(const [r,reason,fix] of rules)if(r.test(s))add(reason.includes('tự nhiên')?'Diễn đạt':'Ngữ pháp',reason,fix);
+ if(/\s+[,.!?;]/.test(s))add('Dấu câu','Có khoảng trắng đứng trước dấu câu.','Xóa khoảng trắng trước dấu câu.');
+ if(/\b(\w+)\s+\1\b/i.test(s))add('Lặp từ','Có hai từ giống nhau đứng liền nhau.','Xóa từ lặp nếu không có chủ đích.');
+ if(part==='Introduction'){
+ if(!/\b(maps?|plans?|diagrams?|layouts?)\b/i.test(s))add('Nhiệm vụ','Introduction chưa giới thiệu bản đồ.','Nhắc tới maps/plans trong câu mở đầu.');
+ if(!new RegExp(LESSON.short==='Brookside'?'Brookside':LESSON.short==='Grange Park'?'park':LESSON.short==='Island'?'island':LESSON.short==='Bookstore'?'bookstore':'power plant','i').test(s))add('Nội dung','Chưa nhận diện rõ địa điểm được mô tả.','Kiểm tra lại chủ thể trong đề.');
+ }
+ if(part==='Overview'){
+ if(!/\b(overall|in general|on the whole|generally)\b/i.test(s))add('Cấu trúc','Chưa có tín hiệu rõ ràng cho đoạn Overview.','Có thể dùng Overall, ...');
+ if(tokens(s)<18)add('Độ đầy đủ','Overview có thể chưa có đủ hai ý lớn.','Một ý tổng thể, một ý về thay đổi nổi bật.');
+ }
+ if(part==='Body 1'&&!/\b(was|were|stood|lay|occupied|contained|had|ran|featured|existed)\b/i.test(s))add('Thì động từ','Body 1 nên xác định tình trạng tại mốc thời gian ban đầu.','Cân nhắc quá khứ đơn.');
+ if(part==='Body 2'&&!/\b(has|have|had|became|replaced|built|constructed|expanded|converted|removed|changed|added|today|now|by 2009)\b/i.test(s))add('Nhiệm vụ','Body 2 cần làm rõ sự chuyển đổi từ sơ đồ trước sang sau.','Sử dụng mốc thời gian và cấu trúc thay đổi phù hợp.');
+ if(LESSON.n===2&&/\b(20|twenty|30|thirty)\s*years?\b/i.test(s))add('Mốc thời gian','Đề Brookside thể hiện 2000 và 2009, không phải 20 hoặc 30 năm.','between 2000 and 2009 / over nine years');
+ if(LESSON.n===3&&/\b(20|twenty|30|thirty)\s*years?\b/i.test(s))add('Mốc thời gian','Grange Park được so sánh giữa năm 1920 và hiện tại.','in 1920 and today');
+ if(LESSON.n===5&&/\b(20|twenty|30|thirty)\s*years?\b/i.test(s))add('Mốc thời gian','Bookstore có hai mốc 2000 và hiện tại, không xác định 20 hoặc 30 năm.','in 2000 and now');
+ return issues;
+}
+function formatReview(s,part){let issues=findIssues(s,part),count=tokens(s);return `<div class="inline-review"><b>Nhận xét · ${count} từ</b>${issues.length?issues.map(x=>`<p><b>${esc(x.type)}:</b> ${esc(x.reason)}${x.fix?` <em>${esc(x.fix)}</em>`:''}</p>`).join(''):'<p>Chưa phát hiện lỗi thuộc bộ quy tắc hiện có. Điều này không bảo đảm bài hoàn toàn đúng.</p>'}<p class="assistant-explain">Kiểm tra offline theo quy tắc; chưa phải chấm IELTS bằng AI.</p></div>`}
+function focusReview(part){let output=document.getElementById('review-'+part.replaceAll(' ','-'));if(output)output.innerHTML=formatReview(state.answers[part]||'',part)}
+function buildNotes(){return `<aside class="lesson-notes"><h4>📝 Ghi chú bản đồ</h4><b>Giữ nguyên</b><ul>${LESSON.unchanged.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><b>Thay đổi</b><ul>${LESSON.changes.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></aside>`}
+const oldLesson=lesson;lesson=function(n){let mark=oldLesson(n);if(stage(n)!=='write')return mark;
+ const part=names[n],id='review-'+part.replaceAll(' ','-');
+ mark=mark.replace(/<div class="tense-box">[\s\S]*?<\/div>/g,'').replace(/<div class="lesson-action">[\s\S]*?<\/div><div id="partReview"><\/div>/g,'');
+ const buttons=`<div class="row"><button class="primary" type="button" onclick="mapsReviewPart('${part}')">Kiểm tra đoạn viết</button></div><div id="${id}"></div>`;
+ mark=mark.replace(/(<textarea\s+data-answer="[^"]+"[^>]*><\/textarea>)/, '$1'+buttons);
+ if(n===3||n===4){let loc=mark.indexOf('<h3>Thực hành viết');if(loc>=0){let head=mark.slice(0,loc),body=mark.slice(loc);mark=head+`<div class="writing-columns"><div class="write-col">`+body+`</div>`+buildNotes()+`</div>`}}
+ return mark;
+};
+window.mapsReviewPart=focusReview;
+// Stable quiz answers across navigation and refresh.
+const oldQuiz=quiz;quiz=function(n,rows){let mark=oldQuiz(n,rows);
+ mark=mark.replace(/<input type="radio" name="q(\d+)" value="([01])" onchange="clearQuizFeedback\(\)"/g,(match,q,v)=>`<input type="radio" name="q${q}" value="${v}" ${extras.selections[n+'-'+q]===v?'checked':''} onchange="mapsSaveChoice(${n},${q},'${v}');clearQuizFeedback()"`);
+ return mark;
+};
+window.mapsSaveChoice=function(n,q,value){extras.selections[n+'-'+q]=value;persist()};
+const oldGrade=grade;grade=function(n){oldGrade(n);let rows=vocab(n).slice(0,6);let box=document.getElementById('quizlist');if(!box)return;
+ rows.forEach((r,i)=>{let el=box.querySelectorAll('.q')[i];if(!el)return;let selected=el.querySelector('input:checked');let old=el.querySelector('.quiz-result');if(old)old.remove();if(!selected)return;let correct=selected.value==='1';el.insertAdjacentHTML('beforeend',`<span class="quiz-result ${correct?'':'bad'}">${correct?'✓ Chính xác':'✕ Chưa đúng. Đáp án: '+esc(r[1])}</span>`)});
+};
+function cleanUpText(s){return String(s||'').replace(/\r\n?/g,'\n').replace(/[ \t]+([,.!?;])/g,'$1').replace(/ {2,}/g,' ').replace(/\bthe two maps illustrates\b/gi,'the two maps illustrate').replace(/\bthe maps shows\b/gi,'the maps show').replace(/\b(has|have) been build\b/gi,'$1 been built').replace(/\bhas been replace\b/gi,'has been replaced').replace(/\bthere was new\b/gi,'there was a new').replace(/\b(several|many) house\b/gi,'$1 houses').replace(/\b(20|twenty|30|thirty) year ago\b/gi,'$1 years ago').replace(/\b(have|has) unchanged\b/gi,'$1 remained unchanged').trim()}
+function improve(s){let t=cleanUpText(s);const transforms=[[/\ba lot of changes\b/gi,'substantial changes'],[/\ba lot of (new )?facilities\b/gi,'numerous $1facilities'],[/\bvery big changes\b/gi,'significant changes'],[/\bmore and more buildings\b/gi,'an increasing number of buildings'],[/\bwas located near to\b/gi,'was situated near'],[/\bmake a development\b/gi,'undergo development'],[/\bstrong development\b/gi,'considerable development']];for(const [r,v] of transforms)t=t.replace(r,v);return t}
+function paragraphs(){return parts.map(p=>state.answers[p]||'').filter(Boolean).join('\n\n')}
+function selectedFacts(s){return LESSON.changes.filter(x=>x.toLowerCase().split(/\W+/).filter(w=>w.length>4).some(w=>s.toLowerCase().includes(w)))}
+function model(){let original=state.answers.Final||paragraphs(),intro=cleanUpText(state.answers.Introduction||''),ov=cleanUpText(state.answers.Overview||'');
+ let changeOrder=LESSON.changes.map(x=>({x,score:x.toLowerCase().split(/\W+/).filter(w=>w.length>4).filter(w=>original.toLowerCase().includes(w)).length})).sort((a,b)=>b.score-a.score).map(a=>a.x);
+ // A verified, source-defined sample is a fallback when the learner text is incomplete or unsupported.
+ let first=intro&&findIssues(intro,'Introduction').length===0?intro:LESSON.intro;
+ let second=ov&&findIssues(ov,'Overview').length===0?ov:LESSON.overview;
+ let third=LESSON.body1;
+ let fourth=LESSON.body2;
+ let notes=selectedFacts(original);
+ return {text:[first,second,third,fourth].join('\n\n'),notes:notes.length?`Đặc điểm học sinh đã đề cập: ${notes.join(' · ')}. Bài tham khảo vẫn được đối chiếu với dữ liệu bản đồ.`:'Bài mẫu có sẵn được sử dụng do chưa xác định đủ các ý đúng từ bài viết. Không nên hiểu đây là bản AI viết lại tự do.'};
+}
+window.mapsCopyAssistant=async function(){let out=document.getElementById('maps-free-result');if(!out)return;try{await navigator.clipboard.writeText(out.textContent)}catch(e){alert('Hãy chọn nội dung và nhấn Ctrl+C')}};
+window.mapsShowAssistant=function(kind){let text=state.answers.Final||paragraphs();let out=document.getElementById('maps-free-result'),hint=document.getElementById('maps-free-hint');if(!out||!hint)return;if(!text.trim()){out.textContent='Hãy viết bài trước khi tạo gợi ý.';return}
+ let result=kind==='correct'?cleanUpText(text):kind==='improve'?improve(text):model().text;
+ out.textContent=result;hint.textContent=kind==='model'?model().notes:kind==='improve'?'Các thay đổi là gợi ý lựa chọn, không phải mọi cụm ban đầu đều sai.':'Chỉ tự sửa các mẫu lỗi được nhận diện. Những lỗi chưa được định nghĩa có thể còn tồn tại.';
+ document.querySelectorAll('.assistant-tabs button').forEach(b=>b.classList.toggle('active',b.dataset.mode===kind));
+};
+const oldFinal=final;final=function(){let html=oldFinal();const addition=`<section class="assistant-panel"><h3>Bài viết tham khảo dành cho bạn</h3><p class="assistant-explain">Hoàn thành bài trước khi xem. Bài gốc luôn được giữ nguyên.</p><div class="assistant-tabs"><button type="button" data-mode="correct" onclick="mapsShowAssistant('correct')">Sửa lỗi</button><button type="button" data-mode="improve" onclick="mapsShowAssistant('improve')">Cải thiện diễn đạt</button><button type="button" data-mode="model" onclick="mapsShowAssistant('model')">Bài tham khảo cá nhân hóa</button></div><div id="maps-free-result" class="assistant-output">Chọn một chế độ ở trên để xem gợi ý.</div><p id="maps-free-hint" class="assistant-explain"></p><button type="button" onclick="mapsCopyAssistant()">Sao chép bản gợi ý</button></section>`;
+ return html.replace(/<details><summary>Bài viết tham khảo<\/summary>[\s\S]*?<\/details>/,addition);
+};
+const oldCheck=checkFinal;checkFinal=function(){oldCheck();let target=document.getElementById('finalFeedback');if(target)target.insertAdjacentHTML('beforeend',formatReview(state.answers.Final||'','Final'));
+ if(target&&state.answers.Final){let blocks=String(state.answers.Final).replace(/\r\n/g,'\n').split(/\n\s*\n+/).filter(x=>x.trim());if(blocks.length!==4)target.insertAdjacentHTML('beforeend',`<div class="inline-review">Nhận diện ${blocks.length} đoạn. Hãy chèn một dòng trống giữa các đoạn để có bốn đoạn rõ ràng.</div>`)}
+};
+const oldRender=render;render=function(){oldRender();if(state.step===5&&state.answers.Final){let el=document.querySelector('textarea[data-answer="Final"]');if(el)el.value=state.answers.Final}};
+
+/* Interactive map-analysis exercise with persisted student selections. */
+const oldAnalysis=analysis;
+analysis=function(){
+ const unchanged=LESSON.unchanged.map(x=>({name:x,valid:true}));
+ const changed=LESSON.changes.map(x=>({name:x,valid:false}));
+ const mixed=[...unchanged,...changed].sort((a,b)=>{
+  const hash=s=>[...s].reduce((v,c)=>(v*31+c.charCodeAt(0))|0,17+LESSON.n);
+  return hash(a.name)-hash(b.name)
+ });
+ let picks=extras.analysis.keep||[];
+ return `<h2>Bước 1 · Phân tích bản đồ</h2><p>Quan sát cả hai bản đồ trước khi chọn.</p><h3>1. Những đặc điểm nào vẫn giữ nguyên?</h3><p>Tích chọn tất cả những đặc điểm xuất hiện ở cả hai thời điểm.</p><div class="vocab" id="map-analysis-options">${mixed.map((x,i)=>`<label class="word" style="cursor:pointer;display:flex;gap:9px;align-items:center"><input type="checkbox" data-analysis="${i}" ${picks.includes(x.name)?'checked':''} onchange="mapsKeepFeature(this,${i})">${esc(x.name)}</label>`).join('')}</div><button class="primary" onclick="mapsGradeAnalysis()">Chấm phân tích</button><div id="maps-analysis-result"></div><h3>2. Những thay đổi nổi bật</h3><p>Hãy chọn mô tả đúng về những thay đổi của bản đồ.</p><div class="vocab">${LESSON.changes.map((x,i)=>`<label class="word" style="display:flex;gap:10px;align-items:center"><input type="checkbox" data-change="${i}" ${((extras.analysis.changes||[]).includes(x))?'checked':''} onchange="mapsChangeFeature(this,${i})">${esc(x)}</label>`).join('')}</div><p class="assistant-explain">Các lựa chọn và kết quả được giữ lại trên trình duyệt. Khi viết Body 1/2, học sinh có thể xem ghi chú bản đồ bên cạnh ô viết.</p><button onclick="next(0)">Tiếp tục học Introduction →</button>`;
+};
+window.mapsKeepFeature=function(el,i){const full=[...LESSON.unchanged.map(x=>({name:x,valid:true})),...LESSON.changes.map(x=>({name:x,valid:false}))].sort((a,b)=>{const hash=s=>[...s].reduce((v,c)=>(v*31+c.charCodeAt(0))|0,17+LESSON.n);return hash(a.name)-hash(b.name)});let picks=new Set(extras.analysis.keep||[]);el.checked?picks.add(full[i].name):picks.delete(full[i].name);extras.analysis.keep=[...picks];persist()};
+window.mapsChangeFeature=function(el,i){let picks=new Set(extras.analysis.changes||[]);let x=LESSON.changes[i];el.checked?picks.add(x):picks.delete(x);extras.analysis.changes=[...picks];persist()};
+window.mapsGradeAnalysis=function(){const selected=new Set(extras.analysis.keep||[]),correct=new Set(LESSON.unchanged),trueGood=[...correct].filter(x=>selected.has(x)).length,falseGood=[...selected].filter(x=>!correct.has(x)).length;let score=trueGood+Math.max(0,LESSON.changes.length-falseGood),max=correct.size+LESSON.changes.length;let el=document.getElementById('maps-analysis-result');if(el)el.innerHTML=`<div class="inline-review"><b>Kết quả: ${score}/${max}</b><p>${falseGood?`Có ${falseGood} mục được tích nhầm là giữ nguyên.`:''} ${correct.size-trueGood?`Bạn còn thiếu ${correct.size-trueGood} mục không thay đổi.`:''}</p><p>Đối chiếu hai thời điểm rồi chỉnh lại lựa chọn nếu cần.</p></div>`};
+const originalNotes=buildNotes;
+buildNotes=function(){let keep=extras.analysis.keep||[],changes=extras.analysis.changes||[];return `<aside class="lesson-notes"><h4>📝 Ghi chú bản đồ</h4><b>Giữ nguyên · học sinh đã chọn</b><ul>${(keep.length?keep:['Chưa chọn thông tin']).map(x=>`<li>${esc(x)}</li>`).join('')}</ul><b>Thay đổi · học sinh đã chọn</b><ul>${(changes.length?changes:['Chưa chọn thông tin']).map(x=>`<li>${esc(x)}</li>`).join('')}</ul><p class="assistant-explain">Ghi chú dựa trên lựa chọn của học sinh. Hãy đối chiếu với bản đồ để kiểm tra độ chính xác.</p></aside>`};
+
+render();
+})();
+</script><style id="maps-completion-style">
+.mc-finish-btn{margin:16px 0!important;width:100%;min-height:48px;background:#F25A52!important;color:#fff!important;border:0!important;font-weight:850!important}
+.mc-review{background:#fff;border:1px solid #FDEADD;border-radius:17px;padding:20px;margin-top:20px;color:#29264E;line-height:1.7}
+.mc-review h2{color:#1F1C45;margin:0 0 8px}.mc-review h3{color:#1F1C45;margin:18px 0 8px;font-size:17px}.mc-meta{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.mc-chip{background:#FEF4EE;border-radius:30px;padding:5px 11px;color:#312C6D;font-size:12px;font-weight:750}.mc-card{background:#FFFDFB;border:1px solid #FDEADD;border-radius:12px;padding:14px;margin:10px 0;overflow-wrap:anywhere}.mc-card summary{font-weight:800;color:#2C2862;cursor:pointer}.mc-card p{margin:7px 0;font-size:14px;white-space:pre-wrap}.mc-original{white-space:pre-wrap;word-break:break-word;line-height:1.85;background:#FFFBF8;border:1px solid #FDEADD;padding:16px;border-radius:12px}.mc-warning{padding:12px 14px;background:#fff8ec;border-radius:10px;color:#7d5423;font-size:13px;margin-top:12px}.mc-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}.mc-actions button,.mc-actions a{padding:10px 14px;border:1px solid #FCDFC9;border-radius:9px;background:white;text-decoration:none;color:#2B2761;font-weight:750;cursor:pointer}.mc-heading-status{color:#15675F;font-weight:850}
+@media(max-width:700px){.mc-review{padding:15px}}
+</style>
+<script>
+/* Completion & review – retains original Map data, checks and notes. */
+(function(){
+  const num=2;
+  const doneKey='IELTS_MAPS_COMPLETION_'+String(num).padStart(2,'0')+'_V1';
+  const byId=id=>document.getElementById(id);
+  const text=(node,value)=>{node.textContent=String(value??'');return node};
+  const make=(tag,cl='',value)=>{const n=document.createElement(tag);if(cl)n.className=cl;if(value!==undefined)text(n,value);return n};
+  const wc=v=>(String(v||'').trim().match(/\S+/g)||[]).length;
+  const finished=()=>{try{return JSON.parse(localStorage.getItem(doneKey)||'null')}catch{return null}};
+  const draft=()=>String(state.answers.Final||'');
+  function mount(){
+    const root=byId('page');if(!root)return;
+    if(state.step!==5)return;
+    if(root.querySelector('#mc-finish'))return;
+    const btn=make('button','primary mc-finish-btn',finished()?'✓ Xem lại bài đã hoàn thành':'✓ Hoàn thành bài '+String(num).padStart(2,'0'));
+    btn.id='mc-finish';btn.type='button';btn.addEventListener('click',()=>complete());root.append(btn);
+    if(finished())showReview(false);
+  }
+  function complete(){
+    const essay=draft().trim();if(!essay){alert('Hãy viết hoặc ghép bài hoàn chỉnh trước khi hoàn thành.');return}
+    if(wc(essay)<150&&!confirm('Bài hiện có '+wc(essay)+' từ (dưới 150 từ). Vẫn đánh dấu hoàn thành và xem lại?'))return;
+    const saved={finishedAt:new Date().toISOString(),essay:essay};
+    localStorage.setItem(doneKey,JSON.stringify(saved));
+    showReview(true);
+  }
+  function showReview(scroll){
+    const root=byId('page');if(!root)return;
+    root.querySelector('#mc-review')?.remove();
+    const saved=finished();if(!saved)return;
+    const essay=saved.essay||draft();
+    const wrap=make('section','mc-review');wrap.id='mc-review';
+    wrap.append(make('h2','','✓ Đã hoàn thành bài '+String(num).padStart(2,'0')+' — '+LESSON.name));
+    wrap.append(make('p','mc-heading-status','Bài đã được đánh dấu hoàn thành trên trình duyệt này.'));
+    const meta=make('div','mc-meta');meta.append(make('span','mc-chip',wc(essay)+' từ'),make('span','mc-chip','Hoàn thành: '+new Date(saved.finishedAt).toLocaleString('vi-VN')));wrap.append(meta);
+    wrap.append(make('h3','','1. Bài viết của học sinh'),make('div','mc-original',essay));
+    wrap.append(make('h3','','2. Nhận xét và những điểm cần kiểm tra'));
+    const issues=typeof localReview==='function'?localReview(essay,'Final'):[];
+    if(!issues.length)wrap.append(make('p','','Chưa có nhận xét theo bộ quy tắc hiện tại.'));
+    issues.forEach((entry,i)=>{
+      const card=make('details','mc-card');if(i===0)card.open=true;
+      card.append(make('summary','','Điểm cần xem '+(i+1)));
+      card.append(make('p','',typeof entry==='string'?entry:JSON.stringify(entry)));
+      wrap.append(card);
+    });
+    if(wc(essay)<150){wrap.append(make('div','mc-warning','Bài dưới 150 từ. Đây là lưu ý về độ dài, không phải điểm IELTS.'))}
+    wrap.append(make('h3','','3. Bài mẫu của đề'));
+    wrap.append(make('div','mc-original',[LESSON.intro,LESSON.overview,LESSON.body1,LESSON.body2].filter(Boolean).join('\n\n')));
+    wrap.append(make('div','mc-warning','Phản hồi được tạo bằng quy tắc offline, chỉ là gợi ý học tập; cần kiểm tra ngữ cảnh và không được xem là điểm IELTS chính thức.'));
+    const actions=make('div','mc-actions');const edit=make('button','','← Quay lại chỉnh sửa');edit.type='button';edit.onclick=()=>{byId('mc-review')?.remove();byId('mc-finish')?.scrollIntoView({behavior:'smooth',block:'center'})};
+    const back=make('a','','← Danh sách Maps');back.href='../';actions.append(edit,back);wrap.append(actions);
+    root.append(wrap);
+    const btn=byId('mc-finish');if(btn)btn.textContent='✓ Xem lại bài đã hoàn thành';
+    if(scroll)wrap.scrollIntoView({behavior:'smooth',block:'start'});
+  }
+  const oldRender=render;
+  render=function(){oldRender.apply(this,arguments);mount()};
+  document.addEventListener('DOMContentLoaded',mount);
+  if(document.readyState!=='loading')mount();
+})();
+</script>
+
+<script src="../../../../Practice/shared/smartcom-ui.js?v=20261203-interior-all01"></script>
+</body></html>

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Word Quest · Building Catalog (developer)</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700;800&display=swap');
+:root{color-scheme:dark;font-family:"Be Vietnam Pro",system-ui,sans-serif;background:#0d2424;color:#f5f0df}
+*{box-sizing:border-box}body{margin:0;padding:8px;background:linear-gradient(145deg,#102d2b,#183a38 60%,#112825)}
+header{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 7px}
+h1{font-size:18px;line-height:1.15;margin:0;color:#f1d997;letter-spacing:.02em}
+header p{font-size:10px;margin:3px 0 0;color:#c4d2c2}
+#summary{font-size:10px;color:#d9c78a;white-space:nowrap}
+.grid{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:5px}
+.card{min-width:0;overflow:hidden;background:#1c3c37;border:1px solid #547060;border-radius:6px;padding:3px;text-align:center;box-shadow:0 2px 0 #0a1d1a}
+.art{display:flex;align-items:center;justify-content:center;width:100%;height:112px;background:radial-gradient(ellipse at 50% 95%,#315b40,#193630 72%);border-radius:4px}
+canvas{display:block;max-width:100%;max-height:108px;width:auto;height:auto;image-rendering:pixelated}
+.name{font-size:10px;font-weight:700;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:clip;margin-top:2px;color:#fff5dc}
+.type{font-size:8px;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:clip;color:#a9cbbd;margin-top:2px}
+#error{display:none;padding:20px;color:#ffd0c5}
+@media(max-width:900px){
+ body{padding:4px}header{margin-bottom:4px}h1{font-size:12px}header p,#summary{font-size:7px}
+ .grid{gap:2px}.card{padding:2px;border-radius:4px}
+ .art{height:54px}canvas{max-height:52px}
+ .name{font-size:7px;margin-top:1px}.type{font-size:6px;margin-top:1px}
+}
+</style>
+<script defer src="./public/building-art.js?v=building-kit-1"></script>
+</head>
+<body>
+<header><div><h1>BUILDING CATALOG · WORD QUEST</h1><p>All unique building types · baked-in facade signs · default world scale</p></div><div id="summary">Loading…</div></header>
+<div id="error"></div><main class="grid" id="catalog" aria-label="Building type comparison"></main>
+<script>
+(async function(){
+ const params=new URLSearchParams(location.search);
+ if(params.get("dev")!=="1"){document.body.innerHTML='<main style="padding:24px">Developer preview only.</main>';return;}
+ const error=document.getElementById("error"),grid=document.getElementById("catalog");
+ try{
+  await document.fonts.ready;
+  const response=await fetch("./public/config/building-catalog.json",{cache:"no-store"});
+  if(!response.ok)throw new Error("Cannot load building catalog: "+response.status);
+  const catalog=await response.json();
+  if(!window.WQBuildingArt)throw new Error("Building art renderer is missing");
+  catalog.types.forEach(entry=>{
+   const card=document.createElement("article");card.className="card";card.dataset.type=entry.type;
+   const art=document.createElement("div");art.className="art";
+   const canvas=window.WQBuildingArt.draw(entry);canvas.dataset.spriteKey=entry.spriteKey;canvas.dataset.type=entry.type;
+   art.appendChild(canvas);
+   const name=document.createElement("div");name.className="name";name.textContent=entry.name;
+   const type=document.createElement("div");type.className="type";type.textContent=entry.design+" · "+entry.parts.bodyWidth+"×"+entry.parts.bodyHeight;
+   card.append(art,name,type);grid.appendChild(card);
+  });
+  document.getElementById("summary").textContent=catalog.types.length+" unique types · "+new Set(catalog.types.map(x=>x.spriteKey)).size+" sprite keys";
+  window.WQBuildingCatalog={catalog,entries:catalog.types,art:window.WQBuildingArt};
+  document.documentElement.dataset.catalogReady="true";
+ }catch(e){error.style.display="block";error.textContent=String(e);console.error(e);}
+})();
+</script>
+</body></html>

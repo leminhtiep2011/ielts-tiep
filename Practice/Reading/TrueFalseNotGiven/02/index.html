@@ -1,0 +1,3763 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8"><script src="../../../../assets/tiep-core.js?v=1"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+
+<title>True / False / Not Given 02 — Tea and the Industrial Revolution</title>
+
+<style>
+:root{
+  --purple:#242151;
+  --purple2:#F14B42;
+  --blue:#F2564E;
+  --ink:#212036;
+  --muted:#75708F;
+  --line:#FDEADD;
+  --bg:#FEF7F2;
+  --good:#168479;
+  --bad:#b83345;
+}
+
+*{
+  box-sizing:border-box;
+}
+
+html,body{
+  margin:0;
+  min-height:100%;
+  font-family:Inter,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+}
+
+button,input{
+  font:inherit;
+}
+
+button{
+  cursor:pointer;
+}
+
+/* =========================
+   HEADER
+========================= */
+
+.top{
+  position:sticky;
+  top:0;
+  z-index:30;
+  background:linear-gradient(100deg,#1C193E,#242151,#312C6D);
+  color:#fff;
+  box-shadow:0 8px 22px rgba(36,33,81,.14);
+}
+
+.topin{
+  width:min(1350px,calc(100% - 18px));
+  min-height:62px;
+  margin:auto;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+}
+
+.left{
+  display:flex;
+  align-items:center;
+  gap:9px;
+  min-width:0;
+}
+
+.back{
+  color:#fff;
+  text-decoration:none;
+  border:1px solid rgba(255,255,255,.25);
+  padding:7px 10px;
+  border-radius:9px;
+  font-size:11px;
+  font-weight:900;
+  white-space:nowrap;
+}
+
+.brand{
+  font-weight:950;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+
+.student{
+  font-size:11px;
+  font-weight:800;
+  background:rgba(255,255,255,.1);
+  border:1px solid rgba(255,255,255,.18);
+  padding:7px 10px;
+  border-radius:999px;
+}
+
+.timer{
+  font-variant-numeric:tabular-nums;
+  font-size:19px;
+  font-weight:950;
+  background:rgba(255,255,255,.13);
+  padding:8px 11px;
+  border-radius:9px;
+}
+
+/* =========================
+   PAGE
+========================= */
+
+.page{
+  width:min(1350px,calc(100% - 18px));
+  margin:auto;
+  padding:18px 0 46px;
+}
+
+.hero{
+  display:flex;
+  align-items:end;
+  justify-content:space-between;
+  gap:18px;
+  margin-bottom:13px;
+}
+
+.hero h1{
+  margin:0;
+  color:#1F1C45;
+  font-size:27px;
+  letter-spacing:-.03em;
+}
+
+.hero p{
+  margin:4px 0 0;
+  color:var(--muted);
+  font-size:11.5px;
+}
+
+/* =========================
+   PROGRESS
+========================= */
+
+.progress-wrap{
+  min-width:245px;
+}
+
+.progress-row{
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  color:var(--muted);
+  font-size:10.5px;
+  font-weight:850;
+  margin-bottom:5px;
+}
+
+.progress{
+  height:7px;
+  background:#FDEADD;
+  border-radius:999px;
+  overflow:hidden;
+}
+
+.progress i{
+  display:block;
+  height:100%;
+  width:0;
+  background:linear-gradient(90deg,var(--purple2),var(--blue));
+  transition:width .2s ease;
+}
+
+/* =========================
+   WORKSPACE
+========================= */
+
+.workspace{
+  display:grid;
+  grid-template-columns:1.05fr .95fr;
+  min-height:calc(100vh - 190px);
+  border:1px solid var(--line);
+  border-radius:18px;
+  overflow:hidden;
+  background:#fff;
+  box-shadow:0 8px 24px rgba(32,29,71,.05);
+}
+
+.pane{
+  min-width:0;
+  overflow:auto;
+  max-height:calc(100vh - 205px);
+  scroll-behavior:smooth;
+}
+
+.passage{
+  border-right:1px solid var(--line);
+  background:#fff;
+}
+
+.questions{
+  background:#FFFBF9;
+}
+
+.content{
+  padding:20px 23px;
+}
+
+.passage h2{
+  margin:0 0 16px;
+  text-align:center;
+  color:#1F1C45;
+  font-size:21px;
+}
+
+.passage p{
+  margin:0 0 17px;
+  font-size:13.5px;
+  line-height:1.78;
+  text-align:justify;
+}
+
+.para-letter{
+  font-weight:950;
+  color:#242151;
+  margin-right:7px;
+}
+
+/* =========================
+   EVIDENCE IN PASSAGE
+========================= */
+
+.evidence-source{
+  border-radius:4px;
+  transition:
+    background .3s ease,
+    box-shadow .3s ease,
+    font-weight .3s ease;
+}
+
+.evidence-source.evidence-focus{
+  background:#fff1a8;
+  box-shadow:
+    0 0 0 3px rgba(245,190,35,.25),
+    0 0 18px rgba(245,190,35,.35);
+  font-weight:800;
+  padding:2px 3px;
+  margin:-2px -3px;
+  animation:evidencePulse .85s ease 2;
+}
+
+@keyframes evidencePulse{
+
+  0%{
+    box-shadow:
+      0 0 0 2px rgba(245,190,35,.15),
+      0 0 4px rgba(245,190,35,.1);
+  }
+
+  50%{
+    box-shadow:
+      0 0 0 6px rgba(245,190,35,.30),
+      0 0 24px rgba(245,190,35,.55);
+  }
+
+  100%{
+    box-shadow:
+      0 0 0 3px rgba(245,190,35,.25),
+      0 0 18px rgba(245,190,35,.35);
+  }
+
+}
+
+/* =========================
+   INSTRUCTIONS
+========================= */
+
+.instructions{
+  margin-bottom:13px;
+}
+
+.instructions h3{
+  margin:0 0 6px;
+  color:#1F1C45;
+  font-size:17px;
+}
+
+.instructions p{
+  margin:3px 0;
+  color:#635F77;
+  font-size:11.5px;
+  line-height:1.55;
+}
+
+.legend{
+  display:grid;
+  grid-template-columns:105px 1fr;
+  gap:4px 8px;
+  font-size:11px;
+  margin-top:8px;
+  padding:10px;
+  border:1px solid var(--line);
+  border-radius:9px;
+  background:#fff;
+}
+
+.legend b{
+  color:#1F1C45;
+}
+
+/* =========================
+   QUESTIONS
+========================= */
+
+.qcard{
+  background:#fff;
+  border:1px solid var(--line);
+  border-radius:11px;
+  padding:12px;
+  margin:8px 0;
+  scroll-margin:100px;
+}
+
+.qhead{
+  display:flex;
+  gap:9px;
+  align-items:flex-start;
+}
+
+.qnum{
+  min-width:25px;
+  height:25px;
+  border-radius:50%;
+  background:#FEF2EA;
+  color:#312C6D;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  font-size:10px;
+  font-weight:950;
+}
+
+.qtext{
+  font-size:12.5px;
+  line-height:1.5;
+  font-weight:760;
+}
+
+.options{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:7px;
+  margin-top:10px;
+}
+
+.option{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+  border:1px solid var(--line);
+  border-radius:8px;
+  padding:9px;
+  background:#fff;
+  font-size:10.5px;
+  font-weight:850;
+}
+
+.option:hover{
+  background:#FFFCFA;
+}
+
+.option.correct{
+  border-color:#88DCD4;
+  background:#f4fcf7;
+  color:#126B62;
+}
+
+.option.wrong{
+  border-color:#efb7bf;
+  background:#fff7f8;
+  color:#9b2838;
+}
+
+/* =========================
+   REVIEW
+========================= */
+
+.inline-review{
+  margin-top:12px;
+  padding:12px;
+  border:1px solid #f0d0d5;
+  border-left:4px solid var(--bad);
+  border-radius:9px;
+  background:#fffafb;
+  font-size:11px;
+  line-height:1.55;
+}
+
+.review-title{
+  font-weight:950;
+  color:#1F1C45;
+  margin-bottom:7px;
+}
+
+.review-row{
+  display:grid;
+  grid-template-columns:105px 1fr;
+  gap:4px 8px;
+  margin:4px 0;
+}
+
+.review-label{
+  color:var(--muted);
+  font-weight:800;
+}
+
+.review-user{
+  color:var(--bad);
+  font-weight:900;
+}
+
+.review-correct{
+  color:var(--good);
+  font-weight:900;
+}
+
+/* =========================
+   COMPARE
+========================= */
+
+.compare-box{
+  margin-top:12px;
+  padding:13px;
+  background:#FFFAF7;
+  border:1px solid #FDEADD;
+  border-radius:10px;
+}
+
+.compare-heading{
+  margin-bottom:11px;
+  color:#242151;
+  font-size:12px;
+  font-weight:950;
+}
+
+.compare-item{
+  margin-top:10px;
+}
+
+.compare-label{
+  margin-bottom:4px;
+  color:#75708F;
+  font-size:9.5px;
+  font-weight:950;
+  letter-spacing:.05em;
+  text-transform:uppercase;
+}
+
+.compare-text{
+  padding:9px 10px;
+  background:#fff;
+  border:1px solid #FDEADD;
+  border-radius:7px;
+  font-size:11px;
+  line-height:1.6;
+}
+
+/* CLICKABLE CITATION */
+
+.passage-evidence{
+  position:relative;
+  padding:10px 35px 10px 10px;
+  background:#FEF5EF;
+  border:1px solid #FDEADD;
+  border-left:3px solid #F25E56;
+  border-radius:7px;
+  color:#312C6D;
+  font-size:11px;
+  font-style:italic;
+  line-height:1.6;
+  cursor:pointer;
+  transition:
+    background .15s ease,
+    border-color .15s ease,
+    transform .15s ease;
+}
+
+.passage-evidence:hover{
+  background:#FEF0E6;
+  border-color:#FBC1B6;
+  transform:translateY(-1px);
+}
+
+.passage-evidence::after{
+  content:"↗";
+  position:absolute;
+  top:50%;
+  right:12px;
+  transform:translateY(-50%);
+  font-size:16px;
+  font-style:normal;
+  font-weight:950;
+  color:#F15249;
+}
+
+.evidence-help{
+  margin-top:5px;
+  color:#7F7B92;
+  font-size:9.5px;
+  font-style:normal;
+}
+
+.compare-analysis{
+  padding:9px 10px;
+  background:#fff;
+  border-radius:7px;
+  font-size:11px;
+  line-height:1.65;
+}
+
+.conclusion-box{
+  margin-top:10px;
+  padding:9px 10px;
+  background:#f2fff8;
+  border:1px solid #bde5ce;
+  border-radius:7px;
+}
+
+.conclusion-text{
+  color:#126B62;
+  font-size:11px;
+  font-weight:900;
+  line-height:1.55;
+}
+
+/* =========================
+   HIGHLIGHT
+========================= */
+
+mark.user-highlight{
+  background:#fff29a;
+  color:inherit;
+  border-radius:3px;
+  cursor:pointer;
+}
+
+.note-anchor{
+  background:#ffe6a6;
+  border-bottom:2px dotted #e28b19;
+  cursor:pointer;
+  border-radius:2px;
+}
+
+.selection-menu{
+  position:fixed;
+  z-index:90;
+  display:none;
+  align-items:center;
+  gap:5px;
+  padding:6px;
+  background:#1F1C45;
+  border-radius:10px;
+  box-shadow:0 12px 30px rgba(26,24,59,.22);
+}
+
+.selection-menu.show{
+  display:flex;
+}
+
+.selection-menu button{
+  border:0;
+  background:#fff;
+  color:#2C285E;
+  border-radius:7px;
+  padding:7px 9px;
+  font-size:10.5px;
+  font-weight:900;
+  white-space:nowrap;
+}
+
+.selection-menu button.danger{
+  color:#a31e31;
+  background:#fff1f3;
+}
+
+/* =========================
+   BOTTOM
+========================= */
+
+.bottom{
+  position:sticky;
+  bottom:0;
+  z-index:20;
+  width:min(1350px,calc(100% - 18px));
+  margin:0 auto;
+  padding:9px 0 6px;
+  background:linear-gradient(to top,var(--bg) 75%,rgba(254,247,242,.88));
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+
+.nav{
+  display:flex;
+  gap:5px;
+  flex:1;
+}
+
+.nav button{
+  width:31px;
+  height:31px;
+  border:1px solid var(--line);
+  background:#fff;
+  border-radius:7px;
+  font-size:10px;
+  font-weight:900;
+}
+
+.nav button.answered{
+  background:#FEF1E8;
+  border-color:#FCD0C7;
+}
+
+.nav button.correct{
+  background:#dff0e7;
+  border-color:#88DCD4;
+}
+
+.nav button.wrong{
+  background:#f4ddd8;
+  border-color:#f0b5bd;
+}
+
+.submit{
+  border:0;
+  background:linear-gradient(100deg,var(--purple),var(--purple2));
+  color:#fff;
+  border-radius:9px;
+  padding:10px 15px;
+  font-weight:900;
+}
+
+/* =========================
+   RESULT
+========================= */
+
+.overlay{
+  position:fixed;
+  inset:0;
+  z-index:100;
+  background:rgba(15,13,33,.62);
+  display:grid;
+  place-items:center;
+  padding:18px;
+}
+
+.overlay.hidden{
+  display:none;
+}
+
+.result{
+  width:min(590px,100%);
+  max-height:88vh;
+  overflow:auto;
+  background:#fff;
+  border-radius:18px;
+  padding:22px;
+  box-shadow:0 24px 70px rgba(20,18,45,.28);
+}
+
+.score{
+  font-size:38px;
+  font-weight:950;
+  color:#1F1C45;
+  margin:7px 0;
+}
+
+.btn{
+  border:0;
+  background:linear-gradient(100deg,var(--purple),var(--purple2));
+  color:#fff;
+  border-radius:9px;
+  padding:10px 13px;
+  font-weight:900;
+}
+
+/* =========================
+   START
+========================= */
+
+.start{
+  position:fixed;
+  inset:0;
+  z-index:120;
+  background:rgba(17,15,37,.62);
+  display:grid;
+  place-items:center;
+  padding:18px;
+}
+
+.start.hidden{
+  display:none;
+}
+
+.start-card{
+  width:min(460px,100%);
+  background:#fff;
+  border-radius:19px;
+  padding:23px;
+  box-shadow:0 24px 70px rgba(20,18,45,.28);
+}
+
+.start-card h2{
+  margin:5px 0 6px;
+  color:#1F1C45;
+}
+
+.start-card p{
+  margin:0 0 14px;
+  color:var(--muted);
+  font-size:11.5px;
+}
+
+.field{
+  margin:9px 0;
+}
+
+.field label{
+  display:block;
+  font-size:10.5px;
+  font-weight:900;
+  margin-bottom:5px;
+}
+
+.field input{
+  width:100%;
+  padding:10px;
+  border:1px solid #D9D7E0;
+  border-radius:9px;
+  outline:none;
+}
+
+.start-card .btn{
+  width:100%;
+  margin-top:10px;
+}
+
+@media(max-width:850px){
+
+  .workspace{
+    grid-template-columns:1fr;
+  }
+
+  .passage{
+    border-right:0;
+    border-bottom:1px solid var(--line);
+  }
+
+  .pane{
+    max-height:none;
+  }
+
+  .hero{
+    align-items:stretch;
+    flex-direction:column;
+  }
+
+  .progress-wrap{
+    min-width:0;
+  }
+
+  .options{
+    grid-template-columns:1fr;
+  }
+
+}
+</style>
+</head>
+
+<body>
+
+<!-- START -->
+
+<div id="start" class="start">
+
+  <div class="start-card">
+
+    <div style="
+      font-size:10px;
+      font-weight:950;
+      letter-spacing:.1em;
+      text-transform:uppercase;
+      color:#FA7A43
+    ">
+      Reading Practice
+    </div>
+
+    <h2>
+      True / False / Not Given 02
+    </h2>
+
+    <p>
+      Tea and the Industrial Revolution · 6 câu
+    </p>
+
+    <div class="field">
+
+      <label>
+        Họ và tên
+      </label>
+
+      <input
+        id="studentName"
+        placeholder="Nguyễn Văn A"
+      >
+
+    </div>
+
+    <div class="field">
+
+      <label>
+        Lớp
+      </label>
+
+      <input
+        id="studentClass"
+        placeholder="11A1"
+      >
+
+    </div>
+
+    <button
+      class="btn"
+      onclick="startPractice()"
+    >
+      Bắt đầu luyện
+    </button>
+
+    <div
+      id="startError"
+      style="font-size:10.5px;color:#b83345;margin-top:7px"
+    ></div>
+
+  </div>
+
+</div>
+
+
+<!-- HEADER -->
+
+<header class="top">
+
+  <div class="topin">
+
+    <div class="left">
+
+      <a
+        class="back"
+        href="../"
+      >
+        ← True / False / Not Given
+      </a>
+
+      <div class="brand">
+        📖 True / False / Not Given 02
+      </div>
+
+    </div>
+
+    <div
+      class="student"
+      id="studentInfo"
+    ></div>
+
+    <div
+      class="timer"
+      id="timer"
+    >
+      00:00
+    </div>
+
+  </div>
+
+</header>
+
+
+<!-- MAIN -->
+
+<main class="page">
+
+  <section class="hero">
+
+    <div>
+
+      <h1>
+        True / False / Not Given 02
+      </h1>
+
+      <p>
+        Tea and the Industrial Revolution · Questions 8–13
+      </p>
+
+    </div>
+
+
+    <div class="progress-wrap">
+
+      <div class="progress-row">
+
+        <span>
+          Tiến độ
+        </span>
+
+        <span id="progressText">
+          0/6 câu đã trả lời
+        </span>
+
+      </div>
+
+      <div class="progress">
+        <i id="progressBar"></i>
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <section class="workspace">
+
+    <!-- PASSAGE -->
+
+    <div
+      class="pane passage"
+      id="passagePane"
+    >
+
+      <div
+        id="passageRoot"
+        class="content"
+      >
+
+        <h2>
+          Tea and the Industrial Revolution
+        </h2>
+
+
+        <!-- PARAGRAPH B -->
+
+        <p>
+
+          <span class="para-letter">
+            B
+          </span>
+
+          Macfarlane compares the puzzle to a combination lock.
+
+          ‘There are about 20 different factors and all of them need to be present
+          before the revolution can happen,’ he says.
+
+          <span
+            class="evidence-source"
+            data-evidence="8"
+          >
+            For industry to take off, there needs to be the technology and power
+            to drive factories, large urban populations to provide cheap labour,
+            easy transport to move goods around, an affluent middle-class willing
+            to buy mass-produced objects, a market-driven economy and a political
+            system that allows this to happen.
+          </span>
+
+          While this was the case for England, other nations, such as Japan,
+          the Netherlands and France also met some of these criteria but were
+          not industrialising.
+
+          All these factors must have been necessary.
+
+          But not sufficient to cause the revolution, says Macfarlane.
+
+          ‘After all, Holland had everything except coal while
+
+          <span
+            class="evidence-source"
+            data-evidence="8"
+          >
+            China also had many of these factors.
+          </span>
+
+          Most historians are convinced there are one or two missing factors
+          that you need to open the lock.’
+
+        </p>
+
+
+        <!-- PARAGRAPH C -->
+
+        <p>
+
+          <span class="para-letter">
+            C
+          </span>
+
+          The missing factors, he proposes, are to be found in almost every
+          kitchen cupboard.
+
+          Tea and beer, two of the nation’s favourite drinks, fuelled the revolution.
+
+          <span
+            class="evidence-source"
+            data-evidence="9"
+          >
+            The antiseptic properties of tannin, the active ingredient in tea,
+            and of hops in beer – plus the fact that both are made with boiled water –
+            allowed urban communities to flourish at close quarters without
+            succumbing to water-borne diseases such as dysentery.
+          </span>
+
+          The theory sounds eccentric but once he starts to explain the detective
+          work that went into his deduction, the scepticism gives way to wary admiration.
+
+          Macfarlane’s case has been strengthened by support from notable quarters –
+
+          <span
+            class="evidence-source"
+            data-evidence="10"
+          >
+            Roy Porter, the distinguished medical historian, recently wrote
+            a favourable appraisal of his research.
+          </span>
+
+        </p>
+
+
+        <!-- PARAGRAPH D -->
+
+        <p>
+
+          <span class="para-letter">
+            D
+          </span>
+
+          Macfarlane had wondered for a long time how the Industrial Revolution
+          came about.
+
+          Historians had alighted on one interesting factor around the mid-18th
+          century that required explanation.
+
+          <span
+            class="evidence-source"
+            data-evidence="11"
+          >
+            Between about 1650 and 1740, the population in Britain was static.
+            But then there was a burst in population growth.
+          </span>
+
+          Macfarlane says:
+
+          ‘The infant mortality rate halved in the space of 20 years,
+          and this happened in both rural areas and cities, and across all classes.
+
+          People suggested four possible causes.
+
+          Was there a sudden change in the viruses and bacteria around? Unlikely.
+
+          Was there a revolution in medical science?
+
+          But this was a century before Lister’s revolution.
+
+          Was there a change in environmental conditions?
+
+          There were improvements in agriculture that wiped out malaria,
+          but these were small gains.
+
+          Sanitation did not become widespread until the 19th century.
+
+          The only option left is food.
+
+          But the height and weight statistics show a decline.
+
+          So the food must have got worse.
+
+          Efforts to explain this sudden reduction in child deaths appeared
+          to draw a blank.’
+
+        </p>
+
+
+        <!-- PARAGRAPH E -->
+
+        <p>
+
+          <span class="para-letter">
+            E
+          </span>
+
+          This population burst seemed to happen at just the right time
+          to provide labour for the Industrial Revolution.
+
+          ‘When you start moving towards an industrial revolution,
+          it is economically efficient to have people living close together,’
+          says Macfarlane.
+
+          ‘But then you get disease, particularly from human waste.’
+
+          Some digging around in historical records revealed that there was
+          a change in the incidence of water-borne disease at that time,
+          especially dysentery.
+
+          Macfarlane deduced that whatever the British were drinking must have
+          been important in regulating disease.
+
+          He says,
+
+          <span
+            class="evidence-source"
+            data-evidence="12"
+          >
+            ‘We drank beer.
+            For a long time, the English were protected by the strong antibacterial
+            agent in hops, which were added to help preserve the beer.’
+          </span>
+
+          <span
+            class="evidence-source"
+            data-evidence="13"
+          >
+            But in the late 17th century a tax was introduced on malt,
+            the basic ingredient of beer.
+            The poor turned to water and gin and in the 1720s the mortality rate
+            began to rise again.
+          </span>
+
+          Then it suddenly dropped again.
+
+          What caused this?’
+
+        </p>
+
+      </div>
+
+    </div>
+
+
+    <!-- QUESTIONS -->
+
+    <div class="pane questions">
+
+      <div
+        id="questionsRoot"
+        class="content"
+      >
+
+        <div class="instructions">
+
+          <h3>
+            Questions 8–13
+          </h3>
+
+          <p>
+            Do the following statements agree with the information given in the passage?
+          </p>
+
+          <div class="legend">
+
+            <b>TRUE</b>
+            <span>
+              if the statement agrees with the information
+            </span>
+
+            <b>FALSE</b>
+            <span>
+              if the statement contradicts the information
+            </span>
+
+            <b>NOT GIVEN</b>
+            <span>
+              if there is no information on this
+            </span>
+
+          </div>
+
+        </div>
+
+
+        <!-- QUESTION 8 -->
+
+        <div class="qcard" id="q8">
+
+          <div class="qhead">
+
+            <span class="qnum">
+              8
+            </span>
+
+            <div class="qtext">
+              China’s transport system was not suitable for industry in the 18th century.
+            </div>
+
+          </div>
+
+          <div class="options">
+
+            <label class="option">
+              <input
+                type="radio"
+                name="q8"
+                value="TRUE"
+                onchange="saveAnswer(8,this.value)"
+              >
+              TRUE
+            </label>
+
+            <label class="option">
+              <input
+                type="radio"
+                name="q8"
+                value="FALSE"
+                onchange="saveAnswer(8,this.value)"
+              >
+              FALSE
+            </label>
+
+            <label class="option">
+              <input
+                type="radio"
+                name="q8"
+                value="NOT GIVEN"
+                onchange="saveAnswer(8,this.value)"
+              >
+              NOT GIVEN
+            </label>
+
+          </div>
+
+          <div id="review8"></div>
+
+        </div>
+
+
+        <!-- QUESTION 9 -->
+
+        <div class="qcard" id="q9">
+
+          <div class="qhead">
+
+            <span class="qnum">
+              9
+            </span>
+
+            <div class="qtext">
+              Tea and beer both helped to prevent dysentery in Britain.
+            </div>
+
+          </div>
+
+          <div class="options">
+
+            <label class="option">
+              <input
+                type="radio"
+                name="q9"
+                value="TRUE"
+                onchange="saveAnswer(9,this.value)"
+              >
+              TRUE
+            </label>
+
+            <label class="option">
+              <input
+                type="radio"
+                name="q9"
+                value="FALSE"
+                onchange="saveAnswer(9,this.value)"
+              >
+              FALSE
+            </label>
+
+            <label class="option">
+              <input
+                type="radio"
+                name="q9"
+                value="NOT GIVEN"
+                onchange="saveAnswer(9,this.value)"
+              >
+              NOT GIVEN
+            </label>
+
+          </div>
+
+          <div id="review9"></div>
+
+        </div>
+
+
+        <!-- QUESTION 10 -->
+
+        <div class="qcard" id="q10">
+
+          <div class="qhead">
+
+            <span class="qnum">
+              10
+            </span>
+
+            <div class="qtext">
+              Roy Porter disagrees with Professor Macfarlane’s findings.
+            </div>
+
+          </div>
+
+          <div class="options">
+
+            <label class="option">
+              <input
+                type="radio"
+                name="q10"
+                value="TRUE"
+                onchange="saveAnswer(10,this.value)"
+              >
+              TRUE
+            </label>
+
+            <label class="option">
+              <input
+                type="radio"
+                name="q10"
+                value="FALSE"
+                onchange="saveAnswer(10,this.value)"
+              >
+              FALSE
+            </label>
+
+            <label class="option">
+              <input
+                type="radio"
+                name="q10"
+                value="NOT GIVEN"
+                onchange="saveAnswer(10,this.value)"
+              >
+              NOT GIVEN
+            </label>
+
+          </div>
+
+          <div id="review10"></div>
+
+        </div>
+
+
+        <!-- QUESTION 11 -->
+
+        <div class="qcard" id="q11">
+
+          <div class="qhead">
+
+            <span class="qnum">
+              11
+            </span>
+
+            <div class="qtext">
+              After 1740, there was a reduction in population in Britain.
+            </div>
+
+          </div>
+
+          <div class="options">
+
+            <label class="option">
+              <input
+                type="radio"
+                name="q11"
+                value="TRUE"
+                onchange="saveAnswer(11,this.value)"
+              >
+              TRUE
+            </label>
+
+            <label class="option">
+              <input
+                type="radio"
+                name="q11"
+                value="FALSE"
+                onchange="saveAnswer(11,this.value)"
+              >
+              FALSE
+            </label>
+
+            <label class="option">
+              <input
+                type="radio"
+                name="q11"
+                value="NOT GIVEN"
+                onchange="saveAnswer(11,this.value)"
+              >
+              NOT GIVEN
+            </label>
+
+          </div>
+
+          <div id="review11"></div>
+
+        </div>
+
+
+        <!-- QUESTION 12 -->
+
+        <div class="qcard" id="q12">
+
+          <div class="qhead">
+
+            <span class="qnum">
+              12
+            </span>
+
+            <div class="qtext">
+              People in Britain used to make beer at home.
+            </div>
+
+          </div>
+
+          <div class="options">
+
+            <label class="option">
+              <input
+                type="radio"
+                name="q12"
+                value="TRUE"
+                onchange="saveAnswer(12,this.value)"
+              >
+              TRUE
+            </label>
+
+            <label class="option">
+              <input
+                type="radio"
+                name="q12"
+                value="FALSE"
+                onchange="saveAnswer(12,this.value)"
+              >
+              FALSE
+            </label>
+
+            <label class="option">
+              <input
+                type="radio"
+                name="q12"
+                value="NOT GIVEN"
+                onchange="saveAnswer(12,this.value)"
+              >
+              NOT GIVEN
+            </label>
+
+          </div>
+
+          <div id="review12"></div>
+
+        </div>
+
+
+        <!-- QUESTION 13 -->
+
+        <div class="qcard" id="q13">
+
+          <div class="qhead">
+
+            <span class="qnum">
+              13
+            </span>
+
+            <div class="qtext">
+              The tax on malt indirectly caused a rise in the death rate.
+            </div>
+
+          </div>
+
+          <div class="options">
+
+            <label class="option">
+              <input
+                type="radio"
+                name="q13"
+                value="TRUE"
+                onchange="saveAnswer(13,this.value)"
+              >
+              TRUE
+            </label>
+
+            <label class="option">
+              <input
+                type="radio"
+                name="q13"
+                value="FALSE"
+                onchange="saveAnswer(13,this.value)"
+              >
+              FALSE
+            </label>
+
+            <label class="option">
+              <input
+                type="radio"
+                name="q13"
+                value="NOT GIVEN"
+                onchange="saveAnswer(13,this.value)"
+              >
+              NOT GIVEN
+            </label>
+
+          </div>
+
+          <div id="review13"></div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+</main>
+
+
+<!-- BOTTOM -->
+
+<div class="bottom">
+
+  <div class="nav">
+
+    <button id="nav8" onclick="goQ(8)">
+      8
+    </button>
+
+    <button id="nav9" onclick="goQ(9)">
+      9
+    </button>
+
+    <button id="nav10" onclick="goQ(10)">
+      10
+    </button>
+
+    <button id="nav11" onclick="goQ(11)">
+      11
+    </button>
+
+    <button id="nav12" onclick="goQ(12)">
+      12
+    </button>
+
+    <button id="nav13" onclick="goQ(13)">
+      13
+    </button>
+
+  </div>
+
+  <button
+    class="submit"
+    onclick="submitPractice()"
+  >
+    Nộp bài
+  </button>
+
+</div>
+
+
+<!-- HIGHLIGHT MENU -->
+
+<div
+  id="selectionMenu"
+  class="selection-menu"
+>
+
+  <button
+    id="menuHighlight"
+    type="button"
+  >
+    🖍 Highlight
+  </button>
+
+  <button
+    id="menuNote"
+    type="button"
+  >
+    📝 Take note
+  </button>
+
+</div>
+
+
+<!-- RESULT -->
+
+<div
+  id="resultOverlay"
+  class="overlay hidden"
+>
+
+  <div class="result">
+
+    <div style="
+      font-size:10px;
+      font-weight:950;
+      letter-spacing:.1em;
+      text-transform:uppercase;
+      color:#FA7A43
+    ">
+      Kết quả luyện tập
+    </div>
+
+    <div
+      id="resultStudent"
+      style="
+        margin-top:5px;
+        font-size:12px;
+        color:var(--muted)
+      "
+    ></div>
+
+    <div
+      id="resultScore"
+      class="score"
+    >
+      0 / 6
+    </div>
+
+    <div id="resultPercent"></div>
+
+    <p style="
+      font-size:11px;
+      color:var(--muted)
+    ">
+      Các câu sai được giải thích trực tiếp ngay dưới từng câu hỏi.
+    </p>
+
+    <button
+      class="btn"
+      onclick="closeResult()"
+    >
+      Xem lại bài
+    </button>
+
+  </div>
+
+</div>
+
+
+<script>
+
+/* =========================================================
+   CONFIG
+========================================================= */
+
+const RESULT_ENDPOINT=
+'';
+
+
+const ATTEMPT_KEY=
+'PRACTICE_TFNG02_TEA_INDUSTRIAL_REVOLUTION_V2';
+
+
+/* =========================================================
+   ANSWER KEY
+========================================================= */
+
+const KEY={
+  8:'NOT GIVEN',
+  9:'TRUE',
+  10:'FALSE',
+  11:'FALSE',
+  12:'NOT GIVEN',
+  13:'TRUE'
+};
+
+
+/* =========================================================
+   STATEMENTS
+========================================================= */
+
+const STATEMENTS={
+
+  8:
+  'China’s transport system was not suitable for industry in the 18th century.',
+
+  9:
+  'Tea and beer both helped to prevent dysentery in Britain.',
+
+  10:
+  'Roy Porter disagrees with Professor Macfarlane’s findings.',
+
+  11:
+  'After 1740, there was a reduction in population in Britain.',
+
+  12:
+  'People in Britain used to make beer at home.',
+
+  13:
+  'The tax on malt indirectly caused a rise in the death rate.'
+
+};
+
+
+/* =========================================================
+   REVIEW EVIDENCE TEXT
+========================================================= */
+
+const EVIDENCE={
+
+  8:
+  'For industry to take off, there needs to be ... easy transport to move goods around ... China also had many of these factors.',
+
+  9:
+  'The antiseptic properties of tannin ... and of hops in beer – plus the fact that both are made with boiled water – allowed urban communities to flourish ... without succumbing to water-borne diseases such as dysentery.',
+
+  10:
+  'Roy Porter, the distinguished medical historian, recently wrote a favourable appraisal of his research.',
+
+  11:
+  'Between about 1650 and 1740, the population in Britain was static. But then there was a burst in population growth.',
+
+  12:
+  'We drank beer. For a long time, the English were protected by the strong antibacterial agent in hops...',
+
+  13:
+  'A tax was introduced on malt ... The poor turned to water and gin and in the 1720s the mortality rate began to rise again.'
+
+};
+
+
+/* =========================================================
+   ANALYSIS
+========================================================= */
+
+const COMPARE={
+
+  8:
+  `
+    Passage nói <b>easy transport</b> là một trong những điều kiện cần cho công nghiệp,
+    đồng thời chỉ nói China có <b>many of these factors</b>.
+    Bài không xác định China có hay không có hệ thống vận tải phù hợp.
+    Vì vậy thông tin cụ thể về transport system của China không được cung cấp.
+  `,
+
+  9:
+  `
+    Passage nói cả tea và beer đều có đặc tính giúp hạn chế bệnh truyền qua nước.
+    Tannin trong tea và hops trong beer có tác dụng antiseptic,
+    và cả hai đồ uống đều dùng nước đun sôi.
+    Dysentery được nêu trực tiếp là một ví dụ về water-borne disease.
+  `,
+
+  10:
+  `
+    Statement nói Roy Porter <b>disagrees</b>,
+    nhưng passage nói ông đã viết một
+    <b>“favourable appraisal”</b>
+    về nghiên cứu của Macfarlane.
+    “Favourable” nghĩa là đánh giá tích cực, trái với “disagrees”.
+  `,
+
+  11:
+  `
+    Passage nói dân số Britain giữ ổn định trong giai đoạn 1650–1740,
+    nhưng <b>sau đó có một đợt tăng mạnh dân số</b>
+    – “a burst in population growth”.
+    Statement lại nói dân số giảm,
+    nên hai thông tin trái ngược nhau.
+  `,
+
+  12:
+  `
+    Passage chỉ nói người Anh <b>uống beer</b>
+    và hops được thêm vào để bảo quản beer.
+    Không có thông tin nào nói người dân tự
+    <b>làm beer tại nhà</b>.
+    Đây là thông tin mà statement tự thêm.
+  `,
+
+  13:
+  `
+    Passage cho thấy chuỗi nguyên nhân:
+    <b>tax on malt → người nghèo chuyển sang water và gin → mortality rate tăng</b>.
+    Vì vậy thuế malt gián tiếp góp phần làm tăng tỷ lệ tử vong.
+  `
+
+};
+
+
+/* =========================================================
+   CONCLUSION
+========================================================= */
+
+const CONCLUSION={
+
+  8:
+  'NOT GIVEN — Passage không cho biết hệ thống vận tải của China có phù hợp với công nghiệp hay không.',
+
+  9:
+  'TRUE — Passage xác nhận tea và beer giúp chống lại các bệnh truyền qua nước như dysentery.',
+
+  10:
+  'FALSE — Roy Porter đánh giá tích cực, không phải phản đối nghiên cứu của Macfarlane.',
+
+  11:
+  'FALSE — Sau 1740 dân số tăng mạnh chứ không giảm.',
+
+  12:
+  'NOT GIVEN — Passage nói người Anh uống beer nhưng không nói họ tự làm beer ở nhà.',
+
+  13:
+  'TRUE — Thuế malt dẫn đến thay đổi đồ uống và sau đó mortality rate tăng.'
+
+};
+
+
+/* =========================================================
+   STATE
+========================================================= */
+
+let startedAt=0;
+
+let submitted=false;
+
+let savedSelection=null;
+
+let savedZone=null;
+
+let menuMode='selection';
+
+let menuTarget=null;
+
+let menuZone=null;
+
+
+/* =========================================================
+   STUDENT
+========================================================= */
+
+function readStudent(){
+
+  try{
+
+    return JSON.parse(
+      localStorage.getItem(
+        'IELTS_PRACTICE_STUDENT'
+      )
+      ||
+      'null'
+    );
+
+  }
+  catch(e){
+
+    return null;
+
+  }
+
+}
+
+
+function prefill(){
+
+  const student=
+  readStudent();
+
+
+  if(student){
+
+    studentName.value=
+    student.name || '';
+
+    studentClass.value=
+    student.className || '';
+
+  }
+
+}
+
+
+function startPractice(){
+
+  const name=
+  studentName.value.trim();
+
+
+  const className=
+  studentClass.value.trim();
+
+
+  if(
+    !name
+    ||
+    !className
+  ){
+
+    startError.textContent=
+    'Vui lòng nhập đầy đủ Họ tên và Lớp.';
+
+    return;
+
+  }
+
+
+  localStorage.setItem(
+
+    'IELTS_PRACTICE_STUDENT',
+
+    JSON.stringify({
+
+      name:name,
+
+      className:className
+
+    })
+
+  );
+
+
+  studentInfo.textContent=
+  `${name} · ${className}`;
+
+
+  start.classList.add(
+    'hidden'
+  );
+
+
+  startedAt=
+  Date.now();
+
+
+  restoreMarkup();
+
+  restoreAnswers();
+
+  updateProgress();
+
+}
+
+
+/* =========================================================
+   TIMER
+========================================================= */
+
+function fmt(sec){
+
+  sec=
+  Math.max(
+    0,
+    Math.floor(sec)
+  );
+
+
+  const hours=
+  Math.floor(
+    sec / 3600
+  );
+
+
+  const minutes=
+  Math.floor(
+    (sec % 3600) / 60
+  );
+
+
+  const seconds=
+  sec % 60;
+
+
+  return hours
+
+  ?
+
+  `${String(hours).padStart(2,'0')}:${String(minutes).padStart(2,'0')}:${String(seconds).padStart(2,'0')}`
+
+  :
+
+  `${String(minutes).padStart(2,'0')}:${String(seconds).padStart(2,'0')}`;
+
+}
+
+
+setInterval(
+
+  ()=>{
+
+    if(startedAt&&!submitted){
+
+      timer.textContent=
+      fmt(
+        (
+          Date.now()
+          -
+          startedAt
+        )
+        /
+        1000
+      );
+
+    }
+
+  },
+
+  500
+
+);
+
+
+/* =========================================================
+   ANSWERS
+========================================================= */
+
+function saveAnswer(
+  number,
+  value
+){
+
+  if(submitted){
+
+    return;
+
+  }
+
+
+  localStorage.setItem(
+
+    `${ATTEMPT_KEY}_q${number}`,
+
+    value
+
+  );
+
+
+  navState(
+    number
+  );
+
+
+  updateProgress();
+
+}
+
+
+function getAnswer(number){
+
+  return localStorage.getItem(
+
+    `${ATTEMPT_KEY}_q${number}`
+
+  )
+
+  ||
+
+  '';
+
+}
+
+
+function restoreAnswers(){
+
+  [
+    8,
+    9,
+    10,
+    11,
+    12,
+    13
+  ]
+  .forEach(
+
+    number => {
+
+      const value=
+      getAnswer(
+        number
+      );
+
+
+      if(value){
+
+        const input=
+        document.querySelector(
+          `input[name="q${number}"][value="${value}"]`
+        );
+
+
+        if(input){
+
+          input.checked=
+          true;
+
+        }
+
+      }
+
+
+      navState(
+        number
+      );
+
+    }
+
+  );
+
+}
+
+
+function navState(number){
+
+  document
+  .getElementById(
+    'nav' + number
+  )
+  .classList
+  .toggle(
+    'answered',
+    !!getAnswer(number)
+  );
+
+}
+
+
+function updateProgress(){
+
+  const answered=
+  [
+    8,
+    9,
+    10,
+    11,
+    12,
+    13
+  ]
+  .filter(
+    number =>
+    getAnswer(number)
+  )
+  .length;
+
+
+  progressText.textContent=
+  `${answered}/6 câu đã trả lời`;
+
+
+  progressBar.style.width=
+  (
+    answered / 6 * 100
+  )
+  +
+  '%';
+
+}
+
+
+function goQ(number){
+
+  document
+  .getElementById(
+    'q' + number
+  )
+  .scrollIntoView({
+
+    behavior:'smooth',
+
+    block:'center'
+
+  });
+
+}
+
+
+/* =========================================================
+   SUBMIT
+========================================================= */
+
+async function submitPractice(){
+
+  if(submitted){
+
+    return;
+
+  }
+
+
+  submitted=
+  true;
+
+
+  let score=
+  0;
+
+
+  const answers=
+  {};
+
+
+  [
+    8,
+    9,
+    10,
+    11,
+    12,
+    13
+  ]
+  .forEach(
+
+    number => {
+
+      const user=
+      getAnswer(
+        number
+      );
+
+
+      const correct=
+      KEY[number];
+
+
+      const ok=
+      user === correct;
+
+
+      answers[number]=
+      user || '';
+
+
+      if(ok){
+
+        score++;
+
+      }
+
+
+      const inputs=
+      [
+        ...document.querySelectorAll(
+          `input[name="q${number}"]`
+        )
+      ];
+
+
+      inputs.forEach(
+
+        input => {
+
+          input.disabled=
+          true;
+
+
+          const label=
+          input.closest(
+            '.option'
+          );
+
+
+          label.classList.remove(
+            'correct',
+            'wrong'
+          );
+
+
+          if(
+            input.value
+            ===
+            correct
+          ){
+
+            label.classList.add(
+              'correct'
+            );
+
+          }
+
+
+          if(
+            input.checked
+            &&
+            !ok
+          ){
+
+            label.classList.add(
+              'wrong'
+            );
+
+          }
+
+        }
+
+      );
+
+
+      document
+      .getElementById(
+        'nav' + number
+      )
+      .classList
+      .add(
+        ok
+        ?
+        'correct'
+        :
+        'wrong'
+      );
+
+
+      if(!ok){
+
+        reviewHTML(
+          number,
+          user,
+          correct
+        );
+
+      }
+
+    }
+
+  );
+
+
+  const durationSeconds=
+  Math.floor(
+    (
+      Date.now()
+      -
+      startedAt
+    )
+    /
+    1000
+  );
+
+
+  const student=
+  readStudent();
+
+
+  resultStudent.textContent=
+  student
+  ?
+  `${student.name} · ${student.className}`
+  :
+  '';
+
+
+  resultScore.textContent=
+  `${score} / 6`;
+
+
+  resultPercent.textContent=
+  `${Math.round(score/6*100)}% đúng · Thời gian ${fmt(durationSeconds)}`;
+
+
+  resultOverlay
+  .classList
+  .remove(
+    'hidden'
+  );
+
+
+  const details=
+  JSON.stringify({
+
+    title:
+    'Tea and the Industrial Revolution - True / False / Not Given 02',
+
+    answers:
+    answers,
+
+    correctAnswers:
+    KEY
+
+  });
+
+
+  const body=
+  new URLSearchParams({
+
+    mode:
+    'PRACTICE',
+
+    name:
+    student?.name || '',
+
+    className:
+    student?.className || '',
+
+    skill:
+    'Reading',
+
+    practiceType:
+    'True / False / Not Given',
+
+    practiceId:
+    '02',
+
+    score:
+    String(score),
+
+    total:
+    '6',
+
+    durationSeconds:
+    String(
+      durationSeconds
+    ),
+
+    details:
+    details,
+
+    submittedAt:
+    new Date()
+    .toISOString()
+
+  });
+
+
+  try{
+
+    await fetch(
+
+      RESULT_ENDPOINT,
+
+      {
+
+        method:'POST',
+
+        mode:'no-cors',
+
+        headers:{
+
+          'Content-Type':
+          'application/x-www-form-urlencoded;charset=UTF-8'
+
+        },
+
+        body:
+        body.toString()
+
+      }
+
+    );
+
+  }
+
+  catch(err){
+
+    console.warn(
+      'Không gửi được kết quả Practice:',
+      err
+    );
+
+  }
+
+}
+
+
+/* =========================================================
+   REVIEW
+========================================================= */
+
+function reviewHTML(
+  number,
+  user,
+  correct
+){
+
+  document
+  .getElementById(
+    'review' + number
+  )
+  .innerHTML=
+  `
+    <div class="inline-review">
+
+      <div class="review-title">
+        Câu ${number}
+      </div>
+
+
+      <div class="review-row">
+
+        <div class="review-label">
+          Đáp án em chọn
+        </div>
+
+        <div class="review-user">
+          ${escapeHTML(user || 'Chưa trả lời')}
+        </div>
+
+      </div>
+
+
+      <div class="review-row">
+
+        <div class="review-label">
+          Đáp án đúng
+        </div>
+
+        <div class="review-correct">
+          ${correct}
+        </div>
+
+      </div>
+
+
+      <div class="compare-box">
+
+        <div class="compare-heading">
+          🔎 Đối chiếu với bài đọc
+        </div>
+
+
+        <div class="compare-item">
+
+          <div class="compare-label">
+            Statement
+          </div>
+
+          <div class="compare-text">
+            ${STATEMENTS[number]}
+          </div>
+
+        </div>
+
+
+        <div class="compare-item">
+
+          <div class="compare-label">
+            Passage
+          </div>
+
+          <div
+            class="passage-evidence"
+            role="button"
+            tabindex="0"
+            onclick="focusEvidence(${number})"
+            onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();focusEvidence(${number});}"
+          >
+
+            “${EVIDENCE[number]}”
+
+            <div class="evidence-help">
+              Nhấn để xem vị trí trong bài đọc
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <div class="compare-item">
+
+          <div class="compare-label">
+            Phân tích
+          </div>
+
+          <div class="compare-analysis">
+            ${COMPARE[number]}
+          </div>
+
+        </div>
+
+
+        <div class="conclusion-box">
+
+          <div class="compare-label">
+            Kết luận
+          </div>
+
+          <div class="conclusion-text">
+            ${CONCLUSION[number]}
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+  `;
+
+}
+
+
+/* =========================================================
+   CLICK EVIDENCE -> GLOW PASSAGE
+========================================================= */
+
+function focusEvidence(number){
+
+  /*
+   * Xóa highlight đối chiếu trước đó.
+   */
+
+  document
+  .querySelectorAll(
+    '.evidence-source.evidence-focus'
+  )
+  .forEach(
+
+    element => {
+
+      element.classList.remove(
+        'evidence-focus'
+      );
+
+    }
+
+  );
+
+
+  /*
+   * Có một số câu như câu 8 có hơn 1 đoạn evidence.
+   */
+
+  const targets=
+  [
+    ...document.querySelectorAll(
+      `[data-evidence="${number}"]`
+    )
+  ];
+
+
+  if(
+    !targets.length
+  ){
+
+    return;
+
+  }
+
+
+  /*
+   * Làm nổi bật tất cả đoạn liên quan.
+   */
+
+  targets.forEach(
+
+    target => {
+
+      target.classList.add(
+        'evidence-focus'
+      );
+
+    }
+
+  );
+
+
+  /*
+   * Cuộn pane bài đọc tới evidence đầu tiên.
+   */
+
+  targets[0]
+  .scrollIntoView({
+
+    behavior:'smooth',
+
+    block:'center'
+
+  });
+
+
+  /*
+   * Chạy lại animation mỗi lần bấm.
+   */
+
+  targets.forEach(
+
+    target => {
+
+      target.style.animation=
+      'none';
+
+
+      void target.offsetWidth;
+
+
+      target.style.animation=
+      '';
+
+    }
+
+  );
+
+}
+
+
+/* =========================================================
+   RESULT MODAL
+========================================================= */
+
+function closeResult(){
+
+  resultOverlay
+  .classList
+  .add(
+    'hidden'
+  );
+
+}
+
+
+/* =========================================================
+   HIGHLIGHT + NOTE
+========================================================= */
+
+const selectionMenu=
+document.getElementById(
+  'selectionMenu'
+);
+
+
+const menuHighlight=
+document.getElementById(
+  'menuHighlight'
+);
+
+
+const menuNote=
+document.getElementById(
+  'menuNote'
+);
+
+
+function zoneRoot(zone){
+
+  return document.getElementById(
+
+    zone === 'passage'
+
+    ?
+
+    'passageRoot'
+
+    :
+
+    'questionsRoot'
+
+  );
+
+}
+
+
+function notesKey(zone){
+
+  return `${ATTEMPT_KEY}_notes_${zone}`;
+
+}
+
+
+function markupKey(zone){
+
+  return `${ATTEMPT_KEY}_markup_${zone}`;
+
+}
+
+
+function loadNotes(zone){
+
+  try{
+
+    return JSON.parse(
+
+      localStorage.getItem(
+        notesKey(zone)
+      )
+
+      ||
+
+      '[]'
+
+    );
+
+  }
+
+  catch(e){
+
+    return [];
+
+  }
+
+}
+
+
+function saveNotes(
+  zone,
+  notes
+){
+
+  localStorage.setItem(
+
+    notesKey(zone),
+
+    JSON.stringify(
+      notes
+    )
+
+  );
+
+}
+
+
+function saveMarkup(zone){
+
+  /*
+   * Không lưu class evidence-focus vì đây chỉ là hiệu ứng đối chiếu.
+   */
+
+  document
+  .querySelectorAll(
+    '.evidence-source.evidence-focus'
+  )
+  .forEach(
+
+    element => {
+
+      element.classList.remove(
+        'evidence-focus'
+      );
+
+    }
+
+  );
+
+
+  localStorage.setItem(
+
+    markupKey(zone),
+
+    zoneRoot(zone)
+    .innerHTML
+
+  );
+
+}
+
+
+function restoreMarkup(){
+
+  [
+    'passage',
+    'questions'
+  ]
+  .forEach(
+
+    zone => {
+
+      const markup=
+      localStorage.getItem(
+        markupKey(zone)
+      );
+
+
+      if(markup){
+
+        zoneRoot(zone)
+        .innerHTML=
+        markup;
+
+      }
+
+
+      bindContextActions(
+        zone
+      );
+
+    }
+
+  );
+
+}
+
+
+/* =========================================================
+   FLOATING MENU
+========================================================= */
+
+function hideSelectionMenu(){
+
+  selectionMenu
+  .classList
+  .remove(
+    'show'
+  );
+
+
+  menuTarget=
+  null;
+
+
+  menuZone=
+  null;
+
+
+  menuMode=
+  'selection';
+
+}
+
+
+function resetMenuButtons(){
+
+  menuHighlight.style.display=
+  '';
+
+
+  menuNote.style.display=
+  '';
+
+
+  menuHighlight.textContent=
+  '🖍 Highlight';
+
+
+  menuNote.textContent=
+  '📝 Take note';
+
+
+  menuHighlight
+  .classList
+  .remove(
+    'danger'
+  );
+
+
+  menuNote
+  .classList
+  .remove(
+    'danger'
+  );
+
+}
+
+
+function positionMenu(rect){
+
+  selectionMenu
+  .classList
+  .add(
+    'show'
+  );
+
+
+  requestAnimationFrame(
+
+    ()=>{
+
+      const width=
+      selectionMenu.offsetWidth
+      ||
+      190;
+
+
+      const left=
+      Math.min(
+
+        window.innerWidth
+        -
+        width
+        -
+        10,
+
+        Math.max(
+
+          10,
+
+          rect.left
+          +
+          rect.width / 2
+          -
+          width / 2
+
+        )
+
+      );
+
+
+      const top=
+      Math.max(
+        10,
+        rect.top - 47
+      );
+
+
+      selectionMenu.style.left=
+      left + 'px';
+
+
+      selectionMenu.style.top=
+      top + 'px';
+
+    }
+
+  );
+
+}
+
+
+/* =========================================================
+   TEXT SELECTION
+========================================================= */
+
+function captureSelection(zone){
+
+  const selection=
+  window.getSelection();
+
+
+  if(
+    !selection
+    ||
+    selection.rangeCount === 0
+    ||
+    selection.isCollapsed
+  ){
+
+    return false;
+
+  }
+
+
+  const range=
+  selection.getRangeAt(0);
+
+
+  const root=
+  zoneRoot(zone);
+
+
+  if(
+    !root.contains(
+      range.commonAncestorContainer
+    )
+  ){
+
+    return false;
+
+  }
+
+
+  savedSelection=
+  range.cloneRange();
+
+
+  savedZone=
+  zone;
+
+
+  menuMode=
+  'selection';
+
+
+  menuZone=
+  zone;
+
+
+  menuTarget=
+  null;
+
+
+  resetMenuButtons();
+
+
+  positionMenu(
+    range.getBoundingClientRect()
+  );
+
+
+  return true;
+
+}
+
+
+function clearBrowserSelection(){
+
+  const selection=
+  window.getSelection();
+
+
+  if(selection){
+
+    selection.removeAllRanges();
+
+  }
+
+
+  savedSelection=
+  null;
+
+
+  savedZone=
+  null;
+
+}
+
+
+/* =========================================================
+   ADD HIGHLIGHT
+========================================================= */
+
+function addHighlight(){
+
+  if(
+    menuMode
+    ===
+    'delete-highlight'
+  ){
+
+    removeHighlight();
+
+    return;
+
+  }
+
+
+  if(
+    !savedSelection
+    ||
+    !savedZone
+  ){
+
+    return;
+
+  }
+
+
+  const range=
+  savedSelection.cloneRange();
+
+
+  try{
+
+    const mark=
+    document.createElement(
+      'mark'
+    );
+
+
+    mark.className=
+    'user-highlight';
+
+
+    mark.appendChild(
+      range.extractContents()
+    );
+
+
+    range.insertNode(
+      mark
+    );
+
+
+    saveMarkup(
+      savedZone
+    );
+
+
+    clearBrowserSelection();
+
+
+    hideSelectionMenu();
+
+  }
+
+  catch(e){
+
+    alert(
+      'Hãy chọn một đoạn chữ ngắn hơn.'
+    );
+
+  }
+
+}
+
+
+/* =========================================================
+   ADD NOTE
+========================================================= */
+
+function addNote(){
+
+  if(
+    menuMode
+    ===
+    'delete-note'
+  ){
+
+    removeNote();
+
+    return;
+
+  }
+
+
+  if(
+    !savedSelection
+    ||
+    !savedZone
+  ){
+
+    return;
+
+  }
+
+
+  const range=
+  savedSelection.cloneRange();
+
+
+  const quote=
+  range
+  .toString()
+  .trim();
+
+
+  const text=
+  prompt(
+    'Nhập ghi chú:'
+  );
+
+
+  if(
+    text === null
+    ||
+    !text.trim()
+  ){
+
+    return;
+
+  }
+
+
+  const id=
+  'n'
+  +
+  Date.now()
+  +
+  Math.random()
+  .toString(36)
+  .slice(2,5);
+
+
+  const span=
+  document.createElement(
+    'span'
+  );
+
+
+  span.className=
+  'note-anchor';
+
+
+  span.dataset.noteId=
+  id;
+
+
+  try{
+
+    span.appendChild(
+      range.extractContents()
+    );
+
+
+    range.insertNode(
+      span
+    );
+
+
+    const notes=
+    loadNotes(
+      savedZone
+    );
+
+
+    notes.push({
+
+      id:id,
+
+      quote:quote,
+
+      text:text.trim()
+
+    });
+
+
+    saveNotes(
+      savedZone,
+      notes
+    );
+
+
+    saveMarkup(
+      savedZone
+    );
+
+
+    clearBrowserSelection();
+
+
+    hideSelectionMenu();
+
+  }
+
+  catch(e){
+
+    alert(
+      'Hãy chọn một đoạn chữ ngắn hơn.'
+    );
+
+  }
+
+}
+
+
+/* =========================================================
+   DELETE MENU
+========================================================= */
+
+function showDeleteMenu(
+  target,
+  zone,
+  type
+){
+
+  menuTarget=
+  target;
+
+
+  menuZone=
+  zone;
+
+
+  resetMenuButtons();
+
+
+  if(
+    type
+    ===
+    'highlight'
+  ){
+
+    menuMode=
+    'delete-highlight';
+
+
+    menuHighlight.textContent=
+    '✕ Xóa highlight';
+
+
+    menuHighlight
+    .classList
+    .add(
+      'danger'
+    );
+
+
+    menuNote.style.display=
+    'none';
+
+  }
+
+  else{
+
+    menuMode=
+    'delete-note';
+
+
+    menuNote.textContent=
+    '✕ Xóa note';
+
+
+    menuNote
+    .classList
+    .add(
+      'danger'
+    );
+
+
+    menuHighlight.style.display=
+    'none';
+
+  }
+
+
+  clearBrowserSelection();
+
+
+  positionMenu(
+    target
+    .getBoundingClientRect()
+  );
+
+}
+
+
+/* =========================================================
+   REMOVE HIGHLIGHT
+========================================================= */
+
+function removeHighlight(){
+
+  if(!menuTarget){
+
+    return;
+
+  }
+
+
+  const zone=
+  menuZone;
+
+
+  const parent=
+  menuTarget.parentNode;
+
+
+  while(
+    menuTarget.firstChild
+  ){
+
+    parent.insertBefore(
+
+      menuTarget.firstChild,
+
+      menuTarget
+
+    );
+
+  }
+
+
+  menuTarget.remove();
+
+
+  parent.normalize();
+
+
+  saveMarkup(
+    zone
+  );
+
+
+  hideSelectionMenu();
+
+
+  resetMenuButtons();
+
+}
+
+
+/* =========================================================
+   REMOVE NOTE
+========================================================= */
+
+function removeNote(){
+
+  if(!menuTarget){
+
+    return;
+
+  }
+
+
+  const zone=
+  menuZone;
+
+
+  const id=
+  menuTarget.dataset.noteId;
+
+
+  const notes=
+  loadNotes(zone)
+  .filter(
+
+    note =>
+    note.id !== id
+
+  );
+
+
+  saveNotes(
+    zone,
+    notes
+  );
+
+
+  const parent=
+  menuTarget.parentNode;
+
+
+  while(
+    menuTarget.firstChild
+  ){
+
+    parent.insertBefore(
+
+      menuTarget.firstChild,
+
+      menuTarget
+
+    );
+
+  }
+
+
+  menuTarget.remove();
+
+
+  parent.normalize();
+
+
+  saveMarkup(
+    zone
+  );
+
+
+  hideSelectionMenu();
+
+
+  resetMenuButtons();
+
+}
+
+
+/* =========================================================
+   BIND
+========================================================= */
+
+function bindContextActions(zone){
+
+  const root=
+  zoneRoot(zone);
+
+
+  if(!root){
+
+    return;
+
+  }
+
+
+  root.addEventListener(
+
+    'mouseup',
+
+    ()=>{
+
+      resetMenuButtons();
+
+
+      setTimeout(
+
+        ()=>captureSelection(zone),
+
+        0
+
+      );
+
+    }
+
+  );
+
+
+  root.addEventListener(
+
+    'touchend',
+
+    ()=>{
+
+      resetMenuButtons();
+
+
+      setTimeout(
+
+        ()=>captureSelection(zone),
+
+        120
+
+      );
+
+    }
+
+  );
+
+
+  root.addEventListener(
+
+    'click',
+
+    event => {
+
+      const note=
+      event.target.closest(
+        '.note-anchor'
+      );
+
+
+      const mark=
+      event.target.closest(
+        'mark.user-highlight'
+      );
+
+
+      if(note){
+
+        event.stopPropagation();
+
+
+        showDeleteMenu(
+          note,
+          zone,
+          'note'
+        );
+
+
+        return;
+
+      }
+
+
+      if(mark){
+
+        event.stopPropagation();
+
+
+        showDeleteMenu(
+          mark,
+          zone,
+          'highlight'
+        );
+
+
+        return;
+
+      }
+
+    }
+
+  );
+
+}
+
+
+/* =========================================================
+   MENU EVENTS
+========================================================= */
+
+menuHighlight
+.addEventListener(
+  'click',
+  addHighlight
+);
+
+
+menuNote
+.addEventListener(
+  'click',
+  addNote
+);
+
+
+document
+.addEventListener(
+
+  'mousedown',
+
+  event => {
+
+    if(
+
+      !selectionMenu.contains(
+        event.target
+      )
+
+      &&
+
+      !event.target.closest(
+        'mark.user-highlight'
+      )
+
+      &&
+
+      !event.target.closest(
+        '.note-anchor'
+      )
+
+    ){
+
+      hideSelectionMenu();
+
+
+      resetMenuButtons();
+
+    }
+
+  }
+
+);
+
+
+window
+.addEventListener(
+
+  'scroll',
+
+  ()=>{
+
+    hideSelectionMenu();
+
+
+    resetMenuButtons();
+
+  },
+
+  true
+
+);
+
+
+/* =========================================================
+   ESCAPE HTML
+========================================================= */
+
+function escapeHTML(value){
+
+  return String(
+    value
+  )
+  .replace(
+
+    /[&<>"']/g,
+
+    char => ({
+
+      '&':'&amp;',
+
+      '<':'&lt;',
+
+      '>':'&gt;',
+
+      '"':'&quot;',
+
+      "'":'&#39;'
+
+    })[char]
+
+  );
+
+}
+
+
+/* =========================================================
+   INIT
+========================================================= */
+
+prefill();
+
+</script>
+
+<script src="../../reading-standard.js?v=20261127-silk-dict-note-unified01"></script>
+<script src="../../../../assets/student-entry.js?v=20261126-results-receiver04"></script>
+
+<script src="../../../../Practice/shared/smartcom-ui.js?v=20261203-interior-all01"></script>
+</body>
+</html>

@@ -1,0 +1,23 @@
+{
+  "name": "word-quest",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/write-config.mjs && vite --config vite.config.ts",
+    "typecheck": "tsc --noEmit",
+    "build": "npm run typecheck && tsc --target ES2020 --module none --lib ES2020,DOM --outFile game.js --skipLibCheck --noEmitOnError --strict app/src/main.ts && node scripts/write-config.mjs && vite build --config vite.config.ts && cp game.js supabase-config.js supabase-client.js zones-ui.js dist/ && mkdir -p dist/maps && cp maps/village.json dist/maps/village.json && mkdir -p dist/public && cp -R public/. dist/public/",
+    "test:layout": "node tests/layout-check.mjs",
+    "test:smoke": "node tests/smoke.mjs",
+    "preview": "vite preview --config vite.config.ts",
+    "test:density": "node tests/density-check.mjs",
+    "test:travel": "node tests/travel-check.mjs",
+    "test:readability": "node tests/readability-check.mjs",
+    "test:buildings": "node tests/building-catalog-check.mjs && node tests/district-building-screenshots.mjs"
+  },
+  "devDependencies": {
+    "typescript": "~5.7.2",
+    "vite": "^6.0.5",
+    "playwright": "^1.57.0"
+  }
+}

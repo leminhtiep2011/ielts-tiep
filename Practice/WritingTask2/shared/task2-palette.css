@@ -1,0 +1,91 @@
+/* Writing Task 2 visual identity – shared by category, draft and Guided Writing.
+   Practice blue: #312C6D; no purple or mixed-colour navigation.
+   Scoped to .sc-writing-task2 so exercises and grading logic are unaffected. */
+body.sc-writing-task2 {
+ --p:#2F2B68!important; --a:#312C6D!important;
+ --purple:#312C6D!important; --purple2:#F25E57!important;
+ --brand:#312C6D!important; --primary:#312C6D!important;
+ --sc-practice:#312C6D!important; --sc-area-key:#312C6D!important;
+ --sc-area-deep:#2F2B68!important; --line:#FDEADD!important;
+ --ink:#262354!important;
+ background:linear-gradient(135deg,#FEF9F5,#FEF2EA)!important;
+ color:#262354!important;
+ accent-color:#312C6D!important;
+}
+body.sc-writing-task2 header:not(.sc-unified-header) {
+ background:linear-gradient(105deg,#312C6D,#F1534B)!important;
+ color:#fff!important;border-bottom:2px solid #F36860!important;
+}
+body.sc-writing-task2 header:not(.sc-unified-header) :is(a,b,strong,span) {color:#fff!important}
+body.sc-writing-task2 header:not(.sc-unified-header) :is(a,button):focus-visible{outline:3px solid #FBB9AB!important}
+body.sc-writing-task2 :is(.hero,.essay-question){
+ background:linear-gradient(115deg,#FFFFFF,#FEF0E7)!important;
+ border-color:#FCC9BE!important;
+}
+body.sc-writing-task2 .essay-question{border-left:6px solid #312C6D!important}
+body.sc-writing-task2 :is(.hero h1,.hero h2,.step-head h2,.side-title,.sub,.essay-question h2,
+ .essay-question-footer b,.test-item strong,.promptVi strong,.note h4,.logic-note h4,
+ .translation-support>b,.translation-score-grid strong,.vocab-freeze summary,
+ .card h2,.card h3,.card strong,main h1,main h2,main h3){
+ color:#2F2B68!important;
+}
+body.sc-writing-task2 :is(.eyebrow,.essay-question-kicker,.question-dock-label,.fixed-label){
+ color:#312C6D!important;
+}
+body.sc-writing-task2 :is(.pill,.badge,.essay-question-kind,.chip-vocab,.logic-end,
+ .mark,.prompt,.promptVi,.vocab th,.logic-note,.note,.translation-support,
+ .vocab-freeze,.logic-palette,.question-dock){
+ background:#FEF3EB!important;
+ color:#2F2B68!important;
+ border-color:#FBC6BC!important;
+}
+body.sc-writing-task2 :is(.q,.test-item,.panel,.steps,.content,.card,.option){
+ border-color:#FDEADD!important;
+}
+body.sc-writing-task2 :is(.nav button.active,.steps button.active,.btn:not(.alt),
+ .actions .primary,button.primary,.go){
+ background:#312C6D!important;
+ border-color:#312C6D!important;
+ color:#fff!important;
+}
+body.sc-writing-task2 :is(.btn.alt,.actions button:not(.primary),.toolbar button,
+ .node-tools button,.question-dock button){
+ background:#fff!important;color:#312C6D!important;border-color:#FBB9AB!important;
+}
+body.sc-writing-task2 :is(.nav button:hover:not(.active),.steps button:hover:not(.active),
+ .card:hover,.option:hover){background:#FEF6F1!important;border-color:#F36D66!important}
+body.sc-writing-task2 :is(.nav button,.steps button,.chip-vocab,.logic-term,
+ .drag-handle,.chain-arrow){color:#312C6D!important}
+body.sc-writing-task2 :is(textarea,input,select):focus{
+ border-color:#312C6D!important;outline:2px solid #FAAC9C!important;
+}
+body.sc-writing-task2 :is(.chain-node.drag-target,:focus-visible){outline-color:#F3675F!important}
+body.sc-writing-task2 :is(.question-dock,.vocab-freeze){box-shadow:0 5px 18px #286CA01A!important}
+body.sc-writing-task2 :is(.feedback.good,.nav button.done:not(.active),.completed){
+ /* preserve correctness semantics */
+ color:#14796F!important;
+}
+body.sc-writing-task2 :is(.feedback.bad){color:#A33A44!important}
+@media(max-width:750px){
+ body.sc-writing-task2 header:not(.sc-unified-header){padding:12px 15px!important}
+}
+
+/* Strong, predictable hierarchy for every Task 2 screen, including standalone HTML lessons. */
+html body.sc-writing-task2 :is(header:not(.sc-unified-header),header.top){
+ background:linear-gradient(105deg,#312C6D,#F1534B)!important;
+ color:#fff!important;border-bottom:2px solid #F36860!important;
+}
+html body.sc-writing-task2 header:not(.sc-unified-header) :is(a,strong,b,span){color:#fff!important}
+html body.sc-writing-task2 header:not(.sc-unified-header) a{text-decoration:none!important}
+html body.sc-writing-task2 .hero{background:linear-gradient(110deg,#FFFFFF,#FEEEE3)!important;border:1px solid #FCC9BE!important;box-shadow:0 8px 0 rgba(49,44,109,.1)!important}
+html body.sc-writing-task2 :is(.card,.panel,.content,.steps){background-color:#fff!important;box-shadow:0 7px 20px rgba(49,44,109,.08)!important}
+html body.sc-writing-task2 :is(.card h2,.card strong,.essay-question h2,.side-title,.step-head h2){color:#2F2B68!important}
+html body.sc-writing-task2 :is(.card small,.eyebrow,.essay-question-kicker){color:#312C6D!important}
+html body.sc-writing-task2 .card .go{background:#FDECE0!important;color:#312C6D!important;border:0!important;border-radius:16px!important;padding:6px 11px!important;text-decoration:none!important}
+html body.sc-writing-task2 .card .go:hover{background:#FCD4CC!important}
+html body.sc-writing-task2 :is(.question-dock-label,.essay-question-kicker,.pill,.badge){color:#312C6D!important}
+html body.sc-writing-task2 .essay-question{background:#FFFBF8!important;border-color:#FBBDB1!important;border-left-color:#312C6D!important}
+html body.sc-writing-task2 :is(.essay-question-text strong,.essay-question h2,.essay-question-footer b){color:#2F2B68!important}
+html body.sc-writing-task2 :is(.question-dock,.question-dock.visible){background:#FEF1E8!important;border-color:#FBB9AB!important}
+html body.sc-writing-task2 .nav button.active{background:#312C6D!important;color:#fff!important;border-color:#312C6D!important}
+html body.sc-writing-task2 .nav button.done:not(.active){background:#EFFAF4!important;border-color:#ADE7E1!important;color:#17655D!important}

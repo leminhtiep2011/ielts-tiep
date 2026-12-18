@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><script src="../../../assets/tiep-core.js?v=1"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- Main English Abroad entry now launches the playable 3D version. Preserve the 2D classic at ?classic=1. -->
+<script>
+(function(){
+ const params=new URLSearchParams(window.location.search);
+ if(params.get('classic')==='1')return;
+ const target=new URL('../english-abroad-3d-preview/',window.location.href);
+ for(const [key,value] of params){if(key!=='classic')target.searchParams.append(key,value)}
+ target.searchParams.set('build','assetmode-20261121-3');
+ if(window.location.hash)target.hash=window.location.hash;
+ window.location.replace(target.href);
+})();
+</script>
+<meta name="theme-color" content="#312C6D">
+<title>English Abroad 2.0 · Tiep Speaking World</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap');
+:root{--purple:#312C6D;--ink:#23213E;--orange:#ff9c00;--cream:#fffaf0;--glass:rgba(255,255,255,.92);--shadow:0 20px 55px rgba(39,35,87,.16)}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:Nunito,system-ui,sans-serif;color:var(--ink)}body{background:linear-gradient(155deg,#FDEADD,#FEF7F3 65%,#fff4db);overflow-x:hidden}button,input{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible{outline:3px solid #ffab25;outline-offset:3px}
+[hidden]{display:none!important}.top{height:74px;display:flex;align-items:center;gap:16px;justify-content:space-between;padding:12px max(20px,calc((100vw - 1330px)/2));background:rgba(255,255,255,.9);box-shadow:0 4px 22px #54488c19;position:relative;z-index:3}.brand{display:flex;align-items:center;gap:11px;font-size:20px;font-weight:900;color:var(--purple);text-decoration:none}.brand-logo{background:linear-gradient(140deg,#312C6D,#FB8654);color:#fff;border-radius:15px;padding:9px;font-size:22px}.top-right{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.top-pill{background:#FEF6F1;padding:9px 13px;border-radius:100px;font-weight:900;color:#312C6D;font-size:13px}.top button,.ghost{background:white;border:1px solid #FDEADD;color:#353168;padding:9px 15px;border-radius:13px;font-weight:900}
+.layout{max-width:1360px;margin:auto;padding:22px;display:grid;grid-template-columns:290px minmax(0,1fr);gap:20px}.side,.world-card,.talk-card{border:1px solid rgba(255,255,255,.75);background:var(--glass);border-radius:26px;box-shadow:var(--shadow)}.side{padding:22px;height:max-content}.eyebrow{letter-spacing:2.5px;font-size:11px;font-weight:900;color:#FA7C46}.side h1{font-size:29px;line-height:1.1;margin:9px 0 12px;color:#2D2964}.side p{font-size:14px;color:#7D7895;margin:0 0 18px}.progress{height:12px;background:#FDEBDF;border-radius:30px;overflow:hidden}.progress>div{height:100%;width:0;background:linear-gradient(90deg,#ffab2c,#f47d70);border-radius:30px;transition:width .4s}.progress-label{display:flex;justify-content:space-between;align-items:center;margin:12px 0 21px;font-size:13px;font-weight:900}.location-list{display:grid;gap:10px}.destination{width:100%;display:flex;align-items:center;text-align:left;gap:12px;border:2px solid transparent;border-radius:18px;background:#FEF7F3;padding:13px 10px;color:#2E2A67;transition:.2s}.destination:hover,.destination.active{background:#FEF0E7;border-color:#FB8B5B;transform:translateY(-1px)}.destination.done{background:#EFFAF9}.destination .symbol{font-size:27px;display:grid;place-items:center;width:40px;height:40px;background:#fff;border-radius:14px}.destination b,.destination small{display:block}.destination b{font-size:14px}.destination small{font-size:11px;color:#847F9A;margin-top:3px}.side-tip{margin-top:20px;background:#fff6da;padding:13px;border-radius:16px;color:#805723;font-size:12px;line-height:1.6}.world-card{overflow:hidden;position:relative}.world-head{padding:17px 23px;background:#fff;display:flex;align-items:center;justify-content:space-between;gap:8px}.world-head strong{font-size:20px;color:#2E2A67}.world-head small{display:block;color:#837E9A;margin-top:2px}.status{background:#EBFFFD;border-radius:100px;padding:9px 12px;color:#238278;font-size:12px;font-weight:900}.map{position:relative;height:min(640px,65vw);min-height:460px;overflow:hidden;background:linear-gradient(#FAAC9C 0%,#FEEEE4 48%,#87cda7 48%,#47C9BC 100%)}.sun{position:absolute;right:12%;top:9%;height:104px;width:104px;border-radius:100%;background:#ffecac;box-shadow:0 0 0 30px #fff2c955,0 0 95px #fff3b2}.cloud{position:absolute;background:#fff;border-radius:100px;width:150px;height:45px;top:14%;left:10%;filter:drop-shadow(0 7px 0 #D5F7F4);animation:cloud 20s ease-in-out infinite alternate}.cloud:before,.cloud:after{content:"";position:absolute;background:#fff;border-radius:100%;width:80px;height:80px;top:-35px;left:27px}.cloud:after{width:60px;height:60px;top:-20px;left:83px}.cloud.two{transform:scale(.65);left:57%;top:22%;animation-delay:-8s}.hill{position:absolute;width:120%;height:240px;left:-10%;top:39%;background:#7fc69e;clip-path:ellipse(65% 48% at 50% 80%)}.hill.second{left:20%;top:41%;background:#a3dba6}.path{position:absolute;width:165%;height:45%;left:-28%;bottom:-21%;background:#e9d2b1;border:18px solid #f8e5c6;transform:rotate(-16deg);border-radius:50%}.path:after{content:"";position:absolute;inset:12px;border-top:3px dashed #fff7dd;border-radius:50%}.building{position:absolute;bottom:28%;width:24%;height:30%;background:linear-gradient(110deg,#ffeebc,#f6d99a);border:6px solid #fff7df;border-radius:9px 9px 5px 5px;box-shadow:8px 12px 0 #00000016,0 20px 35px #37685440;transition:transform .25s}.building:before{content:"";position:absolute;left:-10%;top:-23%;width:120%;height:25%;background:#d5707a;clip-path:polygon(50% 0%,100% 100%,0% 100%)}.building:after{content:"";position:absolute;width:18%;height:40%;background:#795249;bottom:0;left:41%;border-radius:14px 14px 0 0;border:4px solid #e9b888}.building .windows{position:absolute;inset:15% 12% 29%;background:repeating-linear-gradient(90deg,#94EDE4 0 18%,#fceab8 18% 31%);border-radius:9px;opacity:.9}.airport{left:7%;width:28%;height:34%;bottom:31%;background:linear-gradient(125deg,#FEF1E8,#FAB5A8)}.airport:before{background:#F26058;clip-path:polygon(0 100%,7% 10%,93% 10%,100% 100%);height:20%;top:-16%}.airport .windows{background:repeating-linear-gradient(90deg,#F25F57 0 13%,#FDEADD 13% 22%)}.cafe{left:43%;bottom:40%;width:19%;height:25%;background:#ffe9c7}.cafe:before{background:#fa8f8b}.school{right:4%;bottom:34%;width:27%;height:35%;background:linear-gradient(125deg,#FDEADD,#FACAA6)}.school:before{background:#FA814D}.tree{position:absolute;width:78px;height:135px;bottom:26%;left:35%;filter:drop-shadow(6px 8px 0 #326b4d30)}.tree:before{content:"";position:absolute;bottom:0;left:34px;width:13px;height:85px;background:#946c53;border-radius:4px}.tree:after{content:"";position:absolute;left:0;top:0;width:78px;height:90px;background:radial-gradient(circle at 35% 30%,#c2f7a8,#48ad76);border-radius:50%}.tree.t2{left:68%;bottom:25%;transform:scale(.7)}.place{position:absolute;z-index:2;border:0;background:rgba(255,255,255,.96);padding:10px 16px;border-radius:14px;box-shadow:0 8px 0 #3d326b19,0 10px 25px #42387c33;font-weight:900;color:#312C6D;transition:transform .2s;white-space:nowrap}.place:hover,.place:focus-visible{transform:translateY(-5px)}.place.active{background:#fff1bd;border:2px solid #f5a800}.place span{font-size:20px;vertical-align:middle}.place[data-place=airport]{left:10%;top:25%}.place[data-place=cafe]{left:43%;top:34%}.place[data-place=school]{right:8%;top:27%}.avatar{position:absolute;z-index:2;left:calc(var(--x,45) * 1%);top:calc(var(--y,72) * 1%);transform:translate(-50%,-70%);transition:left .7s ease,top .7s ease;filter:drop-shadow(2px 10px 2px #162d4b50);font-size:66px;animation:bob 1.8s ease-in-out infinite;text-align:center;pointer-events:none}.avatar:after{content:"YOU";display:block;font-size:10px;font-weight:900;letter-spacing:2px;background:#fff;padding:2px 7px;border-radius:20px;color:#312C6D}.map-footer{position:absolute;z-index:3;bottom:18px;left:18px;right:18px;display:flex;align-items:center;justify-content:space-between;gap:15px;pointer-events:none}.map-footer .pill{background:rgba(255,255,255,.94);padding:11px 16px;border-radius:15px;font-size:13px;font-weight:900;box-shadow:0 6px 25px #335d4430}.btn{border:0;color:white;background:linear-gradient(105deg,#FA7941,#312C6D);border-radius:15px;padding:13px 18px;font-weight:900;box-shadow:0 7px 0 #282459;transition:transform .15s}.btn:hover{transform:translateY(-2px)}.btn:active{transform:translateY(3px);box-shadow:0 3px 0 #282459}.map-footer .btn{pointer-events:auto}.talk-card{overflow:hidden}.talk-top{padding:17px 24px;display:flex;align-items:center;justify-content:space-between;background:#fff}.talk-top h2{margin:0;color:#2D2966}.talk-scene{display:grid;grid-template-columns:minmax(250px,.85fr) minmax(300px,1.15fr);min-height:490px}.npc-scene{position:relative;display:flex;align-items:end;justify-content:center;overflow:hidden;background:linear-gradient(165deg,#FBBAAD 0%,#fff0d8 67%,#e1bc97 67%,#b58e7d 100%)}.npc-scene:before{content:"";position:absolute;top:13%;left:14%;width:65%;height:42%;border:12px solid white;border-radius:100px 100px 12px 12px;background:linear-gradient(#FAA897,#FDEADD 75%,#73D7CD 75%);box-shadow:0 10px 30px #0001}.npc-portrait{font-size:clamp(130px,20vw,225px);line-height:1.08;position:relative;z-index:1;filter:drop-shadow(0 20px 2px #2e2d4540);animation:bob 2.4s ease-in-out infinite}.npc-tag{position:absolute;top:18px;left:18px;background:white;border-radius:14px;padding:8px 14px;font-weight:900;color:#312C6D;z-index:2}.talk-ui{padding:28px;display:flex;flex-direction:column;gap:15px}.talk-ui .eyebrow{color:#FB8958}.talk-ui h3{font-size:24px;margin:0}.speech{background:#FEF7F3;padding:19px;border-radius:19px;border:1px solid #FDEADD;font-size:19px;font-weight:800;color:#2D2963;line-height:1.6;min-height:112px}.hint{color:#736E8B;font-size:13px;min-height:20px}.answer-line{display:flex;gap:8px}.answer-line input{flex:1;min-width:0;padding:13px;border-radius:14px;border:2px solid #FCE2CF;background:#fff}.mic{border:0;border-radius:14px;background:#fce4eb;font-size:23px;padding:9px 15px;color:#a22d59}.mic.recording{background:#f14265;color:white;animation:pulse .85s infinite}.tools{display:flex;gap:9px;flex-wrap:wrap}.tools button{border:1px solid #FCE2CF;background:white;color:#363366;border-radius:12px;padding:9px 12px;font-weight:900}.feedback{border-radius:16px;background:#e9fff3;color:#25744a;padding:13px;font-size:13px;font-weight:800}.notice{font-size:12px;color:#847e91;line-height:1.5;margin-top:auto}.complete{background:#fff5d5;border:2px solid #f7d789;padding:14px;border-radius:15px;color:#7c5414;font-weight:900}.steps{margin:0;color:#6B6682;font-size:12px}.footer{max-width:1360px;margin:auto;padding:8px 24px 25px;color:#716C8A;font-size:12px;text-align:center}@keyframes cloud{to{margin-left:8%}}@keyframes bob{50%{translate:0 -6px}}@keyframes pulse{50%{transform:scale(1.06)}}@media(max-width:950px){.layout{grid-template-columns:1fr}.side{order:2}.map{height:570px}.talk-scene{grid-template-columns:1fr}.npc-scene{min-height:300px}.npc-portrait{font-size:180px}.top{height:auto}.top-right{justify-content:flex-end}}@media(max-width:580px){.layout{padding:10px;gap:10px}.world-head strong{font-size:16px}.map{min-height:380px;height:420px}.place{font-size:10px;padding:7px 9px}.place span{font-size:14px}.avatar{font-size:42px}.map-footer .pill{font-size:10px;padding:8px}.map-footer .btn{font-size:11px;padding:10px}.building{border-width:3px}.talk-ui{padding:18px}.speech{font-size:17px}.top{padding:12px}.brand{font-size:15px}.top-pill{display:none}}
+</style>
+<style id="english-abroad-youthful-v2">
+/* English Abroad Arcade · bright game-styled visual redesign */
+:root{--purple:#FA743B;--ink:#26234B;--shadow:0 14px 0 rgba(49,44,109,.045),0 24px 50px rgba(48,44,108,.13)}
+body{background:radial-gradient(ellipse at 7% 7%,#ffffff 0,#FDEADD 33%,transparent 60%),radial-gradient(ellipse at 100% 20%,#BDFFF8,transparent 49%),linear-gradient(140deg,#FEF8F4,#FEEFE5 65%,#fff1d6);}
+.top{height:82px;background:#fffefa;border-bottom:4px solid #FEEFE5;box-shadow:0 8px 0 #5934ad09}
+.brand{color:#2B2760;font-weight:900;letter-spacing:-.5px}
+.brand-logo{font-size:28px;border:3px solid white;box-shadow:0 6px 0 #FA753B,0 8px 18px #6235bf55;border-radius:18px;padding:8px 13px;background:linear-gradient(145deg,#FA7F4A,#312C6D)}
+.top-pill{background:#fff0c9;color:#81501e;border:2px solid #ffde92}
+.layout{grid-template-columns:300px minmax(0,1fr);gap:23px;padding-top:24px}
+.side,.world-card,.talk-card{border-radius:29px;border:3px solid #fff;background:#fffefa}
+.side{position:relative;box-shadow:0 12px 0 #b8a3ef45,0 20px 30px #6340ab19;padding:25px}
+.side:before{content:"YOUR STORY STARTS HERE ✨";display:block;background:#FEF1E9;color:#312C6D;font-size:10px;font-weight:900;border-radius:30px;padding:8px 14px;letter-spacing:1.5px;width:max-content;margin:0 0 15px}
+.side h1{font-size:38px;line-height:1.1;letter-spacing:-1.8px;color:#312C6D;text-shadow:0 4px 0 #FDEADD}
+.side p{color:#64607A;font-weight:700}
+.side .eyebrow{color:#b26c25}
+.destination{border:2px solid #FEF0E7;background:#FFFAF6;border-radius:19px;padding:13px;box-shadow:0 4px 0 #FDEADD}
+.destination:hover,.destination.active{border-color:#FA7E48;background:#FEF1E8;box-shadow:0 4px 0 #FB8857}
+.destination.done{border-color:#7ED9D0;background:#effff5}
+.destination .symbol{width:47px;height:47px;font-size:29px;border:2px solid white;box-shadow:0 3px 8px #baa2dd30}
+.destination b{color:#312C6D;font-size:15px}
+.side-tip{background:#fff4ce;border:2px solid #ffe7a3;color:#805824;border-radius:17px}
+.world-card{box-shadow:0 11px 0 #b39ae835,0 22px 60px #6e53a63b;border:4px solid #fff}
+.world-head{padding:22px 25px;background:#fffdf7;border-bottom:3px solid #FEF3EB}
+.world-head strong{color:#2F2B6A;font-size:23px;letter-spacing:-.7px}
+.world-head small{font-weight:700;color:#8F8BA3}
+.status{background:#e6fbef;color:#237F76;border:2px solid #b8efcf}
+.map{height:min(660px,65vw);min-height:495px;background:linear-gradient(180deg,#F99C89 0%,#C1FFF9 45%,#9be2b7 46%,#45C9BC 100%)}
+.sun{background:#ffe59a;box-shadow:0 0 0 26px #fff8c269,0 0 0 50px #fff4b322,0 0 80px #fff3a5}
+.cloud{filter:drop-shadow(0 8px 0 #B4EDE7)}
+.hill{background:#81dba1}
+.hill.second{background:#a6e7ac}
+.path{border-color:#fff1d4;background:#e7ccab}
+.building{filter:drop-shadow(8px 10px 0 #37645135);border-radius:13px;border-width:7px}
+.airport{background:linear-gradient(130deg,#FDEADE,#F99D8B);border-color:#F3FFFE;box-shadow:9px 12px 0 #316e9e28}
+.airport:before{background:#F25D55}
+.cafe{background:linear-gradient(125deg,#fff5ce,#f9d59e);border-color:#fff7de;box-shadow:9px 12px 0 #ba755928}
+.cafe:before{background:#f37c89}
+.school{background:linear-gradient(125deg,#FEF1E9,#FBCDAA);border-color:#FEF6F1;box-shadow:9px 12px 0 #7c4daa25}
+.school:before{background:#FB8451}
+.place{font-family:Nunito,system-ui,sans-serif;font-size:15px;background:#fff;border:3px solid #FEF6F1;box-shadow:0 7px 0 #FA7F4B,0 12px 18px #45377633;border-radius:17px;padding:12px 17px;animation:placeFloat 3s ease-in-out infinite}
+.place[data-place=cafe]{animation-delay:-1s}
+.place[data-place=school]{animation-delay:-2s}
+.place.active{background:#ffe9aa;border:3px solid #fff;box-shadow:0 7px 0 #efa628,0 12px 18px #563c2933}
+.place span{font-size:25px}
+.avatar{font-size:78px;filter:drop-shadow(2px 9px 0 #364f7155)}
+.avatar:after{background:#fff;color:#312C6D;border:2px solid #FBD8BD;font-size:11px;box-shadow:0 3px 0 #FA7E49}
+.map-footer{bottom:23px;left:24px;right:24px}
+.map-footer .pill{background:#fffdf6;border:2px solid #FEF2EA;color:#312C6D;border-radius:16px;font-weight:900}
+.btn{background:linear-gradient(145deg,#FB8654,#FA733A);border:2px solid #ffffff5e;box-shadow:0 7px 0 #2D2964,0 12px 24px #5a35b83b;font-size:14px}
+.btn:hover{transform:translateY(-3px);filter:brightness(1.06)}
+.talk-card{box-shadow:0 14px 0 #b39ae842,0 24px 40px #7155ad24;border:4px solid white}
+.talk-top{background:#fff9ec;border-bottom:3px solid #f4e5c7}
+.talk-top h2{font-size:24px}
+.npc-scene{background:linear-gradient(165deg,#F9A493,#E4FFFC 58%,#f4dfb8 59%,#ceaa84)}
+.npc-scene:before{box-shadow:0 9px 0 #A7F5ED,0 12px 30px #0002}
+.npc-tag{border:3px solid #FDEADD;box-shadow:0 5px 0 #FB8F60}
+.talk-ui{background:#fffefa}
+.talk-ui h3{color:#312C6D;font-size:28px}
+.speech{background:#FEF2EA;border:2px solid #FCDBC1;box-shadow:0 5px 0 #FDEADD;border-radius:22px;color:#312C6D}
+.mic{background:#ffe1e8;border:2px solid #ffc6d6;box-shadow:0 5px 0 #eeb1c1}
+.tools button{border:2px solid #FCE2CE;color:#312C6D;background:#fff;box-shadow:0 3px 0 #FDECE0}
+.feedback{background:#edfff4;border:2px solid #a5ebbf}
+.answer-line input{border:2px solid #FCDBC2;background:#FFFAF7}
+.english-banner{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:17px 24px;background:linear-gradient(100deg,#FA763D,#FB8755);color:white;font-weight:900}
+.english-banner b{font-size:15px}
+.english-banner small{display:block;opacity:.83;font-size:11px;margin-top:4px}
+.english-banner .level{background:#ffc654;border-radius:13px;color:#312D6C;padding:8px 12px;white-space:nowrap;border:2px solid #fff5bf}
+@keyframes placeFloat{50%{translate:0 -5px}}
+@media(max-width:950px){.layout{grid-template-columns:1fr}.map{height:580px}}
+@media(max-width:580px){.side h1{font-size:31px}.map{height:435px;min-height:435px}.world-head{padding:13px}.world-head strong{font-size:17px}.place{font-size:11px;padding:8px 9px;border-width:2px}.place span{font-size:17px}.avatar{font-size:48px}.map-footer{left:11px;right:11px;bottom:12px}.map-footer .pill{font-size:10px}.english-banner{padding:12px 14px}.english-banner b{font-size:12px}.english-banner .level{font-size:10px}.talk-top h2{font-size:18px}}
+</style>
+</head>
+<body>
+<header class="top">
+ <a class="brand" href="../../../Foundations/Speaking/" title="Về Speaking Foundations"><span class="brand-logo">🌍</span><span>ENGLISH ABROAD <small style="display:block;font-size:10px;letter-spacing:2px;color:#FA824F">TIEP SPEAKING WORLD</small></span></a>
+ <div class="top-right"><span class="top-pill">🇬🇧 London Adventure</span><span class="top-pill" id="xpBadge">⭐ 0 XP</span><button id="soundToggle" type="button">🔊 Âm thanh</button></div>
+</header>
+<div class="layout">
+ <aside class="side">
+  <div class="eyebrow">YOUR ENGLISH JOURNEY</div><h1>Explore.<br>Speak.<br><span style="color:#ef9d18">Level up!</span></h1>
+  <p>Khám phá London, trò chuyện cùng người bản địa và sử dụng tiếng Anh trong các tình huống thực tế.</p>
+  <div class="progress" aria-label="Tiến độ nhiệm vụ"><div id="progressFill"></div></div><div class="progress-label"><span>Tiến độ khám phá</span><span id="progressText">0/3</span></div>
+  <div class="eyebrow" style="margin-bottom:10px">SELECT A DESTINATION</div><div class="location-list" id="destinationList"></div>
+  <div class="side-tip">💡 <b>Mẹo nhỏ:</b> Mỗi địa điểm có một nhiệm vụ Speaking. Em có thể trả lời bằng micro hoặc nhập câu để thử trải nghiệm.</div>
+ </aside>
+ <main id="main">
+  <section class="world-card" id="mapScreen">
+   <div class="world-head"><div><strong>🏙️ London Calling!</strong><small>Khám phá thành phố và trò chuyện như người bản địa.</small></div><span class="status">● World 01</span></div>
+   <div class="english-banner"><div><b>🗺️ YOUR FIRST DAY IN LONDON</b><small>Explore the city • Meet new friends • Speak English</small></div><span class="level">⭐ WORLD 01</span></div><div class="map" role="group" aria-label="Bản đồ London mô phỏng với ba địa điểm tương tác">
+    <div class="sun"></div><div class="cloud"></div><div class="cloud two"></div><div class="hill"></div><div class="hill second"></div>
+    <div class="building airport"><div class="windows"></div></div><div class="building cafe"><div class="windows"></div></div><div class="building school"><div class="windows"></div></div>
+    <div class="path"></div><div class="tree"></div><div class="tree t2"></div>
+    <button class="place" data-place="airport"><span>✈️</span> Airport</button>
+    <button class="place" data-place="cafe"><span>☕</span> Café</button>
+    <button class="place" data-place="school"><span>🎓</span> School</button>
+    <div class="avatar" id="avatar" aria-label="Nhân vật của bạn">🧑‍🎓</div>
+    <div class="map-footer"><div class="pill" id="mapPrompt">👋 Chọn địa điểm để di chuyển</div><button class="btn" id="enterBtn" type="button">Bắt đầu hội thoại →</button></div>
+   </div>
+  </section>
+  <section class="talk-card" id="talkScreen" hidden>
+   <div class="talk-top"><h2>🎙️ Real-life Conversation</h2><button class="ghost" id="backMap">← Back to map</button></div>
+   <div class="talk-scene">
+    <div class="npc-scene"><span class="npc-tag" id="npcRole">Immigration Officer</span><div class="npc-portrait" id="npcPortrait">👮‍♂️</div></div>
+    <div class="talk-ui">
+     <div class="eyebrow" id="sceneLabel">MISSION 01 · AIRPORT</div><h3 id="missionTitle">Passport Control</h3>
+     <div class="steps" id="stepCount">Question 1 of 3</div>
+     <div class="speech" id="npcSpeech" aria-live="polite">Good morning! What's the purpose of your visit?</div>
+     <div class="hint" id="hintText"></div>
+     <div class="tools"><button id="listenBtn" type="button">🔊 Nghe câu hỏi</button><button id="hintBtn" type="button">💡 Gợi ý</button><button id="skipBtn" type="button">⏭️ Câu tiếp</button></div>
+     <label for="replyInput"><b>Your response</b> · Nhấn micro để nói tiếng Anh</label>
+     <div class="answer-line"><input id="replyInput" type="text" lang="en" autocomplete="off" placeholder="Speak or type your answer..."><button class="mic" id="micBtn" type="button" title="Bật micro" aria-label="Bật micro">🎙️</button></div>
+     <button class="btn" id="sendBtn" type="button">Send answer →</button>
+     <div class="feedback" id="feedback" role="status" hidden></div>
+     <div class="complete" id="completion" hidden></div>
+     <div class="notice">Demo sử dụng hội thoại có kịch bản, chưa kết nối AI tự do hoặc dịch vụ chấm phát âm. Micro phụ thuộc khả năng hỗ trợ của trình duyệt. Không gửi bản ghi âm lên server của game.</div>
+    </div>
+   </div>
+  </section>
+ </main>
+</div>
+<footer class="footer">English Abroad · Prototype 01 · Original illustrated world · An independent Tiep Speaking demo</footer>
+<script>
+(()=>{
+"use strict";
+const $=id=>document.getElementById(id);
+const scenarios={
+ airport:{name:"Airport",icon:"✈️",place:"airport",role:"Immigration Officer",portrait:"👮‍♂️",mission:"Passport Control",x:22,y:72,
+ questions:[
+ {q:"Good morning! What's the purpose of your visit?",tip:"I am here to study English.",keys:["study","learn","holiday","travel","visit","school","vacation","tourism","business"]},
+ {q:"How long will you be staying in the UK?",tip:"I will stay for three months.",keys:["day","week","month","year","for","until","stay"]},
+ {q:"Where will you be staying?",tip:"I will be staying with a host family in London.",keys:["hotel","host","family","london","apartment","friend","dorm","home","house"]}
+ ]},
+ cafe:{name:"Café",icon:"☕",place:"cafe",role:"Friendly Barista",portrait:"👩‍🍳",mission:"Order at the Café",x:52,y:70,
+ questions:[
+ {q:"Hi there! What can I get for you today?",tip:"Could I have a cappuccino, please?",keys:["coffee","tea","latte","cappuccino","juice","water","chocolate","cake","sandwich","please","have","like"]},
+ {q:"Would you like that hot or iced?",tip:"I would like it iced, please.",keys:["hot","iced","cold","warm"]},
+ {q:"Is that for here or to take away?",tip:"For here, please.",keys:["here","take","away","go"]}
+ ]},
+ school:{name:"School",icon:"🎓",place:"school",role:"Your Classmate",portrait:"🧑🏽‍🎓",mission:"Meet New Friends",x:81,y:72,
+ questions:[
+ {q:"Hey! I'm Alex. What's your name?",tip:"Hi Alex! My name is Minh.",keys:["name","i'm","im","i am","call","hello","hi"]},
+ {q:"Nice to meet you! Where are you from?",tip:"I'm from Vietnam.",keys:["vietnam","vietnamese","from","hanoi","city","country"]},
+ {q:"What do you enjoy doing after school?",tip:"I enjoy playing football and reading books.",keys:["enjoy","like","love","play","read","watch","listen","sport","game","music","study"]}
+ ]}
+};
+const positions={airport:{x:22,y:72},cafe:{x:52,y:70},school:{x:81,y:72}};
+const stored=(()=>{try{return JSON.parse(localStorage.getItem("ENGLISH_ABROAD_PROGRESS_V1")||"{}")}catch(e){return {}}})();
+const state={selected:"airport",scene:"",step:0,done:new Set(Array.isArray(stored.done)?stored.done.filter(x=>scenarios[x]):[]),sound:true,recognizer:null};
+function save(){try{localStorage.setItem("ENGLISH_ABROAD_PROGRESS_V1",JSON.stringify({done:[...state.done]}))}catch(e){}}
+function renderProgress(){
+ const count=state.done.size;
+ $("progressText").textContent=count+"/3";
+ $("progressFill").style.width=(count/3*100)+"%";
+ $("xpBadge").textContent="⭐ "+count*150+" XP";
+ $("destinationList").innerHTML=Object.entries(scenarios).map(([key,p])=>
+ '<button type="button" class="destination '+(state.selected===key?'active ':'')+(state.done.has(key)?'done':'')+'" data-destination="'+key+'"><span class="symbol">'+p.icon+'</span><span><b>'+p.name+(state.done.has(key)?' ✓':'')+'</b><small>'+p.mission+'</small></span></button>').join("");
+ document.querySelectorAll("[data-destination]").forEach(b=>b.addEventListener("click",()=>choose(b.dataset.destination)));
+ document.querySelectorAll("[data-place]").forEach(b=>b.classList.toggle("active",b.dataset.place===state.selected));
+}
+function choose(place){
+ if(!scenarios[place])return;
+ state.selected=place;
+ const p=positions[place];
+ $("avatar").style.setProperty("--x",p.x);
+ $("avatar").style.setProperty("--y",p.y);
+ $("mapPrompt").textContent=scenarios[place].icon+" "+scenarios[place].mission;
+ renderProgress();
+}
+function speak(str){
+ if(!state.sound||!window.speechSynthesis)return;
+ speechSynthesis.cancel();
+ const voice=new SpeechSynthesisUtterance(str);
+ voice.lang="en-GB";voice.rate=.88;voice.pitch=1;
+ const voices=speechSynthesis.getVoices();
+ const british=voices.find(v=>v.lang.toLowerCase()==="en-gb");
+ if(british)voice.voice=british;
+ speechSynthesis.speak(voice);
+}
+function showQuestion(){
+ const s=scenarios[state.scene],q=s.questions[state.step];
+ $("stepCount").textContent="Question "+(state.step+1)+" of "+s.questions.length;
+ $("npcSpeech").textContent=q.q;$("replyInput").value="";
+ $("hintText").textContent="";
+ $("feedback").hidden=true;$("completion").hidden=true;
+ $("sendBtn").hidden=false;$("replyInput").disabled=false;
+ $("sendBtn").textContent="Send answer →";
+ speak(q.q);
+}
+function startConversation(){
+ state.scene=state.selected;state.step=0;
+ const s=scenarios[state.scene];
+ $("mapScreen").hidden=true;$("talkScreen").hidden=false;
+ $("npcRole").textContent=s.role;$("npcPortrait").textContent=s.portrait;
+ $("missionTitle").textContent=s.mission;$("sceneLabel").textContent="MISSION · "+s.name.toUpperCase();
+ showQuestion();window.scrollTo({top:0,behavior:"smooth"});
+}
+function next(){
+ const s=scenarios[state.scene];
+ state.step++;
+ if(state.step>=s.questions.length){
+  state.done.add(state.scene);save();renderProgress();
+  $("completion").hidden=false;$("completion").textContent="🏆 Mission completed! +150 XP · You've finished "+s.mission+".";
+  $("feedback").hidden=true;$("sendBtn").hidden=true;$("replyInput").disabled=true;
+  $("stepCount").textContent="Mission complete";
+  $("npcSpeech").textContent="Great job! It was lovely talking with you. See you around!";
+  speak($("npcSpeech").textContent);return;
+ }
+ showQuestion();
+}
+function send(){
+ const answer=$("replyInput").value.trim();if(!answer){$("feedback").hidden=false;$("feedback").textContent="💬 Hãy nói hoặc nhập một câu tiếng Anh trước nhé.";return;}
+ const q=scenarios[state.scene].questions[state.step];
+ const lower=answer.toLowerCase();
+ const relevant=q.keys.some(k=>lower.includes(k));
+ $("feedback").hidden=false;
+ $("feedback").textContent=relevant?"✅ Good job! Your answer addresses the situation. Tiếp tục nhé.":"💡 Nice try! Em có thể nói cụ thể hơn. Ví dụ: "+q.tip;
+ if(relevant){$("sendBtn").textContent="Continue →";$("sendBtn").onclick=()=>{ $("sendBtn").onclick=send;next();};}
+ else {$("sendBtn").textContent="Try again →";}
+}
+function stopRecognition(){if(state.recognizer){try{state.recognizer.stop()}catch(e){}state.recognizer=null;}$("micBtn").classList.remove("recording");$("micBtn").textContent="🎙️";}
+function startRecognition(){
+ const Recognition=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!Recognition){$("feedback").hidden=false;$("feedback").textContent="Trình duyệt chưa hỗ trợ nhận dạng giọng nói. Em có thể dùng Chrome/Edge có hỗ trợ, hoặc nhập câu trả lời.";return;}
+ stopRecognition();try{
+ const rec=new Recognition();state.recognizer=rec;rec.lang="en-GB";rec.interimResults=false;rec.maxAlternatives=1;
+ rec.onresult=e=>{const heard=e.results?.[0]?.[0]?.transcript;if(heard)$("replyInput").value=heard;};
+ rec.onerror=e=>{$("feedback").hidden=false;$("feedback").textContent="Không nhận được giọng nói ("+e.error+"). Kiểm tra quyền micro hoặc nhập câu trả lời.";stopRecognition();};
+ rec.onend=stopRecognition;rec.start();
+ $("micBtn").classList.add("recording");$("micBtn").textContent="⏹️";
+ }catch(e){stopRecognition();$("feedback").hidden=false;$("feedback").textContent="Không mở được micro. Hãy kiểm tra quyền truy cập.";}
+}
+document.querySelectorAll("[data-place]").forEach(b=>b.addEventListener("click",()=>choose(b.dataset.place)));
+$("enterBtn").addEventListener("click",startConversation);
+$("backMap").addEventListener("click",()=>{stopRecognition();if(window.speechSynthesis)speechSynthesis.cancel();$("talkScreen").hidden=true;$("mapScreen").hidden=false;renderProgress();});
+$("listenBtn").onclick=()=>speak($("npcSpeech").textContent);
+$("hintBtn").onclick=()=>{$("hintText").textContent="💡 Try saying: "+scenarios[state.scene].questions[state.step].tip;};
+$("skipBtn").onclick=()=>{if(state.scene)next();};
+$("sendBtn").onclick=send;
+$("replyInput").addEventListener("keydown",e=>{if(e.key==="Enter"&&!$("sendBtn").hidden)$("sendBtn").click();});
+$("micBtn").onclick=()=>state.recognizer?stopRecognition():startRecognition();
+$("soundToggle").onclick=()=>{state.sound=!state.sound;$("soundToggle").textContent=state.sound?"🔊 Âm thanh":"🔇 Âm thanh";if(!state.sound&&window.speechSynthesis)speechSynthesis.cancel();};
+choose("airport");
+})();
+</script>
+<script src="../../../Practice/shared/smartcom-ui.js?v=20261203-interior-all01"></script>
+</body></html>

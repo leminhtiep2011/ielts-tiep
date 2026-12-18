@@ -1,0 +1,1144 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8"><script src="../../assets/tiep-core.js?v=1"></script>
+
+<meta
+  name="viewport"
+  content="width=device-width,initial-scale=1.0"
+>
+
+<meta
+  http-equiv="Cache-Control"
+  content="no-cache, no-store, must-revalidate"
+>
+
+<title>Writing Task 1 Practice</title>
+
+<style>
+
+:root{
+  --purple:#242151;
+  --purple2:#F15249;
+  --ink:#191733;
+  --muted:#75708F;
+  --line:#FDEADD;
+}
+
+*{
+  box-sizing:border-box;
+}
+
+body{
+  margin:0;
+
+  font-family:
+    Inter,
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    Arial,
+    sans-serif;
+
+  color:var(--ink);
+
+  background:
+    radial-gradient(
+      circle at 8% 0%,
+      rgba(251,138,89,.11),
+      transparent 24%
+    ),
+    radial-gradient(
+      circle at 92% 6%,
+      rgba(243,105,98,.08),
+      transparent 22%
+    ),
+    linear-gradient(
+      180deg,
+      #FFFBF8,
+      #FEF6F1
+    );
+}
+
+
+/* =========================
+   GENERAL
+========================= */
+
+.wrap{
+  width:
+    min(
+      1120px,
+      calc(100% - 24px)
+    );
+
+  margin:auto;
+}
+
+
+/* =========================
+   HEADER
+========================= */
+
+.top{
+  position:sticky;
+
+  top:0;
+
+  z-index:30;
+
+  background:
+    rgba(255,255,255,.94);
+
+  backdrop-filter:
+    blur(12px);
+
+  border-bottom:
+    1px solid
+    var(--line);
+}
+
+.topin{
+  min-height:64px;
+
+  display:flex;
+
+  align-items:center;
+
+  justify-content:
+    space-between;
+
+  gap:12px;
+}
+
+.back{
+  display:inline-flex;
+
+  align-items:center;
+
+  gap:5px;
+
+  color:#34315E;
+
+  text-decoration:none;
+
+  border:
+    1px solid
+    var(--line);
+
+  background:#fff;
+
+  border-radius:10px;
+
+  padding:
+    8px 11px;
+
+  font-size:11px;
+
+  font-weight:900;
+
+  transition:.15s ease;
+}
+
+.back:hover{
+  background:#FFFBF9;
+
+  border-color:#FBC7BD;
+}
+
+.brand{
+  color:#1F1C45;
+
+  font-size:14px;
+
+  font-weight:950;
+}
+
+.student{
+  color:var(--muted);
+
+  font-size:11px;
+
+  font-weight:800;
+}
+
+
+/* =========================
+   MAIN
+========================= */
+
+main{
+  padding:
+    28px 0 55px;
+}
+
+
+/* =========================
+   HERO
+========================= */
+
+.hero{
+  position:relative;
+
+  overflow:hidden;
+
+  padding:28px;
+
+  border:
+    1px solid
+    rgba(255,255,255,.95);
+
+  border-radius:23px;
+
+  background:
+    linear-gradient(
+      120deg,
+      #fff 0%,
+      #FEF9F6 55%,
+      #FEF4EE 100%
+    );
+
+  box-shadow:
+    0 12px 30px
+    rgba(32,29,71,.055);
+}
+
+.hero::after{
+  content:"✍️";
+
+  position:absolute;
+
+  right:30px;
+
+  top:50%;
+
+  transform:
+    translateY(-50%);
+
+  font-size:72px;
+
+  opacity:.08;
+
+  pointer-events:none;
+}
+
+.eyebrow{
+  color:#FA7A43;
+
+  font-size:10px;
+
+  font-weight:950;
+
+  letter-spacing:.11em;
+
+  text-transform:uppercase;
+}
+
+.hero h1{
+  margin:
+    8px 0 7px;
+
+  color:#1F1C45;
+
+  font-size:
+    clamp(
+      29px,
+      4vw,
+      38px
+    );
+
+  line-height:1.08;
+
+  letter-spacing:-.04em;
+}
+
+.hero p{
+  max-width:680px;
+
+  margin:0;
+
+  color:var(--muted);
+
+  font-size:12px;
+
+  line-height:1.65;
+}
+
+
+/* =========================
+   SECTION
+========================= */
+
+.section-head{
+  display:flex;
+
+  align-items:end;
+
+  justify-content:
+    space-between;
+
+  gap:14px;
+
+  margin:
+    24px 0 12px;
+}
+
+.section-head h2{
+  margin:0;
+
+  color:#1F1C45;
+
+  font-size:22px;
+
+  letter-spacing:-.02em;
+}
+
+.section-head p{
+  margin:
+    4px 0 0;
+
+  color:var(--muted);
+
+  font-size:11px;
+}
+
+.count{
+  color:#706C83;
+
+  font-size:11px;
+
+  font-weight:900;
+
+  white-space:nowrap;
+}
+
+
+/* =========================
+   GRID
+========================= */
+
+.grid{
+  display:grid;
+
+  grid-template-columns:
+    repeat(
+      2,
+      minmax(0,1fr)
+    );
+
+  gap:11px;
+}
+
+
+/* =========================
+   CARD
+========================= */
+
+.card{
+  position:relative;
+
+  display:flex;
+
+  align-items:center;
+
+  gap:14px;
+
+  min-height:92px;
+
+  padding:15px;
+
+  color:inherit;
+
+  text-decoration:none;
+
+  border:
+    1px solid
+    var(--line);
+
+  border-radius:16px;
+
+  background:#fff;
+
+  box-shadow:
+    0 5px 15px
+    rgba(32,29,71,.035);
+
+  transition:
+    transform .16s ease,
+    border-color .16s ease,
+    box-shadow .16s ease;
+}
+
+.card:hover{
+  transform:
+    translateY(-2px);
+
+  border-color:#FBC4B9;
+
+  box-shadow:
+    0 11px 25px
+    rgba(32,29,71,.08);
+}
+
+.icon{
+  flex:
+    0 0 52px;
+
+  width:52px;
+
+  height:52px;
+
+  display:grid;
+
+  place-items:center;
+
+  border-radius:15px;
+
+  background:
+    linear-gradient(
+      145deg,
+      #FEF2EA,
+      #FEF1E9
+    );
+
+  font-size:23px;
+}
+
+.copy{
+  flex:1;
+
+  min-width:0;
+}
+
+.copy b{
+  display:block;
+
+  margin-bottom:4px;
+
+  color:#1F1C45;
+
+  font-size:13.5px;
+
+  font-weight:950;
+}
+
+.copy span{
+  display:block;
+
+  color:var(--muted);
+
+  font-size:10.5px;
+
+  line-height:1.45;
+}
+
+
+
+
+/* =========================
+   EMPTY / LOADING
+========================= */
+
+.loading,
+.empty{
+  grid-column:
+    1 / -1;
+
+  padding:
+    34px 20px;
+
+  text-align:center;
+
+  border:
+    1px dashed
+    #DBDAE2;
+
+  border-radius:16px;
+
+  background:
+    rgba(255,255,255,.8);
+
+  color:#7F7B92;
+
+  font-size:11.5px;
+}
+
+
+/* =========================
+   MOBILE
+========================= */
+
+@media(max-width:760px){
+
+  .grid{
+    grid-template-columns:1fr;
+  }
+
+  .student{
+    display:none;
+  }
+
+  .hero{
+    padding:
+      23px 20px;
+  }
+
+  .hero::after{
+    right:16px;
+
+    font-size:58px;
+  }
+
+  .section-head{
+    flex-direction:column;
+
+    align-items:flex-start;
+
+    gap:5px;
+  }
+
+}
+
+</style>
+<link data-sc-site-theme="1" rel="stylesheet" href="../../assets/site-electric-blue.css?v=20261118-blue02"><link rel="stylesheet" href="../../assets/practice-catalog-v1.css?v=20261203-practice01"></head>
+
+
+<body class="sc-practice-catalog">
+
+
+<!-- =========================
+     HEADER
+========================= -->
+
+<header class="top">
+
+  <div class="wrap topin">
+
+    <a
+      class="back"
+      href="../"
+    >
+       Practice
+    </a>
+
+
+    <div class="brand">
+      ✍️ Writing Task 1
+    </div>
+
+
+    <div
+      class="student"
+      id="studentInfo"
+    ></div>
+
+  </div>
+
+</header>
+
+
+<!-- =========================
+     MAIN
+========================= -->
+
+<main class="wrap">
+
+
+  <!-- HERO -->
+
+  <section class="hero">
+
+    <div class="eyebrow">
+      IELTS Writing Practice
+    </div>
+
+
+    <h1>
+      Writing Task 1
+    </h1>
+
+
+    <p>
+      Luyện IELTS Writing Task 1 theo từng nhóm dạng bài.
+      Chọn dạng dữ liệu muốn luyện để bắt đầu.
+    </p>
+
+  </section>
+
+
+  <!-- SECTION HEADER -->
+
+  <div class="section-head">
+
+    <div>
+
+      <h2>
+        Chọn dạng bài
+      </h2>
+
+
+      <p>
+        Mỗi dạng bài gồm nhiều đề luyện riêng.
+      </p>
+
+    </div>
+
+
+    <div
+      class="count"
+      id="count"
+    >
+      Đang tải...
+    </div>
+
+  </div>
+
+
+  <!-- GRID -->
+
+  <section
+    class="grid"
+    id="grid"
+  >
+
+    <div class="loading">
+      Đang tải danh sách dạng bài...
+    </div>
+
+  </section>
+
+</main>
+
+
+<script>
+
+/* =========================================================
+   CONFIG
+========================================================= */
+
+const TREE_URL=
+(window.TIEP_TREE_URL||(window.TIEP_TREE_URL||'https://api.github.com/repos/quangducngo0111-ops/Test/git/trees/main?recursive=1'));
+
+
+const ROOT=
+'Practice/WritingTask1/';
+
+
+/* =========================================================
+   CATEGORY INFO
+========================================================= */
+
+const CATEGORY_DATA={
+
+
+  DynamicDatasets:{
+
+    name:
+    'Dynamic Datasets',
+
+    description:
+    'Dữ liệu thay đổi theo thời gian: Line Graph, Bar Chart, Pie Chart nhiều năm và Table.',
+
+    icon:
+    '📈'
+
+  },
+
+
+  StaticDatasets:{
+
+    name:
+    'Static Datasets',
+
+    description:
+    'So sánh cơ cấu và các nhóm số liệu không thể hiện xu hướng thời gian: Pie Chart, Bar Chart, Table.',
+
+    icon:
+    '📊'
+
+  },
+
+
+  Maps:{
+
+    name:
+    'Maps',
+
+    description:
+    'Mô tả và so sánh sự thay đổi của một khu vực hoặc địa điểm.',
+
+    icon:
+    '🗺️'
+
+  },
+
+
+  Processes:{
+
+    name:
+    'Processes',
+
+    description:
+    'Mô tả quy trình, chu trình hoặc các giai đoạn sản xuất.',
+
+    icon:
+    '⚙️'
+
+  }
+
+};
+
+
+/* =========================================================
+   STUDENT
+========================================================= */
+
+function loadStudent(){
+
+  try{
+
+    const student=
+    JSON.parse(
+
+      localStorage.getItem(
+        'IELTS_PRACTICE_STUDENT'
+      )
+
+      ||
+
+      'null'
+
+    );
+
+
+    if(
+      student?.name
+      &&
+      student?.className
+    ){
+
+      studentInfo.textContent=
+      `${student.name} · ${student.className}`;
+
+    }
+
+  }
+
+  catch(error){
+
+    console.warn(
+      'Không đọc được thông tin học sinh.',
+      error
+    );
+
+  }
+
+}
+
+
+/* =========================================================
+   PRETTIFY
+========================================================= */
+
+function prettifySlug(slug){
+
+  return String(
+    slug || ''
+  )
+
+  .replace(
+    /([a-z])([A-Z])/g,
+    '$1 $2'
+  )
+
+  .replace(
+    /[_-]+/g,
+    ' '
+  )
+
+  .replace(
+    /\s+/g,
+    ' '
+  )
+
+  .trim();
+
+}
+
+
+/* =========================================================
+   CATEGORY INFO
+========================================================= */
+
+function categoryInfo(slug){
+
+  return CATEGORY_DATA[slug]
+
+  ||
+
+  {
+
+    name:
+    prettifySlug(slug),
+
+    description:
+    'Writing Task 1 practice',
+
+    icon:
+    '✍️'
+
+  };
+
+}
+
+
+/* =========================================================
+   LOAD CATEGORIES
+========================================================= */
+
+async function loadCategories(){
+
+  try{
+
+    const response=
+    await fetch(
+
+      TREE_URL,
+
+      {
+        cache:'no-store'
+      }
+
+    );
+
+
+    if(
+      !response.ok
+    ){
+
+      throw new Error(
+        `GitHub API ${response.status}`
+      );
+
+    }
+
+
+    const data=
+    await response.json();
+
+
+    const escapedRoot=
+    ROOT.replace(
+
+      /[.*+?^${}()|[\]\\]/g,
+
+      '\\$&'
+
+    );
+
+
+    /*
+     * Lấy các file kiểu:
+     *
+     * Practice/WritingTask1/DynamicDatasets/index.html
+     * Practice/WritingTask1/StaticDatasets/index.html
+     * Practice/WritingTask1/Maps/index.html
+     *
+     * Không lấy:
+     *
+     * Practice/WritingTask1/DynamicDatasets/01/index.html
+     */
+
+    const pattern=
+    new RegExp(
+
+      '^'
+      +
+      escapedRoot
+      +
+      '([^/]+)/index\\.html$',
+
+      'i'
+
+    );
+
+
+    const categories=[];
+
+
+    data.tree
+    .forEach(
+
+      item=>{
+
+        if(
+          item.type!=='blob'
+        ){
+
+          return;
+
+        }
+
+
+        const match=
+        item.path.match(
+          pattern
+        );
+
+
+        if(
+          !match
+          ||
+          !match[1]
+        ){
+
+          return;
+
+        }
+
+
+        const slug=
+        match[1];
+
+
+        if(
+          !categories.includes(
+            slug
+          )
+        ){
+
+          categories.push(
+            slug
+          );
+
+        }
+
+      }
+
+    );
+
+
+    /*
+     * Thứ tự hiển thị.
+     */
+
+    const priority=[
+
+      'DynamicDatasets',
+
+      'StaticDatasets',
+
+      'Maps',
+
+      'Processes'
+
+    ];
+
+
+    categories.sort(
+
+      (a,b)=>{
+
+        const ai=
+        priority.indexOf(a);
+
+
+        const bi=
+        priority.indexOf(b);
+
+
+        if(
+          ai!==-1
+          &&
+          bi!==-1
+        ){
+
+          return ai-bi;
+
+        }
+
+
+        if(
+          ai!==-1
+        ){
+
+          return -1;
+
+        }
+
+
+        if(
+          bi!==-1
+        ){
+
+          return 1;
+
+        }
+
+
+        return a.localeCompare(
+          b
+        );
+
+      }
+
+    );
+
+
+    renderCategories(
+      categories
+    );
+
+  }
+
+  catch(error){
+
+    console.warn(
+      'Không tải được danh sách Writing Task 1:',
+      error
+    );
+
+
+    count.textContent=
+    '0 dạng bài';
+
+
+    grid.innerHTML=
+    `
+      <div class="empty">
+
+        Không tải được danh sách dạng bài.
+
+      </div>
+    `;
+
+  }
+
+}
+
+
+/* =========================================================
+   RENDER
+========================================================= */
+
+function renderCategories(categories){
+
+  count.textContent=
+  `${categories.length} dạng bài`;
+
+
+  if(
+    !categories.length
+  ){
+
+    grid.innerHTML=
+    `
+      <div class="empty">
+
+        Chưa có dạng bài Writing Task 1 nào.
+
+      </div>
+    `;
+
+
+    return;
+
+  }
+
+
+  grid.innerHTML=
+  categories
+
+  .map(
+
+    slug=>{
+
+      const info=
+      categoryInfo(
+        slug
+      );
+
+
+      return`
+        <a
+          class="card"
+          href="./${encodeURIComponent(slug)}/"
+        >
+
+          <div class="icon">
+            ${info.icon}
+          </div>
+
+
+          <div class="copy">
+
+            <b>
+              ${escapeHTML(info.name)}
+            </b>
+
+            <span>
+              ${escapeHTML(info.description)}
+            </span>
+
+          </div>
+
+
+          
+
+        </a>
+      `;
+
+    }
+
+  )
+
+  .join('');
+
+}
+
+
+/* =========================================================
+   ESCAPE
+========================================================= */
+
+function escapeHTML(value){
+
+  return String(
+    value
+  )
+  .replace(
+
+    /[&<>"']/g,
+
+    character=>({
+
+      '&':'&amp;',
+
+      '<':'&lt;',
+
+      '>':'&gt;',
+
+      '"':'&quot;',
+
+      "'":'&#39;'
+
+    })[character]
+
+  );
+
+}
+
+
+/* =========================================================
+   INIT
+========================================================= */
+
+loadStudent();
+
+loadCategories();
+
+</script>
+
+<script src="../../Practice/shared/smartcom-ui.js?v=20261203-logicalback01"></script>
+</body>
+</html>

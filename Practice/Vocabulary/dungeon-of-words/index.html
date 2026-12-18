@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><script src="../../../assets/tiep-core.js?v=1"></script><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dungeon of Words · Action RPG</title>
+<script src="https://cdn.jsdelivr.net/npm/phaser@3.90.0/dist/phaser.min.js"></script>
+<style>
+:root{color-scheme:dark;--gold:#f4d392;--ink:#FEEEE3;--line:#615D76}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,Arial,sans-serif;background:#0E0C1F;color:var(--ink)}
+header{display:flex;gap:14px;align-items:center;justify-content:space-between;padding:12px max(12px,calc((100vw - 1100px)/2));background:#191730;border-bottom:1px solid #4A465A}
+header a{color:var(--gold);text-decoration:none}h1{font-size:20px;margin:0}
+.layout{max-width:1100px;margin:14px auto;padding:0 12px;display:grid;grid-template-columns:minmax(0,800px) 280px;gap:14px}
+#game{position:relative;min-width:0;border:3px solid #9c7c4f;border-radius:13px;overflow:hidden;background:#161527}
+#game canvas{width:100%;height:auto;display:block}
+aside{background:#1E1C38;border:1px solid #5F5B74;border-radius:12px;padding:15px;align-self:start}
+.stat{display:flex;justify-content:space-between;gap:8px;margin:10px 0}.bar{height:12px;background:#3B3948;border-radius:12px;overflow:hidden}.bar i{display:block;background:linear-gradient(90deg,#ef6d70,#ffd38a);height:100%;width:100%}
+button{font:inherit;color:#1B193C;background:#f2d18f;border:0;border-radius:10px;padding:9px 14px;cursor:pointer;font-weight:750}
+button:disabled{opacity:.55;cursor:default}
+.small{font-size:13px;color:#FAA897;line-height:1.6}
+#status{min-height:56px;color:#f6ddad}
+#inventory{display:flex;flex-wrap:wrap;gap:6px}
+.chip{padding:5px 8px;background:#353350;border:1px solid #67637D;border-radius:8px;font-size:12px}
+kbd{background:#363458;padding:3px 6px;border-radius:5px;color:#fff}
+#touch{display:none;position:relative;grid-column:1/-1;justify-content:space-between;align-items:center;gap:15px}
+.pad{display:grid;grid-template-columns:repeat(3,52px);gap:5px}
+.pad button,.actions button{min-height:47px;touch-action:none}
+.pad button:nth-child(1){grid-column:2}.pad button:nth-child(2){grid-column:1;grid-row:2}.pad button:nth-child(3){grid-column:2;grid-row:2}.pad button:nth-child(4){grid-column:3;grid-row:2}
+.actions{display:flex;gap:9px}
+#modal{position:fixed;z-index:20;inset:0;display:grid;place-items:center;background:#090d1fe8;padding:15px}
+#modal[hidden]{display:none}
+.dialog{max-width:600px;width:100%;padding:23px;background:#262442;border:2px solid var(--gold);border-radius:18px;box-shadow:0 25px 60px #0008}
+.dialog h2{color:var(--gold);margin:0 0 12px}
+#options{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin:18px 0}
+#options button{background:#FEEEE3;color:#24223C;min-height:52px}
+#options button:hover{background:#ffe1a1}
+#prompt{font-size:18px;line-height:1.6;color:#FEF7F3!important;font-weight:650;margin:15px 0 18px}#feedback{min-height:26px;color:#ffe6a8!important;font-weight:750}
+#modal{background:rgba(10,9,23,.76)!important;backdrop-filter:blur(5px)}
+#modal .dialog{background:linear-gradient(145deg,#272458,#1F1C45)!important;border:2px solid #F3655D!important;box-shadow:0 24px 90px #010817bf!important;color:#FEF6F1!important}
+#modal .dialog h2{color:#FFDF97!important;font-size:25px}
+#options button{background:#FEF6F0!important;color:#211E4A!important;border:2px solid #FBBDB1!important;border-radius:13px;font-weight:800;line-height:1.45;transition:.15s}
+#options button:hover:not(:disabled){background:#FDEADD!important;border-color:#F3615A!important;transform:translateY(-2px)}
+#modalActions button{background:#F3675F!important;color:#1B193C!important;border:1px solid #FBC5BB}
+#modal[hidden]{display:none!important}
+#game{border:2px solid #F25D55!important;border-radius:18px;box-shadow:0 14px 38px #0006;background:#1B183C!important}
+.game-help{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0;padding:10px;background:#1F1C44;border-radius:11px}
+.game-help kbd{background:#312C6D;color:#fff;border:1px solid #F25850}
+#chargeSpell{width:100%;background:linear-gradient(100deg,#312C6D,#F25E56);color:#fff;margin-top:10px;border:1px solid #F9A18F}
+#castStatus{color:#9DFFF5;font-size:12px;margin:8px 0;min-height:16px}
+#touch{display:flex;align-items:center}
+@media(max-width:850px){#touch{position:sticky;bottom:8px;z-index:12;background:#172D48e8;padding:8px;border-radius:16px}}
+
+#modalActions{display:flex;gap:10px;flex-wrap:wrap}
+@media(max-width:850px){.layout{grid-template-columns:1fr}aside{display:grid;grid-template-columns:1fr 1fr;gap:8px}aside h2,aside #status,aside .small,aside #inventory{grid-column:1/-1}#touch{display:flex}}
+@media(max-width:430px){aside{display:block}#options{grid-template-columns:1fr}.pad{grid-template-columns:repeat(3,43px)}}
+</style><style id="original-game-audio-controls">.music-toggle{border:1px solid #F9BC8E;border-radius:12px;background:#282559;color:white;padding:8px 12px;font:inherit;font-size:13px;cursor:pointer}.music-toggle[aria-pressed="false"]{opacity:.65}</style></head>
+<body><header><a href="../">← Vocabulary</a><h1>🏰 Dungeon of Words · Action RPG</h1><span>Lexiconia</span></header>
+<div class="layout">
+<div id="game" aria-label="Dungeon of Words action game"></div>
+<aside><h2>⚔️ Trại thám hiểm</h2>
+<div class="stat"><b id="heroName">Kael · Warrior</b><b id="floor">Tầng 1</b></div>
+<div class="stat"><span>❤️ HP</span><span id="hp">100 / 100</span></div><div class="bar"><i id="hpbar"></i></div>
+<div class="stat"><span>🔮 Mana</span><span id="mana">0</span></div>
+<div class="stat"><span>💎 Gems</span><span id="gems">0</span></div>
+<div class="stat"><span>🪙 Gold</span><span id="gold">0</span></div>
+<div class="stat"><span>⭐ Level / EXP</span><span id="level">1 / 0</span></div>
+<h3>🎒 Trang bị</h3><div id="inventory"></div>
+<p id="status">Chọn lớp nhân vật để bắt đầu.</p><button type="button" id="chargeSpell">📘 Học từ · Nạp mana</button><p id="castStatus">SPACE: tấn công · Q: dùng kỹ năng · E: mở rương</p>
+<p class="small"><kbd>WASD</kbd> / phím mũi tên: di chuyển<br><kbd>Space</kbd>: đánh thường<br><kbd>Q</kbd>: dùng phép từ vựng<br><kbd>E</kbd>: tương tác với rương/cổng<br>Học từ để nạp mana; câu hỏi không tự bật khi đánh quái. Chạm nút điều khiển trên điện thoại.</p>
+<button id="help">Hướng dẫn / đổi lớp</button>
+</aside>
+<div id="touch"><div class="pad"><button data-move="up">↑</button><button data-move="left">←</button><button data-move="down">↓</button><button data-move="right">→</button></div><div class="actions"><button id="touchAttack">⚔️</button><button id="touchSpell">🔮 Q</button><button id="touchUse">🗝️ E</button></div></div>
+</div>
+<div id="modal"><div class="dialog"><h2 id="modalTitle"></h2><p id="prompt"></p><div id="options"></div><p id="feedback"></p><div id="modalActions"></div></div></div>
+<script>
+(()=>{"use strict";
+const $=id=>document.getElementById(id);
+const samples=[["protect","bảo vệ"],["knowledge","kiến thức"],["progress","tiến bộ"],["sustainable","bền vững"],["environment","môi trường"],["language","ngôn ngữ"],["resource","tài nguyên"],["develop","phát triển"]];
+let words=[];try{words=JSON.parse(sessionStorage.getItem("DUNGEON_WORDS_WORDS")||"[]")}catch(e){}
+words=(Array.isArray(words)?words:[]).filter(w=>w&&typeof w.word==="string"&&typeof w.meaning==="string"&&w.word.trim()&&w.meaning.trim());
+words=[...new Map(words.map(w=>[w.word.toLowerCase(),w])).values()];
+if(words.length<4)words=samples.map(([word,meaning])=>({word,meaning}));
+const heroes=[{name:"Kael · Warrior",hp:120,speed:182,damage:26,range:75,skill:"Lá chắn",tint:0xe96a67},{name:"Lyra · Mage",hp:90,speed:190,damage:22,range:230,skill:"Fireball",tint:0xa693f5},{name:"Finn · Ranger",hp:100,speed:215,damage:20,range:250,skill:"Tên phép",tint:0x7fd9b2},{name:"Zuri · Alchemist",hp:105,speed:185,damage:24,range:180,skill:"Hồi phục",tint:0xf2be72}];
+let saved={};try{saved=JSON.parse(localStorage.getItem("DUNGEON_WORDS_RPG_V2")||"{}")||{}}catch(e){}
+let profile={classId:Math.max(0,Math.min(3,Number(saved.classId)||0)),floor:Math.max(1,Math.min(10,Number(saved.floor)||1)),gems:Number(saved.gems)||0,gold:Number(saved.gold)||0,level:Math.max(1,Number(saved.level)||1),exp:Number(saved.exp)||0,gear:Array.isArray(saved.gear)?saved.gear:["🏮 Đèn lồng"],missed:[],hp:100,mana:2,locked:true,scene:null};
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuffle=a=>[...a].sort(()=>Math.random()-.5);
+function persist(){try{localStorage.setItem("DUNGEON_WORDS_RPG_V2",JSON.stringify({classId:profile.classId,floor:profile.floor,gems:profile.gems,gold:profile.gold,level:profile.level,exp:profile.exp,gear:profile.gear}))}catch(e){}}
+function hud(){const hero=heroes[profile.classId];$("heroName").textContent=hero.name;$("floor").textContent="Tầng "+profile.floor+"/10";$("hp").textContent=Math.max(0,Math.ceil(profile.hp))+" / "+hero.hp;$("hpbar").style.width=Math.min(100,100*profile.hp/hero.hp)+"%";$("mana").textContent=profile.mana+"/3";$("gems").textContent=profile.gems;$("gold").textContent=profile.gold;$("level").textContent=profile.level+" / "+profile.exp;$("inventory").replaceChildren(...profile.gear.slice(-9).map(v=>{const e=document.createElement("span");e.className="chip";e.textContent=v;return e}))}
+function note(t){$("status").textContent=t}
+function openModal(title,prompt,choices=[]){if($("modal").dataset.active==="1")return;$("modal").dataset.active="1";profile.locked=true;$("modal").hidden=false;$("modalTitle").textContent=title;$("prompt").textContent=prompt;$("options").replaceChildren();$("feedback").textContent="";$("modalActions").replaceChildren();for(const option of choices){const b=document.createElement("button");b.textContent=option.label;b.onclick=option.fn;$("options").append(b)}}
+function closeModal(){profile.locked=false;$("modal").hidden=true;$("modal").dataset.active="0";hud();profile.scene?.syncCombatHud()}
+function action(label,fn){const b=document.createElement("button");b.textContent=label;b.onclick=fn;$("modalActions").append(b)}
+function reward(gems=0,gold=0,exp=0){profile.gems+=gems;profile.gold+=gold;profile.exp+=exp;while(profile.exp>=profile.level*30){profile.exp-=profile.level*30;profile.level++;profile.hp=Math.min(heroes[profile.classId].hp,profile.hp+20);note("⭐ Lên cấp "+profile.level+"!")}persist();hud()}
+function quiz(title,onAnswer){if(profile.locked)return;const w=profile.missed.length&&Math.random()<.35?pick(profile.missed):pick(words),distractors=shuffle(words.filter(x=>x.word!==w.word&&x.meaning!==w.meaning)).slice(0,3);
+openModal(title,"Chọn đúng nghĩa của “"+w.word+"” để kích hoạt sức mạnh.",shuffle([w,...distractors]).map(x=>({label:x.meaning,fn:()=>{const ok=x.word===w.word;$("options").querySelectorAll("button").forEach(b=>b.disabled=true);$("feedback").textContent=ok?"✅ Chính xác! Khiên bị phá.":"❌ Đáp án đúng: "+w.meaning;if(ok){profile.mana=Math.min(3,profile.mana+1);reward(3,0,6)}else profile.missed.push(w);$("modalActions").replaceChildren();action("Tiếp tục →",()=>{closeModal();onAnswer(ok)})}})))}
+function chooseClass(){const opts=heroes.map((h,i)=>({label:h.name+" · "+h.skill,fn:()=>{profile.classId=i;profile.hp=h.hp;profile.mana=2;profile.floor=1;persist();closeModal();profile.scene?.restartFloor()}}));openModal("🏕️ Chọn nhân vật","Điều khiển nhân vật, đánh quái và dùng kiến thức từ vựng để phá khiên. Tiến độ gems và trang bị sẽ được giữ lại.",opts)}
+function gameOver(){openModal("💀 Bạn đã gục ngã","Đá quý và trang bị vẫn được giữ. Chơi lại từ tầng 1.",[]);action("Hồi sinh",()=>{profile.floor=1;profile.hp=heroes[profile.classId].hp;profile.mana=2;closeModal();profile.scene?.restartFloor()})}
+function createTexture(scene,key,drawer,w=48,h=48){if(scene.textures.exists(key))return;const g=scene.make.graphics({x:0,y:0},false);drawer(g);g.generateTexture(key,w,h);g.destroy()}
+class DungeonScene extends Phaser.Scene{
+ constructor(){super("Dungeon");this.enemies=[];this.drops=[];this.treasure=[];this.projectiles=[];this.lastAttack=0;this.lastHurt=0;this.lastSpell=0;this.move={up:false,down:false,left:false,right:false}}
+ create(){
+  profile.scene=this;this.cameras.main.setBackgroundColor("#151424");
+  this.cursors=this.input.keyboard.createCursorKeys();this.keys=this.input.keyboard.addKeys("W,A,S,D,SPACE,Q,E");
+  this.input.keyboard.on("keydown-SPACE",()=>this.attack());
+  this.input.keyboard.on("keydown-Q",()=>this.spell());
+  this.input.keyboard.on("keydown-E",()=>this.use());
+   this.input.keyboard.on("keydown-R",()=>this.study());
+   this.input.keyboard.addCapture(["SPACE","UP","DOWN","LEFT","RIGHT"]);
+  createTexture(this,"hero",g=>{
+   g.fillStyle(0x081B2A,.5).fillEllipse(25,45,40,9);
+   g.fillStyle(0x135879).fillRoundedRect(10,22,28,22,8);
+   g.fillStyle(0x51CCEB).fillRoundedRect(13,25,22,16,5);
+   g.fillStyle(0xE8C46F).fillTriangle(24,28,29,34,24,40).fillTriangle(24,28,19,34,24,40);
+   g.fillStyle(0xE8AC86).fillCircle(24,15,11);
+   g.fillStyle(0x173348).fillRoundedRect(13,4,22,8,3);
+   g.fillStyle(0x173348).fillTriangle(13,9,13,18,9,18).fillTriangle(35,9,35,18,39,18);
+   g.fillStyle(0x142B3A).fillCircle(20,15,1.6).fillCircle(28,15,1.6);
+   g.fillStyle(0xEFC981).fillRoundedRect(8,26,6,14,3).fillRoundedRect(34,26,6,14,3);
+   g.fillStyle(0x173348).fillRoundedRect(13,38,9,7,3).fillRoundedRect(27,38,9,7,3);
+   g.lineStyle(1.5,0x9AE8FC,.85).strokeRoundedRect(12,24,24,19,5);
+  });
+  createTexture(this,"enemy",g=>{
+    g.fillStyle(0x091D29,.5).fillEllipse(24,44,43,8);
+    g.fillStyle(0x236B85).fillEllipse(24,31,42,31);
+    g.fillStyle(0x52B8C3).fillCircle(24,22,19);
+    g.fillStyle(0x8BDDE0,.8).fillEllipse(19,13,12,7);
+    g.fillStyle(0xF9FCFF).fillCircle(17,23,6).fillCircle(31,23,6);
+    g.fillStyle(0x123B53).fillCircle(19,23,2.5).fillCircle(29,23,2.5);
+    g.lineStyle(2,0xC8F8F2,.8).strokeEllipse(24,31,42,31);
+    g.fillStyle(0xEAF8F6).fillTriangle(20,34,24,40,28,34);
+   });
+  createTexture(this,"boss",g=>{
+    g.fillStyle(0x081A28,.55).fillEllipse(36,64,66,11);
+    g.fillStyle(0x6F425D).fillEllipse(36,46,67,48);
+    g.fillStyle(0xBA667B).fillCircle(36,30,28);
+    g.fillStyle(0xFFD087).fillTriangle(13,17,13,0,29,17).fillTriangle(43,17,58,0,60,18);
+    g.fillStyle(0xFFE8C4).fillEllipse(25,31,14,12).fillEllipse(48,31,14,12);
+    g.fillStyle(0x1C3652).fillCircle(27,31,4).fillCircle(46,31,4);
+    g.fillStyle(0xF3AF81).fillTriangle(29,46,36,51,43,46);
+    g.lineStyle(2.5,0xFFD99D,.95).strokeCircle(36,30,28);
+    g.lineStyle(3,0xEFC38E,.85).strokeEllipse(36,46,67,48);
+   },72,72);
+  createTexture(this,"gem",g=>{g.fillStyle(0x80e3f7).fillTriangle(15,1,28,15,15,31);g.fillStyle(0x2985bd).fillTriangle(15,1,2,15,15,31)},32,32);
+  createTexture(this,"chest",g=>{g.fillStyle(0x6f3b21).fillRoundedRect(3,11,34,26,4);g.fillStyle(0xe4b45c).fillRect(3,17,34,5).fillRect(18,11,5,26);g.fillStyle(0x70472f).fillRoundedRect(3,5,34,13,4)},40,40);
+  createTexture(this,"bullet",g=>{g.fillStyle(0xf6d27a).fillCircle(9,9,8)},18,18);
+  this.player=this.physics.add.sprite(100,300,"hero").setCircle(18,6,9).setCollideWorldBounds(true).setDepth(8);
+  this.player.setTint(heroes[profile.classId].tint);
+  this.message=this.add.text(400,24,"",{fontSize:"19px",fontFamily:"system-ui",color:"#FEF7F3",stroke:"#1F1C43",strokeThickness:5,fontStyle:"bold"}).setOrigin(.5).setDepth(30);
+   this.fx=this.add.graphics().setDepth(18);this.facing={x:1,y:0};
+   this.shotText=this.add.text(400,555,"SPACE · ĐÁNH     Q · KỸ NĂNG     R · HỌC TỪ     E · MỞ RƯƠNG",{fontSize:"13px",color:"#FCCAC0",backgroundColor:"#0A2437dd",padding:{x:14,y:8},fontStyle:"bold"}).setOrigin(.5).setDepth(25);
+  this.restartFloor();
+ }
+ restartFloor(){
+  if(!this.player)return;
+  this.enemies.forEach(x=>x.sprite.destroy());this.drops.forEach(x=>x.sprite.destroy());this.treasure.forEach(x=>x.sprite.destroy());this.projectiles.forEach(x=>x.sprite.destroy());
+  this.enemies=[];this.drops=[];this.treasure=[];this.projectiles=[];
+  this.children.list.filter(x=>x.getData?.("floorDecor")).forEach(x=>x.destroy());
+  const add=(x,y,w,h,color,alpha=1)=>this.add.rectangle(x,y,w,h,color,alpha).setData("floorDecor",true);
+   add(400,300,740,542,0x15334A,.95);
+   for(let i=0;i<16;i++){const x=56+i*47;add(x,300,2,522,0x2E5770,.32)}
+   for(let i=0;i<12;i++){const y=45+i*47;add(400,y,730,2,0x2E5770,.32)}
+  for(let y=48;y<555;y+=48)for(let x=48;x<760;x+=48)if((x+y)%144===0)add(x,y,38,38,0x31546C,.17);
+   for(const [x,y] of [[160,90],[400,90],[650,90],[160,510],[400,510],[650,510]]){add(x,y,14,14,0xFFCC6E,.9);add(x,y,24,24,0xF7A954,.13)}
+  for(let x=0;x<800;x+=48){add(x+24,12,48,24,0x3F6B83);add(x+24,588,48,24,0x676079)}
+  for(let y=36;y<570;y+=48){add(12,y,24,48,0x676079);add(788,y,24,48,0x676079)}
+  this.exit=add(740,300,52,96,0x795C3B);this.exit.setStrokeStyle(3,0xf3d28e);this.exitText=this.add.text(740,300,"🔒\nCỔNG",{fontSize:"18px",color:"#fff4bb",align:"center"}).setOrigin(.5).setData("floorDecor",true);
+  this.player.setPosition(90,300).setTint(heroes[profile.classId].tint);
+  this.bossDown=false;this.lastAttack=0;this.lastHurt=0;this.message.setText("TẦNG "+profile.floor+" · Diệt quái, mở rương, hạ boss!");
+  const count=Math.min(3+profile.floor,9);
+  for(let i=0;i<count;i++)this.spawnEnemy(260+(i%4)*125,120+Math.floor(i/4)*170,false);
+  this.spawnEnemy(660,300,true);
+  for(let i=0;i<2;i++)this.spawnChest(225+i*260,450-i*285);
+  this.physics.world.setBounds(28,28,744,544);hud();note("Di chuyển để khám phá. Đánh quái gần, nhấn Q để phá Khiên Chữ.");
+ }
+ spawnEnemy(x,y,boss){
+  const sprite=this.physics.add.sprite(x,y,boss?"boss":"enemy").setCollideWorldBounds(true).setDepth(7).setImmovable(false);
+  sprite.body.setSize(boss?55:32,boss?56:33);
+  const hp=(boss?145:55)+profile.floor*(boss?28:10);
+  this.enemies.push({sprite,boss,hp,max:hp,shield:boss?1:0,nextHit:0,lastShieldPrompt:0});
+ }
+ spawnChest(x,y){const sprite=this.add.image(x,y,"chest").setDepth(6);this.treasure.push({sprite,opened:false})}
+ pickup(x,y,kind){const sprite=this.add.image(x,y,"gem").setDepth(6);this.drops.push({sprite,kind})}
+ update(time,delta){
+  if(profile.locked){this.player.setVelocity(0);this.enemies.forEach(e=>e.sprite.setVelocity(0));return}
+   this.fx.clear();
+  const k=this.keys,c=this.cursors,m=this.move;
+  let vx=Number(k.D.isDown||c.right.isDown||m.right)-Number(k.A.isDown||c.left.isDown||m.left);
+  let vy=Number(k.S.isDown||c.down.isDown||m.down)-Number(k.W.isDown||c.up.isDown||m.up);
+  const hero=heroes[profile.classId],mag=Math.hypot(vx,vy)||1;this.player.setVelocity(vx/mag*hero.speed,vy/mag*hero.speed);
+   if(k.SPACE.isDown&&time-this.lastAttack>420)this.attack();
+  if(vx||vy){this.facing={x:vx/mag,y:vy/mag};this.player.setFlipX(vx<0)}
+  for(const e of this.enemies){
+   if(e.hp<=0)continue;
+   const d=Phaser.Math.Distance.Between(this.player.x,this.player.y,e.sprite.x,e.sprite.y);
+   if(d<320&&d>35){const a=Math.atan2(this.player.y-e.sprite.y,this.player.x-e.sprite.x);e.sprite.setVelocity(Math.cos(a)*(e.boss?72:82),Math.sin(a)*(e.boss?72:82))}
+   else e.sprite.setVelocity(0);
+   if(d<43+(e.boss?16:0)&&time>e.nextHit&&time-this.lastHurt>750){this.damage(e.boss?19:11);e.nextHit=time+1300}
+  }
+  for(const d of [...this.drops]){
+   if(Phaser.Math.Distance.Between(this.player.x,this.player.y,d.sprite.x,d.sprite.y)<33){d.sprite.destroy();this.drops.splice(this.drops.indexOf(d),1);reward(d.kind==="gem"?5:0,d.kind==="gold"?8:0,2);note("✨ Nhặt "+(d.kind==="gem"?"5 đá quý":"8 vàng"))}
+  }
+  for(const b of [...this.projectiles]){
+   b.life-=delta;if(b.life<0||b.sprite.x<30||b.sprite.x>770||b.sprite.y<30||b.sprite.y>570){b.sprite.destroy();this.projectiles.splice(this.projectiles.indexOf(b),1);continue}
+   for(const e of this.enemies){if(e.hp<=0)continue;if(Phaser.Math.Distance.Between(b.sprite.x,b.sprite.y,e.sprite.x,e.sprite.y)<(e.boss?42:27)){this.hit(e,b.damage);b.sprite.destroy();this.projectiles.splice(this.projectiles.indexOf(b),1);break}}
+  }
+ }
+ damage(n){if(profile.locked)return;window.LexGameAudio?.play("hurt");profile.hp=Math.max(0,profile.hp-n);this.lastHurt=this.time.now;this.player.setTintFill(0xff6262);this.time.delayedCall(160,()=>this.player?.setTint(heroes[profile.classId].tint));hud();if(profile.hp<=0){this.enemies.forEach(e=>e.sprite.setVelocity(0));gameOver()}}
+ syncCombatHud(){
+   $("castStatus").textContent="SPACE: đánh thường · Q: "+heroes[profile.classId].skill+" (1 mana) · R: học từ · Mana "+profile.mana+"/3";
+ }
+ flash(x,y,color=0xFFDA7E,radius=60){
+   const ring=this.add.circle(x,y,12,color,.16).setStrokeStyle(3,color,.85).setDepth(17);
+   this.tweens.add({targets:ring,scale:radius/12,alpha:0,duration:270,onComplete:()=>ring.destroy()});
+ }
+ floatText(x,y,text,color="#FFE4A6"){
+   const label=this.add.text(x,y,text,{fontFamily:"system-ui",fontSize:"18px",fontStyle:"900",color,stroke:"#15132E",strokeThickness:4}).setDepth(30).setOrigin(.5);
+   this.tweens.add({targets:label,y:y-42,alpha:0,duration:650,onComplete:()=>label.destroy()});
+ }
+ study(){
+   if(profile.locked)return;
+   quiz("📘 Nạp năng lượng từ vựng",ok=>{
+     if(ok){this.flash(this.player.x,this.player.y,0x66E5CC,78);this.floatText(this.player.x,this.player.y-30,"+1 MANA","#7AF6EA");note("Chính xác! +1 mana, +3 gems và EXP.")}
+     else{note("Ôn lại từ vừa sai rồi thử nạp mana lần nữa.")}
+     this.syncCombatHud();hud();
+   });
+ }
+ attack(){
+   if(profile.locked||this.time.now-this.lastAttack<420)return;
+   this.lastAttack=this.time.now;
+   const h=heroes[profile.classId],f=this.facing||{x:1,y:0};
+   this.player.setAngle(f.x<0?-10:10);this.time.delayedCall(130,()=>this.player?.setAngle(0));
+   const target=this.enemies.filter(e=>e.hp>0&&e.sprite.active).sort((a,b)=>Phaser.Math.Distance.Between(this.player.x,this.player.y,a.sprite.x,a.sprite.y)-Phaser.Math.Distance.Between(this.player.x,this.player.y,b.sprite.x,b.sprite.y))[0];
+   const distance=target?Phaser.Math.Distance.Between(this.player.x,this.player.y,target.sprite.x,target.sprite.y):Infinity;
+   this.flash(this.player.x+f.x*32,this.player.y+f.y*32,0xFFDA7E,42);
+   if(distance>h.range+15){note("Tiến lại gần quái để đánh. Phím Q dùng kỹ năng, R nạp mana.");return}
+   if(h.range>100){
+     const bullet=this.physics.add.image(this.player.x,this.player.y,"bullet").setDepth(20);
+     bullet.setTint(profile.classId===1?0x9BDBFF:0x8FE8C6);
+     this.physics.moveToObject(bullet,target.sprite,540);
+     this.projectiles.push({sprite:bullet,life:1100,damage:h.damage+profile.level*3});
+   }else this.hit(target,h.damage+profile.level*3);
+ }
+ hit(e,damage){
+   if(!e||!e.sprite.active||e.hp<=0)return;
+   const absorbed=e.shield>0;
+   const dealt=absorbed?Math.max(7,Math.round(damage*.45)):damage;
+   window.LexGameAudio?.play("hit");e.hp-=dealt;if(e.hp<=0)window.LexGameAudio?.play("kill");
+   this.flash(e.sprite.x,e.sprite.y,absorbed?0x7FC9F5:0xFFDC84,absorbed?64:45);
+   this.floatText(e.sprite.x,e.sprite.y-30,"-"+dealt,absorbed?"#FAA796":"#FFE8A6");
+   e.sprite.setTintFill(0xFFFFFF);
+   this.time.delayedCall(100,()=>{if(e.hp>0&&e.sprite.active)e.sprite.setTint(e.boss?0xE88589:0xFFFFFF)});
+   if(absorbed)note("Boss có giáp! Đòn thường vẫn gây sát thương. Dùng Q để phá giáp nhanh hơn.");
+   if(e.hp<=0){
+     const x=e.sprite.x,y=e.sprite.y;e.sprite.destroy();
+     reward(e.boss?20:3,e.boss?30:5,e.boss?30:9);
+     this.pickup(x,y,Math.random()<.6?"gem":"gold");
+     if(e.boss){this.bossDown=true;this.exit.setFillStyle(0x228C7C);this.exitText.setText("🔓\nCỔNG");note("Boss đã bị hạ! Đến cổng bên phải và nhấn E.")}
+     else note("Quái bị tiêu diệt! Nhặt phần thưởng và tiếp tục khám phá.");
+   }
+ }
+ spell(){
+   if(profile.locked)return;
+   if(this.time.now-this.lastSpell<750)return;
+   if(profile.mana<1){note("Cần 1 mana để dùng kỹ năng. Nhấn R hoặc Học từ · Nạp mana.");this.floatText(this.player.x,this.player.y-38,"THIẾU MANA","#FFB7A5");return}
+   this.lastSpell=this.time.now;profile.mana--;hud();
+   const cls=profile.classId,h=heroes[cls];
+   const targets=this.enemies.filter(e=>e.hp>0&&e.sprite.active).sort((a,b)=>Phaser.Math.Distance.Between(this.player.x,this.player.y,a.sprite.x,a.sprite.y)-Phaser.Math.Distance.Between(this.player.x,this.player.y,b.sprite.x,b.sprite.y));
+   const target=targets[0];
+   this.flash(this.player.x,this.player.y,cls===1?0x8EB8FF:cls===3?0x7EFFB8:0xFFE38D,88);
+   if(cls===3){profile.hp=Math.min(h.hp,profile.hp+35);this.floatText(this.player.x,this.player.y-32,"+35 HP","#8AFFF3");note("Thuật giả kim: hồi phục 35 HP.");}
+   else if(cls===0){profile.hp=Math.min(h.hp,profile.hp+18);this.floatText(this.player.x,this.player.y-32,"+18 HP","#8AFFF3");note("Chiến binh: kích hoạt lá chắn và hồi phục.")}
+   if(target&&Phaser.Math.Distance.Between(this.player.x,this.player.y,target.sprite.x,target.sprite.y)<330){
+     target.shield=0;
+     this.flash(target.sprite.x,target.sprite.y,0xA8E9FF,98);
+     this.hit(target,cls===1?75:cls===2?65:48);
+     note(h.skill+" đã trúng mục tiêu! Dùng Space để tiếp tục.");
+   }else if(cls!==3){note(h.skill+" đã kích hoạt! Tiến gần quái để tấn công hiệu quả hơn.")}
+   this.syncCombatHud();hud();
+ }
+ use(){
+  if(profile.locked)return;
+  const chest=this.treasure.find(t=>!t.opened&&Phaser.Math.Distance.Between(this.player.x,this.player.y,t.sprite.x,t.sprite.y)<75);
+  if(chest){chest.opened=true;chest.sprite.setTint(0x8899AA);const prize=pick(["⚔️ Kiếm Từ","🛡️ Giáp Ngữ Pháp","💍 Nhẫn Tinh Tú","📘 Sách Tri Thức"]);profile.gear.push(prize);reward(12,18,14);this.flash(chest.sprite.x,chest.sprite.y,0xFFD883,90);this.floatText(chest.sprite.x,chest.sprite.y-25,"+VẬT PHẨM");note("Mở rương thành công! Nhận "+prize+" và phần thưởng.");return}
+  if(this.bossDown&&Phaser.Math.Distance.Between(this.player.x,this.player.y,740,300)<95){
+    if(profile.floor===10){openModal("👑 THƯ VIỆN VĨNH CỬU","Bạn đã chiến thắng toàn bộ 10 tầng! Gems: "+profile.gems,[]);action("Chơi lại",()=>{profile.floor=1;profile.hp=heroes[profile.classId].hp;profile.mana=1;persist();closeModal();this.restartFloor()})}
+    else{profile.floor++;profile.hp=Math.min(heroes[profile.classId].hp,profile.hp+45);profile.mana=1;reward(20,20,30);persist();this.restartFloor()}
+    return
+  }
+  note(this.bossDown?"Đi đến cổng bên phải để lên tầng.":"Đến gần rương để mở hoặc đánh bại boss để mở cổng.")
+ }
+}
+const phaserReady=typeof Phaser!=="undefined";
+if(phaserReady){
+ const game=new Phaser.Game({type:Phaser.AUTO,parent:"game",width:800,height:600,backgroundColor:"#1F1C43",render:{pixelArt:false,antialias:true},scale:{mode:Phaser.Scale.FIT,autoCenter:Phaser.Scale.CENTER_BOTH},physics:{default:"arcade",arcade:{debug:false}},scene:[DungeonScene]});
+ for(const b of document.querySelectorAll("[data-move]")){const dir=b.dataset.move;const set=flag=>{if(profile.scene)profile.scene.move[dir]=flag};b.addEventListener("pointerdown",e=>{e.preventDefault();b.setPointerCapture(e.pointerId);set(true)});for(const ev of ["pointerup","pointercancel","lostpointercapture"])b.addEventListener(ev,()=>set(false))}
+ $("touchAttack").onclick=()=>profile.scene?.attack();$("touchSpell").onclick=()=>profile.scene?.spell();$("touchUse").onclick=()=>profile.scene?.use();
+}else{document.getElementById("game").textContent="Không tải được Phaser. Vui lòng kiểm tra kết nối internet."}
+$("help").onclick=chooseClass;
+$("chargeSpell").onclick=()=>profile.scene?.study();hud();chooseClass();
+})();
+</script><script src="../audio/original-game-music.js?v=20261203-music02"></script>
+<script src="../audio/standalone-game-audio.js?v=20261203-music02" data-game="dungeon"></script>
+
+<script>
+(function(){
+ const music=window.OriginalGameMusic;
+ if(!music)return;
+ const button=document.createElement("button");
+ button.type="button";button.className="music-toggle";
+ function render(){button.textContent=music.isEnabled()?"🎵 Nhạc: Bật":"🔇 Nhạc: Tắt";button.setAttribute("aria-pressed",String(music.isEnabled()));}
+ render();
+ button.addEventListener("click",()=>{music.setEnabled(!music.isEnabled());if(music.isEnabled())music.start("dungeon");render()});
+ const host=document.querySelector("header")||document.querySelector("aside")||document.body;
+ host.appendChild(button);
+ document.addEventListener("pointerdown",function init(e){
+  if(e.target.closest("button, [data-move]")&&!e.target.closest(".music-toggle"))music.start("dungeon");
+ },{once:true,capture:true});
+})();
+</script><script src="../../../Practice/shared/smartcom-ui.js?v=20261203-interior-all01"></script>
+</body></html>

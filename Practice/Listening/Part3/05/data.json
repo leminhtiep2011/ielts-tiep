@@ -1,0 +1,83 @@
+{
+  "title": "Sustainable Fashion",
+  "part": 3,
+  "questionsText": "Questions 21 and 22\nChoose TWO letters, A–E.\nWhich TWO points do the speakers make about the terms 'ethical' and 'sustainable' fashion?\n\nQuestions 23 and 24\nChoose TWO letters, A–E.\nWhich TWO claims about wool production do the speakers disagree with?\n\nQuestions 25–30\nChoose SIX answers from the box and write the correct letter, A–H, next to questions 25–30.",
+  "transcript": "MADDY: Shall we go through our research for our sustainable fashion project?\nRYAN: Good idea. I think I've done enough reading now.\nMADDY: Me too. I've learnt such a lot about what sustainability actually means.\nRYAN: Mmm, same for me with ethical fashion. I didn't really appreciate the difference between that and sustainable fashion before doing this research.\nMADDY: I know – most people use these terms interchangeably – but in fact the difference is quite distinct when you think about it. Sustainable relates to the environment and ethical relates more to the way workers or animals are treated. (Q21&Q22)\nRYAN: I totally understand why people get confused, though. There are so many other terms used – like 'eco-friendly', which is actually quite meaningless.\nMADDY: And the way companies use these terms when describing their products doesn't help. They're often deliberately vague, I think, and don't provide enough information about how their products are made. (Q21&Q22)\nRYAN: Yes.\nMADDY: It was interesting to read about the debates surrounding wool production and how ethical and sustainable that is. It's generally considered to be sustainable because it's a natural product.\nRYAN: And it also lasts a long time and can be recycled. All very positive. But I wasn't convinced by the argument that wool production is sustainable because it doesn't use many chemicals – what about all the fungicides and insecticides used in sheep farming? (Q23&Q24)\nMADDY: Good point. And I couldn't find any evidence for the claim about sheep farming being better for the environment than cattle farming. (Q23&Q24)\nRYAN: No – they're both really bad. I read different reports about how unethical it is to even shear sheep. Some people say it's cruel but as long as the sheep are kept in good condition I can't see anything wrong with it.\nMADDY: Me neither.\nRYAN: Shall we talk about some of the semi-synthetic new fabrics now?\nMADDY: OK, let's do that.\nRYAN: Let's start with Lyocell, I've been reading about that.\nMADDY: Yeah, that's the one produced from the pulp of eucalyptus trees, isn't it?\nRYAN: Yes, and what happens with that is really impressive. Over 99% of dissolving agents used in the manufacturing process are used again. (Q25)\nMADDY: Yeah. Now, there are a few semi-synthetic fabrics that I'd never heard of. Like Cupro, for example.\nRYAN: Made from byproducts of the cotton industry to create a kind of vegan silk. But I'm not sure how sustainable this really is as there are so many reports of pollution caused by the manufacturing process.\nMADDY: Mmm. It doesn't compare favourably with all the other sustainable fabrics we've looked at, no. (Q26)\nRYAN: Bamboo is one fabric we're all familiar with. But I didn't know that it was only organic bamboo that's truly sustainable.\nMADDY: Me neither. Apparently, the manufacturing process for a significant proportion of bamboo is chemically quite intensive – which obviously can be quite damaging. (Q27)\nRYAN: EcoVero is an example of a semi-synthetic fabric which is becoming really popular.\nMADDY: Probably because manufacturing causes 50 percent fewer emissions and takes up half as much energy as conventional fabrics. That saves production costs as well as being better for the environment. (Q28)\nRYAN: That's true. I think demand for cork will continue to grow. It works really well in vegan shoes and bags.\nMADDY: Mmm and it's the only fabric that's fundamentally sustainable – the cork trees it comes from are renewable and the product itself is both recyclable and biodegradable – which is unique. (Q29)\nRYAN: And the harvesting process is actually good for the trees. There are no downsides to using this source at all.\nMADDY: Hemp is another really good sustainable fabric from a natural source.\nRYAN: Yes. Did you know that clothes made from hemp protect the wearer from the sun and it's also antibacterial? (Q30)\nMADDY: No, I didn't. But I did read that it's quite hard to grow, so perhaps that's why it's not as common as you'd think.\nRYAN: I'm sure that'll change.",
+  "answers": {
+    "21": "B",
+    "22": "D",
+    "23": "D",
+    "24": "E",
+    "25": "G",
+    "26": "B",
+    "27": "F",
+    "28": "A",
+    "29": "H",
+    "30": "D"
+  },
+  "evidence": {
+    "21": {
+      "quote": "most people use these terms interchangeably",
+      "why": "B: People commonly think the two terms mean the same thing.",
+      "start": 57,
+      "approximate": true
+    },
+    "22": {
+      "quote": "They're often deliberately vague",
+      "why": "D: The labels are often used imprecisely or without sufficient detail.",
+      "start": 88,
+      "approximate": true
+    },
+    "23": {
+      "quote": "what about all the fungicides and insecticides used in sheep farming?",
+      "why": "D: They disagree that wool production uses few chemicals.",
+      "start": 118,
+      "approximate": true
+    },
+    "24": {
+      "quote": "I couldn't find any evidence for the claim about sheep farming being better for the environment than cattle farming",
+      "why": "E: They reject the claim that sheep cause less environmental damage.",
+      "start": 140,
+      "approximate": true
+    },
+    "25": {
+      "quote": "Over 99% of dissolving agents used in the manufacturing process are used again.",
+      "why": "G: The chemical solvents used in Lyocell production can be reused.",
+      "start": 192,
+      "approximate": true
+    },
+    "26": {
+      "quote": "It doesn't compare favourably with all the other sustainable fabrics we've looked at",
+      "why": "B: Cupro is judged less sustainable than the other alternatives discussed.",
+      "start": 229,
+      "approximate": true
+    },
+    "27": {
+      "quote": "only organic bamboo that's truly sustainable",
+      "why": "F: Bamboo must be produced in a particular way to be sustainable.",
+      "start": 237,
+      "approximate": true
+    },
+    "28": {
+      "quote": "manufacturing causes 50 percent fewer emissions and takes up half as much energy",
+      "why": "A: EcoVero production is energy efficient.",
+      "start": 266,
+      "approximate": true
+    },
+    "29": {
+      "quote": "the cork trees it comes from are renewable and the product itself is both recyclable and biodegradable",
+      "why": "H: Cork comes from a fully sustainable source.",
+      "start": 291,
+      "approximate": true
+    },
+    "30": {
+      "quote": "clothes made from hemp protect the wearer from the sun and it's also antibacterial",
+      "why": "D: Hemp has additional health benefits.",
+      "start": 322,
+      "approximate": true
+    }
+  },
+  "audio": "./part3.mp3",
+  "durationSeconds": 361,
+  "source": "User-provided questions, answer key, transcript and audio"
+}

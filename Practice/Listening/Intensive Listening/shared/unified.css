@@ -1,0 +1,86 @@
+/* Unified Intensive Listening UI, referencing Listening Part 1 Practice 002 */
+:root{--il-purple:#312C6D;--il-ink:#242151;--il-border:#FDEADD;--il-muted:#75708F}
+body{background:#FEF7F2!important;color:#292747!important;font-family:Inter,system-ui,-apple-system,"Segoe UI",Arial,sans-serif!important}
+body .page,body .wrap{width:min(1180px,calc(100% - 28px))!important;margin:22px auto 64px!important;padding:0!important}
+body .topbar,body .top{background:#fff!important;border-bottom:1px solid var(--il-border)!important;box-shadow:0 2px 9px rgba(36,33,81,.03)!important}
+body .topbar .top-inner{width:min(1180px,calc(100% - 28px))!important}
+body .hero{border:1px solid var(--il-border)!important;background:linear-gradient(120deg,#fff 0%,#FFFBF9 64%,#FEF6F1 100%)!important;border-radius:17px!important;box-shadow:0 4px 22px #28126009!important;padding:24px!important}
+body .hero h1{font-size:clamp(25px,3vw,32px)!important;letter-spacing:-.025em!important;color:var(--il-ink)!important}
+body .hero p{font-size:12px!important;line-height:1.6!important;color:var(--il-muted)!important}
+body .phase-nav,body .tabs{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:10px!important;margin:16px 0!important}
+body .phase-nav .phase-step,body .tabs button{border:1px solid var(--il-border)!important;border-radius:12px!important;background:#fff!important;padding:12px 14px!important;min-height:60px!important;box-shadow:0 3px 12px #28126006!important}
+body .phase-nav .phase-step.active,body .tabs button.active{background:#FEF4EE!important;border-color:#FB8755!important;box-shadow:inset 0 0 0 1px #FB8755!important}
+body .phase-nav .phase-step strong{font-size:12px!important}
+body .tabs button{color:#322E6B!important;font-weight:800!important;font-size:12px!important}
+body .tabs button:disabled{opacity:.58}
+.intensive-layout{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:16px;align-items:start;margin-top:15px}
+.intensive-main{min-width:0}
+.intensive-main>.panel{margin:0!important}
+.intensive-main>.panel:not(.hidden)+.panel{margin-top:14px!important}
+.intensive-main .panel{border:1px solid var(--il-border)!important;border-radius:15px!important;background:#fff!important;box-shadow:0 4px 22px #28126009!important}
+.intensive-main .panel-head{border-radius:15px 15px 0 0!important}
+.intensive-main .panel-head h2,.intensive-main .panel h2{color:var(--il-ink)!important;font-size:19px!important}
+.intensive-main .panel-body{padding:20px!important}
+.intensive-aside{position:sticky;top:81px;align-self:start;background:#fff;border:1px solid var(--il-border);border-radius:15px;padding:20px;box-shadow:0 4px 22px #28126009}
+.intensive-audio h3{font-size:15px;color:var(--il-ink);margin:0 0 4px!important;font-weight:900;display:flex;align-items:center;gap:8px}
+.intensive-audio .intensive-audio-sub{font-size:11px;color:var(--il-muted);margin:0 0 14px}
+.intensive-audio audio{display:none!important}
+.intensive-audio-controls{margin:13px 0 10px;display:flex;gap:7px}
+.intensive-audio-controls button{border:1px solid #FCD9BF;border-radius:9px;background:#fff;color:#242151;padding:9px 10px;font-weight:900;font-size:12px;min-height:39px;flex:1}
+.intensive-audio-controls button:hover{background:#FEF4ED;border-color:#FB8D5E}
+.intensive-audio-controls .intensive-audio-play{background:#312C6D;border-color:#312C6D;color:white;min-width:106px}
+.intensive-audio-controls .intensive-audio-play:hover{background:#F14B42;color:white}
+.intensive-audio-timeline{display:block;accent-color:#312C6D;width:100%;cursor:pointer;margin:12px 0 7px}
+.intensive-audio-footer{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:8px 0 12px}
+.intensive-audio-time{font-size:12px;color:#2B275E;font-weight:800;font-variant-numeric:tabular-nums}
+.intensive-audio-speed{font-size:11px;font-weight:800;color:#383564;display:flex;align-items:center;gap:7px}
+.intensive-audio-speed select{border:1px solid #FCDDC6;background:#fff;border-radius:8px;padding:7px;color:#242151;font-weight:800;cursor:pointer}
+.intensive-audio-status{font-size:11px;color:#706B88;line-height:1.5;margin:8px 0 0}
+.intensive-audio-status:empty{display:none}
+.intensive-main .turn{font-size:12.5px}
+.intensive-main .gap,.intensive-main .cloze{color:#242151!important}
+.intensive-main .primary,.intensive-main .btn.primary{background:#312C6D!important;color:#fff!important}
+.intensive-main .evidence-details{font-size:12px}
+body .audio-box,body .audio-actions,body .audio-panel{display:none!important}
+@media(max-width:870px){.intensive-layout{grid-template-columns:minmax(0,1fr) 255px}.intensive-aside{padding:14px}}
+@media(max-width:680px){.intensive-layout{display:flex;flex-direction:column-reverse;gap:12px}.intensive-main,.intensive-aside{width:100%}.intensive-aside{position:sticky;top:60px;z-index:18}.intensive-audio{display:grid;grid-template-columns:1fr auto;align-items:center;gap:3px 12px}.intensive-audio h3{grid-column:1}.intensive-audio-sub{grid-column:1;margin:0!important}.intensive-audio-controls{grid-column:1 / -1;margin:6px 0}.intensive-audio-timeline{grid-column:1 / -1;margin:3px 0}.intensive-audio-footer{grid-column:1 / -1;margin:0}.intensive-audio-status{grid-column:1 / -1}body .phase-nav,body .tabs{grid-template-columns:1fr!important}body .hero{padding:17px!important}}
+
+/* Identical segment-by-segment Dictation UI for every Intensive lesson */
+.intensive-main .dictation-card{padding:16px!important;margin:13px 0!important;border:1px solid #FDEADD!important;border-radius:15px!important;background:#fff!important}
+.intensive-main .dictation-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.intensive-main .q-label{font-size:11px;color:#FA763D;font-weight:950;letter-spacing:.04em}
+.intensive-main .duration{padding:5px 8px;border-radius:999px;background:#FEF2EA;color:#817D95;font-size:10px;font-weight:850}
+.intensive-main .clip-player{margin-top:11px;padding:10px;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:9px;border:1px solid #FDEADD;border-radius:11px;background:#FFFBF8}
+.intensive-main .play-clip{padding:9px 11px;border:0;border-radius:8px;background:#312C6D;color:#fff;font-size:11px;font-weight:950;cursor:pointer}
+.intensive-main .clip-progress{width:100%;accent-color:#FA7942;cursor:pointer}
+.intensive-main .clip-time{min-width:78px;color:#817D95;font-size:11px;font-weight:800;text-align:right;font-variant-numeric:tabular-nums}
+.intensive-main .clip-controls{margin:10px 0;display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.intensive-main .speed-btn{padding:7px 9px;border:1px solid #FCD4CC;border-radius:8px;background:#fff;color:#5E5A72;font-size:11px;font-weight:800}
+.intensive-main .speed-btn.active{border-color:#FAC297;background:#FEF4EE;color:#FA7339}
+.intensive-main .speed-label{font-size:10px;color:#8D89A0;font-weight:900}
+.intensive-main .dictation-input{width:100%;min-height:84px;resize:vertical;padding:11px 12px;border:1px solid #FCD2CA;border-radius:11px;outline:none;color:#393645;background:#FFFCFA;font-size:12px;line-height:1.65}
+.intensive-main .dictation-input:focus{border-color:#F36962;box-shadow:0 0 0 3px rgba(242,92,85,.08)}
+.intensive-main .gap-field{display:inline-flex;flex-direction:column;vertical-align:middle;margin:2px 4px}
+.intensive-main .gap-field small{font-size:10px;line-height:1.4;font-weight:800;max-width:180px}
+.intensive-main .gap.correct{border-color:#31AA9E!important;background:#eaf9f1!important}
+.intensive-main .gap.wrong{border-color:#dd6878!important;background:#fff1f2!important}
+@media(max-width:580px){.intensive-main .clip-player{grid-template-columns:1fr}.intensive-main .clip-time{text-align:left}}
+
+/* Once graded, Gap-fill answers become review-only; a new attempt clears them all. */
+.intensive-main .gap[readonly]{cursor:default;outline:none;pointer-events:none;user-select:text}
+.intensive-main .gap-field small.right{color:#168479}
+.intensive-main .gap-field small.wrong{color:#bd364d}
+.intensive-main #retryGap{border:1px solid #FBD7BC;background:#fff;color:#312C6D;border-radius:9px;padding:11px 15px;font-weight:850;cursor:pointer}
+.intensive-main #retryGap:hover{background:#FEF6F1}
+
+/* Per-question replay calibration and independent Dictation retry */
+.intensive-main .clip-tune{border:1px solid #FDEADD;border-radius:10px;background:#FFFDFB;margin:10px 0;padding:9px 11px}
+.intensive-main .clip-tune summary{cursor:pointer;color:#FA773F;font-weight:800;font-size:11px}
+.intensive-main .clip-tune-controls{display:flex;gap:8px;align-items:end;flex-wrap:wrap;margin:12px 0 7px}
+.intensive-main .clip-tune-controls label{font-size:11px;font-weight:750;color:#363366;display:flex;align-items:center;gap:5px}
+.intensive-main .clip-tune-controls input{width:76px;border:1px solid #FBB8AA;border-radius:7px;padding:5px;font-size:11px;background:#fff;color:#242151}
+.intensive-main .clip-tune small{display:block;font-size:10px;color:#7A7592;line-height:1.5}
+.intensive-main .dictation-retry-row{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin-top:10px}
+.intensive-main .dict-retry{border:1px solid #FCD8BD;border-radius:9px;background:#fff;color:#312C6D;padding:8px 11px;font-size:11px;font-weight:850;cursor:pointer}
+.intensive-main .dict-retry:hover{background:#FEF6F1}
+.intensive-main .dictation-attempt-state{color:#7F7A96;font-size:10px}

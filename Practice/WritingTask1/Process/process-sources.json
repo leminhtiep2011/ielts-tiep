@@ -1,0 +1,763 @@
+{
+  "authoringNote": "Original Tiep IELTS Writing Task 1 practice diagrams and explanations adapted from publicly accessible factual sources. Not official IELTS/Cambridge test questions; source images were not copied.",
+  "reviewDate": "2026-11-26",
+  "tasks": [
+    {
+      "id": "07",
+      "category": "LinearProcess",
+      "title": "Manufacturing Glass Bottles",
+      "icon": "🫙",
+      "image": "glass-bottles.svg",
+      "source": "https://www.bvglas.de/en/about-glass/glass-is-a-multitalented-material",
+      "sourceLabel": "German Glass Industry Association",
+      "prompt": "The diagram illustrates the main stages in the manufacture of glass bottles from raw materials.",
+      "topicWords": [
+        "glass",
+        "bottles",
+        "glass bottles"
+      ],
+      "stages": [
+        [
+          "Preparing materials",
+          "Silica sand, soda ash, limestone and recycled glass (cullet) are selected.",
+          [
+            "sand",
+            "soda ash",
+            "limestone",
+            "cullet"
+          ]
+        ],
+        [
+          "Batch mixing",
+          "The ingredients are weighed and blended into a uniform batch.",
+          [
+            "mixed",
+            "weighed",
+            "batch",
+            "blended"
+          ]
+        ],
+        [
+          "Melting",
+          "The batch is heated in a furnace until molten glass is produced.",
+          [
+            "furnace",
+            "melted",
+            "molten"
+          ]
+        ],
+        [
+          "Gob formation",
+          "The molten glass is divided into measured portions called gobs.",
+          [
+            "gobs",
+            "portions",
+            "measured"
+          ]
+        ],
+        [
+          "Moulding",
+          "The gobs are shaped into bottles in a forming machine.",
+          [
+            "mould",
+            "mold",
+            "shaped",
+            "bottles"
+          ]
+        ],
+        [
+          "Annealing",
+          "The newly formed bottles cool gradually in an annealing lehr.",
+          [
+            "annealed",
+            "annealing",
+            "cooled"
+          ]
+        ],
+        [
+          "Inspection and packing",
+          "The finished bottles are checked before being packed for delivery.",
+          [
+            "inspected",
+            "inspection",
+            "packed",
+            "delivery"
+          ]
+        ]
+      ],
+      "overview": "Overall, glass-bottle manufacturing is a linear seven-stage process, beginning with the selection of mineral ingredients and recycled glass and ending with quality inspection and packaging. The materials are first melted and shaped before the products are slowly cooled.",
+      "body1": "At the beginning, silica sand, soda ash, limestone and pieces of recycled glass, known as cullet, are collected. These ingredients are weighed and blended into a uniform batch. The prepared mixture is then fed into a furnace and heated until it becomes molten glass. Subsequently, the hot liquid is separated into measured portions, called gobs, for the forming stage.",
+      "body2": "The measured gobs enter a moulding machine, where each portion is shaped into a glass bottle. Once formed, the bottles pass through an annealing lehr and are cooled gradually to reduce internal stress. Finally, the finished bottles undergo quality inspection, after which those that meet the required standard are packed and made ready for delivery."
+    },
+    {
+      "id": "08",
+      "category": "LinearProcess",
+      "title": "Producing Olive Oil",
+      "icon": "🫒",
+      "image": "olive-oil.svg",
+      "source": "https://ucfoodquality.ucdavis.edu/olive-oil/olive-oil-processing",
+      "sourceLabel": "UC Davis Food Quality",
+      "prompt": "The diagram shows a typical linear process used to produce filtered olive oil.",
+      "topicWords": [
+        "olive",
+        "oil",
+        "olive oil"
+      ],
+      "stages": [
+        [
+          "Harvesting",
+          "Ripe olives are picked from trees and transported to a mill.",
+          [
+            "harvest",
+            "picked",
+            "olives"
+          ]
+        ],
+        [
+          "Cleaning",
+          "Leaves are removed and the olives are washed.",
+          [
+            "leaves",
+            "washed",
+            "cleaned"
+          ]
+        ],
+        [
+          "Crushing",
+          "The cleaned fruit is crushed into olive paste.",
+          [
+            "crushed",
+            "paste",
+            "milled"
+          ]
+        ],
+        [
+          "Malaxation",
+          "The paste is mixed slowly to help oil droplets combine.",
+          [
+            "malaxation",
+            "slowly mixed",
+            "stirred"
+          ]
+        ],
+        [
+          "Centrifugation",
+          "A centrifuge separates the oil from water and solids.",
+          [
+            "centrifuge",
+            "separated",
+            "solids"
+          ]
+        ],
+        [
+          "Clarification",
+          "The oil is clarified, for example through filtration.",
+          [
+            "filtered",
+            "filtration",
+            "clarified"
+          ]
+        ],
+        [
+          "Storage",
+          "The finished oil is held in suitable storage tanks.",
+          [
+            "storage",
+            "tanks",
+            "stored"
+          ]
+        ],
+        [
+          "Bottling",
+          "The oil is filled into bottles and prepared for sale.",
+          [
+            "bottled",
+            "bottles",
+            "packaged"
+          ]
+        ]
+      ],
+      "overview": "Overall, the illustrated production route has eight linear stages, starting with olive harvesting and finishing with bottling. After the olives are cleaned and crushed, their paste is mixed and mechanically separated before the oil is clarified and stored.",
+      "body1": "Initially, ripe olives are harvested from trees and transported to an oil mill. Leaves and unwanted material are removed, and the fruit is washed thoroughly. The clean olives are then crushed into a thick paste. During malaxation, this paste is stirred slowly so that small droplets of oil can combine, preparing the mixture for extraction.",
+      "body2": "Next, the olive paste passes through a centrifuge, which separates the oil from water and solid material. In the illustrated route, the resulting oil is clarified through filtration to remove remaining suspended particles. It is then transferred to suitable storage tanks. In the final stage, the finished olive oil is poured into bottles and prepared for distribution."
+    },
+    {
+      "id": "09",
+      "category": "CyclicalProcess",
+      "title": "The Water Cycle",
+      "icon": "💧",
+      "image": "water-cycle.svg",
+      "source": "https://www.usgs.gov/special-topics/water-science-school/water-cycle",
+      "sourceLabel": "U.S. Geological Survey",
+      "prompt": "The diagram illustrates a simplified natural water cycle between the surface of Earth and the atmosphere.",
+      "topicWords": [
+        "water",
+        "rain",
+        "water cycle"
+      ],
+      "stages": [
+        [
+          "Evaporation",
+          "Heat from the Sun causes surface water to evaporate.",
+          [
+            "evaporates",
+            "evaporation",
+            "sun"
+          ]
+        ],
+        [
+          "Condensation",
+          "The rising water vapour cools and condenses into clouds.",
+          [
+            "condenses",
+            "condensation",
+            "clouds"
+          ]
+        ],
+        [
+          "Precipitation",
+          "Cloud droplets fall as rain or snow.",
+          [
+            "precipitation",
+            "rain",
+            "snow"
+          ]
+        ],
+        [
+          "Surface runoff",
+          "Some precipitation flows over the land into streams and rivers.",
+          [
+            "runoff",
+            "streams",
+            "rivers"
+          ]
+        ],
+        [
+          "Infiltration",
+          "Another portion seeps into the ground as groundwater.",
+          [
+            "infiltration",
+            "groundwater",
+            "soil"
+          ]
+        ],
+        [
+          "Collection",
+          "Surface and groundwater flow back to lakes and oceans.",
+          [
+            "collection",
+            "oceans",
+            "returns"
+          ]
+        ]
+      ],
+      "overview": "Overall, the water cycle is a continuous six-stage system driven by solar energy. Water evaporates into the atmosphere, returns to the surface as precipitation and eventually collects again in water bodies through runoff and underground movement.",
+      "body1": "The cycle begins when energy from the Sun heats water in oceans, lakes and other surface reservoirs, causing evaporation. As the resulting water vapour rises, it cools and condenses into tiny droplets that form clouds. When these droplets become sufficiently large, they fall back to the ground in the form of rain or snow, a stage known as precipitation.",
+      "body2": "After reaching the Earth's surface, the water follows two main routes. Some travels over the land as surface runoff, entering streams and rivers. The rest infiltrates the soil and contributes to underground water reserves. Both surface water and groundwater can ultimately return to lakes or oceans, where continued heating causes evaporation again and the cycle repeats."
+    },
+    {
+      "id": "10",
+      "category": "CyclicalProcess",
+      "title": "The Carbon Cycle",
+      "icon": "🌿",
+      "image": "carbon-cycle.svg",
+      "source": "https://www.noaa.gov/education/resource-collections/climate/carbon-cycle",
+      "sourceLabel": "NOAA",
+      "prompt": "The diagram presents a simplified biological carbon cycle between the atmosphere, plants, animals and decomposers.",
+      "topicWords": [
+        "carbon",
+        "carbon dioxide",
+        "co2"
+      ],
+      "stages": [
+        [
+          "Atmospheric CO₂",
+          "Carbon dioxide is present in the atmosphere.",
+          [
+            "atmosphere",
+            "carbon dioxide",
+            "co2"
+          ]
+        ],
+        [
+          "Photosynthesis",
+          "Plants absorb carbon dioxide during photosynthesis.",
+          [
+            "photosynthesis",
+            "absorbed",
+            "plants"
+          ]
+        ],
+        [
+          "Plant biomass",
+          "Carbon is stored in growing plant tissues.",
+          [
+            "biomass",
+            "plant tissues",
+            "stored"
+          ]
+        ],
+        [
+          "Consumption",
+          "Animals obtain carbon by feeding on plants.",
+          [
+            "animals",
+            "consume",
+            "feeding"
+          ]
+        ],
+        [
+          "Organic remains",
+          "Dead organisms and waste enter the soil.",
+          [
+            "dead",
+            "remains",
+            "waste"
+          ]
+        ],
+        [
+          "Decomposition",
+          "Decomposers break down the organic material.",
+          [
+            "decomposition",
+            "decomposers",
+            "microbes"
+          ]
+        ],
+        [
+          "Return to air",
+          "Respiration by living things and decomposers releases CO₂.",
+          [
+            "respiration",
+            "released",
+            "atmosphere"
+          ]
+        ]
+      ],
+      "overview": "Overall, this simplified seven-stage carbon cycle transfers carbon from the air into living organisms and eventually returns it to the atmosphere. Photosynthesis takes up carbon dioxide, whereas respiration and decomposition release carbon again.",
+      "body1": "At the start, carbon dioxide is present in the atmosphere. Green plants absorb this gas through photosynthesis and use it to build new tissues as they grow. The resulting carbon becomes part of plant biomass. When animals eat plants, some of the stored carbon is transferred into animal bodies, moving through the food chain.",
+      "body2": "When plants and animals die, their remains, together with organic waste, enter the soil. Microorganisms and other decomposers gradually break down this material. Throughout the cycle, organisms also respire, releasing carbon dioxide back into the air. This atmospheric carbon is then available for plants to absorb again, allowing the biological cycle to continue."
+    },
+    {
+      "id": "11",
+      "category": "CyclicalProcess",
+      "title": "The Nitrogen Cycle",
+      "icon": "🧪",
+      "image": "nitrogen-cycle.svg",
+      "source": "https://gml.noaa.gov/outreach/info_activities/pdfs/CTA_nitrogen_cycle.pdf",
+      "sourceLabel": "NOAA Global Monitoring Laboratory",
+      "prompt": "The diagram shows the main transformations in a simplified nitrogen cycle, including a return route to the atmosphere.",
+      "topicWords": [
+        "nitrogen",
+        "nitrates",
+        "ammonium",
+        "n2"
+      ],
+      "stages": [
+        [
+          "Atmospheric nitrogen",
+          "Nitrogen gas (N₂) is present in the atmosphere.",
+          [
+            "nitrogen gas",
+            "atmosphere",
+            "n2"
+          ]
+        ],
+        [
+          "Nitrogen fixation",
+          "Certain bacteria convert nitrogen gas into ammonium.",
+          [
+            "fixation",
+            "bacteria",
+            "ammonium"
+          ]
+        ],
+        [
+          "Soil ammonium",
+          "Ammonium becomes available in the soil.",
+          [
+            "ammonium",
+            "soil",
+            "nh4"
+          ]
+        ],
+        [
+          "Nitrification",
+          "Bacteria turn ammonium into nitrites and then nitrates.",
+          [
+            "nitrification",
+            "nitrites",
+            "nitrates"
+          ]
+        ],
+        [
+          "Plant uptake",
+          "Plants absorb available nitrogen compounds from the soil.",
+          [
+            "plants",
+            "uptake",
+            "assimilate"
+          ]
+        ],
+        [
+          "Organic nitrogen",
+          "Nitrogen enters animals and organic matter through feeding.",
+          [
+            "animals",
+            "feeding",
+            "organic matter"
+          ]
+        ],
+        [
+          "Ammonification",
+          "Decomposers return organic nitrogen to soil ammonium.",
+          [
+            "ammonification",
+            "decomposers",
+            "ammonium"
+          ]
+        ],
+        [
+          "Denitrification",
+          "Other bacteria convert soil nitrate back into atmospheric N₂.",
+          [
+            "denitrification",
+            "nitrate",
+            "atmosphere"
+          ]
+        ]
+      ],
+      "overview": "Overall, nitrogen moves continuously between the atmosphere, soil and living organisms through a series of bacterial transformations. Fixation introduces usable nitrogen into the soil, while ammonification recycles it and denitrification returns nitrogen gas to the atmosphere.",
+      "body1": "The cycle begins with nitrogen gas in the atmosphere. Nitrogen-fixing bacteria convert some of this gas into ammonium, making nitrogen available within the soil. Other microorganisms carry out nitrification, changing ammonium first into nitrites and then into nitrates. These nitrogen compounds can subsequently be taken up through plant roots.",
+      "body2": "Once plants have absorbed nitrogen, it can enter animal tissues through feeding. Dead plants, animal remains and waste provide organic material for decomposers, which release ammonium back into the soil by ammonification. A separate pathway completes the atmospheric loop: denitrifying bacteria convert some of the available nitrates into nitrogen gas, which returns to the air."
+    },
+    {
+      "id": "12",
+      "category": "CyclicalProcess",
+      "title": "The Rock Cycle",
+      "icon": "🪨",
+      "image": "rock-cycle.svg",
+      "source": "https://www.geolsoc.org.uk/ks3/gsl/education/resources/rockcycle.html",
+      "sourceLabel": "Geological Society of London",
+      "prompt": "The diagram shows one simplified route through the rock cycle, linking igneous, sedimentary and metamorphic rocks.",
+      "topicWords": [
+        "rock",
+        "rocks",
+        "magma",
+        "igneous",
+        "sedimentary"
+      ],
+      "stages": [
+        [
+          "Magma",
+          "Molten rock exists below Earth's surface.",
+          [
+            "magma",
+            "molten"
+          ]
+        ],
+        [
+          "Cooling",
+          "Magma cools and crystallises.",
+          [
+            "cools",
+            "cooling",
+            "crystallises"
+          ]
+        ],
+        [
+          "Igneous rock",
+          "Solid igneous rock forms.",
+          [
+            "igneous",
+            "solid rock"
+          ]
+        ],
+        [
+          "Weathering",
+          "Weathering and erosion create sediments.",
+          [
+            "weathering",
+            "erosion",
+            "sediments"
+          ]
+        ],
+        [
+          "Sedimentary rock",
+          "Deposition, burial and compaction form sedimentary rock.",
+          [
+            "sedimentary",
+            "compaction",
+            "burial"
+          ]
+        ],
+        [
+          "Heat and pressure",
+          "Deep burial subjects rock to heat and pressure.",
+          [
+            "heat",
+            "pressure",
+            "buried"
+          ]
+        ],
+        [
+          "Metamorphic rock",
+          "Rock transforms into metamorphic rock.",
+          [
+            "metamorphic",
+            "transforms"
+          ]
+        ],
+        [
+          "Melting",
+          "Rock melts and becomes magma again.",
+          [
+            "melts",
+            "melting",
+            "magma"
+          ]
+        ]
+      ],
+      "overview": "Overall, the rock cycle is a repeating eight-stage sequence in this simplified diagram. Magma first cools into igneous rock, which can become sedimentary and metamorphic rock before melting back into magma. Heat, pressure and surface erosion drive these changes.",
+      "body1": "The cycle starts with magma, or molten rock, beneath the Earth's surface. As the magma cools and crystallises, it solidifies to form igneous rock. When exposed at the surface, this rock undergoes weathering and erosion, producing small fragments known as sediments. These particles can then be transported and deposited in layers.",
+      "body2": "Over time, the deposited sediments are buried and compacted, eventually forming sedimentary rock. If this material is carried deeper underground, high temperatures and pressure transform it into metamorphic rock. Continued heating may then cause the rock to melt. The resulting magma can cool once more, restarting the cycle. The diagram presents one possible path rather than every geological transformation."
+    },
+    {
+      "id": "13",
+      "category": "LifeCycle",
+      "title": "The Butterfly Life Cycle",
+      "icon": "🦋",
+      "image": "butterfly-life-cycle.svg",
+      "source": "https://gardens.si.edu/learn/for-educators/cultivating-habitat/butterfly-gardening/about-butterflies/",
+      "sourceLabel": "Smithsonian Gardens",
+      "prompt": "The diagram illustrates the life cycle of a butterfly through complete metamorphosis.",
+      "topicWords": [
+        "butterfly",
+        "butterflies",
+        "caterpillar"
+      ],
+      "stages": [
+        [
+          "Eggs on leaves",
+          "An adult butterfly lays eggs on a suitable host plant.",
+          [
+            "eggs",
+            "leaves",
+            "host plant"
+          ]
+        ],
+        [
+          "Hatching",
+          "Young caterpillars hatch from the eggs.",
+          [
+            "hatch",
+            "caterpillars",
+            "larvae"
+          ]
+        ],
+        [
+          "Larval growth",
+          "Caterpillars feed on leaves and grow, moulting as needed.",
+          [
+            "feeds",
+            "moulting",
+            "growing"
+          ]
+        ],
+        [
+          "Pupa",
+          "The mature larva forms a chrysalis, or pupa.",
+          [
+            "pupa",
+            "chrysalis"
+          ]
+        ],
+        [
+          "Emergence",
+          "A new adult butterfly emerges from the chrysalis.",
+          [
+            "emerges",
+            "adult butterfly"
+          ]
+        ],
+        [
+          "Reproduction",
+          "The adult mates and lays eggs to begin another generation.",
+          [
+            "mates",
+            "reproduces",
+            "lays eggs"
+          ]
+        ]
+      ],
+      "overview": "Overall, the butterfly follows a cyclical six-stage life cycle involving complete metamorphosis. An egg develops into a feeding caterpillar, then into a pupa, before an adult butterfly emerges and lays eggs for the next generation.",
+      "body1": "Initially, a female butterfly lays eggs on the leaves of a suitable host plant. After development inside the eggs, small caterpillars hatch and begin feeding. During the larval stage, they eat plant material, increase in size and shed their outer skin several times as they grow.",
+      "body2": "When a caterpillar is fully developed, it forms a chrysalis, also called a pupa. Major changes occur inside this structure until an adult butterfly is ready to emerge. The new butterfly then expands its wings and becomes capable of flight. After reaching reproductive maturity, adults mate, and females lay further eggs on host plants, repeating the life cycle."
+    },
+    {
+      "id": "14",
+      "category": "LifeCycle",
+      "title": "The Mosquito Life Cycle",
+      "icon": "🦟",
+      "image": "mosquito-life-cycle.svg",
+      "source": "https://www.cdc.gov/mosquitoes/about/life-cycle-of-aedes-mosquitoes.html",
+      "sourceLabel": "Centers for Disease Control and Prevention",
+      "prompt": "The diagram illustrates the main stages in the life cycle of a mosquito, from egg to reproducing adult.",
+      "topicWords": [
+        "mosquito",
+        "mosquitoes",
+        "larva"
+      ],
+      "stages": [
+        [
+          "Egg laying",
+          "A female mosquito deposits eggs on or near water.",
+          [
+            "eggs",
+            "lays",
+            "water"
+          ]
+        ],
+        [
+          "Hatching",
+          "Suitable water conditions trigger the eggs to hatch.",
+          [
+            "hatch",
+            "eggs"
+          ]
+        ],
+        [
+          "Aquatic larvae",
+          "The larvae live and feed in water.",
+          [
+            "larvae",
+            "water",
+            "feed"
+          ]
+        ],
+        [
+          "Larval moulting",
+          "Growing larvae moult several times.",
+          [
+            "moult",
+            "molt",
+            "larvae"
+          ]
+        ],
+        [
+          "Pupae",
+          "The larvae develop into aquatic pupae.",
+          [
+            "pupae",
+            "pupa",
+            "aquatic"
+          ]
+        ],
+        [
+          "Adult emergence",
+          "Winged adults emerge from the pupal stage.",
+          [
+            "adult",
+            "emerge",
+            "wings"
+          ]
+        ],
+        [
+          "Reproduction",
+          "Adult females reproduce and deposit another batch of eggs.",
+          [
+            "reproduce",
+            "females",
+            "eggs"
+          ]
+        ]
+      ],
+      "overview": "Overall, mosquitoes undergo a repeating seven-stage life cycle with four main forms: egg, larva, pupa and adult. The three immature stages are associated with water, whereas adults fly and reproduce before another batch of eggs is laid.",
+      "body1": "The cycle begins when a female mosquito deposits eggs on or near a source of water. Under suitable conditions, the eggs hatch and young larvae enter the water. During this period, the larvae feed and grow. As they develop, they repeatedly moult, shedding their outer covering before entering the next main stage.",
+      "body2": "The fully grown larvae transform into pupae, which remain in the water while further changes take place. Winged adult mosquitoes eventually emerge from the pupal cases and leave the water surface. After reaching maturity and mating, female mosquitoes can lay a new set of eggs, allowing the entire sequence to begin again."
+    },
+    {
+      "id": "15",
+      "category": "LifeCycle",
+      "title": "The Sea Turtle Life Cycle",
+      "icon": "🐢",
+      "image": "sea-turtle-life-cycle.svg",
+      "source": "https://response.restoration.noaa.gov/sites/default/files/Oil_Sea_Turtles_2021.pdf",
+      "sourceLabel": "NOAA Office of Response and Restoration",
+      "prompt": "The diagram shows a simplified sea turtle life cycle, from eggs on a nesting beach to mature turtles that return to reproduce.",
+      "topicWords": [
+        "turtle",
+        "turtles",
+        "sea turtle"
+      ],
+      "stages": [
+        [
+          "Nesting",
+          "An adult female lays eggs in a sandy beach nest.",
+          [
+            "female",
+            "nesting",
+            "eggs"
+          ]
+        ],
+        [
+          "Incubation",
+          "Embryos develop inside buried eggs before hatching.",
+          [
+            "incubation",
+            "embryos",
+            "hatch"
+          ]
+        ],
+        [
+          "Hatchlings",
+          "Small hatchlings move across the beach and enter the sea.",
+          [
+            "hatchlings",
+            "beach",
+            "sea"
+          ]
+        ],
+        [
+          "Oceanic juveniles",
+          "Young turtles grow in offshore ocean habitats.",
+          [
+            "juveniles",
+            "ocean",
+            "grow"
+          ]
+        ],
+        [
+          "Coastal growth",
+          "Larger juveniles feed and continue growing near coastal waters.",
+          [
+            "coastal",
+            "juveniles",
+            "feed"
+          ]
+        ],
+        [
+          "Adult migration",
+          "Mature turtles migrate and mate in breeding areas.",
+          [
+            "adults",
+            "migrate",
+            "mate"
+          ]
+        ],
+        [
+          "Return to beach",
+          "Mature females return to nesting beaches and lay eggs.",
+          [
+            "return",
+            "nesting beach",
+            "lay eggs"
+          ]
+        ]
+      ],
+      "overview": "Overall, the sea turtle's life cycle passes through seven main stages, beginning with eggs laid on a beach and ending when mature females return to nest again. Development takes place first on land and then across several marine habitats before reproduction.",
+      "body1": "The process starts when a mature female sea turtle comes ashore and lays a clutch of eggs in a sandy nest. The embryos develop within the buried eggs, and hatchlings eventually emerge. These small turtles make their way across the beach to the sea, where they enter an oceanic phase and begin growing in offshore habitats.",
+      "body2": "As they increase in size, young sea turtles gradually move through juvenile stages and may feed in coastal waters. Once they reach adulthood, they undertake migrations between feeding and breeding areas and mate. Finally, mature females return to nesting beaches to deposit eggs, thereby beginning the next generation and completing the cycle."
+    }
+  ]
+}

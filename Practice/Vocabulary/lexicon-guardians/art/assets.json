@@ -1,0 +1,1097 @@
+{
+  "ART_MODE": "assets",
+  "version": 1,
+  "assets": {
+    "enemy/forest/shade": {
+      "src": "sprites/forest-v2/shade.svg",
+      "frame": [
+        0,
+        0,
+        176,
+        184
+      ],
+      "anchor": [
+        88,
+        165
+      ]
+    },
+    "enemy/forest/worm": {
+      "src": "sprites/forest-v2/worm.svg",
+      "frame": [
+        0,
+        0,
+        176,
+        184
+      ],
+      "anchor": [
+        88,
+        165
+      ]
+    },
+    "enemy/forest/bat": {
+      "src": "sprites/forest-v2/bat.svg",
+      "frame": [
+        0,
+        0,
+        176,
+        184
+      ],
+      "anchor": [
+        88,
+        165
+      ]
+    },
+    "enemy/forest/spider": {
+      "src": "sprites/forest-v2/spider.svg",
+      "frame": [
+        0,
+        0,
+        176,
+        184
+      ],
+      "anchor": [
+        88,
+        165
+      ]
+    },
+    "enemy/forest/golem": {
+      "src": "sprites/forest-v2/golem.svg",
+      "frame": [
+        0,
+        0,
+        176,
+        184
+      ],
+      "anchor": [
+        88,
+        165
+      ]
+    },
+    "enemy/forest/boss": {
+      "src": "sprites/forest-v2/boss.svg",
+      "frame": [
+        0,
+        0,
+        176,
+        184
+      ],
+      "anchor": [
+        88,
+        165
+      ]
+    },
+    "enemy/volcano/shade": {
+      "src": "sprites/volcano.svg",
+      "frame": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "anchor": [
+        64,
+        112
+      ]
+    },
+    "enemy/volcano/worm": {
+      "src": "sprites/volcano.svg",
+      "frame": [
+        128,
+        0,
+        128,
+        128
+      ],
+      "anchor": [
+        64,
+        112
+      ]
+    },
+    "enemy/volcano/bat": {
+      "src": "sprites/volcano.svg",
+      "frame": [
+        256,
+        0,
+        128,
+        128
+      ],
+      "anchor": [
+        64,
+        112
+      ]
+    },
+    "enemy/volcano/spider": {
+      "src": "sprites/volcano.svg",
+      "frame": [
+        384,
+        0,
+        128,
+        128
+      ],
+      "anchor": [
+        64,
+        112
+      ]
+    },
+    "enemy/volcano/golem": {
+      "src": "sprites/volcano.svg",
+      "frame": [
+        512,
+        0,
+        128,
+        128
+      ],
+      "anchor": [
+        64,
+        112
+      ]
+    },
+    "enemy/volcano/boss": {
+      "src": "sprites/volcano.svg",
+      "frame": [
+        640,
+        0,
+        128,
+        128
+      ],
+      "anchor": [
+        64,
+        112
+      ]
+    },
+    "enemy/desert/shade": {
+      "src": "sprites/desert.svg",
+      "frame": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "anchor": [
+        64,
+        112
+      ]
+    },
+    "enemy/desert/worm": {
+      "src": "sprites/desert.svg",
+      "frame": [
+        128,
+        0,
+        128,
+        128
+      ],
+      "anchor": [
+        64,
+        112
+      ]
+    },
+    "enemy/desert/bat": {
+      "src": "sprites/desert.svg",
+      "frame": [
+        256,
+        0,
+        128,
+        128
+      ],
+      "anchor": [
+        64,
+        112
+      ]
+    },
+    "enemy/desert/spider": {
+      "src": "sprites/desert.svg",
+      "frame": [
+        384,
+        0,
+        128,
+        128
+      ],
+      "anchor": [
+        64,
+        112
+      ]
+    },
+    "enemy/desert/golem": {
+      "src": "sprites/desert.svg",
+      "frame": [
+        512,
+        0,
+        128,
+        128
+      ],
+      "anchor": [
+        64,
+        112
+      ]
+    },
+    "enemy/desert/boss": {
+      "src": "sprites/desert.svg",
+      "frame": [
+        640,
+        0,
+        128,
+        128
+      ],
+      "anchor": [
+        64,
+        112
+      ]
+    },
+    "enemy/plains/shade": {
+      "src": "sprites/plains.svg",
+      "frame": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "anchor": [
+        64,
+        112
+      ]
+    },
+    "enemy/plains/worm": {
+      "src": "sprites/plains.svg",
+      "frame": [
+        128,
+        0,
+        128,
+        128
+      ],
+      "anchor": [
+        64,
+        112
+      ]
+    },
+    "enemy/plains/bat": {
+      "src": "sprites/plains.svg",
+      "frame": [
+        256,
+        0,
+        128,
+        128
+      ],
+      "anchor": [
+        64,
+        112
+      ]
+    },
+    "enemy/plains/spider": {
+      "src": "sprites/plains.svg",
+      "frame": [
+        384,
+        0,
+        128,
+        128
+      ],
+      "anchor": [
+        64,
+        112
+      ]
+    },
+    "enemy/plains/golem": {
+      "src": "sprites/plains.svg",
+      "frame": [
+        512,
+        0,
+        128,
+        128
+      ],
+      "anchor": [
+        64,
+        112
+      ]
+    },
+    "enemy/plains/boss": {
+      "src": "sprites/plains.svg",
+      "frame": [
+        640,
+        0,
+        128,
+        128
+      ],
+      "anchor": [
+        64,
+        112
+      ]
+    },
+    "enemy/moon/shade": {
+      "src": "sprites/moon.svg",
+      "frame": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "anchor": [
+        64,
+        112
+      ]
+    },
+    "enemy/moon/worm": {
+      "src": "sprites/moon.svg",
+      "frame": [
+        128,
+        0,
+        128,
+        128
+      ],
+      "anchor": [
+        64,
+        112
+      ]
+    },
+    "enemy/moon/bat": {
+      "src": "sprites/moon.svg",
+      "frame": [
+        256,
+        0,
+        128,
+        128
+      ],
+      "anchor": [
+        64,
+        112
+      ]
+    },
+    "enemy/moon/spider": {
+      "src": "sprites/moon.svg",
+      "frame": [
+        384,
+        0,
+        128,
+        128
+      ],
+      "anchor": [
+        64,
+        112
+      ]
+    },
+    "enemy/moon/golem": {
+      "src": "sprites/moon.svg",
+      "frame": [
+        512,
+        0,
+        128,
+        128
+      ],
+      "anchor": [
+        64,
+        112
+      ]
+    },
+    "enemy/moon/boss": {
+      "src": "sprites/moon.svg",
+      "frame": [
+        640,
+        0,
+        128,
+        128
+      ],
+      "anchor": [
+        64,
+        112
+      ]
+    },
+    "enemy/glacier/shade": {
+      "src": "sprites/glacier.svg",
+      "frame": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "anchor": [
+        64,
+        112
+      ]
+    },
+    "enemy/glacier/worm": {
+      "src": "sprites/glacier.svg",
+      "frame": [
+        128,
+        0,
+        128,
+        128
+      ],
+      "anchor": [
+        64,
+        112
+      ]
+    },
+    "enemy/glacier/bat": {
+      "src": "sprites/glacier.svg",
+      "frame": [
+        256,
+        0,
+        128,
+        128
+      ],
+      "anchor": [
+        64,
+        112
+      ]
+    },
+    "enemy/glacier/spider": {
+      "src": "sprites/glacier.svg",
+      "frame": [
+        384,
+        0,
+        128,
+        128
+      ],
+      "anchor": [
+        64,
+        112
+      ]
+    },
+    "enemy/glacier/golem": {
+      "src": "sprites/glacier.svg",
+      "frame": [
+        512,
+        0,
+        128,
+        128
+      ],
+      "anchor": [
+        64,
+        112
+      ]
+    },
+    "enemy/glacier/boss": {
+      "src": "sprites/glacier.svg",
+      "frame": [
+        640,
+        0,
+        128,
+        128
+      ],
+      "anchor": [
+        64,
+        112
+      ]
+    },
+    "enemy/swamp/shade": {
+      "src": "sprites/swamp.svg",
+      "frame": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "anchor": [
+        64,
+        112
+      ]
+    },
+    "enemy/swamp/worm": {
+      "src": "sprites/swamp.svg",
+      "frame": [
+        128,
+        0,
+        128,
+        128
+      ],
+      "anchor": [
+        64,
+        112
+      ]
+    },
+    "enemy/swamp/bat": {
+      "src": "sprites/swamp.svg",
+      "frame": [
+        256,
+        0,
+        128,
+        128
+      ],
+      "anchor": [
+        64,
+        112
+      ]
+    },
+    "enemy/swamp/spider": {
+      "src": "sprites/swamp.svg",
+      "frame": [
+        384,
+        0,
+        128,
+        128
+      ],
+      "anchor": [
+        64,
+        112
+      ]
+    },
+    "enemy/swamp/golem": {
+      "src": "sprites/swamp.svg",
+      "frame": [
+        512,
+        0,
+        128,
+        128
+      ],
+      "anchor": [
+        64,
+        112
+      ]
+    },
+    "enemy/swamp/boss": {
+      "src": "sprites/swamp.svg",
+      "frame": [
+        640,
+        0,
+        128,
+        128
+      ],
+      "anchor": [
+        64,
+        112
+      ]
+    },
+    "enemy/islands/shade": {
+      "src": "sprites/islands.svg",
+      "frame": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "anchor": [
+        64,
+        112
+      ]
+    },
+    "enemy/islands/worm": {
+      "src": "sprites/islands.svg",
+      "frame": [
+        128,
+        0,
+        128,
+        128
+      ],
+      "anchor": [
+        64,
+        112
+      ]
+    },
+    "enemy/islands/bat": {
+      "src": "sprites/islands.svg",
+      "frame": [
+        256,
+        0,
+        128,
+        128
+      ],
+      "anchor": [
+        64,
+        112
+      ]
+    },
+    "enemy/islands/spider": {
+      "src": "sprites/islands.svg",
+      "frame": [
+        384,
+        0,
+        128,
+        128
+      ],
+      "anchor": [
+        64,
+        112
+      ]
+    },
+    "enemy/islands/golem": {
+      "src": "sprites/islands.svg",
+      "frame": [
+        512,
+        0,
+        128,
+        128
+      ],
+      "anchor": [
+        64,
+        112
+      ]
+    },
+    "enemy/islands/boss": {
+      "src": "sprites/islands.svg",
+      "frame": [
+        640,
+        0,
+        128,
+        128
+      ],
+      "anchor": [
+        64,
+        112
+      ]
+    },
+    "enemy/cyber/shade": {
+      "src": "sprites/cyber.svg",
+      "frame": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "anchor": [
+        64,
+        112
+      ]
+    },
+    "enemy/cyber/worm": {
+      "src": "sprites/cyber.svg",
+      "frame": [
+        128,
+        0,
+        128,
+        128
+      ],
+      "anchor": [
+        64,
+        112
+      ]
+    },
+    "enemy/cyber/bat": {
+      "src": "sprites/cyber.svg",
+      "frame": [
+        256,
+        0,
+        128,
+        128
+      ],
+      "anchor": [
+        64,
+        112
+      ]
+    },
+    "enemy/cyber/spider": {
+      "src": "sprites/cyber.svg",
+      "frame": [
+        384,
+        0,
+        128,
+        128
+      ],
+      "anchor": [
+        64,
+        112
+      ]
+    },
+    "enemy/cyber/golem": {
+      "src": "sprites/cyber.svg",
+      "frame": [
+        512,
+        0,
+        128,
+        128
+      ],
+      "anchor": [
+        64,
+        112
+      ]
+    },
+    "enemy/cyber/boss": {
+      "src": "sprites/cyber.svg",
+      "frame": [
+        640,
+        0,
+        128,
+        128
+      ],
+      "anchor": [
+        64,
+        112
+      ]
+    },
+    "enemy/crystal/shade": {
+      "src": "sprites/crystal.svg",
+      "frame": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "anchor": [
+        64,
+        112
+      ]
+    },
+    "enemy/crystal/worm": {
+      "src": "sprites/crystal.svg",
+      "frame": [
+        128,
+        0,
+        128,
+        128
+      ],
+      "anchor": [
+        64,
+        112
+      ]
+    },
+    "enemy/crystal/bat": {
+      "src": "sprites/crystal.svg",
+      "frame": [
+        256,
+        0,
+        128,
+        128
+      ],
+      "anchor": [
+        64,
+        112
+      ]
+    },
+    "enemy/crystal/spider": {
+      "src": "sprites/crystal.svg",
+      "frame": [
+        384,
+        0,
+        128,
+        128
+      ],
+      "anchor": [
+        64,
+        112
+      ]
+    },
+    "enemy/crystal/golem": {
+      "src": "sprites/crystal.svg",
+      "frame": [
+        512,
+        0,
+        128,
+        128
+      ],
+      "anchor": [
+        64,
+        112
+      ]
+    },
+    "enemy/crystal/boss": {
+      "src": "sprites/crystal.svg",
+      "frame": [
+        640,
+        0,
+        128,
+        128
+      ],
+      "anchor": [
+        64,
+        112
+      ]
+    },
+    "tower/quill/1": {
+      "src": "sprites/buildings-v3/quill.svg",
+      "frame": [
+        0,
+        0,
+        144,
+        184
+      ],
+      "anchor": [
+        72,
+        165
+      ]
+    },
+    "tower/quill/2": {
+      "src": "sprites/towers.svg",
+      "frame": [
+        0,
+        160,
+        128,
+        160
+      ],
+      "anchor": [
+        64,
+        145
+      ]
+    },
+    "tower/quill/3": {
+      "src": "sprites/towers.svg",
+      "frame": [
+        0,
+        320,
+        128,
+        160
+      ],
+      "anchor": [
+        64,
+        145
+      ]
+    },
+    "tower/spell/1": {
+      "src": "sprites/buildings-v3/spell.svg",
+      "frame": [
+        0,
+        0,
+        144,
+        184
+      ],
+      "anchor": [
+        72,
+        165
+      ]
+    },
+    "tower/spell/2": {
+      "src": "sprites/towers.svg",
+      "frame": [
+        128,
+        160,
+        128,
+        160
+      ],
+      "anchor": [
+        64,
+        145
+      ]
+    },
+    "tower/spell/3": {
+      "src": "sprites/towers.svg",
+      "frame": [
+        128,
+        320,
+        128,
+        160
+      ],
+      "anchor": [
+        64,
+        145
+      ]
+    },
+    "tower/echo/1": {
+      "src": "sprites/buildings-v3/echo.svg",
+      "frame": [
+        0,
+        0,
+        144,
+        184
+      ],
+      "anchor": [
+        72,
+        165
+      ]
+    },
+    "tower/echo/2": {
+      "src": "sprites/towers.svg",
+      "frame": [
+        256,
+        160,
+        128,
+        160
+      ],
+      "anchor": [
+        64,
+        145
+      ]
+    },
+    "tower/echo/3": {
+      "src": "sprites/towers.svg",
+      "frame": [
+        256,
+        320,
+        128,
+        160
+      ],
+      "anchor": [
+        64,
+        145
+      ]
+    },
+    "tower/ice/1": {
+      "src": "sprites/buildings-v3/ice.svg",
+      "frame": [
+        0,
+        0,
+        144,
+        184
+      ],
+      "anchor": [
+        72,
+        165
+      ]
+    },
+    "tower/ice/2": {
+      "src": "sprites/towers.svg",
+      "frame": [
+        384,
+        160,
+        128,
+        160
+      ],
+      "anchor": [
+        64,
+        145
+      ]
+    },
+    "tower/ice/3": {
+      "src": "sprites/towers.svg",
+      "frame": [
+        384,
+        320,
+        128,
+        160
+      ],
+      "anchor": [
+        64,
+        145
+      ]
+    },
+    "tower/fire/1": {
+      "src": "sprites/buildings-v3/fire.svg",
+      "frame": [
+        0,
+        0,
+        144,
+        184
+      ],
+      "anchor": [
+        72,
+        165
+      ]
+    },
+    "tower/fire/2": {
+      "src": "sprites/towers.svg",
+      "frame": [
+        512,
+        160,
+        128,
+        160
+      ],
+      "anchor": [
+        64,
+        145
+      ]
+    },
+    "tower/fire/3": {
+      "src": "sprites/towers.svg",
+      "frame": [
+        512,
+        320,
+        128,
+        160
+      ],
+      "anchor": [
+        64,
+        145
+      ]
+    },
+    "tower/well/1": {
+      "src": "sprites/buildings-v3/well.svg",
+      "frame": [
+        0,
+        0,
+        144,
+        184
+      ],
+      "anchor": [
+        72,
+        165
+      ]
+    },
+    "tower/well/2": {
+      "src": "sprites/towers.svg",
+      "frame": [
+        640,
+        160,
+        128,
+        160
+      ],
+      "anchor": [
+        64,
+        145
+      ]
+    },
+    "tower/well/3": {
+      "src": "sprites/towers.svg",
+      "frame": [
+        640,
+        320,
+        128,
+        160
+      ],
+      "anchor": [
+        64,
+        145
+      ]
+    },
+    "projectile/quill": {
+      "src": "sprites/projectiles.svg",
+      "frame": [
+        0,
+        0,
+        48,
+        48
+      ],
+      "anchor": [
+        24,
+        24
+      ]
+    },
+    "projectile/spell": {
+      "src": "sprites/projectiles.svg",
+      "frame": [
+        48,
+        0,
+        48,
+        48
+      ],
+      "anchor": [
+        24,
+        24
+      ]
+    },
+    "projectile/echo": {
+      "src": "sprites/projectiles.svg",
+      "frame": [
+        96,
+        0,
+        48,
+        48
+      ],
+      "anchor": [
+        24,
+        24
+      ]
+    },
+    "projectile/ice": {
+      "src": "sprites/projectiles.svg",
+      "frame": [
+        144,
+        0,
+        48,
+        48
+      ],
+      "anchor": [
+        24,
+        24
+      ]
+    },
+    "projectile/fire": {
+      "src": "sprites/projectiles.svg",
+      "frame": [
+        192,
+        0,
+        48,
+        48
+      ],
+      "anchor": [
+        24,
+        24
+      ]
+    }
+  },
+  "realms": [
+    "forest",
+    "volcano",
+    "desert",
+    "plains",
+    "moon",
+    "glacier",
+    "swamp",
+    "islands",
+    "cyber",
+    "crystal"
+  ]
+}

@@ -1,0 +1,106 @@
+/* Reading Practice — blue visual system, scoped to this area only. */
+html body.sc-reading-blue{--purple:#F1524A;--purple2:#F25D55;--blue:#F1524A;--ink:#252152;--muted:#F14C44;--line:#FDEADD;--bg:#FEF8F4;--p1-ink:#252152;--p1-accent:#312C6D;--p1-line:#FDEADD;--p1-soft:#FEF3EB;accent-color:#F1524A;color:#252152!important;background:radial-gradient(circle at 5% 0,#FEEFE5,transparent 40%),linear-gradient(150deg,#FFFBF8,#FEF4EE)!important}
+html body.sc-reading-blue :is(main,.workspace,.pane,.passage,.questions){scrollbar-color:#FBBDB0 #FEF8F4}
+html body.sc-reading-blue main :is(h1,h2,h3,h4,.brand,.heading-list-title,.option-bank-title,.mary-diagram-title,.compare-heading,.review-title){color:#302C6B!important}
+html body.sc-reading-blue main .hero{background:linear-gradient(125deg,#fff,#FEF3EB 80%,#FDEADE)!important;border:1px solid #FDEADD!important;border-radius:24px!important;box-shadow:0 7px 0 #cfe4f455,0 14px 28px #205d9910!important}
+html body.sc-reading-blue.sc-practice-catalog main .hero{padding:24px 27px!important}
+html body.sc-reading-blue main :is(.hero p,.head p,.section p,.copy span,.card p,.passage-title p,.instruction-line){color:#F14C44!important}
+html body.sc-reading-blue.sc-practice-catalog main :is(.grid,.cards)>:is(a.card,a.tile){background:white!important;border:1px solid #FDEADD!important;border-radius:22px!important;box-shadow:0 6px 0 #d4e7f5a0,0 13px 24px #205d9910!important;transition:transform .18s,box-shadow .18s,border-color .18s}
+html body.sc-reading-blue.sc-practice-catalog main :is(.grid,.cards)>:is(a.card,a.tile):hover{border-color:#F36D66!important;box-shadow:0 9px 0 #d4e7f5a0,0 17px 28px #205d991c!important;transform:translateY(-3px)}
+html body.sc-reading-blue.sc-practice-catalog main :is(a.card,a.tile) :is(.badge,.symbol,.icon,.ico,.number){background:linear-gradient(145deg,#FFFAF7,#FDEADE)!important;color:#F1524A!important;border:1px solid #FDECE1!important;box-shadow:0 4px 10px #1479e619,inset 0 1px 0 white!important}
+html body.sc-reading-blue.sc-practice-catalog main #grid .badge{color:#312C6D!important;background:linear-gradient(145deg,#FEF6F1,#FDEADE)!important}
+html body.sc-reading-blue.sc-practice-catalog main :is(.symbol,.icon,.ico) svg{width:34px!important;height:34px!important;stroke:#F1524A!important;stroke-width:1.8}
+html body.sc-reading-blue main :is(.eyebrow,.count,.practice-label,.label,.rule,.paragraph-letter,.paragraph-letter-inline,.paragraph-prefix,.qno,.p1-gap-number,.diagram-number,.neuro-gap-number,.option-letter){color:#312C6D!important}
+html body.sc-reading-blue main :is(.badge,.rule,.qno,.p1-gap-number,.diagram-number,.paragraph-letter,.neuro-gap-number){background:#FEEEE4!important;border-color:#FCCEC5!important}
+html body.sc-reading-blue main :is(.qno,.p1-gap-number,.diagram-number){border-radius:50%!important}
+html body.sc-reading-blue main :is(.workspace,.pane,.cam-pane,.question-section,.question-card,.qcard,.heading-list,.ielts-option-bank,.mary-diagram,.neuro-summary,.p1-bank,.p1-notes){border-color:#FDEADD!important}
+html body.sc-reading-blue main :is(.workspace,.cam-pane){border-radius:20px!important;box-shadow:0 9px 30px #205d9910!important}
+html body.sc-reading-blue main :is(.questions,.question-pane){background:#FFFAF7!important}
+html body.sc-reading-blue main :is(.passage,.passage-pane){background:white!important}
+html body.sc-reading-blue main :is(.guide,.reading-ux-guide,.cam-guide,.p1-instruction,.sourceNotice){background:#FEF3EB!important;color:#312C6D!important;border:1px solid #FDEADD!important;border-radius:13px!important}
+html body.sc-reading-blue main :is(.guide,.reading-ux-guide,.cam-guide,.p1-instruction) :is(b,strong){color:#312C6D!important}
+html body.sc-reading-blue .questions .p1-exam-section{--p1-ink:#252152;--p1-accent:#312C6D;--p1-line:#FDEADD;--p1-soft:#FEF3EB}
+html body.sc-reading-blue main :is(.p1-bank-number,.p1-judgement b),html body.sc-reading-blue main .p1-note-bullet::before,html body.sc-reading-blue main .p1-note-sub::before{color:#F1524A!important}
+html body.sc-reading-blue main :is(.p1-bank,.p1-notes,.question-card,.qcard,.heading-list,.ielts-option-bank,.mary-diagram,.neuro-summary){background:white!important;border-radius:15px!important}
+html body.sc-reading-blue main :is(.qcopy,.qtext,.completion-text,.p1-note-bullet,.p1-note-sub,.p1-note-heading,.p1-bank-row,.heading-item){color:#252152!important}
+html body.sc-reading-blue main :is(.inline-answer,.answer-select,.inline-gap,.choice-dropdown,.inline-choice,select,input[type=text]):not(.correct):not(.wrong):not(.correct-answer):not(.wrong-answer){background:#FFFBF8!important;border-color:#FCCAC0!important;color:#252152!important;border-radius:10px!important}
+html body.sc-reading-blue main :is(input,select,textarea):focus-visible{outline:2px solid #F99986!important;outline-offset:2px}
+html body.sc-reading-blue main :is(.question-card,.qcard):focus-within{border-color:#F46D66!important;box-shadow:0 0 0 3px #FEEDE2!important}
+html body.sc-reading-blue main :is(.answer-option,.date-bank-item,.diagram-field,.neuro-word-bank){border-color:#FDEADD!important}
+html body.sc-reading-blue main .answer-option:has(input:checked){background:#FEF3EB!important;border-color:#F36C65!important;color:#312C6D!important}
+html body.sc-reading-blue :is(.bottom,.bottom-bar,.exam-footer){background:#f4f9fff5!important;border-color:#FDEADD!important;box-shadow:0 -5px 18px #205d990a}
+html body.sc-reading-blue :is(.nav,#nav) button{border-color:#FDEADD!important;background:#fff!important;color:#302C6B!important;border-radius:10px!important}
+html body.sc-reading-blue :is(.nav,#nav) button:is(.answered,.active,.current,[aria-current=true]){background:#FDEDE2!important;border-color:#F36B64!important;color:#312C6D!important}
+html body.sc-reading-blue :is(.nav,#nav) button.correct{background:#e6f8ed!important;color:#168479!important;border-color:#a6dfbf!important}
+html body.sc-reading-blue :is(.nav,#nav) button.wrong{background:#fff0f1!important;color:#b83345!important;border-color:#efbdc4!important}
+html body.sc-reading-blue :is(.submit,.startButton,.start-btn,.go,.reading-dict-save){background:linear-gradient(115deg,#F1524A,#F25D55)!important;color:#fff!important;border-color:#F1524A!important;border-radius:12px!important}
+html body.sc-reading-blue :is(.progress,.progressTrack,.progress-track){background:#FDEADD!important}
+html body.sc-reading-blue :is(.progress i,.progressTrack i,#progressFill){background:linear-gradient(90deg,#F1524A,#F3665E)!important}
+html body.sc-reading-blue :is(.reading-dict,.startCard,.result,.reading-dict-close){border-color:#FDEADD!important;color:#252152!important;border-radius:16px!important}
+html body.sc-reading-blue :is(.reading-dict-word,.reading-dict a,.reading-help-question){color:#312C6D!important}
+html body.sc-reading-blue :is(.reading-note-tooltip,.selection-menu,.selectionMenu){background:#302C6B!important;color:white!important}
+html body.sc-reading-blue :is(.reading-note-tooltip-label){color:#FDEADD!important}
+html body.sc-reading-blue :is(.note-anchor){border-bottom-color:#F1524A!important}
+html body.sc-reading-blue :is(.reading-unified-review,.inline-review,.compare-box){background:#FEF8F4!important;border-color:#FCD1C8!important}
+html body.sc-reading-blue .reading-unified-review{border-left-color:#F1524A!important}
+html body.sc-reading-blue :is(.passage-evidence,.compare-analysis){border-color:#FDEADD!important}
+html body.sc-reading-blue .passage-evidence{background:#FEF3EB!important;color:#312C6D!important;border-left-color:#F25D55!important}
+html body.sc-reading-blue :is(.review-correct,.good,.reading-good){color:#168479!important}
+html body.sc-reading-blue :is(.review-user,.bad,.reading-bad){color:#b83345!important}
+html body.sc-reading-blue :is(.sc-reading-ui-icon){display:inline-block;vertical-align:-.18em;width:1.2em;height:1.2em;flex:none;stroke:currentColor;stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round}
+html body.sc-reading-blue .sc-reading-icon-tile{display:inline-grid;place-items:center;flex:none;width:56px;height:56px;border-radius:17px;background:linear-gradient(145deg,#FFFAF6,#FDECE0);color:#F1524A;box-shadow:0 5px 12px #1479e619}
+html body.sc-reading-blue .sc-reading-icon-tile svg{width:32px;height:32px}
+@media(max-width:650px){html body.sc-reading-blue.sc-practice-catalog main .hero{padding:19px!important}html body.sc-reading-blue main .workspace{border-radius:14px!important}}
+
+html body.sc-reading-blue.sc-practice-catalog main #grid .badge span,html body.sc-reading-blue.sc-practice-catalog main #grid .badge strong{color:#312C6D!important}
+html body.sc-reading-blue .questions .p1-exam-section :is(.qno,.p1-gap-number){background:#FEEEE4!important;color:#312C6D!important}
+html body.sc-reading-blue .questions .p1-exam-section :is(.inline-answer,.answer-select){border-color:#FCCAC0!important;color:#252152!important;background:#FFFBF8!important}
+html body.sc-reading-blue .questions .p1-exam-section .instructions h3,html body.sc-reading-blue .questions .p1-bank h4,html body.sc-reading-blue .questions .p1-notes h4{color:#312C6D!important}
+html body.sc-reading-blue .questions .p1-instruction{background:#FEF3EB!important;color:#312C6D!important}
+html body.sc-reading-blue .questions .p1-bank-row{border-color:#FDEDE2!important}
+html body.sc-reading-blue :is(.reading-dict-close,.reading-help-question){background:#FEF3EB!important;border-color:#FCCAC0!important}
+html body.sc-reading-blue .source .note-anchor:hover::after,html body.sc-reading-blue .questionSource .note-anchor:hover::after{background:#302C6B!important}
+html body.sc-reading-blue .source .note-anchor:hover::before,html body.sc-reading-blue .questionSource .note-anchor:hover::before{border-top-color:#302C6B!important}
+html body.sc-reading-blue .questions .review .reading-unified-review{background:#FEF8F4!important;border-color:#FCD1C8!important;border-left-color:#F1524A!important}
+html body.sc-reading-blue .questions .reading-unified-review .compare-box{background:#FEF8F4!important;border-color:#FCD1C8!important}
+html body.sc-reading-blue .questions .reading-unified-review .passage-evidence{background:#FEF3EB!important;border-color:#FCCAC0!important;border-left-color:#F25D55!important;color:#312C6D!important}
+html body.sc-reading-blue .sc-capsule-frame{background:#F1524A!important}
+
+html body.sc-reading-blue .p1-multi-card{padding:18px;border:1px solid #FDEADD;border-radius:16px;background:#fff;margin:10px 0 20px;color:#252152}
+.p1-multi-prompt{font-size:15px;font-weight:750;line-height:1.65;margin-bottom:10px}
+.p1-multi-count{color:#F14C44;font-size:12px;margin-bottom:12px}
+.p1-multi-options{display:grid;gap:8px}
+.p1-multi-option{display:flex;align-items:flex-start;gap:10px;padding:12px;border:1px solid #FDEADD;border-radius:11px;cursor:pointer;font-size:14px;line-height:1.6}
+.p1-multi-option input{flex:none;width:17px;height:17px;margin:3px 0 0;accent-color:#F1524A}
+.p1-multi-option:has(input:checked){border-color:#F36B64;background:#FEF3EB}
+.p1-multi-option:has(input:disabled:not(:checked)){opacity:.65;cursor:default}
+.p1-option-letter{font-weight:800;color:#312C6D;min-width:14px}
+.p1-multi-anchor{display:block;height:0;overflow:hidden}
+html body.sc-reading-blue.sc-practice-catalog main a.card .go{display:none!important}
+
+/* Circular selection controls; retain native checkbox semantics for multiple answers. */
+html body.sc-reading-blue .p1-multi-option input[type="checkbox"]{
+ appearance:none!important;-webkit-appearance:none!important;
+ display:inline-block!important;flex:0 0 18px!important;width:18px!important;height:18px!important;
+ min-width:18px!important;padding:0!important;margin:3px 0 0!important;
+ border:1.5px solid #F3655D!important;border-radius:50%!important;
+ background:#fff!important;box-shadow:none!important;cursor:pointer;
+}
+html body.sc-reading-blue .p1-multi-option input[type="checkbox"]:checked{
+ border-color:#F1524A!important;background:radial-gradient(circle,#F1524A 0 4px,#fff 4.5px)!important;
+}
+html body.sc-reading-blue .p1-multi-option input[type="checkbox"]:focus-visible{outline:2px solid #F99986!important;outline-offset:3px}
+html body.sc-reading-blue .p1-multi-option input[type="checkbox"]:disabled{cursor:default}
+@media(forced-colors:active){
+ html body.sc-reading-blue .p1-multi-option input[type="checkbox"]{appearance:auto!important;-webkit-appearance:auto!important}
+}
+
+html body.sc-reading-blue .p2-summary-text{font-size:14px;line-height:2.1;color:#252152}
+html body.sc-reading-blue .p3-table-wrap{overflow-x:auto}
+html body.sc-reading-blue .p3-completion-table{width:100%;border-collapse:separate;border-spacing:0;table-layout:fixed;font-size:14px;line-height:1.85;border:1px solid #FDEADD;border-radius:12px;overflow:hidden}
+html body.sc-reading-blue .p3-completion-table th{background:#FEF3EB;color:#312C6D;text-align:left;padding:12px;font-weight:800}
+html body.sc-reading-blue .p3-completion-table td{padding:13px 12px;border-top:1px solid #FDEADD;vertical-align:top;overflow-wrap:break-word}
+html body.sc-reading-blue .p3-completion-table :is(th,td)+:is(th,td){border-left:1px solid #FDEADD}
+html body.sc-reading-blue .p3-completion-table .p1-gap{max-width:100%;flex-wrap:wrap}
+html body.sc-reading-blue .p3-completion-table .inline-answer{max-width:100%!important;width:120px!important}
+@media(max-width:650px){html body.sc-reading-blue .p3-completion-table{min-width:430px}}

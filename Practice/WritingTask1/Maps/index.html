@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="UTF-8"><script src="../../../assets/tiep-core.js?v=1"></script><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Maps · Writing Task 1 Practice</title>
+<style>:root{--purple:#242151;--ink:#191733;--muted:#75708F;--line:#FDEADD}*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:var(--ink);background:radial-gradient(circle at 8% 0%,rgba(251,138,89,.11),transparent 24%),linear-gradient(180deg,#FFFBF8,#FEF6F1);min-height:100vh}.wrap{width:min(1120px,calc(100% - 24px));margin:auto}.top{background:rgba(255,255,255,.94);border-bottom:1px solid var(--line)}.topin{min-height:64px;display:flex;align-items:center;justify-content:space-between;gap:12px}.back{display:inline-flex;text-decoration:none;color:#34315E;background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 11px;font-size:11px;font-weight:900}.brand{font-size:14px;font-weight:950;color:#1F1C45}.student{color:var(--muted);font-size:11px;font-weight:800}main{padding:28px 0 55px}.hero{padding:28px;border:1px solid #fff;border-radius:23px;background:linear-gradient(120deg,#fff,#FEF9F6 55%,#FEF4EE);box-shadow:0 12px 30px rgba(32,29,71,.055)}.eyebrow{color:#FA7A43;font-size:10px;font-weight:950;letter-spacing:.11em;text-transform:uppercase}.hero h1{margin:8px 0 7px;color:#1F1C45;font-size:clamp(29px,4vw,38px);letter-spacing:-.04em}.hero p{margin:0;color:var(--muted);font-size:12px;line-height:1.65}.head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:24px 0 12px}.head h2{margin:0;color:#1F1C45;font-size:22px}.head p{margin:4px 0 0;color:var(--muted);font-size:11px}.count{font-size:11px;color:#706C83;font-weight:900}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.card{display:flex;align-items:center;gap:14px;min-height:92px;padding:15px;text-decoration:none;color:inherit;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 5px 15px rgba(32,29,71,.035);transition:.16s ease}.card:hover{transform:translateY(-2px);border-color:#FBC4B9;box-shadow:0 11px 25px rgba(32,29,71,.08)}.icon{flex:0 0 52px;width:52px;height:52px;display:grid;place-items:center;border-radius:15px;background:linear-gradient(145deg,#FEF2EA,#FEF1E9);font-size:23px}.copy{flex:1;min-width:0}.copy b{display:block;margin-bottom:4px;color:#1F1C45;font-size:13.5px;font-weight:950}.copy span{display:block;color:var(--muted);font-size:10.5px;line-height:1.45}.arrow{color:#A09CB2;font-size:18px;font-weight:900}@media(max-width:760px){.grid{grid-template-columns:1fr}.student{display:none}.hero{padding:23px 20px}}.status{font-size:11px;color:var(--muted);margin:12px 0}.refresh{cursor:pointer;font:inherit;font-size:11px;margin-top:4px}.refresh:hover{border-color:#FBC4B9}</style>
+<link rel="stylesheet" href="../../../assets/practice-catalog-v1.css?v=20261203-practice01"></head><body class="sc-practice-catalog"><header class="top"><div class="wrap topin"><a class="back" href="../">← Writing Task 1</a><div class="brand">🗺️ Maps</div><div class="student" id="studentInfo"></div></div></header><main class="wrap"><section class="hero"><div class="eyebrow">IELTS Writing Task 1</div><h1>Maps</h1><p>Luyện phân tích bản đồ, viết Introduction, Overview, Body 1 và Body 2 theo từng bước.</p></section><div class="head"><div><h2>Chọn bài luyện</h2><p>Chọn một đề bản đồ để bắt đầu luyện tập.</p></div><div class="count" id="count">Đang tải…</div></div><section class="grid" id="mapsGrid" aria-live="polite">
+<a class="card" href="./01/"><div class="icon">🗺️</div><div class="copy"><b>Maps 01 · Pebbleton</b><span>Ngôi làng 20 năm trước và hiện tại</span></div><div class="arrow">→</div></a>
+<a class="card" href="./02/"><div class="icon">🗺️</div><div class="copy"><b>Maps 02 · Brookside</b><span>Thay đổi khu vực từ 2000 đến 2009</span></div><div class="arrow">→</div></a>
+<a class="card" href="./03/"><div class="icon">🗺️</div><div class="copy"><b>Maps 03 · Grange Park</b><span>Công viên năm 1920 và hiện tại</span></div><div class="arrow">→</div></a>
+<a class="card" href="./04/"><div class="icon">🗺️</div><div class="copy"><b>Maps 04 · Island</b><span>Đảo trước và sau khi xây dựng cơ sở du lịch</span></div><div class="arrow">→</div></a>
+<a class="card" href="./05/"><div class="icon">🗺️</div><div class="copy"><b>Maps 05 · Bookstore</b><span>Mặt bằng hiệu sách năm 2000 và hiện tại</span></div><div class="arrow">→</div></a>
+<a class="card" href="./06/"><div class="icon">🗺️</div><div class="copy"><b>Maps 06 · Hydroelectric Power Plant</b><span>Khu vực trước và sau khi xây thủy điện</span></div><div class="arrow">→</div></a>
+<a class="card" href="./07/"><div class="icon">🗺️</div><div class="copy"><b>Maps 07 · Nelson</b><span>Thành phố Nelson năm 2000 và hiện tại</span></div><div class="arrow">→</div></a>
+</section><p id="loadStatus" class="status" role="status"></p><button id="refreshMaps" class="back refresh" type="button">↻ Cập nhật danh sách</button></main><script>"use strict";
+const REPO_OWNER = (window.TIEP_REPO_OWNER||"quangducngo0111-ops");
+const REPO_NAME = (window.TIEP_REPO_NAME||"Test");
+const BRANCH = "main";
+const ROOT = "Practice/WritingTask1/Maps";
+const CACHE_KEY = "MAPS_PUBLIC_LESSONS_CACHE_V2";
+const grid = document.getElementById("mapsGrid");
+const count = document.getElementById("count");
+const status = document.getElementById("loadStatus");
+const known = {
+ "01":["Pebbleton","Ngôi làng 20 năm trước và hiện tại"],
+ "02":["Brookside","Thay đổi khu vực từ 2000 đến 2009"],
+ "03":["Grange Park","Công viên năm 1920 và hiện tại"],
+ "04":["Island","Đảo trước và sau khi xây dựng cơ sở du lịch"],
+ "05":["Bookstore","Mặt bằng hiệu sách năm 2000 và hiện tại"],
+ "06":["Hydroelectric Power Plant","Khu vực trước và sau khi xây thủy điện"],
+ "07":["Nelson","Thành phố Nelson năm 2000 và hiện tại"]
+};
+const builtIn = Object.keys(known).map(id=>({id,title:known[id][0],description:known[id][1]}));
+function isLessonID(s){return /^\d{2,}$/.test(s);}
+function validIDs(paths){
+ const ids = new Set();
+ for(const path of paths){
+   const m = path.match(/^Practice\/WritingTask1\/Maps\/(\d{2,})\/index\.html$/);
+   if(m && isLessonID(m[1])) ids.add(m[1]);
+ }
+ return Array.from(ids).sort((a,b)=>Number(a)-Number(b)||a.localeCompare(b));
+}
+function draw(items){
+ grid.replaceChildren();
+ items.forEach(item=>{
+  const a=document.createElement("a"); a.className="card";
+  a.href=`./${encodeURIComponent(item.id)}/`;
+  const ico=document.createElement("div"); ico.className="icon"; ico.textContent="🗺️";
+  const copy=document.createElement("div");copy.className="copy";
+  const title=document.createElement("b");title.textContent=`Maps ${item.id} · ${item.title}`;
+  const detail=document.createElement("span");detail.textContent=item.description || "Luyện IELTS Writing Task 1 – Maps";
+  copy.append(title,detail);
+  const arrow=document.createElement("div");arrow.className="arrow";arrow.textContent="→";
+  a.append(ico,copy,arrow);grid.append(a);
+ });
+ count.textContent=`${items.length} bài`;
+}
+async function getJson(url){
+ const r=await fetch(url,{cache:"no-store",headers:{Accept:"application/vnd.github+json"}});
+ if(!r.ok) throw new Error(`GitHub API: HTTP ${r.status}`);
+ return r.json();
+}
+async function discover(){
+ const treeUrl=`https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/git/trees/${BRANCH}?recursive=1`;
+ try{
+  const data=await getJson(treeUrl);
+  if(data.truncated) throw new Error("GitHub tree bị cắt bớt");
+  return validIDs((data.tree||[]).filter(x=>x.type==="blob").map(x=>x.path));
+ }catch(error){
+  const list=await getJson(`https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/contents/${ROOT}?ref=${BRANCH}`);
+  if(!Array.isArray(list))throw error;
+  const dirs=list.filter(x=>x.type==="dir" && isLessonID(x.name));
+  const checks=await Promise.all(dirs.map(async d=>{
+   try{
+    await getJson(`https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/contents/${ROOT}/${d.name}/index.html?ref=${BRANCH}`);
+    return d.name;
+   }catch{return null;}
+  }));
+  return checks.filter(Boolean).sort((a,b)=>Number(a)-Number(b));
+ }
+}
+async function getMeta(id){
+ if(known[id]) return {id,title:known[id][0],description:known[id][1]};
+ const fallback={id,title:`Bài ${Number(id)}`,description:"Luyện phân tích và viết bài Maps"};
+ try{
+  const response=await fetch(`./${encodeURIComponent(id)}/index.html`,{cache:"no-store"});
+  if(!response.ok)return fallback;
+  const doc=new DOMParser().parseFromString(await response.text(),"text/html");
+  const explicit=doc.querySelector('meta[name="practice-title"],meta[name="map-title"]')?.content;
+  const heading=doc.querySelector('main h1, .hero h1, h1')?.textContent;
+  const raw=(explicit || heading || doc.title || "").trim().replace(/\s+/g," ");
+  const cleaned=raw.replace(/^Maps?\s*\d+\s*[·:—–-]\s*/i,"").replace(/\s*[|—–]\s*(IELTS|Writing Task 1).*$/i,"").trim();
+  const generic=/^(Maps?|Bài\s*\d+|IELTS Writing Task 1)$/i.test(cleaned);
+  const title=cleaned && !generic ? cleaned.slice(0,100) : fallback.title;
+  const desc=doc.querySelector('meta[name="practice-description"],meta[name="description"]')?.content || fallback.description;
+  return {id,title,description:desc.slice(0,170)};
+ }catch{return fallback;}
+}
+async function load(){
+ status.textContent="Đang tìm bài mới trên GitHub…";
+ try{
+  const ids=await discover();
+  if(!ids.length) throw new Error("Chưa tìm thấy index.html trong các thư mục bài Maps");
+  const items=await Promise.all(ids.map(getMeta));
+  draw(items);
+  status.textContent="Danh sách được cập nhật tự động từ GitHub.";
+  try{localStorage.setItem(CACHE_KEY,JSON.stringify(items));}catch{}
+ }catch(error){
+  let saved=null;
+  try{saved=JSON.parse(localStorage.getItem(CACHE_KEY)||"null");}catch{}
+  draw(Array.isArray(saved)&&saved.length?saved:builtIn);
+  status.textContent="Không lấy được danh sách mới lúc này. Đang hiển thị danh sách đã lưu; nhấn ‘Cập nhật danh sách’ để thử lại.";
+  console.warn("Maps discovery:",error);
+ }
+}
+try{
+ const s=JSON.parse(localStorage.getItem("IELTS_PRACTICE_STUDENT")||"null");
+ if(s?.name) document.getElementById("studentInfo").textContent=s.name+(s.className?" · "+s.className:"");
+}catch{}
+const refresh=document.getElementById("refreshMaps");
+refresh.addEventListener("click",()=>{refresh.disabled=true;load().finally(()=>{refresh.disabled=false;});});
+load();
+</script><script src="../../../Practice/shared/smartcom-ui.js?v=20261203-logicalback01"></script>
+</body></html>

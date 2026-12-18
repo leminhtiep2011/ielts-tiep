@@ -1,0 +1,3536 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+
+<meta charset="UTF-8"><script src="../../../../assets/tiep-core.js?v=1"></script>
+
+<meta
+  name="practice-title"
+  content="Second nature"
+>
+
+<meta
+  name="practice-description"
+  content="Summary Completion + Matching People + Matching Information"
+>
+
+<meta
+  name="practice-questions"
+  content="13"
+>
+
+<meta
+  name="viewport"
+  content="width=device-width,initial-scale=1.0"
+>
+
+<meta
+  http-equiv="Cache-Control"
+  content="no-cache, no-store, must-revalidate"
+>
+
+<title>Reading Passage 2 — 05 | Second nature</title>
+
+
+<style>
+
+:root{
+  --purple:#242151;
+  --purple2:#F14B42;
+  --blue:#F2564E;
+  --ink:#212036;
+  --muted:#75708F;
+  --line:#FDEADD;
+  --bg:#FEF7F2;
+  --good:#168479;
+  --bad:#b83345;
+}
+
+*{
+  box-sizing:border-box;
+}
+
+html,
+body{
+  margin:0;
+  min-height:100%;
+
+  font-family:
+    Inter,
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    Arial,
+    sans-serif;
+
+  color:var(--ink);
+  background:var(--bg);
+}
+
+button,
+input,
+select{
+  font:inherit;
+}
+
+button{
+  cursor:pointer;
+}
+
+
+/* =========================================================
+   HEADER
+========================================================= */
+
+.top{
+  position:sticky;
+  top:0;
+  z-index:30;
+
+  background:
+    linear-gradient(
+      100deg,
+      #1C193E,
+      #242151,
+      #312C6D
+    );
+
+  color:#fff;
+
+  box-shadow:
+    0 8px 22px
+    rgba(36,33,81,.14);
+}
+
+.topin{
+  width:min(
+    1400px,
+    calc(100% - 18px)
+  );
+
+  min-height:62px;
+
+  margin:auto;
+
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+
+  gap:10px;
+}
+
+.left{
+  display:flex;
+  align-items:center;
+
+  gap:9px;
+
+  min-width:0;
+}
+
+.back{
+  color:#fff;
+
+  text-decoration:none;
+
+  border:
+    1px solid rgba(255,255,255,.25);
+
+  padding:
+    7px 10px;
+
+  border-radius:9px;
+
+  font-size:11px;
+
+  font-weight:900;
+
+  white-space:nowrap;
+}
+
+.brand{
+  font-weight:950;
+
+  white-space:nowrap;
+
+  overflow:hidden;
+
+  text-overflow:ellipsis;
+}
+
+.student{
+  font-size:11px;
+
+  font-weight:800;
+
+  background:
+    rgba(255,255,255,.1);
+
+  border:
+    1px solid rgba(255,255,255,.18);
+
+  padding:
+    7px 10px;
+
+  border-radius:999px;
+}
+
+.timer{
+  font-variant-numeric:
+    tabular-nums;
+
+  font-size:19px;
+
+  font-weight:950;
+
+  background:
+    rgba(255,255,255,.13);
+
+  padding:
+    8px 11px;
+
+  border-radius:9px;
+}
+
+
+/* =========================================================
+   PAGE
+========================================================= */
+
+.page{
+  width:min(
+    1400px,
+    calc(100% - 18px)
+  );
+
+  margin:auto;
+
+  padding:
+    18px 0 46px;
+}
+
+.hero{
+  display:flex;
+
+  align-items:end;
+
+  justify-content:space-between;
+
+  gap:18px;
+
+  margin-bottom:13px;
+}
+
+.hero h1{
+  margin:0;
+
+  color:#1F1C45;
+
+  font-size:27px;
+
+  letter-spacing:-.03em;
+}
+
+.hero p{
+  margin:
+    4px 0 0;
+
+  color:var(--muted);
+
+  font-size:11.5px;
+}
+
+.progress-wrap{
+  min-width:245px;
+}
+
+.progress-row{
+  display:flex;
+
+  justify-content:space-between;
+
+  gap:10px;
+
+  color:var(--muted);
+
+  font-size:10.5px;
+
+  font-weight:850;
+
+  margin-bottom:5px;
+}
+
+.progress{
+  height:7px;
+
+  background:#FDEADD;
+
+  border-radius:999px;
+
+  overflow:hidden;
+}
+
+.progress i{
+  display:block;
+
+  width:0;
+
+  height:100%;
+
+  background:
+    linear-gradient(
+      90deg,
+      var(--purple2),
+      var(--blue)
+    );
+
+  transition:
+    width .2s ease;
+}
+
+
+/* =========================================================
+   WORKSPACE
+========================================================= */
+
+.workspace{
+  display:grid;
+
+  grid-template-columns:
+    1fr 1fr;
+
+  min-height:
+    calc(100vh - 190px);
+
+  border:
+    1px solid var(--line);
+
+  border-radius:18px;
+
+  overflow:hidden;
+
+  background:#fff;
+
+  box-shadow:
+    0 8px 24px
+    rgba(32,29,71,.05);
+}
+
+.pane{
+  min-width:0;
+
+  overflow:auto;
+
+  max-height:
+    calc(100vh - 205px);
+
+  scroll-behavior:smooth;
+}
+
+.passage{
+  border-right:
+    1px solid var(--line);
+
+  background:#fff;
+}
+
+.questions{
+  background:#FFFBF9;
+}
+
+.content{
+  padding:
+    20px 23px;
+}
+
+
+/* =========================================================
+   PASSAGE
+========================================================= */
+
+.passage-title{
+  text-align:center;
+
+  margin-bottom:18px;
+}
+
+.passage-title .label{
+  font-size:10px;
+
+  font-weight:950;
+
+  letter-spacing:.09em;
+
+  color:#FA7A43;
+
+  text-transform:uppercase;
+}
+
+.passage-title h2{
+  margin:
+    5px 0;
+
+  color:#1F1C45;
+
+  font-size:21px;
+}
+
+.passage-title p{
+  margin:0;
+
+  color:var(--muted);
+
+  font-size:11px;
+
+  text-align:center;
+
+  line-height:1.5;
+}
+
+.passage-paragraph{
+  position:relative;
+
+  padding:
+    0 0 0 34px;
+
+  margin:
+    0 0 17px;
+
+  font-size:13.4px;
+
+  line-height:1.78;
+
+  text-align:justify;
+
+  border-radius:8px;
+}
+
+.paragraph-letter{
+  position:absolute;
+
+  left:0;
+  top:0;
+
+  width:24px;
+  height:24px;
+
+  border-radius:7px;
+
+  display:grid;
+
+  place-items:center;
+
+  background:#FEF2EA;
+
+  color:#312C6D;
+
+  font-size:10.5px;
+
+  font-weight:950;
+}
+
+
+/* =========================================================
+   EVIDENCE - CHỈ SÁNG ĐÚNG CÂU
+========================================================= */
+
+.evidence-source{
+  border-radius:4px;
+
+  transition:
+    background .28s ease,
+    box-shadow .28s ease,
+    color .28s ease;
+}
+
+.evidence-source.evidence-focus{
+  background:#fff1a8;
+
+  box-shadow:
+    0 0 0 2px rgba(245,190,35,.24),
+    0 2px 9px rgba(245,190,35,.24);
+
+  color:#212036;
+
+  padding:2px 3px;
+
+  margin:-2px -3px;
+
+  animation:
+    evidencePulse .75s ease 2;
+}
+
+@keyframes evidencePulse{
+
+  0%{
+    background:#fff7c9;
+
+    box-shadow:
+      0 0 0 1px rgba(245,190,35,.14);
+  }
+
+  50%{
+    background:#ffe977;
+
+    box-shadow:
+      0 0 0 4px rgba(245,190,35,.23),
+      0 3px 13px rgba(245,190,35,.3);
+  }
+
+  100%{
+    background:#fff1a8;
+
+    box-shadow:
+      0 0 0 2px rgba(245,190,35,.24),
+      0 2px 9px rgba(245,190,35,.24);
+  }
+
+}
+
+
+/* =========================================================
+   QUESTIONS
+========================================================= */
+
+.instructions{
+  margin-bottom:13px;
+}
+
+.instructions h3{
+  margin:
+    0 0 6px;
+
+  color:#1F1C45;
+
+  font-size:17px;
+}
+
+.instructions p{
+  margin:
+    3px 0;
+
+  color:var(--muted);
+
+  font-size:11.5px;
+
+  line-height:1.55;
+}
+
+.rule{
+  display:inline-block;
+
+  padding:
+    7px 10px;
+
+  margin:
+    7px 0 10px;
+
+  border-radius:8px;
+
+  background:#FEF4ED;
+
+  color:#F15148;
+
+  font-size:10.5px;
+
+  font-weight:900;
+}
+
+.question-section{
+  margin-top:24px;
+
+  padding-top:22px;
+
+  border-top:
+    1px solid var(--line);
+}
+
+.heading-list{
+  margin:
+    11px 0 14px;
+
+  padding:
+    12px 14px;
+
+  border:
+    1px solid #FCD5CE;
+
+  border-radius:12px;
+
+  background:#fff;
+}
+
+.heading-list-title{
+  font-size:12px;
+
+  font-weight:950;
+
+  color:#1F1C45;
+
+  margin-bottom:9px;
+}
+
+.heading-grid{
+  display:grid;
+
+  grid-template-columns:
+    1fr 1fr;
+
+  gap:
+    6px 14px;
+}
+
+.heading-item{
+  font-size:10.8px;
+
+  line-height:1.45;
+
+  color:#514D63;
+}
+
+.heading-item b{
+  display:inline-block;
+
+  width:28px;
+
+  color:#F15148;
+}
+
+.question-card{
+  margin:
+    8px 0;
+
+  padding:12px;
+
+  border:
+    1px solid var(--line);
+
+  border-radius:11px;
+
+  background:#fff;
+
+  transition:
+    .15s ease;
+}
+
+.question-card:focus-within{
+  border-color:#FBBCAF;
+
+  box-shadow:
+    0 0 0 3px
+    rgba(241,75,66,.05);
+}
+
+.question-card.correct-card{
+  border-color:#97E1D9;
+
+  background:#f8fffb;
+}
+
+.question-card.wrong-card{
+  border-color:#efbdc4;
+
+  background:#fffafb;
+}
+
+.question-row{
+  display:flex;
+
+  align-items:center;
+
+  gap:9px;
+}
+
+.qno{
+  display:inline-flex;
+
+  align-items:center;
+
+  justify-content:center;
+
+  flex:
+    0 0 30px;
+
+  height:30px;
+
+  border-radius:8px;
+
+  background:#FEF2EA;
+
+  color:#312C6D;
+
+  font-size:10.5px;
+
+  font-weight:950;
+}
+
+.qcopy{
+  flex:1;
+
+  min-width:0;
+
+  font-size:11.7px;
+
+  line-height:1.55;
+
+  color:#373443;
+}
+
+.qcopy b{
+  color:#1F1C45;
+}
+
+.answer-select{
+  width:210px;
+
+  max-width:44%;
+
+  padding:
+    8px 9px;
+
+  border:
+    1px solid #D3D1DB;
+
+  border-radius:8px;
+
+  outline:none;
+
+  background:#fff;
+
+  color:#33313E;
+
+  font-size:10.8px;
+
+  font-weight:800;
+}
+
+.answer-select:focus{
+  border-color:#F25850;
+
+  box-shadow:
+    0 0 0 3px
+    rgba(241,75,66,.08);
+}
+
+.answer-select.correct{
+  border-color:#88DCD4;
+
+  background:#f4fcf7;
+
+  color:#126B62;
+}
+
+.answer-select.wrong{
+  border-color:#efb7bf;
+
+  background:#fff7f8;
+
+  color:#9b2838;
+}
+
+
+
+.inline-answer{
+  display:inline-block;
+  width:118px;
+  max-width:34vw;
+  margin:0 5px;
+  padding:4px 7px 3px;
+  border:0;
+  border-bottom:2px solid #F25F58;
+  border-radius:5px 5px 2px 2px;
+  outline:none;
+  background:#FFFBF8;
+  color:#1F1C45;
+  font-size:11.5px;
+  font-weight:850;
+  vertical-align:baseline;
+  text-align:center;
+  transition:.15s ease;
+}
+
+.inline-answer:focus{
+  background:#FEF6F0;
+  border-bottom-color:#312C6D;
+  box-shadow:0 3px 0 rgba(241,75,66,.07);
+}
+
+.inline-answer.correct{
+  border-bottom-color:#168479;
+  background:#F1FBFA;
+  color:#126B62;
+}
+
+.inline-answer.wrong{
+  border-bottom-color:#b83345;
+  background:#fff5f6;
+  color:#9b2838;
+}
+
+@media(max-width:620px){
+  .inline-answer{
+    width:102px;
+    max-width:42vw;
+  }
+}
+
+
+/* =========================================================
+   REVIEW
+========================================================= */
+
+.review-list{
+  margin-top:14px;
+}
+
+.inline-review{
+  margin-top:10px;
+
+  padding:12px;
+
+  border:
+    1px solid #f0d0d5;
+
+  border-left:
+    4px solid var(--bad);
+
+  border-radius:9px;
+
+  background:#fffafb;
+
+  font-size:11px;
+
+  line-height:1.55;
+}
+
+.review-title{
+  font-weight:950;
+
+  color:#1F1C45;
+
+  margin-bottom:7px;
+}
+
+.review-row{
+  display:grid;
+
+  grid-template-columns:
+    105px 1fr;
+
+  gap:
+    5px 8px;
+
+  margin:
+    4px 0;
+}
+
+.review-label{
+  color:var(--muted);
+
+  font-weight:800;
+}
+
+.review-user{
+  color:var(--bad);
+
+  font-weight:900;
+}
+
+.review-correct{
+  color:var(--good);
+
+  font-weight:900;
+}
+
+.compare-box{
+  margin-top:12px;
+
+  padding:13px;
+
+  background:#FFFAF7;
+
+  border:
+    1px solid #FDEADD;
+
+  border-radius:10px;
+}
+
+.compare-heading{
+  color:#242151;
+
+  font-weight:950;
+
+  margin-bottom:10px;
+}
+
+.compare-item{
+  margin-top:10px;
+}
+
+.compare-label{
+  margin-bottom:4px;
+
+  color:#75708F;
+
+  font-size:9.5px;
+
+  font-weight:950;
+
+  text-transform:uppercase;
+
+  letter-spacing:.04em;
+}
+
+.compare-text,
+.compare-analysis{
+  padding:
+    9px 10px;
+
+  background:#fff;
+
+  border:
+    1px solid #FDEADD;
+
+  border-radius:7px;
+
+  line-height:1.6;
+}
+
+.passage-evidence{
+  position:relative;
+
+  padding:
+    10px 35px 10px 10px;
+
+  background:#FEF5EF;
+
+  border:
+    1px solid #FDEADD;
+
+  border-left:
+    3px solid #F25E56;
+
+  border-radius:7px;
+
+  color:#312C6D;
+
+  font-style:italic;
+
+  line-height:1.6;
+
+  cursor:pointer;
+
+  transition:
+    .15s ease;
+}
+
+.passage-evidence:hover{
+  background:#FEF0E6;
+
+  transform:
+    translateY(-1px);
+}
+
+.passage-evidence::after{
+  content:"↗";
+
+  position:absolute;
+
+  right:12px;
+
+  top:50%;
+
+  transform:
+    translateY(-50%);
+
+  font-size:16px;
+
+  font-style:normal;
+
+  font-weight:950;
+
+  color:#F15249;
+}
+
+.evidence-help{
+  margin-top:5px;
+
+  color:#7F7B92;
+
+  font-size:9.5px;
+
+  font-style:normal;
+}
+
+.conclusion{
+  margin-top:10px;
+
+  padding:
+    9px 10px;
+
+  border:
+    1px solid #bde5ce;
+
+  background:#f2fff8;
+
+  border-radius:7px;
+
+  color:#126B62;
+
+  font-weight:900;
+}
+
+
+/* =========================================================
+   HIGHLIGHT / NOTE
+========================================================= */
+
+mark.user-highlight{
+  background:#fff29a;
+
+  color:inherit;
+
+  border-radius:3px;
+
+  cursor:pointer;
+}
+
+.note-anchor{
+  background:#ffe6a6;
+
+  border-bottom:
+    2px dotted #e28b19;
+
+  border-radius:2px;
+
+  cursor:pointer;
+}
+
+.selection-menu{
+  position:fixed;
+
+  z-index:90;
+
+  display:none;
+
+  gap:5px;
+
+  padding:6px;
+
+  background:#1F1C45;
+
+  border-radius:10px;
+
+  box-shadow:
+    0 12px 30px
+    rgba(26,24,59,.22);
+}
+
+.selection-menu.show{
+  display:flex;
+}
+
+.selection-menu button{
+  border:0;
+
+  background:#fff;
+
+  color:#2C285E;
+
+  border-radius:7px;
+
+  padding:
+    7px 9px;
+
+  font-size:10.5px;
+
+  font-weight:900;
+
+  white-space:nowrap;
+}
+
+.selection-menu button.danger{
+  color:#a31e31;
+
+  background:#fff1f3;
+}
+
+
+/* =========================================================
+   BOTTOM
+========================================================= */
+
+.bottom{
+  position:sticky;
+
+  bottom:0;
+
+  z-index:20;
+
+  width:min(
+    1400px,
+    calc(100% - 18px)
+  );
+
+  margin:auto;
+
+  padding:
+    9px 0 6px;
+
+  background:
+    linear-gradient(
+      to top,
+      var(--bg) 75%,
+      rgba(254,247,242,.88)
+    );
+
+  display:flex;
+
+  align-items:center;
+
+  gap:10px;
+}
+
+.nav{
+  display:flex;
+
+  gap:5px;
+
+  flex:1;
+
+  overflow-x:auto;
+
+  padding-bottom:2px;
+}
+
+.nav button{
+  flex:
+    0 0 31px;
+
+  width:31px;
+
+  height:31px;
+
+  border:
+    1px solid var(--line);
+
+  background:#fff;
+
+  border-radius:7px;
+
+  font-size:9.5px;
+
+  font-weight:900;
+}
+
+.nav button.answered{
+  background:#FEF1E8;
+
+  border-color:#FCD0C7;
+}
+
+.nav button.correct{
+  background:#dff0e7;
+
+  border-color:#88DCD4;
+}
+
+.nav button.wrong{
+  background:#f4ddd8;
+
+  border-color:#f0b5bd;
+}
+
+.submit,
+.btn{
+  border:0;
+
+  background:
+    linear-gradient(
+      100deg,
+      var(--purple),
+      var(--purple2)
+    );
+
+  color:#fff;
+
+  border-radius:9px;
+
+  padding:
+    10px 15px;
+
+  font-weight:900;
+}
+
+
+/* =========================================================
+   OVERLAYS
+========================================================= */
+
+.overlay,
+.start{
+  position:fixed;
+
+  inset:0;
+
+  z-index:100;
+
+  background:
+    rgba(15,13,33,.62);
+
+  display:grid;
+
+  place-items:center;
+
+  padding:18px;
+}
+
+.start{
+  z-index:120;
+}
+
+.hidden{
+  display:none;
+}
+
+.result,
+.start-card{
+  width:min(
+    590px,
+    100%
+  );
+
+  max-height:88vh;
+
+  overflow:auto;
+
+  background:#fff;
+
+  border-radius:18px;
+
+  padding:22px;
+
+  box-shadow:
+    0 24px 70px
+    rgba(20,18,45,.28);
+}
+
+.start-card{
+  width:min(
+    460px,
+    100%
+  );
+}
+
+.score{
+  font-size:38px;
+
+  font-weight:950;
+
+  color:#1F1C45;
+
+  margin:
+    7px 0;
+}
+
+.field{
+  margin:
+    9px 0;
+}
+
+.field label{
+  display:block;
+
+  margin-bottom:5px;
+
+  font-size:10.5px;
+
+  font-weight:900;
+}
+
+.field input{
+  width:100%;
+
+  padding:10px;
+
+  border:
+    1px solid #D9D7E0;
+
+  border-radius:9px;
+}
+
+.start-card .btn{
+  width:100%;
+
+  margin-top:10px;
+}
+
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media(max-width:900px){
+
+  .workspace{
+    grid-template-columns:
+      1fr;
+  }
+
+  .passage{
+    border-right:0;
+
+    border-bottom:
+      1px solid var(--line);
+  }
+
+  .pane{
+    max-height:none;
+  }
+
+  .hero{
+    flex-direction:column;
+
+    align-items:stretch;
+  }
+
+  .progress-wrap{
+    min-width:0;
+  }
+
+  .heading-grid{
+    grid-template-columns:
+      1fr;
+  }
+
+  .question-row{
+    align-items:flex-start;
+
+    flex-wrap:wrap;
+  }
+
+  .answer-select{
+    width:100%;
+
+    max-width:none;
+
+    margin-left:39px;
+  }
+
+}
+
+
+@media(max-width:620px){
+
+  .student{
+    display:none;
+  }
+
+  .brand{
+    font-size:12px;
+  }
+
+  .content{
+    padding:16px;
+  }
+
+  .passage-paragraph{
+    font-size:12.8px;
+  }
+
+  .bottom{
+    align-items:flex-end;
+  }
+
+}
+
+</style>
+
+<link rel="stylesheet" href="../../reading-blue-ui.css?v=20261204-p2-01"><style>html body.sc-reading-blue .questions .instructions{background:#FEF3EB!important;border:1px solid #FDEADD!important;border-radius:12px!important;padding:13px 15px!important;color:#312C6D!important}html body.sc-reading-blue .questions .instructions h3{color:#312C6D!important;font-size:18px!important}html body.sc-reading-blue .questions .heading-list{padding:17px!important;border-radius:15px!important}html body.sc-reading-blue .questions .heading-item{font-size:14px!important;line-height:1.6!important}html body.sc-reading-blue .questions .question-card{padding:13px 15px!important}html body.sc-reading-blue .questions .qcopy{font-size:14px!important;line-height:1.8!important}</style></head>
+
+
+<body class="sc-reading-blue">
+
+
+<!-- =========================================================
+     START SCREEN
+========================================================= -->
+
+<div
+  id="start"
+  class="start"
+>
+
+  <div class="start-card">
+
+    <div
+      style="
+        font-size:10px;
+        font-weight:950;
+        color:#FA7A43;
+        letter-spacing:.08em
+      "
+    >
+      READING PRACTICE
+    </div>
+
+
+    <h2>
+      Second nature
+    </h2>
+
+
+    <p
+      style="
+        font-size:11.5px;
+        color:#75708F
+      "
+    >
+      Summary Completion + Matching People + Matching Information · Questions 14–26
+    </p>
+
+
+    <div class="field">
+
+      <label>
+        Họ và tên
+      </label>
+
+      <input
+        id="studentName"
+        placeholder="Nguyễn Văn A"
+      >
+
+    </div>
+
+
+    <div class="field">
+
+      <label>
+        Lớp
+      </label>
+
+      <input
+        id="studentClass"
+        placeholder="11A1"
+      >
+
+    </div>
+
+
+    <button
+      class="btn"
+      onclick="startPractice()"
+    >
+      Bắt đầu luyện
+    </button>
+
+
+    <div
+      id="startError"
+      style="
+        font-size:10px;
+        color:#b83345;
+        margin-top:7px
+      "
+    ></div>
+
+  </div>
+
+</div>
+
+
+<!-- =========================================================
+     HEADER
+========================================================= -->
+
+<header class="top">
+
+  <div class="topin">
+
+    <div class="left">
+
+      <a
+        class="back"
+        href="../"
+      >
+        ← Reading Passage 2
+      </a>
+
+
+      <div class="brand">
+        📖 Reading Passage 2 — 05
+      </div>
+
+    </div>
+
+
+    <div
+      id="studentInfo"
+      class="student"
+    ></div>
+
+
+    <div
+      id="timer"
+      class="timer"
+    >
+      00:00
+    </div>
+
+  </div>
+
+</header>
+
+
+<!-- =========================================================
+     MAIN
+========================================================= -->
+
+<main class="page">
+
+
+  <!-- HERO -->
+
+  <section class="hero">
+
+    <div>
+
+      <h1>
+        Second nature
+      </h1>
+
+      <p>
+        Summary Completion + Matching People + Matching Information · Questions 14–26
+      </p>
+
+    </div>
+
+
+    <div class="progress-wrap">
+
+      <div class="progress-row">
+
+        <span>
+          Tiến độ
+        </span>
+
+        <span id="progressText">
+          0/13 câu đã trả lời
+        </span>
+
+      </div>
+
+
+      <div class="progress">
+        <i id="progressBar"></i>
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- =====================================================
+       WORKSPACE
+  ====================================================== -->
+
+  <section class="workspace">
+
+
+    <!-- ===================================================
+         PASSAGE
+    ==================================================== -->
+
+    <div class="pane passage">
+
+      <div
+        id="passageRoot"
+        class="content"
+      ><div class="passage-title"><div class="label">Reading Passage 2</div><h2>SECOND NATURE</h2><p><em>Your personality isn't necessarily set in stone. With a little experimentation, people can reshape their temperaments and inject passion, optimism, joy and courage into their lives.</em></p><p style="margin-top:6px">You should spend about 20 minutes on Questions 14–26.</p></div><div class="passage-paragraph"><span class="paragraph-letter">A</span>Psychologists have long held that a person's character <span class="evidence-source" data-evidence="14 15">cannot undergo a transformation in any meaningful way and that the key traits of personality are determined at a very young age</span>. However, researchers have begun looking more closely at ways we can change. Positive psychologists have identified 24 qualities we admire, such as loyalty and kindness, and are studying them to find out why they come so naturally to some people. What they're discovering is that many of these qualities amount to habitual behaviour that determines the way we respond to the world. The good news is that all this can be learned. Some qualities are less challenging to develop than others, <span class="evidence-source" data-evidence="16">optimism being one of them</span>. However, developing qualities requires <span class="evidence-source" data-evidence="17">mastering a range of skills</span> which are diverse and sometimes surprising. For example, to bring more joy and passion into your life, you must be open to <span class="evidence-source" data-evidence="18">experiencing negative emotions</span>. Cultivating such qualities will help you realise your full potential.</div>
+<div class="passage-paragraph"><span class="paragraph-letter">B</span>'The evidence is good that most personality traits can be altered,' says Christopher Peterson, professor of psychology at the University of Michigan, who cites himself as an example. <span class="evidence-source" data-evidence="22">Inherently introverted, he realised early on that as an academic, his reticence would prove disastrous in the lecture hall. So he learned to be more outgoing and to entertain his classes.</span> 'Now my extroverted behaviour is spontaneous,' he says.</div>
+<div class="passage-paragraph"><span class="paragraph-letter">C</span>David Fajgenbaum had to make a similar transition. He was preparing for university, when <span class="evidence-source" data-evidence="24">he had an accident that put an end to his sports career</span>. On campus, he quickly found that beyond ordinary counselling, the university had no services for students who were undergoing physical rehabilitation and suffering from depression like him. He therefore launched a support group to help others in similar situations. He took action despite his own pain - a typical response of an optimist.</div>
+<div class="passage-paragraph"><span class="paragraph-letter">D</span>Suzanne Segerstrom, professor of psychology at the University of Kentucky, believes that the key to increasing optimism is through cultivating optimistic behaviour, rather than positive thinking. She recommends you train yourself to <span class="evidence-source" data-evidence="20">pay attention to good fortune by writing down three positive things that come about each day</span>. This will help you convince yourself that favourable outcomes actually happen all the time, making it easier to begin taking action.</div>
+<div class="passage-paragraph"><span class="paragraph-letter">E</span>You can recognise a person who is passionate about a pursuit by the way they are so strongly involved in it. Tanya Streeter's passion is freediving - the sport of plunging deep into the water without tanks or other breathing equipment. Beginning in 1998, she set nine world records and can hold her breath for six minutes. The physical stamina required for this sport is intense but the psychological demands are even more overwhelming. <span class="evidence-source" data-evidence="23">Streeter learned to untangle her fears from her judgment of what her body and mind could do</span>. 'In my career as a competitive freediver, there was a limit to what I could do - but it wasn't anywhere near what I thought it was,' she says.</div>
+<div class="passage-paragraph"><span class="paragraph-letter">F</span>Finding a pursuit that excites you can improve anyone's life. The secret about consuming passions, though, according to psychologist Paul Silvia of the University of North Carolina, is that 'they require discipline, hard work and ability, which is why they are so rewarding.' Psychologist Todd Kashdan has this advice for those people taking up a new passion: '<span class="evidence-source" data-evidence="19">As a newcomer, you also have to tolerate and laugh at your own ignorance</span>. You must be willing to accept the negative feelings that come your way,' he says.</div>
+<div class="passage-paragraph"><span class="paragraph-letter">G</span>In 2004, physician-scientist Mauro Zappaterra began his PhD research at Harvard Medical School. Unfortunately, he was miserable as <span class="evidence-source" data-evidence="25">his research wasn't compatible with his curiosity about healing</span>. He finally took a break and during eight months in Santa Fe, Zappaterra learned about alternative healing techniques not taught at Harvard. When he got back, <span class="evidence-source" data-evidence="25">he switched labs to study how cerebrospinal fluid nourishes the developing nervous system</span>. He also vowed to look for the joy in everything, including failure, as this could help him learn about his research and himself. One thing that can hold joy back is a person's concentration on avoiding failure rather than their looking forward to doing something well. 'Focusing on being safe might get in the way of your reaching your goals,' explains Kashdan. For example, are you hoping to get through a business lunch without embarrassing yourself, or are you thinking about how fascinating the conversation might be?</div>
+<div class="passage-paragraph"><span class="paragraph-letter">H</span>Usually, we think of courage in physical terms but ordinary life demands something else. For marketing executive Kenneth Pedeleose, it meant speaking out against something he thought was ethically wrong. The new manager was intimidating staff so <span class="evidence-source" data-evidence="26">Pedeleose carefully recorded each instance of bullying and eventually took the evidence to a senior director, knowing his own job security would be threatened</span>. Eventually the manager was the one to go. According to Cynthia Pury, a psychologist at Clemson University, Pedeleose's story proves the point that <span class="evidence-source" data-evidence="21">courage is not motivated by fearlessness, but by moral obligation. Pury also believes that people can acquire courage</span>. Many of her students said that faced with a risky situation, they first tried to calm themselves down, then looked for a way to mitigate the danger, just as Pedeleose did by documenting his allegations. Over the long term, picking up a new character trait may help you move toward being the person you want to be. And in the short term, the effort itself could be surprisingly rewarding, a kind of internal adventure.</div>
+</div>
+
+    </div>
+
+
+    <!-- ===================================================
+         QUESTIONS
+    ==================================================== -->
+
+    <div class="pane questions">
+
+      <div
+        id="questionsRoot"
+        class="content"
+      ><section class="question-section"><div class="instructions"><h3>Questions 14–18</h3><p>Complete the summary below.</p><p>Choose <b>NO MORE THAN TWO WORDS</b> from the passage for each answer.</p><div class="rule">SUMMARY COMPLETION</div></div><div class="heading-list"><div class="heading-list-title">Personality and positive psychology</div><p class="summary-text">Psychologists have traditionally believed that a personality <span class="qno">14</span><input id="a14" class="inline-answer" aria-label="Answer 14" autocomplete="off" oninput="saveAnswer(14,this.value)"> was impossible and that by a <span class="qno">15</span><input id="a15" class="inline-answer" aria-label="Answer 15" autocomplete="off" oninput="saveAnswer(15,this.value)"> a person’s character tends to be fixed. This is not true according to positive psychologists, who say that our personal qualities can be seen as habitual behaviour. One of the easiest qualities to acquire is <span class="qno">16</span><input id="a16" class="inline-answer" aria-label="Answer 16" autocomplete="off" oninput="saveAnswer(16,this.value)">. However, regardless of the quality, it is necessary to learn a wide variety of different <span class="qno">17</span><input id="a17" class="inline-answer" aria-label="Answer 17" autocomplete="off" oninput="saveAnswer(17,this.value)"> in order for a new quality to develop; for example, a person must understand and feel some <span class="qno">18</span><input id="a18" class="inline-answer" aria-label="Answer 18" autocomplete="off" oninput="saveAnswer(18,this.value)"> in order to increase their happiness.</p></div><div class="question-card" id="q14" hidden></div><div class="question-card" id="q15" hidden></div><div class="question-card" id="q16" hidden></div><div class="question-card" id="q17" hidden></div><div class="question-card" id="q18" hidden></div></section>
+<section class="question-section"><div class="instructions"><h3>Questions 19–22</h3><p>Look at the statements and the list of people below.</p><p>Match each statement with the correct person, <b>A–G</b>.</p><div class="rule">MATCHING PEOPLE</div></div><div class="heading-list"><div class="heading-list-title">List of People</div><div class="heading-grid"><div class="heading-item"><b>A</b> Christopher Peterson</div><div class="heading-item"><b>B</b> David Fajgenbaum</div><div class="heading-item"><b>C</b> Suzanne Segerstrom</div><div class="heading-item"><b>D</b> Tanya Streeter</div><div class="heading-item"><b>E</b> Todd Kashdan</div><div class="heading-item"><b>F</b> Kenneth Pedeleose</div><div class="heading-item"><b>G</b> Cynthia Pury</div></div></div><div class="question-card" id="q19"><div class="question-row"><span class="qno">19</span><div class="qcopy">People must accept that they do not know much when first trying something new.</div><select id="a19" class="answer-select" aria-label="Answer 19" onchange="saveAnswer(19,this.value)"></select></div></div><div class="question-card" id="q20"><div class="question-row"><span class="qno">20</span><div class="qcopy">It is important for people to actively notice when good things happen.</div><select id="a20" class="answer-select" aria-label="Answer 20" onchange="saveAnswer(20,this.value)"></select></div></div><div class="question-card" id="q21"><div class="question-row"><span class="qno">21</span><div class="qcopy">Courage can be learned once its origins in a sense of responsibility are understood.</div><select id="a21" class="answer-select" aria-label="Answer 21" onchange="saveAnswer(21,this.value)"></select></div></div><div class="question-card" id="q22"><div class="question-row"><span class="qno">22</span><div class="qcopy">It is possible to overcome shyness when faced with the need to speak in public.</div><select id="a22" class="answer-select" aria-label="Answer 22" onchange="saveAnswer(22,this.value)"></select></div></div></section>
+<section class="question-section"><div class="instructions"><h3>Questions 23–26</h3><p>Reading Passage 2 has eight sections, <b>A–H</b>.</p><p>Which section contains the following information?</p><p>Write the correct letter, <b>A–H</b>.</p><div class="rule">MATCHING INFORMATION</div></div><div class="question-card" id="q23"><div class="question-row"><span class="qno">23</span><div class="qcopy">a mention of how rational thinking enabled someone to achieve physical goals</div><select id="a23" class="answer-select" aria-label="Answer 23" onchange="saveAnswer(23,this.value)"></select></div></div><div class="question-card" id="q24"><div class="question-row"><span class="qno">24</span><div class="qcopy">an account of how someone overcame a sad experience</div><select id="a24" class="answer-select" aria-label="Answer 24" onchange="saveAnswer(24,this.value)"></select></div></div><div class="question-card" id="q25"><div class="question-row"><span class="qno">25</span><div class="qcopy">a description of how someone decided to rethink their academic career path</div><select id="a25" class="answer-select" aria-label="Answer 25" onchange="saveAnswer(25,this.value)"></select></div></div><div class="question-card" id="q26"><div class="question-row"><span class="qno">26</span><div class="qcopy">an example of how someone risked his career out of a sense of duty</div><select id="a26" class="answer-select" aria-label="Answer 26" onchange="saveAnswer(26,this.value)"></select></div></div></section>
+<div id="reviewList" class="review-list"></div>
+</div>
+
+    </div>
+
+  </section>
+
+</main>
+
+
+<!-- =========================================================
+     BOTTOM NAV
+========================================================= -->
+
+<div class="bottom">
+
+  <div
+    id="nav"
+    class="nav"
+  ></div>
+
+
+  <button
+    class="submit"
+    onclick="submitPractice()"
+  >
+    Nộp bài
+  </button>
+
+</div>
+
+
+<!-- =========================================================
+     HIGHLIGHT MENU
+========================================================= -->
+
+<div
+  id="selectionMenu"
+  class="selection-menu"
+>
+
+  <button
+    id="menuHighlight"
+    type="button"
+  >
+    🖍 Highlight
+  </button>
+
+
+  <button
+    id="menuNote"
+    type="button"
+  >
+    📝 Take note
+  </button>
+
+</div>
+
+
+<!-- =========================================================
+     RESULT
+========================================================= -->
+
+<div
+  id="resultOverlay"
+  class="overlay hidden"
+>
+
+  <div class="result">
+
+    <div
+      style="
+        font-size:10px;
+        font-weight:950;
+        color:#FA7A43;
+        letter-spacing:.08em
+      "
+    >
+      KẾT QUẢ LUYỆN TẬP
+    </div>
+
+
+    <div
+      id="resultStudent"
+      style="
+        margin-top:5px;
+        font-size:12px;
+        color:#75708F
+      "
+    ></div>
+
+
+    <div
+      id="resultScore"
+      class="score"
+    >
+      0 / 13
+    </div>
+
+
+    <div id="resultPercent"></div>
+
+
+    <p
+      style="
+        font-size:11px;
+        color:#75708F
+      "
+    >
+      Các câu sai được giải thích bên dưới phần câu hỏi.
+    </p>
+
+
+    <button
+      class="btn"
+      onclick="closeResult()"
+    >
+      Xem lại bài
+    </button>
+
+  </div>
+
+</div>
+
+
+<script>
+
+/* =========================================================
+   CONFIG
+========================================================= */
+
+const RESULT_ENDPOINT = '';
+const ATTEMPT_KEY = 'PRACTICE_READINGPASSAGE2_05_SECOND_NATURE_V1';
+const QUESTION_NUMBERS = [14,15,16,17,18,19,20,21,22,23,24,25,26];
+const PARA_NUMBERS = [19,20,21,22,23,24,25,26];
+const TFNG_NUMBERS = [];
+const MCQ_NUMBERS = [];
+const PARA_OPTIONS = ['A','B','C','D','E','F','G','H'];
+const PEOPLE_OPTIONS = ['A','B','C','D','E','F','G'];
+const TFNG_OPTIONS = [];
+const MCQ_OPTIONS = [];
+const KEYS = {14:['transformation','change'],15:['young age'],16:['optimism'],17:['skills','techniques'],18:['negative emotions','feelings'],19:['E'],20:['C'],21:['G'],22:['A'],23:['E'],24:['C'],25:['G'],26:['H']};
+const DISPLAY_KEY = {14:'transformation / change',15:'young age',16:'optimism',17:'skills / techniques',18:'negative emotions / feelings',19:'E',20:'C',21:'G',22:'A',23:'E',24:'C',25:'G',26:'H'};
+const QUESTION_TEXT = {"14": "personality ... was impossible", "15": "by a ... a person’s character tends to be fixed", "16": "one of the easiest qualities to acquire", "17": "different ...", "18": "understand and feel some ...", "19": "People must accept that they do not know much when first trying something new.", "20": "It is important for people to actively notice when good things happen.", "21": "Courage can be learned once its origins in a sense of responsibility are understood.", "22": "It is possible to overcome shyness when faced with the need to speak in public.", "23": "a mention of how rational thinking enabled someone to achieve physical goals", "24": "an account of how someone overcame a sad experience", "25": "a description of how someone decided to rethink their academic career path", "26": "an example of how someone risked his career out of a sense of duty"};
+const EVIDENCE = {"14": "cannot undergo a transformation in any meaningful way", "15": "the key traits of personality are determined at a very young age", "16": "optimism being one of them", "17": "mastering a range of skills", "18": "experiencing negative emotions", "19": "As a newcomer, you also have to tolerate and laugh at your own ignorance.", "20": "pay attention to good fortune by writing down three positive things that come about each day.", "21": "courage is not motivated by fearlessness, but by moral obligation. Pury also believes that people can acquire courage.", "22": "Inherently introverted ... he learned to be more outgoing and to entertain his classes.", "23": "Streeter learned to untangle her fears from her judgment of what her body and mind could do.", "24": "he had an accident that put an end to his sports career ... he therefore launched a support group.", "25": "his research was not compatible with his curiosity about healing ... he switched labs.", "26": "Pedeleose carefully recorded each instance of bullying and ... took the evidence to a senior director, knowing his own job security would be threatened."};
+const ANALYSIS = {"14": "Đoạn A cho biết quan niệm cũ cho rằng tính cách không thể trải qua một sự thay đổi đáng kể. transformation hoặc change đều phù hợp với từ ngữ trong passage.", "15": "Đoạn A: đặc điểm tính cách được quyết định ở very young age, nên điền young age.", "16": "Đoạn A trực tiếp nêu optimism là một trong những phẩm chất dễ phát triển hơn.", "17": "Đoạn A mô tả việc phát triển phẩm chất đòi hỏi mastering a range of skills.", "18": "Đoạn A nhấn mạnh cần cởi mở với negative emotions để có thêm niềm vui.", "19": "Đoạn F, Todd Kashdan khuyên người mới phải chấp nhận và có thể cười về sự thiếu hiểu biết ban đầu của mình. → E.", "20": "Đoạn D, Suzanne Segerstrom khuyên chủ động chú ý đến vận may và ghi lại ba điều tích cực mỗi ngày. → C.", "21": "Đoạn H, Cynthia Pury giải thích lòng can đảm đến từ nghĩa vụ đạo đức và có thể được học. → G.", "22": "Đoạn B, Christopher Peterson vốn hướng nội nhưng luyện tập để giảng dạy cởi mở hơn. → A.", "23": "Đoạn E nói Tanya Streeter học cách tách nỗi sợ khỏi nhận định về năng lực thể chất và tinh thần, từ đó đạt thành tích lặn. → E.", "24": "Đoạn C kể David Fajgenbaum gặp tai nạn, trầm cảm và thành lập nhóm hỗ trợ. → C.", "25": "Đoạn G kể Mauro Zappaterra thay đổi hướng nghiên cứu và chuyển phòng thí nghiệm. → G.", "26": "Đoạn H kể Kenneth Pedeleose báo cáo việc bắt nạt, dù biết công việc của mình bị đe dọa. → H."};
+
+/* =========================================================
+   STATE
+========================================================= */
+
+let startedAt = 0;
+
+let submitted = false;
+
+let savedSelection = null;
+
+let savedZone = null;
+
+let menuMode =
+  'selection';
+
+let menuTarget = null;
+
+let menuZone = null;
+
+
+/* =========================================================
+   ANSWER HELPERS
+========================================================= */
+
+function normalize(value){
+
+  return String(
+    value || ''
+  )
+  .trim()
+  .toLowerCase()
+  .replace(
+    /[’']/g,
+    "'"
+  )
+  .replace(
+    /\s+/g,
+    ' '
+  );
+
+}
+
+
+function isCorrect(
+  number,
+  value
+){
+
+  const answer =
+    normalize(value);
+
+
+  return KEYS[number]
+    .some(
+      key =>
+        normalize(key)
+        ===
+        answer
+    );
+
+}
+
+
+/* =========================================================
+   BUILD CONTROLS
+========================================================= */
+
+function buildControls(){
+  for(const n of QUESTION_NUMBERS){
+    if(n>=19){
+      const el=document.getElementById('a'+n);
+      if(!el) continue;
+      const choices=n<=22?PEOPLE_OPTIONS:PARA_OPTIONS;
+      el.innerHTML='<option value="">Chọn đáp án</option>'+choices.map(c=>`<option value="${c}">${c}</option>`).join('');
+    }
+  }
+  const nav=document.getElementById('nav');
+  nav.innerHTML=QUESTION_NUMBERS.map(n=>`<button id="nav${n}" onclick="goQ(${n})" type="button">${n}</button>`).join('');
+}
+
+function readStudent(){
+
+  try{
+
+    return JSON.parse(
+      localStorage.getItem(
+        'IELTS_PRACTICE_STUDENT'
+      )
+      ||
+      'null'
+    );
+
+  }
+  catch(e){
+
+    return null;
+
+  }
+
+}
+
+
+function prefill(){
+
+  const student =
+    readStudent();
+
+
+  if(student){
+
+    document
+      .getElementById(
+        'studentName'
+      )
+      .value =
+      student.name || '';
+
+
+    document
+      .getElementById(
+        'studentClass'
+      )
+      .value =
+      student.className || '';
+
+  }
+
+}
+
+
+function startPractice(){
+
+  const name =
+    document
+      .getElementById(
+        'studentName'
+      )
+      .value
+      .trim();
+
+
+  const className =
+    document
+      .getElementById(
+        'studentClass'
+      )
+      .value
+      .trim();
+
+
+  if(
+    !name
+    ||
+    !className
+  ){
+
+    document
+      .getElementById(
+        'startError'
+      )
+      .textContent =
+      'Vui lòng nhập đầy đủ Họ tên và Lớp.';
+
+
+    return;
+
+  }
+
+
+  localStorage.setItem(
+
+    'IELTS_PRACTICE_STUDENT',
+
+    JSON.stringify({
+      name,
+      className
+    })
+
+  );
+
+
+  document
+    .getElementById(
+      'studentInfo'
+    )
+    .textContent =
+    `${name} · ${className}`;
+
+
+  document
+    .getElementById(
+      'start'
+    )
+    .classList
+    .add(
+      'hidden'
+    );
+
+
+  startedAt =
+    Date.now();
+
+
+  restoreMarkup();
+
+  buildControls();
+
+  restoreAnswers();
+
+  updateProgress();
+
+}
+
+
+/* =========================================================
+   TIMER
+========================================================= */
+
+function fmt(sec){
+
+  sec =
+    Math.max(
+      0,
+      Math.floor(sec)
+    );
+
+
+  const hours =
+    Math.floor(
+      sec / 3600
+    );
+
+
+  const minutes =
+    Math.floor(
+      (
+        sec % 3600
+      )
+      /
+      60
+    );
+
+
+  const seconds =
+    sec % 60;
+
+
+  return hours
+
+    ?
+
+    `${
+      String(hours)
+      .padStart(
+        2,
+        '0'
+      )
+    }:${
+      String(minutes)
+      .padStart(
+        2,
+        '0'
+      )
+    }:${
+      String(seconds)
+      .padStart(
+        2,
+        '0'
+      )
+    }`
+
+    :
+
+    `${
+      String(minutes)
+      .padStart(
+        2,
+        '0'
+      )
+    }:${
+      String(seconds)
+      .padStart(
+        2,
+        '0'
+      )
+    }`;
+
+}
+
+
+setInterval(
+  () => {
+
+    if(startedAt&&!submitted){
+
+      document
+        .getElementById(
+          'timer'
+        )
+        .textContent =
+
+        fmt(
+          (
+            Date.now()
+            -
+            startedAt
+          )
+          /
+          1000
+        );
+
+    }
+
+  },
+
+  500
+);
+
+
+/* =========================================================
+   ANSWERS
+========================================================= */
+
+function saveAnswer(
+  number,
+  value
+){
+
+  if(submitted){
+    return;
+  }
+
+
+  localStorage.setItem(
+
+    `${ATTEMPT_KEY}_q${number}`,
+
+    value
+
+  );
+
+
+  navState(number);
+
+  updateProgress();
+
+}
+
+
+function getAnswer(number){
+
+  return localStorage.getItem(
+    `${ATTEMPT_KEY}_q${number}`
+  )
+  ||
+  '';
+
+}
+
+
+function restoreAnswers(){
+
+  QUESTION_NUMBERS
+    .forEach(
+      number => {
+
+        const value =
+          getAnswer(number);
+
+
+        const input =
+          document.getElementById(
+            'a' + number
+          );
+
+
+        if(input){
+
+          input.value =
+            value;
+
+        }
+
+
+        navState(number);
+
+      }
+    );
+
+}
+
+
+function navState(number){
+
+  const button =
+    document.getElementById(
+      'nav' + number
+    );
+
+
+  if(button){
+
+    button
+      .classList
+      .toggle(
+        'answered',
+        !!normalize(
+          getAnswer(number)
+        )
+      );
+
+  }
+
+}
+
+
+function updateProgress(){
+
+  const answered =
+
+    QUESTION_NUMBERS
+      .filter(
+        number =>
+          normalize(
+            getAnswer(number)
+          )
+      )
+      .length;
+
+
+  document
+    .getElementById(
+      'progressText'
+    )
+    .textContent =
+    `${answered}/13 câu đã trả lời`;
+
+
+  document
+    .getElementById(
+      'progressBar'
+    )
+    .style
+    .width =
+    (
+      answered
+      /
+      13
+      *
+      100
+    )
+    +
+    '%';
+
+}
+
+
+function goQ(number){
+
+  const target =
+    number <= 18 ? document.getElementById('a' + number) : document.getElementById('q' + number);
+
+
+  if(!target){
+    return;
+  }
+
+
+  target.scrollIntoView({
+    behavior:'smooth',
+    block:'center'
+  });
+
+
+  setTimeout(
+    () => {
+
+      document
+        .getElementById(
+          'a' + number
+        )
+        ?.focus();
+
+    },
+
+    300
+  );
+
+}
+
+
+/* =========================================================
+   SUBMIT
+========================================================= */
+
+async function submitPractice(){
+
+  if(submitted){
+    return;
+  }
+
+
+  submitted =
+    true;
+
+
+  let score =
+    0;
+
+
+  const answers =
+    {};
+
+
+  document
+    .getElementById(
+      'reviewList'
+    )
+    .innerHTML =
+    '';
+
+
+  QUESTION_NUMBERS
+    .forEach(
+      number => {
+
+        const user =
+          getAnswer(number);
+
+
+        const ok =
+          isCorrect(
+            number,
+            user
+          );
+
+
+        answers[number] =
+          user || '';
+
+
+        if(ok){
+
+          score++;
+
+        }
+
+
+        const card =
+          document.getElementById(
+            'q' + number
+          );
+
+
+        card
+          ?.classList
+          .add(
+            ok
+            ?
+            'correct-card'
+            :
+            'wrong-card'
+          );
+
+
+        const input =
+          document.getElementById(
+            'a' + number
+          );
+
+
+        if(input){
+
+          input.disabled =
+            true;
+
+
+          input
+            .classList
+            .add(
+              ok
+              ?
+              'correct'
+              :
+              'wrong'
+            );
+
+        }
+
+
+        const navButton =
+          document.getElementById(
+            'nav' + number
+          );
+
+
+        navButton
+          ?.classList
+          .add(
+            ok
+            ?
+            'correct'
+            :
+            'wrong'
+          );
+
+
+        if(!ok){
+
+          renderReview(
+            number,
+            user
+          );
+
+        }
+
+      }
+    );
+
+
+  const durationSeconds =
+
+    Math.floor(
+      (
+        Date.now()
+        -
+        startedAt
+      )
+      /
+      1000
+    );
+
+
+  const student =
+    readStudent();
+
+
+  document
+    .getElementById(
+      'resultStudent'
+    )
+    .textContent =
+
+    student
+
+    ?
+
+    `${student.name} · ${student.className}`
+
+    :
+
+    '';
+
+
+  document
+    .getElementById(
+      'resultScore'
+    )
+    .textContent =
+    `${score} / 13`;
+
+
+  document
+    .getElementById(
+      'resultPercent'
+    )
+    .textContent =
+
+    `${
+      Math.round(
+        score
+        /
+        13
+        *
+        100
+      )
+    }% đúng · Thời gian ${
+      fmt(durationSeconds)
+    }`;
+
+
+  document
+    .getElementById(
+      'resultOverlay'
+    )
+    .classList
+    .remove(
+      'hidden'
+    );
+
+
+  const details =
+    JSON.stringify({
+
+      title:
+        'Second nature - Reading Passage 2 - 04',
+
+      answers,
+
+      correctAnswers:
+        DISPLAY_KEY
+
+    });
+
+
+  const body =
+    new URLSearchParams({
+
+      mode:
+        'PRACTICE',
+
+      name:
+        student?.name || '',
+
+      className:
+        student?.className || '',
+
+      skill:
+        'Reading',
+
+      practiceType:
+        'Reading Passage 2',
+
+      practiceId:
+        '04',
+
+      score:
+        String(score),
+
+      total:
+        '13',
+
+      durationSeconds:
+        String(
+          durationSeconds
+        ),
+
+      details,
+
+      submittedAt:
+        new Date()
+        .toISOString()
+
+    });
+
+
+  try{
+
+    await fetch(
+
+      RESULT_ENDPOINT,
+
+      {
+
+        method:
+          'POST',
+
+        mode:
+          'no-cors',
+
+        headers:{
+          'Content-Type':
+            'application/x-www-form-urlencoded;charset=UTF-8'
+        },
+
+        body:
+          body.toString()
+
+      }
+
+    );
+
+  }
+  catch(err){
+
+    console.warn(
+      'Không gửi được kết quả Practice:',
+      err
+    );
+
+  }
+
+}
+
+
+/* =========================================================
+   REVIEW
+========================================================= */
+
+function renderReview(
+  number,
+  user
+){
+
+  document
+    .getElementById(
+      'reviewList'
+    )
+    .insertAdjacentHTML(
+
+      'beforeend',
+
+      `
+      <div class="inline-review">
+
+        <div class="review-title">
+          Câu ${number}
+        </div>
+
+        <div class="review-row">
+
+          <div class="review-label">
+            Câu hỏi
+          </div>
+
+          <div>
+            ${escapeHTML(
+              QUESTION_TEXT[number]
+            )}
+          </div>
+
+        </div>
+
+        <div class="review-row">
+
+          <div class="review-label">
+            Đáp án em chọn
+          </div>
+
+          <div class="review-user">
+            ${escapeHTML(
+              user
+              ||
+              'Chưa trả lời'
+            )}
+          </div>
+
+        </div>
+
+        <div class="review-row">
+
+          <div class="review-label">
+            Đáp án đúng
+          </div>
+
+          <div class="review-correct">
+            ${DISPLAY_KEY[number]}
+          </div>
+
+        </div>
+
+
+        <div class="compare-box">
+
+          <div class="compare-heading">
+            🔎 Đối chiếu với bài đọc
+          </div>
+
+
+          <div class="compare-item">
+
+            <div class="compare-label">
+              Passage
+            </div>
+
+            <div
+              class="passage-evidence"
+              role="button"
+              tabindex="0"
+              onclick="focusEvidence(${number})"
+              onkeydown="
+                if(
+                  event.key==='Enter'
+                  ||
+                  event.key===' '
+                ){
+                  event.preventDefault();
+                  focusEvidence(${number});
+                }
+              "
+            >
+
+              “${EVIDENCE[number]}”
+
+              <div class="evidence-help">
+                Nhấn để xem vị trí trong bài đọc
+              </div>
+
+            </div>
+
+          </div>
+
+
+          <div class="compare-item">
+
+            <div class="compare-label">
+              Phân tích
+            </div>
+
+            <div class="compare-analysis">
+              ${ANALYSIS[number]}
+            </div>
+
+          </div>
+
+
+          <div class="conclusion">
+            Đáp án: ${DISPLAY_KEY[number]}
+          </div>
+
+        </div>
+
+      </div>
+      `
+
+    );
+
+}
+
+
+/* =========================================================
+   EVIDENCE FOCUS
+========================================================= */
+
+function focusEvidence(number){
+
+  document
+    .querySelectorAll(
+      '.evidence-source.evidence-focus'
+    )
+    .forEach(
+      element => {
+
+        element
+          .classList
+          .remove(
+            'evidence-focus'
+          );
+
+      }
+    );
+
+
+  const targets = [
+
+    ...document
+      .querySelectorAll(
+        `[data-evidence~="${number}"]`
+      )
+
+  ];
+
+
+  if(
+    !targets.length
+  ){
+
+    return;
+
+  }
+
+
+  targets
+    .forEach(
+      target => {
+
+        target
+          .classList
+          .add(
+            'evidence-focus'
+          );
+
+      }
+    );
+
+
+  targets[0]
+    .scrollIntoView({
+
+      behavior:'smooth',
+
+      block:'center'
+
+    });
+
+
+  targets
+    .forEach(
+      target => {
+
+        target.style.animation =
+          'none';
+
+
+        void target.offsetWidth;
+
+
+        target.style.animation =
+          '';
+
+      }
+    );
+
+}
+
+
+/* =========================================================
+   RESULT
+========================================================= */
+
+function closeResult(){
+
+  document
+    .getElementById(
+      'resultOverlay'
+    )
+    .classList
+    .add(
+      'hidden'
+    );
+
+}
+
+
+/* =========================================================
+   HIGHLIGHT + NOTES
+========================================================= */
+
+const selectionMenu =
+  document.getElementById(
+    'selectionMenu'
+  );
+
+
+const menuHighlight =
+  document.getElementById(
+    'menuHighlight'
+  );
+
+
+const menuNote =
+  document.getElementById(
+    'menuNote'
+  );
+
+
+function zoneRoot(zone){
+
+  return document.getElementById(
+
+    zone ===
+    'passage'
+
+    ?
+
+    'passageRoot'
+
+    :
+
+    'questionsRoot'
+
+  );
+
+}
+
+
+function markupKey(zone){
+
+  return `${ATTEMPT_KEY}_markup_${zone}`;
+
+}
+
+
+function saveMarkup(zone){
+
+  document
+    .querySelectorAll(
+      '.evidence-source.evidence-focus'
+    )
+    .forEach(
+      element =>
+
+        element
+          .classList
+          .remove(
+            'evidence-focus'
+          )
+
+    );
+
+
+  localStorage.setItem(
+
+    markupKey(zone),
+
+    zoneRoot(zone)
+      .innerHTML
+
+  );
+
+}
+
+
+function restoreMarkup(){
+
+  [
+    'passage',
+    'questions'
+  ]
+  .forEach(
+    zone => {
+
+      const html =
+        localStorage.getItem(
+          markupKey(zone)
+        );
+
+
+      if(html){
+
+        zoneRoot(zone)
+          .innerHTML =
+          html;
+
+      }
+
+
+      bindContext(zone);
+
+    }
+  );
+
+}
+
+
+function resetMenu(){
+
+  menuMode =
+    'selection';
+
+
+  menuTarget =
+    null;
+
+
+  menuZone =
+    null;
+
+
+  menuHighlight
+    .style
+    .display =
+    '';
+
+
+  menuNote
+    .style
+    .display =
+    '';
+
+
+  menuHighlight
+    .textContent =
+    '🖍 Highlight';
+
+
+  menuNote
+    .textContent =
+    '📝 Take note';
+
+
+  menuHighlight
+    .classList
+    .remove(
+      'danger'
+    );
+
+
+  menuNote
+    .classList
+    .remove(
+      'danger'
+    );
+
+}
+
+
+function hideMenu(){
+
+  selectionMenu
+    .classList
+    .remove(
+      'show'
+    );
+
+
+  resetMenu();
+
+}
+
+
+function showMenu(rect){
+
+  selectionMenu
+    .classList
+    .add(
+      'show'
+    );
+
+
+  requestAnimationFrame(
+    () => {
+
+      const width =
+        selectionMenu.offsetWidth
+        ||
+        180;
+
+
+      const left =
+        Math.min(
+
+          window.innerWidth
+          -
+          width
+          -
+          10,
+
+          Math.max(
+
+            10,
+
+            rect.left
+            +
+            rect.width / 2
+            -
+            width / 2
+
+          )
+
+        );
+
+
+      selectionMenu
+        .style
+        .left =
+        left + 'px';
+
+
+      selectionMenu
+        .style
+        .top =
+        Math.max(
+          10,
+          rect.top - 47
+        )
+        +
+        'px';
+
+    }
+  );
+
+}
+
+
+function captureSelection(zone){
+
+  const selection =
+    window.getSelection();
+
+
+  if(
+    !selection
+    ||
+    selection.rangeCount === 0
+    ||
+    selection.isCollapsed
+  ){
+
+    return;
+
+  }
+
+
+  const range =
+    selection.getRangeAt(0);
+
+
+  if(
+    !zoneRoot(zone)
+      .contains(
+        range.commonAncestorContainer
+      )
+  ){
+
+    return;
+
+  }
+
+
+  savedSelection =
+    range.cloneRange();
+
+
+  savedZone =
+    zone;
+
+
+  resetMenu();
+
+
+  showMenu(
+    range.getBoundingClientRect()
+  );
+
+}
+
+
+function clearSelection(){
+
+  const selection =
+    window.getSelection();
+
+
+  if(selection){
+
+    selection
+      .removeAllRanges();
+
+  }
+
+
+  savedSelection =
+    null;
+
+
+  savedZone =
+    null;
+
+}
+
+
+function addHighlight(){
+
+  if(
+    menuMode ===
+    'delete-highlight'
+  ){
+
+    removeMark();
+
+    return;
+
+  }
+
+
+  if(
+    !savedSelection
+    ||
+    !savedZone
+  ){
+
+    return;
+
+  }
+
+
+  try{
+
+    const range =
+      savedSelection
+      .cloneRange();
+
+
+    const mark =
+      document.createElement(
+        'mark'
+      );
+
+
+    mark.className =
+      'user-highlight';
+
+
+    mark.appendChild(
+      range.extractContents()
+    );
+
+
+    range.insertNode(
+      mark
+    );
+
+
+    saveMarkup(
+      savedZone
+    );
+
+
+    clearSelection();
+
+    hideMenu();
+
+  }
+  catch(e){
+
+    alert(
+      'Hãy chọn một đoạn chữ ngắn hơn.'
+    );
+
+  }
+
+}
+
+
+function addNote(){
+
+  if(
+    menuMode ===
+    'delete-note'
+  ){
+
+    removeMark();
+
+    return;
+
+  }
+
+
+  if(
+    !savedSelection
+    ||
+    !savedZone
+  ){
+
+    return;
+
+  }
+
+
+  const text =
+    prompt(
+      'Nhập ghi chú:'
+    );
+
+
+  if(
+    text === null
+    ||
+    !text.trim()
+  ){
+
+    return;
+
+  }
+
+
+  try{
+
+    const range =
+      savedSelection
+      .cloneRange();
+
+
+    const span =
+      document.createElement(
+        'span'
+      );
+
+
+    span.className =
+      'note-anchor';
+
+
+    span.dataset.note =
+      text.trim();
+
+
+    span.appendChild(
+      range.extractContents()
+    );
+
+
+    range.insertNode(
+      span
+    );
+
+
+    saveMarkup(
+      savedZone
+    );
+
+
+    clearSelection();
+
+    hideMenu();
+
+  }
+  catch(e){
+
+    alert(
+      'Hãy chọn một đoạn chữ ngắn hơn.'
+    );
+
+  }
+
+}
+
+
+function showDeleteMenu(
+  target,
+  zone,
+  type
+){
+
+  menuTarget =
+    target;
+
+
+  menuZone =
+    zone;
+
+
+  clearSelection();
+
+
+  if(
+    type ===
+    'highlight'
+  ){
+
+    menuMode =
+      'delete-highlight';
+
+
+    menuHighlight
+      .textContent =
+      '✕ Xóa highlight';
+
+
+    menuHighlight
+      .classList
+      .add(
+        'danger'
+      );
+
+
+    menuNote
+      .style
+      .display =
+      'none';
+
+  }
+  else{
+
+    menuMode =
+      'delete-note';
+
+
+    menuNote
+      .textContent =
+      '✕ Xóa note';
+
+
+    menuNote
+      .classList
+      .add(
+        'danger'
+      );
+
+
+    menuHighlight
+      .style
+      .display =
+      'none';
+
+  }
+
+
+  showMenu(
+    target.getBoundingClientRect()
+  );
+
+}
+
+
+function removeMark(){
+
+  if(
+    !menuTarget
+  ){
+
+    return;
+
+  }
+
+
+  const parent =
+    menuTarget.parentNode;
+
+
+  while(
+    menuTarget.firstChild
+  ){
+
+    parent.insertBefore(
+
+      menuTarget.firstChild,
+
+      menuTarget
+
+    );
+
+  }
+
+
+  menuTarget.remove();
+
+
+  parent.normalize();
+
+
+  saveMarkup(
+    menuZone
+  );
+
+
+  hideMenu();
+
+}
+
+
+function bindContext(zone){
+
+  const root =
+    zoneRoot(zone);
+
+
+  if(!root){
+
+    return;
+
+  }
+
+
+  root.addEventListener(
+
+    'mouseup',
+
+    () =>
+      setTimeout(
+        () =>
+          captureSelection(zone),
+        0
+      )
+
+  );
+
+
+  root.addEventListener(
+
+    'touchend',
+
+    () =>
+      setTimeout(
+        () =>
+          captureSelection(zone),
+        120
+      )
+
+  );
+
+
+  root.addEventListener(
+
+    'click',
+
+    event => {
+
+      const highlight =
+        event.target
+          .closest(
+            'mark.user-highlight'
+          );
+
+
+      const note =
+        event.target
+          .closest(
+            '.note-anchor'
+          );
+
+
+      if(highlight){
+
+        event.stopPropagation();
+
+
+        showDeleteMenu(
+          highlight,
+          zone,
+          'highlight'
+        );
+
+
+        return;
+
+      }
+
+
+      if(note){
+
+        event.stopPropagation();
+
+
+        showDeleteMenu(
+          note,
+          zone,
+          'note'
+        );
+
+      }
+
+    }
+
+  );
+
+}
+
+
+menuHighlight
+  .addEventListener(
+    'click',
+    addHighlight
+  );
+
+
+menuNote
+  .addEventListener(
+    'click',
+    addNote
+  );
+
+
+document
+  .addEventListener(
+    'mousedown',
+    event => {
+
+      if(
+        !selectionMenu
+          .contains(
+            event.target
+          )
+
+        &&
+
+        !event.target
+          .closest(
+            '.user-highlight'
+          )
+
+        &&
+
+        !event.target
+          .closest(
+            '.note-anchor'
+          )
+      ){
+
+        hideMenu();
+
+      }
+
+    }
+  );
+
+
+/* =========================================================
+   ESCAPE HTML
+========================================================= */
+
+function escapeHTML(value){
+
+  return String(value)
+    .replace(
+      /[&<>"']/g,
+      char => ({
+        '&':'&amp;',
+        '<':'&lt;',
+        '>':'&gt;',
+        '"':'&quot;',
+        "'":'&#39;'
+      })[char]
+    );
+
+}
+
+
+/* =========================================================
+   INIT
+========================================================= */
+
+buildControls();
+
+prefill();
+
+</script>
+
+<script src="../../reading-standard.js?v=20261127-silk-dict-note-unified01"></script>
+<script src="../../../../assets/student-entry.js?v=20261126-results-receiver04"></script>
+
+<script src="../../../../Practice/shared/smartcom-ui.js?v=20261203-interior-all01"></script>
+</body>
+</html>

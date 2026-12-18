@@ -1,0 +1,454 @@
+/* Portal redesign based on the student-supplied IELTS Practice reference.
+   Scope is restricted to the main /Test/ portal: lessons retain their own UI. */
+body.sc-portal-redesign{
+ --ink:#1A183B;--muted:#716C89;--bg:#FEF8F4;--card:#fff;--line:#FDEBDF;
+ --violet:#FA824E;--pink:#ff4d8d;--amber:#ffb627;--mint:#18D6C3;--sky:#F25D55;
+ color:#1A183B!important;background:#FEF8F4!important;
+ background-image:radial-gradient(circle at 12% 4%,#FEF0E6 0,transparent 34%),radial-gradient(circle at 92% 26%,#FEF2EA 0,transparent 35%)!important;
+ font-family:"Be Vietnam Pro",Inter,system-ui,Arial,sans-serif!important;
+}
+body.sc-portal-redesign *{box-sizing:border-box}
+body.sc-portal-redesign header.sc-unified-header{
+ position:sticky!important;top:0!important;z-index:980!important;
+ border:0!important;background:rgba(254,248,244,.83)!important;
+ border-bottom:1px solid rgba(250,128,75,.12)!important;
+ -webkit-backdrop-filter:blur(16px)!important;backdrop-filter:blur(16px)!important;
+ box-shadow:0 4px 15px rgba(250,117,61,.035)!important;color:#1A183B!important;
+}
+body.sc-portal-redesign header.sc-unified-header .sc-unified-inner{
+ width:min(1300px,calc(100% - 28px))!important;max-width:1300px!important;
+ min-height:76px!important;display:flex!important;align-items:center!important;
+ flex-wrap:nowrap!important;justify-content:space-between!important;
+ padding:8px 4px!important;margin:auto!important;gap:13px!important;
+}
+body.sc-portal-redesign header.sc-unified-header .sc-unified-brand{
+ display:inline-flex!important;gap:12px!important;flex:none!important;min-width:0!important;
+ background:#fff!important;border-radius:20px!important;padding:7px 17px 7px 7px!important;
+ box-shadow:0 6px 20px rgba(250,130,78,.15)!important;
+}
+body.sc-portal-redesign header.sc-unified-header .sc-unified-brand-mark{
+ width:42px!important;height:42px!important;border-radius:14px!important;
+ transform:rotate(-6deg)!important;
+ background:linear-gradient(135deg,#FA824E,#ff4d8d)!important;
+ font:900 20px/1 "Be Vietnam Pro",system-ui,sans-serif!important;
+ box-shadow:none!important;color:#fff!important;
+}
+body.sc-portal-redesign header.sc-unified-header .sc-unified-brand-copy strong{
+ color:#1A183B!important;font:850 14px/1.2 "Be Vietnam Pro",sans-serif!important;
+ letter-spacing:0!important;
+}
+body.sc-portal-redesign header.sc-unified-header .sc-unified-brand-copy small{
+ color:#817D98!important;font:550 10px/1.25 "Be Vietnam Pro",sans-serif!important;
+}
+body.sc-portal-redesign header.sc-unified-header .sc-unified-user{
+ margin-left:0!important;justify-content:flex-end!important;
+ padding:0!important;min-width:0!important;flex:0 1 230px!important;
+}
+body.sc-portal-redesign header.sc-unified-header .sc-unified-user-name{
+ color:#262356!important;background:#fff!important;border-radius:15px!important;
+ box-shadow:0 5px 15px rgba(51,47,106,.08)!important;
+ padding:12px 14px!important;font:800 12px/1.2 "Be Vietnam Pro",sans-serif!important;
+ max-width:230px!important;
+}
+body.sc-portal-redesign header.sc-unified-header .sc-unified-change{display:none!important}
+body.sc-portal-redesign #sc-top-quick-nav.sc-home-dock{
+ position:relative!important;inset:auto!important;display:flex!important;
+ width:auto!important;max-width:min(650px,55vw)!important;flex:0 1 auto!important;
+ min-height:60px!important;margin:0 auto!important;padding:7px!important;
+ background:rgba(255,255,255,.8)!important;border:1.5px solid rgba(255,255,255,.94)!important;
+ border-radius:25px!important;
+ box-shadow:0 10px 30px rgba(250,130,78,.19)!important;
+ -webkit-backdrop-filter:blur(14px)!important;backdrop-filter:blur(14px)!important;
+ overflow:visible!important;
+}
+body.sc-portal-redesign #sc-top-quick-nav.sc-home-dock .sc-top-quick-scroll{
+ display:flex!important;align-items:center!important;justify-content:center!important;
+ gap:4px!important;max-width:100%!important;width:auto!important;
+ overflow:visible!important;padding:0!important;scrollbar-width:none!important;
+}
+body.sc-portal-redesign #sc-top-quick-nav.sc-home-dock .sc-top-quick-scroll::-webkit-scrollbar{display:none!important}
+body.sc-portal-redesign #sc-top-quick-nav.sc-home-dock .sc-top-quick-link{
+ appearance:none!important;-webkit-appearance:none!important;
+ --dock-color:#F46E67;
+ flex:0 0 auto!important;display:flex!important;align-items:center!important;justify-content:center!important;
+ gap:0!important;position:relative!important;width:auto!important;min-width:43px!important;
+ height:44px!important;min-height:44px!important;max-width:200px!important;
+ padding:0 10px!important;margin:0!important;border:0!important;border-radius:17px!important;
+ background:transparent!important;color:var(--dock-color)!important;text-decoration:none!important;
+ font:800 12px/1.3 "Be Vietnam Pro",system-ui,sans-serif!important;
+ box-shadow:none!important;filter:none!important;white-space:nowrap!important;
+ transform:translateY(0) scale(1)!important;
+ transition:background .22s ease,color .22s ease,gap .22s ease,transform .24s cubic-bezier(.3,1.6,.5,1),box-shadow .22s ease!important;
+}
+body.sc-portal-redesign #sc-top-quick-nav.sc-home-dock .sc-top-quick-link:nth-child(1){--dock-color:#F46E67}
+body.sc-portal-redesign #sc-top-quick-nav.sc-home-dock .sc-top-quick-link:nth-child(2){--dock-color:#18C7B6}
+body.sc-portal-redesign #sc-top-quick-nav.sc-home-dock .sc-top-quick-link:nth-child(3){--dock-color:#ff5a5f}
+body.sc-portal-redesign #sc-top-quick-nav.sc-home-dock .sc-top-quick-link:nth-child(4){--dock-color:#F2574F}
+body.sc-portal-redesign #sc-top-quick-nav.sc-home-dock .sc-top-quick-link:nth-child(5){--dock-color:#FB8856}
+body.sc-portal-redesign #sc-top-quick-nav.sc-home-dock .sc-top-quick-link:nth-child(6){--dock-color:#f59e0b}
+body.sc-portal-redesign #sc-top-quick-nav.sc-home-dock .sc-top-quick-link:nth-child(7){--dock-color:#10B9A8}
+body.sc-portal-redesign #sc-top-quick-nav.sc-home-dock .sc-top-quick-icon{
+ display:grid!important;place-items:center!important;flex:none!important;
+ width:23px!important;height:23px!important;
+}
+body.sc-portal-redesign #sc-top-quick-nav.sc-home-dock .sc-top-quick-icon svg{
+ width:23px!important;height:23px!important;filter:none!important;display:block!important;
+}
+body.sc-portal-redesign #sc-top-quick-nav.sc-home-dock .sc-top-quick-label{
+ font:800 12px/1.3 "Be Vietnam Pro",sans-serif!important;
+ max-width:0!important;opacity:0!important;overflow:hidden!important;white-space:nowrap!important;
+ transition:max-width .26s ease,opacity .16s ease!important;
+}
+body.sc-portal-redesign #sc-top-quick-nav.sc-home-dock .sc-top-quick-link:hover,
+body.sc-portal-redesign #sc-top-quick-nav.sc-home-dock .sc-top-quick-link:focus-visible,
+body.sc-portal-redesign #sc-top-quick-nav.sc-home-dock .sc-top-quick-link.sc-top-quick-active{
+ background:var(--dock-color)!important;color:#fff!important;gap:8px!important;
+ transform:translateY(-3px) scale(1.015)!important;
+ box-shadow:0 7px 15px -4px var(--dock-color)!important;
+}
+body.sc-portal-redesign #sc-top-quick-nav.sc-home-dock .sc-top-quick-link:hover .sc-top-quick-label,
+body.sc-portal-redesign #sc-top-quick-nav.sc-home-dock .sc-top-quick-link:focus-visible .sc-top-quick-label,
+body.sc-portal-redesign #sc-top-quick-nav.sc-home-dock .sc-top-quick-link.sc-top-quick-active .sc-top-quick-label{
+ max-width:135px!important;opacity:1!important;
+}
+body.sc-portal-redesign #sc-top-quick-nav.sc-home-dock .sc-top-quick-link:hover .sc-top-quick-icon svg,
+body.sc-portal-redesign #sc-top-quick-nav.sc-home-dock .sc-top-quick-link:focus-visible .sc-top-quick-icon svg,
+body.sc-portal-redesign #sc-top-quick-nav.sc-home-dock .sc-top-quick-link.sc-top-quick-active .sc-top-quick-icon svg{
+ filter:grayscale(1) brightness(0) invert(1)!important;
+}
+body.sc-portal-redesign #sc-top-quick-nav.sc-home-dock .sc-top-quick-link:focus-visible{outline:3px solid #262354!important;outline-offset:2px!important}
+/* Main home hero */
+body.sc-portal-redesign main{width:min(1180px,calc(100% - 40px))!important;padding:20px 0 54px!important}
+body.sc-portal-redesign #dashboardView #homeHero.hero{
+ position:relative!important;display:grid!important;grid-template-columns:minmax(0,1fr) 280px!important;
+ gap:30px!important;align-items:center!important;margin:15px 0 28px!important;
+ padding:48px 47px!important;overflow:hidden!important;border:0!important;border-radius:38px!important;
+ background:linear-gradient(120deg,#F15047 0%,#FA814D 48%,#ff4d8d 100%)!important;
+ box-shadow:0 30px 60px -24px rgba(250,130,78,.57)!important;color:#fff!important;
+}
+/* Ambient shapes move slowly and continuously; no short bouncing cycle. */
+body.sc-portal-redesign #homeHero::before,
+body.sc-portal-redesign #homeHero::after{
+ content:"";position:absolute;pointer-events:none;border-radius:50%;opacity:.46!important;
+ transform:translate3d(0,0,0);
+}
+body.sc-portal-redesign #homeHero::before{
+ width:250px;height:250px;top:-90px;right:25%;background:#ffb627;
+ animation:sc-ambient-float-gold 28s ease-in-out infinite;
+}
+body.sc-portal-redesign #homeHero::after{
+ width:185px;height:185px;bottom:-105px;left:-50px;background:#F25D55;
+ animation:sc-ambient-float-blue 32s ease-in-out infinite;
+}
+body.sc-portal-redesign #homeHero .sc-hero-blob{
+ position:absolute;z-index:0;left:48%;bottom:30px;width:90px;height:90px;
+ border-radius:50%;background:#18D6C3;opacity:.48;
+ transform:translate3d(0,0,0);
+ animation:sc-ambient-float-mint 24s ease-in-out infinite;
+ pointer-events:none;
+}
+@keyframes sc-ambient-float-mint{
+ 0%,100%{transform:translate3d(0,0,0);opacity:.48}
+ 50%{transform:translate3d(4px,-7px,0);opacity:.57}
+}
+@keyframes sc-ambient-float-gold{
+ 0%,100%{transform:translate3d(0,0,0);opacity:.46}
+ 50%{transform:translate3d(-7px,5px,0);opacity:.54}
+}
+@keyframes sc-ambient-float-blue{
+ 0%,100%{transform:translate3d(0,0,0);opacity:.46}
+ 50%{transform:translate3d(6px,-5px,0);opacity:.53}
+}
+body.sc-portal-redesign #homeHero .hero-main,
+body.sc-portal-redesign #homeHero .hero-side{position:relative;z-index:1}
+body.sc-portal-redesign #homeHero .hero-main{min-height:0!important}
+body.sc-portal-redesign #homeHero .eyebrow{
+ display:inline-flex!important;align-self:flex-start!important;margin:0 0 13px!important;
+ padding:7px 16px!important;border:0!important;border-radius:99px!important;
+ background:rgba(255,255,255,.18)!important;box-shadow:none!important;color:#fff!important;
+ font:800 12px/1.4 "Be Vietnam Pro",sans-serif!important;letter-spacing:0!important;
+}
+body.sc-portal-redesign #homeHero h1{
+ margin:3px 0 17px!important;font:900 clamp(39px,5.6vw,72px)/1.08 "Be Vietnam Pro",sans-serif!important;
+ letter-spacing:-.04em!important;color:#fff!important;
+}
+body.sc-portal-redesign #homeHero h1 em{
+ color:#1C1A3F!important;background:#ffb627!important;border-radius:18px!important;
+ font-style:normal!important;padding:0 .16em!important;display:inline-block!important;
+ transform:rotate(-3deg)!important;white-space:nowrap!important;
+}
+body.sc-portal-redesign #homeHero .hero-sub{
+ max-width:600px!important;margin:0!important;color:rgba(255,255,255,.95)!important;
+ font:500 16px/1.65 "Be Vietnam Pro",sans-serif!important;
+}
+body.sc-portal-redesign #homeHero .hero-bottom{
+ display:flex!important;gap:9px!important;flex-wrap:wrap!important;margin-top:25px!important;
+}
+body.sc-portal-redesign #homeHero .hero-chip{
+ display:inline-flex!important;align-items:center!important;gap:9px!important;
+ padding:11px 17px!important;background:#fff!important;color:#23204D!important;
+ border:0!important;border-radius:16px!important;font:850 12px/1.35 "Be Vietnam Pro",sans-serif!important;
+ text-decoration:none!important;box-shadow:0 5px 0 rgba(0,0,0,.18)!important;
+ transition:transform .15s ease,box-shadow .15s ease!important;
+}
+body.sc-portal-redesign #homeHero a.hero-chip:hover{
+ transform:translateY(3px)!important;box-shadow:0 2px 0 rgba(0,0,0,.18)!important;
+}
+body.sc-portal-redesign #homeHero .hero-chip.sc-hero-cta{background:#ffb627!important}
+body.sc-portal-redesign #homeHero .hero-chip.sc-chip-note{background:rgba(255,255,255,.18)!important;color:#fff!important;box-shadow:none!important}
+body.sc-portal-redesign #homeHero .hero-side{
+ flex-direction:column!important;align-items:center!important;gap:11px!important;
+}
+body.sc-portal-redesign #homeHero .hero-art-card{
+ width:100%!important;max-width:245px!important;padding:13px!important;border:0!important;
+ border-radius:32px!important;background:linear-gradient(160deg,#fff7e8,#ffe3f0)!important;
+ box-shadow:0 20px 38px -12px rgba(0,0,0,.30)!important;
+ transform:rotate(2deg)!important;
+}
+body.sc-portal-redesign #homeHero .hero-art img{
+ width:100%!important;height:auto!important;max-height:250px!important;object-fit:contain!important;
+ border-radius:24px!important;box-shadow:none!important;
+}
+body.sc-portal-redesign #homeHero .hero-profile-area{max-width:245px!important;gap:7px!important}
+body.sc-portal-redesign #homeHero .profile-pill{
+ padding:10px 13px!important;border-radius:15px!important;
+ background:rgba(255,255,255,.97)!important;color:#1F1C44!important;
+ font:650 12px/1.45 "Be Vietnam Pro",sans-serif!important;border:0!important;
+ box-shadow:0 6px 16px rgba(0,0,0,.10)!important;
+}
+/* Four main area cards from the supplied design. */
+body.sc-portal-redesign #homeHeading.section-title{margin:38px 4px 17px!important;padding:0!important}
+body.sc-portal-redesign #homeHeading h2{
+ color:#1A183B!important;font:900 32px/1.2 "Be Vietnam Pro",sans-serif!important;letter-spacing:-.025em!important;
+}
+body.sc-portal-redesign #homeHeading p{color:#716C89!important;font-size:14px!important}
+body.sc-portal-redesign #homeSkills.portal-main-grid{
+ display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+ gap:20px!important;margin:0 0 30px!important;
+}
+body.sc-portal-redesign #homeSkills .portal-category{
+ --a:#0EA798;--b:#35D0C1;
+ position:relative!important;display:flex!important;flex-direction:column!important;
+ gap:17px!important;min-height:254px!important;overflow:hidden!important;
+ padding:26px!important;text-align:left!important;background:#fff!important;
+ border:1.5px solid #FDEBDF!important;border-radius:30px!important;
+ box-shadow:0 7px 20px rgba(49,44,109,.06)!important;
+ font-family:"Be Vietnam Pro",sans-serif!important;color:#1A183B!important;
+ transition:transform .25s cubic-bezier(.3,1.4,.5,1),box-shadow .25s ease!important;
+}
+body.sc-portal-redesign #homeSkills .portal-category::before{
+ content:"";position:absolute;right:-80px;top:-100px;width:260px;height:260px;
+ border-radius:50%;background:radial-gradient(circle,var(--b) 0%,transparent 70%);
+ opacity:.24;pointer-events:none;
+}
+body.sc-portal-redesign #homeSkills .portal-category:hover{
+ transform:translateY(-6px)!important;border-color:#FCDDC5!important;
+ box-shadow:0 24px 40px -18px var(--a)!important;
+}
+body.sc-portal-redesign #homeSkills .portal-category.practice{--a:#F2574F;--b:#F25E56}
+body.sc-portal-redesign #homeSkills .portal-category.foundation{--a:#16a34a;--b:#a3e635}
+body.sc-portal-redesign #homeSkills .portal-category.progress{--a:#FA824E;--b:#ff4d8d}
+body.sc-portal-redesign #homeSkills .portal-card-head{
+ display:flex!important;align-items:center!important;gap:18px!important;position:relative;z-index:1;
+}
+body.sc-portal-redesign #homeSkills .portal-icon-tile{
+ width:72px!important;height:72px!important;display:grid!important;place-items:center!important;flex:none!important;
+ border:1px solid rgba(255,255,255,.38)!important;border-radius:23px!important;
+ color:#fff!important;background:linear-gradient(140deg,var(--a),var(--b))!important;
+ box-shadow:0 13px 22px -10px var(--a)!important;
+ transform:rotate(-5deg)!important;transition:transform .24s ease!important;
+}
+body.sc-portal-redesign #homeSkills .portal-category:hover .portal-icon-tile{transform:rotate(3deg) scale(1.08)!important}
+body.sc-portal-redesign #homeSkills .portal-icon-tile svg{
+ width:38px;height:38px;stroke:currentColor;stroke-width:1.9;fill:none;
+ stroke-linecap:round;stroke-linejoin:round;
+}
+body.sc-portal-redesign #homeSkills .portal-head-copy{display:block!important;min-width:0!important}
+body.sc-portal-redesign #homeSkills .portal-head-copy h3{
+ margin:0 0 5px!important;color:#1A183B!important;font:900 24px/1.15 "Be Vietnam Pro",sans-serif!important;
+}
+body.sc-portal-redesign #homeSkills .portal-head-copy p{
+ margin:0!important;color:#777290!important;font-size:12.5px!important;line-height:1.5!important;
+}
+body.sc-portal-redesign #homeSkills .portal-card-badges{
+ position:relative;z-index:1;display:flex;gap:8px;flex-wrap:wrap;align-items:center;
+}
+body.sc-portal-redesign #homeSkills .portal-card-badges span{
+ display:inline-flex;align-items:center;gap:5px;padding:7px 12px;border-radius:99px;
+ background:color-mix(in srgb,var(--a) 10%,white);
+ border:1px solid color-mix(in srgb,var(--a) 25%,white);
+ color:var(--a);font:800 11px/1.3 "Be Vietnam Pro",sans-serif;
+}
+body.sc-portal-redesign #homeSkills .portal-card-metric{
+ position:relative;z-index:1;display:flex;flex-direction:column;gap:8px;
+ color:#716C89;font-size:12px;font-weight:750;
+}
+body.sc-portal-redesign #homeSkills .portal-progress-track{
+ width:100%!important;height:11px!important;border-radius:99px!important;
+ overflow:hidden!important;display:block!important;
+ background:rgba(250,130,78,.13)!important;margin:0!important;
+}
+body.sc-portal-redesign #homeSkills .portal-progress-fill{
+ display:block!important;height:100%!important;width:0;
+ border-radius:99px!important;background:linear-gradient(90deg,#FA824E,#ff4d8d)!important;
+}
+body.sc-portal-redesign #homeSkills .portal-band-circle{
+ display:inline-flex!important;position:static!important;width:auto!important;height:auto!important;
+ border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;
+ color:#FA824E!important;padding:0!important;gap:5px!important;font-weight:850!important;font-size:13px!important;
+}
+body.sc-portal-redesign #homeSkills .portal-band-circle b{font-size:13px!important}
+body.sc-portal-redesign #homeSkills .portal-action{
+ position:relative;z-index:1;display:inline-flex!important;align-items:center!important;
+ align-self:flex-start!important;margin:auto 0 0!important;padding:12px 20px!important;
+ border:0!important;border-radius:16px!important;color:#fff!important;
+ background:linear-gradient(135deg,var(--a),var(--b))!important;
+ box-shadow:0 10px 20px -8px var(--a)!important;
+ font:850 12px/1.3 "Be Vietnam Pro",sans-serif!important;
+}
+body.sc-portal-redesign #homeSkills .portal-category:focus-visible{outline:3px solid var(--a)!important;outline-offset:3px!important}
+body.sc-portal-redesign .footer{color:#8B87A1!important;font-size:11px!important}
+/* Keep login mechanics unchanged but visually aligned with the design. */
+body.sc-portal-redesign .login-shell{border-radius:32px!important;box-shadow:0 24px 50px rgba(241,75,66,.13)!important}
+body.sc-portal-redesign .start-btn{background:linear-gradient(135deg,#FA824E,#ff4d8d)!important}
+@media(max-width:1080px){
+ body.sc-portal-redesign header.sc-unified-header .sc-unified-inner{gap:8px!important}
+ body.sc-portal-redesign header.sc-unified-header .sc-unified-brand{padding-right:10px!important}
+ body.sc-portal-redesign header.sc-unified-header .sc-unified-brand-copy small{display:none!important}
+ body.sc-portal-redesign #sc-top-quick-nav.sc-home-dock{max-width:min(520px,58vw)!important}
+ body.sc-portal-redesign #sc-top-quick-nav.sc-home-dock .sc-top-quick-scroll{justify-content:flex-start!important}
+ body.sc-portal-redesign #homeHero .hero-main{max-width:100%}
+}
+@media(max-width:800px){
+ body.sc-portal-redesign header.sc-unified-header .sc-unified-inner{flex-wrap:wrap!important;justify-content:space-between!important;padding:8px 8px!important}
+ body.sc-portal-redesign header.sc-unified-header .sc-unified-brand{order:1}
+ body.sc-portal-redesign header.sc-unified-header .sc-unified-user{order:2;flex:0 1 auto!important}
+ body.sc-portal-redesign #sc-top-quick-nav.sc-home-dock{order:3;flex:1 1 100%!important;max-width:100%!important;width:100%!important;margin:0!important;min-height:55px!important}
+ body.sc-portal-redesign #sc-top-quick-nav.sc-home-dock .sc-top-quick-scroll{margin:auto!important;max-width:100%!important;overflow-x:auto!important;overflow-y:hidden!important;justify-content:flex-start!important}
+ body.sc-portal-redesign #dashboardView #homeHero.hero{grid-template-columns:1fr!important;padding:34px 27px!important}
+ body.sc-portal-redesign #homeHero .hero-side{flex-direction:row!important;justify-content:flex-start!important;flex-wrap:wrap!important;align-items:center!important}
+ body.sc-portal-redesign #homeHero .hero-art-card{max-width:165px!important}
+ body.sc-portal-redesign #homeHero .hero-profile-area{width:auto!important;max-width:250px!important}
+ body.sc-portal-redesign #homeSkills.portal-main-grid{grid-template-columns:1fr!important}
+}
+@media(max-width:520px){
+ body.sc-portal-redesign main{width:calc(100% - 26px)!important;padding-top:13px!important}
+ body.sc-portal-redesign header.sc-unified-header .sc-unified-inner{width:calc(100% - 16px)!important}
+ body.sc-portal-redesign header.sc-unified-header .sc-unified-brand{padding:5px 8px 5px 5px!important;gap:7px!important}
+ body.sc-portal-redesign header.sc-unified-header .sc-unified-brand-mark{width:32px!important;height:32px!important;font-size:16px!important}
+ body.sc-portal-redesign header.sc-unified-header .sc-unified-brand-copy strong{font-size:10.5px!important}
+ body.sc-portal-redesign header.sc-unified-header .sc-unified-user-name{font-size:10px!important;padding:8px!important;max-width:142px!important}
+ body.sc-portal-redesign #sc-top-quick-nav.sc-home-dock{border-radius:18px!important;padding:4px!important}
+ body.sc-portal-redesign #sc-top-quick-nav.sc-home-dock .sc-top-quick-link{min-width:38px!important;height:39px!important;min-height:39px!important;padding:0 7px!important}
+ body.sc-portal-redesign #sc-top-quick-nav.sc-home-dock .sc-top-quick-icon{width:21px!important;height:21px!important}
+ body.sc-portal-redesign #sc-top-quick-nav.sc-home-dock .sc-top-quick-icon svg{width:21px!important;height:21px!important}
+ body.sc-portal-redesign #dashboardView #homeHero.hero{padding:29px 23px!important;border-radius:27px!important}
+ body.sc-portal-redesign #homeHero h1{font-size:clamp(34px,8vw,52px)!important}
+ body.sc-portal-redesign #homeHero .hero-sub{font-size:13px!important}
+ body.sc-portal-redesign #homeHero .hero-chip{font-size:11px!important;padding:9px 12px!important}
+ body.sc-portal-redesign #homeHero .hero-art-card{max-width:140px!important}
+ body.sc-portal-redesign #homeHero .hero-profile-area{width:100%!important;max-width:100%!important}
+ body.sc-portal-redesign #homeHeading h2{font-size:25px!important}
+ body.sc-portal-redesign #homeSkills .portal-category{padding:21px!important;min-height:235px!important}
+ body.sc-portal-redesign #homeSkills .portal-icon-tile{width:58px!important;height:58px!important;border-radius:19px!important}
+ body.sc-portal-redesign #homeSkills .portal-icon-tile svg{width:31px;height:31px}
+ body.sc-portal-redesign #homeSkills .portal-head-copy h3{font-size:19px!important}
+ body.sc-portal-redesign #homeSkills .portal-card-badges span{font-size:10px!important;padding:6px 10px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ body.sc-portal-redesign *,body.sc-portal-redesign *::before,body.sc-portal-redesign *::after{
+ animation-duration:.01ms!important;transition-duration:.01ms!important;
+ }
+}
+
+/* Visible, gentle drift on independent compositor layers. */
+body.sc-portal-redesign #dashboardView #homeHero.hero{isolation:isolate}
+body.sc-portal-redesign #homeHero::before,
+body.sc-portal-redesign #homeHero::after,
+body.sc-portal-redesign #homeHero .sc-hero-blob{will-change:transform;backface-visibility:hidden;filter:none!important;animation-play-state:running!important}
+body.sc-portal-redesign #homeHero::before{animation:sc-drift-gold 9s ease-in-out infinite alternate!important}
+body.sc-portal-redesign #homeHero::after{animation:sc-drift-blue 11s ease-in-out infinite alternate!important}
+body.sc-portal-redesign #homeHero .sc-hero-blob{animation:sc-drift-mint 8s ease-in-out infinite alternate!important}
+@keyframes sc-drift-gold{from{transform:translate3d(0,0,0)}to{transform:translate3d(-48px,30px,0)}}
+@keyframes sc-drift-blue{from{transform:translate3d(0,0,0)}to{transform:translate3d(52px,-30px,0)}}
+@keyframes sc-drift-mint{from{transform:translate3d(0,0,0)}to{transform:translate3d(34px,-32px,0)}}
+@media(prefers-reduced-motion:reduce){body.sc-portal-redesign #homeHero::before,body.sc-portal-redesign #homeHero::after,body.sc-portal-redesign #homeHero .sc-hero-blob{animation:none!important;will-change:auto}}
+
+
+/* Four primary folders: square cards at every viewport. Keep this final block
+   stronger than the legacy vertical-directory rules above. */
+body.sc-portal-redesign #homeSkills.portal-main-grid{
+ display:grid!important;
+ grid-template-columns:repeat(4,minmax(0,1fr))!important;
+ gap:16px!important;
+ width:100%!important;
+ max-width:none!important;
+ margin:0 0 30px!important;
+}
+body.sc-portal-redesign #homeSkills .portal-category{
+ display:flex!important;
+ flex-direction:column!important;
+ align-items:center!important;
+ justify-content:space-between!important;
+ gap:12px!important;
+ width:100%!important;
+ min-width:0!important;
+ min-height:0!important;
+ height:auto!important;
+ aspect-ratio:1 / 1!important;
+ padding:18px 14px!important;
+ border-radius:22px!important;
+ text-align:center!important;
+ cursor:pointer!important;
+ text-decoration:none!important;
+}
+body.sc-portal-redesign #homeSkills .portal-card-head{
+ display:flex!important;
+ flex-direction:column!important;
+ align-items:center!important;
+ justify-content:center!important;
+ gap:11px!important;
+ width:100%!important;
+ min-width:0!important;
+}
+body.sc-portal-redesign #homeSkills .portal-icon-tile{
+ width:56px!important;
+ height:56px!important;
+ flex:0 0 56px!important;
+ border-radius:17px!important;
+}
+body.sc-portal-redesign #homeSkills .portal-icon-tile svg{width:29px!important;height:29px!important}
+body.sc-portal-redesign #homeSkills .portal-head-copy{min-width:0!important;text-align:center!important}
+body.sc-portal-redesign #homeSkills .portal-head-copy h3{font-size:18px!important;line-height:1.25!important}
+body.sc-portal-redesign #homeSkills .portal-head-copy p{font-size:11px!important;line-height:1.4!important}
+body.sc-portal-redesign #homeSkills .portal-card-badges{
+ display:flex!important;
+ justify-content:center!important;
+ align-content:center!important;
+ flex-wrap:wrap!important;
+ gap:6px!important;
+ width:100%!important;
+ margin:0!important;
+}
+body.sc-portal-redesign #homeSkills .portal-card-badges span{
+ padding:5px 8px!important;
+ font-size:9px!important;
+ line-height:1.25!important;
+}
+body.sc-portal-redesign #homeSkills .portal-action{
+ align-self:center!important;
+ justify-self:auto!important;
+ margin:auto 0 0!important;
+ padding:9px 12px!important;
+ white-space:normal!important;
+ text-align:center!important;
+ font-size:10.5px!important;
+}
+body.sc-portal-redesign #homeSkills .portal-category:hover{transform:translateY(-4px)!important}
+@media(max-width:980px){
+ body.sc-portal-redesign #homeSkills.portal-main-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:14px!important}
+}
+@media(max-width:520px){
+ body.sc-portal-redesign #homeSkills.portal-main-grid{grid-template-columns:1fr!important;gap:12px!important}
+ body.sc-portal-redesign #homeSkills .portal-category{padding:18px 16px!important}
+}

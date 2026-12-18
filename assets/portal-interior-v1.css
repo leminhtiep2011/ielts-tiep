@@ -1,0 +1,228 @@
+/* Tiep interior visual language. Shared with all nested lessons and hubs.
+   Keep exercise engine, grading, timers and persistence scripts unchanged. */
+body.sc-interior-redesign #sc-top-quick-nav.sc-home-dock{
+ position:relative!important;inset:auto!important;display:flex!important;
+ width:auto!important;max-width:min(650px,55vw)!important;flex:0 1 auto!important;
+ min-height:60px!important;margin:0 auto!important;padding:7px!important;
+ background:rgba(255,255,255,.8)!important;border:1.5px solid rgba(255,255,255,.94)!important;
+ border-radius:25px!important;
+ box-shadow:0 10px 30px rgba(250,130,78,.19)!important;
+ -webkit-backdrop-filter:blur(14px)!important;backdrop-filter:blur(14px)!important;
+ overflow:visible!important;
+}
+body.sc-interior-redesign #sc-top-quick-nav.sc-home-dock .sc-top-quick-scroll{
+ display:flex!important;align-items:center!important;justify-content:center!important;
+ gap:4px!important;max-width:100%!important;width:auto!important;
+ overflow:visible!important;padding:0!important;scrollbar-width:none!important;
+}
+body.sc-interior-redesign #sc-top-quick-nav.sc-home-dock .sc-top-quick-scroll::-webkit-scrollbar{display:none!important}
+body.sc-interior-redesign #sc-top-quick-nav.sc-home-dock .sc-top-quick-link{
+ appearance:none!important;-webkit-appearance:none!important;
+ --dock-color:#F46E67;
+ flex:0 0 auto!important;display:flex!important;align-items:center!important;justify-content:center!important;
+ gap:0!important;position:relative!important;width:auto!important;min-width:43px!important;
+ height:44px!important;min-height:44px!important;max-width:200px!important;
+ padding:0 10px!important;margin:0!important;border:0!important;border-radius:17px!important;
+ background:transparent!important;color:var(--dock-color)!important;text-decoration:none!important;
+ font:800 12px/1.3 "Be Vietnam Pro",system-ui,sans-serif!important;
+ box-shadow:none!important;filter:none!important;white-space:nowrap!important;
+ transform:translateY(0) scale(1)!important;
+ transition:background .22s ease,color .22s ease,gap .22s ease,transform .24s cubic-bezier(.3,1.6,.5,1),box-shadow .22s ease!important;
+}
+body.sc-interior-redesign #sc-top-quick-nav.sc-home-dock .sc-top-quick-link:nth-child(1){--dock-color:#F46E67}
+body.sc-interior-redesign #sc-top-quick-nav.sc-home-dock .sc-top-quick-link:nth-child(2){--dock-color:#18C7B6}
+body.sc-interior-redesign #sc-top-quick-nav.sc-home-dock .sc-top-quick-link:nth-child(3){--dock-color:#ff5a5f}
+body.sc-interior-redesign #sc-top-quick-nav.sc-home-dock .sc-top-quick-link:nth-child(4){--dock-color:#F2574F}
+body.sc-interior-redesign #sc-top-quick-nav.sc-home-dock .sc-top-quick-link:nth-child(5){--dock-color:#FB8856}
+body.sc-interior-redesign #sc-top-quick-nav.sc-home-dock .sc-top-quick-link:nth-child(6){--dock-color:#f59e0b}
+body.sc-interior-redesign #sc-top-quick-nav.sc-home-dock .sc-top-quick-link:nth-child(7){--dock-color:#10B9A8}
+body.sc-interior-redesign #sc-top-quick-nav.sc-home-dock .sc-top-quick-icon{
+ display:grid!important;place-items:center!important;flex:none!important;
+ width:23px!important;height:23px!important;
+}
+body.sc-interior-redesign #sc-top-quick-nav.sc-home-dock .sc-top-quick-icon svg{
+ width:23px!important;height:23px!important;filter:none!important;display:block!important;
+}
+body.sc-interior-redesign #sc-top-quick-nav.sc-home-dock .sc-top-quick-label{
+ font:800 12px/1.3 "Be Vietnam Pro",sans-serif!important;
+ max-width:0!important;opacity:0!important;overflow:hidden!important;white-space:nowrap!important;
+ transition:max-width .26s ease,opacity .16s ease!important;
+}
+body.sc-interior-redesign #sc-top-quick-nav.sc-home-dock .sc-top-quick-link:hover,
+body.sc-interior-redesign #sc-top-quick-nav.sc-home-dock .sc-top-quick-link:focus-visible,
+body.sc-interior-redesign #sc-top-quick-nav.sc-home-dock .sc-top-quick-link.sc-top-quick-active{
+ background:var(--dock-color)!important;color:#fff!important;gap:8px!important;
+ transform:translateY(-3px) scale(1.015)!important;
+ box-shadow:0 7px 15px -4px var(--dock-color)!important;
+}
+body.sc-interior-redesign #sc-top-quick-nav.sc-home-dock .sc-top-quick-link:hover .sc-top-quick-label,
+body.sc-interior-redesign #sc-top-quick-nav.sc-home-dock .sc-top-quick-link:focus-visible .sc-top-quick-label,
+body.sc-interior-redesign #sc-top-quick-nav.sc-home-dock .sc-top-quick-link.sc-top-quick-active .sc-top-quick-label{
+ max-width:135px!important;opacity:1!important;
+}
+body.sc-interior-redesign #sc-top-quick-nav.sc-home-dock .sc-top-quick-link:hover .sc-top-quick-icon svg,
+body.sc-interior-redesign #sc-top-quick-nav.sc-home-dock .sc-top-quick-link:focus-visible .sc-top-quick-icon svg,
+body.sc-interior-redesign #sc-top-quick-nav.sc-home-dock .sc-top-quick-link.sc-top-quick-active .sc-top-quick-icon svg{
+ filter:grayscale(1) brightness(0) invert(1)!important;
+}
+body.sc-interior-redesign #sc-top-quick-nav.sc-home-dock .sc-top-quick-link:focus-visible{outline:3px solid #262354!important;outline-offset:2px!important}
+
+
+/* The same expanding dock works in every lesson and every folder depth. */
+html body.sc-interior-redesign{
+ --sc-ink:#1C193E;--sc-violet:#FA824E;--sc-pink:#ff4d8d;--sc-lilac:#FDEDE2;--sc-border:#FDEADD;
+ --sc-surface:#fff;--sc-surface-subtle:#FFFBF9;
+ background-color:#FEF8F4!important;
+ background-image:radial-gradient(circle at 6% -8%,rgba(253,234,221,.65),transparent 29%),radial-gradient(circle at 100% 30%,rgba(254,237,226,.75),transparent 31%)!important;
+ background-attachment:fixed!important;
+ color:#1E1C41;
+ font-family:"Be Vietnam Pro",Inter,system-ui,-apple-system,"Segoe UI",sans-serif!important;
+}
+html body.sc-interior-redesign header.sc-lesson-navigation-ready{
+ position:sticky!important;top:0!important;z-index:1150!important;min-height:73px!important;
+ background:rgba(254,249,246,.93)!important;backdrop-filter:blur(18px)!important;
+ -webkit-backdrop-filter:blur(18px)!important;
+ border:0!important;border-bottom:1px solid rgba(251,132,81,.16)!important;
+ box-shadow:0 5px 18px rgba(49,44,109,.07)!important;
+ color:#252252!important;
+}
+html body.sc-interior-redesign header.sc-lesson-navigation-ready .sc-lesson-toolbar{
+ min-height:72px!important;max-width:1340px!important;width:100%!important;
+ margin:0 auto!important;padding:7px 16px!important;
+ display:grid!important;grid-template-columns:minmax(70px,1fr) minmax(0,auto) minmax(70px,1fr)!important;
+ align-items:center!important;justify-content:center!important;gap:14px!important;
+}
+html body.sc-interior-redesign header.sc-lesson-navigation-ready .sc-lesson-nav-controls{
+ display:flex!important;gap:6px!important;align-items:center!important;justify-content:center!important;min-width:0!important;
+}
+html body.sc-interior-redesign header.sc-lesson-navigation-ready .sc-lesson-nav-controls a.sc-lesson-nav-button{
+ border:0!important;border-radius:16px!important;background:transparent!important;
+ min-width:43px!important;width:43px!important;height:44px!important;
+ color:#F46E67!important;box-shadow:none!important;
+ transition:background .22s ease,color .22s ease,transform .22s ease!important;
+}
+html body.sc-interior-redesign header.sc-lesson-navigation-ready .sc-lesson-nav-controls a.sc-nav-home{color:#18C7B6!important}
+html body.sc-interior-redesign header.sc-lesson-navigation-ready .sc-lesson-nav-controls a.sc-lesson-nav-button:hover,
+html body.sc-interior-redesign header.sc-lesson-navigation-ready .sc-lesson-nav-controls a.sc-lesson-nav-button:focus-visible{
+ transform:translateY(-3px) scale(1.04)!important;background:#FEF0E7!important;
+ filter:none!important;box-shadow:0 6px 15px rgba(250,130,78,.16)!important;
+}
+html body.sc-interior-redesign header.sc-lesson-navigation-ready .sc-lesson-nav-controls a.sc-lesson-nav-button svg{
+ width:25px!important;height:25px!important;min-width:25px!important;max-width:25px!important;
+ filter:none!important;
+}
+html body.sc-interior-redesign header.sc-lesson-navigation-ready .sc-lesson-nav-controls .sc-lesson-nav-student,
+html body.sc-interior-redesign header.sc-lesson-navigation-ready .sc-lesson-nav-user{
+ color:#2D295F!important;max-width:100%!important;
+ font:800 12px/1.4 "Be Vietnam Pro",Inter,system-ui,sans-serif!important;
+}
+html body.sc-interior-redesign header.sc-lesson-navigation-ready .sc-lesson-nav-user > :is(span,div):not(#timer){
+ background:#fff!important;color:#2D295F!important;
+ border-radius:13px!important;padding:9px 12px!important;
+ box-shadow:0 5px 15px rgba(250,116,58,.07)!important;
+}
+html body.sc-interior-redesign header.sc-lesson-navigation-ready .sc-lesson-nav-timer{
+ background:#fff!important;color:#FA824E!important;border-radius:11px!important;
+}
+/* Children attach to the existing Back/Home region, so only ONE navbar is visible. */
+html body.sc-interior-redesign header.sc-lesson-navigation-ready #sc-top-quick-nav.sc-home-dock{
+ position:relative!important;z-index:auto!important;max-width:calc(100vw - 250px)!important;
+ margin:0!important;flex:0 1 auto!important;
+}
+html body.sc-interior-redesign header.sc-lesson-navigation-ready #sc-top-quick-nav.sc-home-dock .sc-top-quick-scroll{
+ max-width:100%!important;overflow:visible!important;
+}
+html body.sc-interior-redesign #sc-top-quick-nav.sc-home-dock .sc-top-quick-link.sc-top-quick-active{
+ background:var(--dock-color)!important;color:#fff!important;gap:8px!important;
+ transform:translateY(-3px) scale(1.015)!important;
+ box-shadow:0 7px 15px -4px var(--dock-color)!important;
+}
+/* Fallback for special exercises that have no normal <header>. */
+html body.sc-interior-redesign .sc-top-quick-fallback{
+ position:fixed!important;inset:0 0 auto!important;z-index:1150!important;
+ min-height:70px!important;height:70px!important;background:rgba(254,249,246,.96)!important;
+ border-bottom:1px solid #FDEADD!important;backdrop-filter:blur(16px)!important;
+ box-shadow:0 4px 16px rgba(250,130,78,.08)!important;pointer-events:auto!important;
+}
+html body.sc-interior-redesign .sc-top-quick-fallback #sc-top-quick-nav.sc-home-dock{
+ background:rgba(255,255,255,.95)!important;border:1px solid #FEEEE3!important;
+ border-radius:23px!important;box-shadow:0 8px 25px rgba(250,130,78,.12)!important;
+ max-width:calc(100vw - 26px)!important;min-height:56px!important;
+}
+html body.sc-interior-redesign.sc-no-header-nav{padding-top:72px!important}
+html body.sc-interior-redesign .sc-universal-back{display:none!important}
+/* Subfolder hubs and exercise workspaces share surfaces and colours. */
+html body.sc-interior-redesign :is(.portal-category,.portal-card,.category-card,.skill-card,.topic-card,.lesson-card,.section-card,.feature-card,.module-card){
+ background:#fff!important;border-color:#FDEBDF!important;
+ border-radius:23px!important;box-shadow:0 7px 25px rgba(49,44,109,.075)!important;
+ transition:box-shadow .2s ease,transform .2s ease,border-color .2s ease!important;
+}
+@media(hover:hover){
+ html body.sc-interior-redesign :is(.portal-category,.portal-card,.category-card,.skill-card,.topic-card,.lesson-card,.section-card,.feature-card,.module-card):hover{
+  transform:translateY(-4px)!important;border-color:#FBD1B0!important;box-shadow:0 18px 32px rgba(250,130,78,.12)!important;
+ }
+}
+html body.sc-interior-redesign :is(main,.layout,.content-wrap,.page-wrap){border-color:#FDEBDF}
+html body.sc-interior-redesign :is(.card,.panel,.question-panel,.question-card,.writing-card,.worksheet,.exercise-panel,.task-panel){
+ border-color:#FDEBDF!important;border-radius:17px!important;
+ box-shadow:0 3px 15px rgba(49,45,108,.04)!important;
+}
+html body.sc-interior-redesign :is(input:not([type="checkbox"]):not([type="radio"]),textarea,select){
+ border-radius:12px!important;border-color:#FCDEC7!important;
+}
+html body.sc-interior-redesign :is(input:not([type="checkbox"]):not([type="radio"]),textarea,select):focus-visible{
+ outline:2px solid rgba(250,130,78,.5)!important;outline-offset:1px!important;
+ border-color:#F9BA8A!important;
+}
+html body.sc-interior-redesign :is(.primary-btn,.btn-primary,.start-btn,.start-button,.start-test,.main-action,.primary-action){
+ background:linear-gradient(130deg,#FA824E,#FB8553)!important;color:#fff!important;
+ border-color:transparent!important;border-radius:13px!important;
+ box-shadow:0 7px 15px rgba(250,130,78,.15)!important;
+}
+html body.sc-interior-redesign :is(.primary-btn,.btn-primary,.start-btn,.start-button,.start-test,.main-action,.primary-action):hover{
+ filter:brightness(1.05)!important;transform:translateY(-2px)!important;
+}
+html body.sc-interior-redesign :is(.badge,.pill,.chip,.tag,.eyebrow){border-radius:999px}
+html body.sc-interior-redesign :is(h1,h2,h3){letter-spacing:-.018em}
+html body.sc-interior-redesign :is(a,button,[role="button"]):focus-visible{
+ outline:2px solid #ffb627!important;outline-offset:2px!important;
+}
+@media(max-width:1000px){
+ html body.sc-interior-redesign header.sc-lesson-navigation-ready .sc-lesson-toolbar{
+  grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)!important;gap:5px!important;
+  padding:6px 9px!important;min-height:66px!important;
+ }
+ html body.sc-interior-redesign header.sc-lesson-navigation-ready #sc-top-quick-nav.sc-home-dock{
+  max-width:min(460px,58vw)!important;overflow:hidden!important;
+ }
+ html body.sc-interior-redesign header.sc-lesson-navigation-ready #sc-top-quick-nav.sc-home-dock .sc-top-quick-scroll{
+  overflow-x:auto!important;overflow-y:hidden!important;
+  scroll-behavior:smooth!important;justify-content:flex-start!important;
+ }
+ html body.sc-interior-redesign header.sc-lesson-navigation-ready .sc-lesson-nav-user{max-width:190px!important}
+}
+@media(max-width:680px){
+ html body.sc-interior-redesign header.sc-lesson-navigation-ready .sc-lesson-toolbar{
+  min-height:62px!important;grid-template-columns:0 auto minmax(0,1fr)!important;
+ }
+ html body.sc-interior-redesign header.sc-lesson-navigation-ready .sc-lesson-nav-spacer{display:none!important}
+ html body.sc-interior-redesign header.sc-lesson-navigation-ready .sc-lesson-nav-controls{justify-content:flex-start!important;gap:3px!important}
+ html body.sc-interior-redesign header.sc-lesson-navigation-ready .sc-lesson-nav-controls a.sc-lesson-nav-button{
+  width:35px!important;min-width:35px!important;height:39px!important;padding:4px!important;
+ }
+ html body.sc-interior-redesign header.sc-lesson-navigation-ready #sc-top-quick-nav.sc-home-dock{max-width:50vw!important;min-height:46px!important;padding:4px!important}
+ html body.sc-interior-redesign header.sc-lesson-navigation-ready #sc-top-quick-nav.sc-home-dock .sc-top-quick-link{width:37px!important;min-width:37px!important;height:38px!important;min-height:38px!important}
+ html body.sc-interior-redesign header.sc-lesson-navigation-ready .sc-lesson-nav-user{justify-content:flex-end!important;max-width:100%!important;overflow:hidden!important;white-space:nowrap!important;font-size:10px!important}
+ html body.sc-interior-redesign header.sc-lesson-navigation-ready .sc-lesson-nav-student{overflow:hidden!important;text-overflow:ellipsis!important;max-width:105px!important}
+ html body.sc-interior-redesign .sc-top-quick-fallback{height:64px!important;min-height:64px!important}
+ html body.sc-interior-redesign .sc-top-quick-fallback #sc-top-quick-nav.sc-home-dock{min-height:50px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ html body.sc-interior-redesign #sc-top-quick-nav.sc-home-dock .sc-top-quick-link,
+ html body.sc-interior-redesign .portal-category,
+ html body.sc-interior-redesign :is(.primary-btn,.btn-primary,.start-btn){transition:none!important;transform:none!important}
+}
+
+/* A single seven-icon dock, identical to the portal; keep labels expandable. */
+@media(max-width:1000px){html body.sc-interior-redesign header.sc-lesson-navigation-ready #sc-top-quick-nav.sc-home-dock{max-width:min(650px,78vw)!important}}
+@media(max-width:680px){html body.sc-interior-redesign header.sc-lesson-navigation-ready #sc-top-quick-nav.sc-home-dock{max-width:75vw!important}html body.sc-interior-redesign header.sc-lesson-navigation-ready #sc-top-quick-nav.sc-home-dock .sc-top-quick-link{width:auto!important;min-width:37px!important}}

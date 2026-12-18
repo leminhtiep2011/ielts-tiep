@@ -1,0 +1,404 @@
+<!doctype html><html lang="vi"><head><script src="../../../../assets/tiep-core.js?v=1"></script><script>/* Hide identity overlays until login state is resolved, before first paint. */(function(){document.documentElement.classList.add('sc-auth-loading');try{var p=JSON.parse(localStorage.getItem('IELTS_PRACTICE_STUDENT')||'null');if(p&&String(p.name||'').trim()&&String(p.className||'').trim())document.documentElement.classList.add('sc-auth-identified')}catch(e){}document.addEventListener('DOMContentLoaded',function(){document.documentElement.classList.remove('sc-auth-loading')})})();</script><style>html.sc-auth-loading #start,html.sc-auth-loading #startScreen{visibility:hidden!important}html.sc-auth-identified #start,html.sc-auth-identified #startScreen{display:none!important}
+.local-audio-file{display:block;background:#FEF5EF;border:1px dashed #F99986;border-radius:10px;padding:10px 12px;font-size:12px;margin-top:9px}
+.local-audio-file[hidden]{display:none}
+body.sc-area-practice .ielts-sheet .paper-title,body.sc-area-practice .sheet-title{background:#FEF4EE!important;color:#312C6D!important}
+body.sc-area-practice .blank-inline{border-color:#F46E67!important;border-bottom-color:#312C6D!important;border-radius:13px!important}
+body.sc-area-practice :is(.sheet h3,.ielts-sheet h3,.paper-notes h4){color:#312C6D!important}
+.matching-inline{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:9px}.matching-inline label{color:#464356;font-weight:700;font-size:13px}.matching-inline select{min-width:min(100%,360px);max-width:100%;padding:11px;border:1px solid #FAA998;border-radius:11px;background:#fff;color:#29255B;font-size:13px}.matching-inline select:focus{outline:2px solid #F3675F}.matching-inline select:disabled{background:#FEF6F0}
+
+/* Paper-based note completion: tiny inline answer blanks, as on the exam sheet. */
+body.sc-area-practice .blank-inline{
+ display:inline-block!important;width:96px!important;min-width:72px!important;
+ max-width:28vw!important;height:31px!important;padding:2px 7px!important;
+ margin:0 4px!important;border:1px solid #FAB1A3!important;
+ border-bottom:2px solid #312C6D!important;border-radius:5px!important;
+ background:#fff!important;vertical-align:baseline!important;
+ text-align:center!important;font-size:13px!important;font-weight:600!important;
+ box-shadow:none!important;
+}
+body.sc-area-practice .blank-inline:focus{outline:2px solid #F46E67!important;outline-offset:1px}
+body.sc-area-practice .sheet-q-num{color:#312C6D;margin-right:3px;font-size:13px}
+body.sc-area-practice .paper-notes{padding:18px 22px}
+body.sc-area-practice .paper-notes li{line-height:2.05;margin:9px 0;font-size:14px}
+body.sc-area-practice .sheet-title{font-size:16px;background:#FEF7F2!important;padding:12px}
+.matching-sheet{overflow:hidden}
+.matching-bank{padding:15px;border:1px solid #FBB9AC;background:#FEF6F0;border-radius:12px;margin:12px 0 14px}
+.matching-bank h4{margin:0 0 9px;color:#312C6D}
+.matching-topic-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.matching-topic{display:flex;gap:7px;align-items:center;padding:10px;background:#fff;border:1px solid #FDEADD;border-radius:8px;line-height:1.4}
+.matching-topic b{color:#312C6D}.matching-rows-title{margin:14px 0 7px;color:#312C6D}
+.matching-rows{overflow:hidden;border:1px solid #FDEADD;border-radius:12px}
+.matching-row{display:grid;grid-template-columns:35px minmax(120px,1fr) 95px;align-items:center;gap:10px;
+ padding:12px 14px;border-bottom:1px solid #FDEADD;font-size:13px;min-height:53px}
+.matching-row:nth-child(even){background:#FEF9F5}.matching-row:last-child{border:0}
+.matching-number{color:#312C6D}.matching-person{color:#312C6D}
+.matching-row select{width:88px;min-height:34px;border:1px solid #F9A18F;border-radius:9px;background:#fff;padding:5px 9px;color:#2D2964}
+.matching-feedback{grid-column:2/4;font-size:12px}
+.matching-row.correct{background:#eef9f1}.matching-row.wrong{background:#fff6f6}
+@media(max-width:560px){.matching-topic-grid{grid-template-columns:1fr}.matching-row{grid-template-columns:28px minmax(85px,1fr) 78px;gap:5px;padding:8px}.matching-row select{width:75px}}
+
+/* Reading-style post-submission split review, shared by all Listening Practice lessons */
+#reviewWorkspace.review-active{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:18px;align-items:start}
+#reviewWorkspace.review-active #questions{min-width:0;grid-column:2;grid-row:1}
+#reviewWorkspace.review-active #transcriptDetails{display:block!important;grid-column:1;grid-row:1;position:sticky;top:74px;min-width:0;max-height:calc(100vh - 96px);overflow:auto;padding:14px;border:1px solid #FBB9AB;border-radius:15px;background:#fff}
+#reviewWorkspace.review-active #transcriptDetails summary{font-weight:800;color:#312C6D;cursor:default;position:sticky;top:-14px;background:#fff;padding:10px 2px;z-index:2}
+#reviewWorkspace.review-active .transcript{max-height:none;overflow:visible}
+#reviewWorkspace.review-active .transcript-line{line-height:1.9;font-size:13px;padding:9px;border-bottom:1px solid #FDEBDF}
+#reviewWorkspace.review-active .transcript-line.focused{background:#fff5cf;border-left:4px solid #dda83d;border-radius:8px}
+#reviewWorkspace.review-active .inline-review{display:block;min-width:0;margin:7px 0 17px}
+#reviewWorkspace.review-active .inline-review .review-deep{margin:0;padding:12px 13px;border:1px solid #FBC5BA;border-radius:12px;background:#FFFBF8}
+#reviewWorkspace.review-active .inline-review .review-deep h4{margin:0 0 9px;font-size:14px}
+#reviewWorkspace.review-active .inline-review .review-deep .rgrid{font-size:12px}
+#reviewWorkspace.review-active .inline-review .review-deep blockquote{font-size:12px;line-height:1.65}
+#reviewWorkspace.review-active .inline-review .actions{display:flex;flex-wrap:wrap;gap:7px}
+#reviewWorkspace.review-active .inline-review .actions button{font-size:12px;padding:8px 10px}
+#reviewWorkspace.review-active .answerLine,
+#reviewWorkspace.review-active .sheet-feedback-slot,
+#reviewWorkspace.review-active .matching-feedback{display:none}
+@media(max-width:900px){
+ #reviewWorkspace.review-active{grid-template-columns:minmax(0,1fr)}
+ #reviewWorkspace.review-active #transcriptDetails{position:relative;top:0;grid-column:1;grid-row:1;max-height:340px}
+ #reviewWorkspace.review-active #questions{grid-column:1;grid-row:2}
+}
+</style><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Listening Practice 03 · Parts 1–4</title><style>
+:root{--ink:#1F1C45;--purple:#FA7C45;--muted:#736E8B;--line:#FDEADD;--bg:#FEF7F3;--good:#16736A;--bad:#ba415b}*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,Segoe UI,Arial,sans-serif;color:#262441;background:radial-gradient(circle at 3% 0%,#FEF0E6,transparent 30%),linear-gradient(120deg,#FFFBF9,#FEF7F2)}a{text-decoration:none;color:inherit}button,input{font:inherit}button{cursor:pointer}.wrap{max-width:1160px;margin:auto;padding:0 17px}.top{background:#fffc;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:30;backdrop-filter:blur(12px)}.topin{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:66px}.back,.softbtn{background:white;border:1px solid var(--line);border-radius:10px;padding:10px 13px;color:#2D2963;font-weight:800;font-size:12px}.brand{font-size:15px;font-weight:900;color:var(--ink)}.hero{margin:26px 0 19px;padding:27px;border:1px solid white;border-radius:24px;background:linear-gradient(115deg,#fff,#FEF7F3,#FEF4ED);box-shadow:0 12px 30px #20124e10}.eyebrow{font-size:11px;font-weight:900;color:var(--purple);letter-spacing:.1em}.hero h1{color:var(--ink);font-size:clamp(27px,3.5vw,36px);margin:8px 0 6px}.hero p,.hint{font-size:13px;color:var(--muted);line-height:1.7}.cards{display:grid;grid-template-columns:1fr 1fr;gap:11px}.tile,.panel{background:white;border:1px solid var(--line);border-radius:18px;box-shadow:0 6px 20px #21184b07}.tile{padding:20px}.tile h3{margin:0 0 6px;color:var(--ink)}.tile p{margin:0;color:var(--muted);font-size:12px;line-height:1.7}.pill{background:#FEF1E9;color:#FA7A44;padding:5px 10px;border-radius:40px;font-size:11px;font-weight:800}.panel{padding:22px;margin:17px 0}.toolbar{display:flex;flex-wrap:wrap;gap:9px;align-items:center;justify-content:space-between}.section-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}.section-tabs button{padding:11px 14px;border:1px solid var(--line);background:white;color:var(--ink);border-radius:12px;font-weight:800;font-size:12px}.section-tabs button.active{background:var(--purple);border-color:var(--purple);color:white}.audio{border:1px solid var(--line);border-radius:13px;background:#FFFBF8;padding:14px;margin:17px 0}.audio audio{width:100%;margin-top:10px}.notice{border:1px dashed #FCDFC8;background:#FFFCFA;border-radius:12px;padding:12px;color:#716C89;font-size:12px;line-height:1.6}.question{padding:16px;margin:13px 0;border:1px solid var(--line);border-radius:14px;background:#fff}.question h4{margin:0 0 10px;font-size:14px;color:var(--ink);line-height:1.7}.question .n{display:inline-grid;place-items:center;min-width:28px;height:28px;border-radius:9px;background:#FEF3EC;color:var(--purple);font-weight:900;margin-right:8px}.q-input{padding:12px;border:1px solid #FBC1B6;border-radius:10px;width:100%;max-width:450px;font-size:14px}.options{display:grid;gap:8px;margin-top:11px}.option{display:flex;gap:10px;align-items:start;border:1px solid #FDEADD;border-radius:10px;padding:10px;cursor:pointer;font-size:13px;line-height:1.55}.option:has(input:checked){border-color:#FB8755;background:#FEF8F4}.option input{margin-top:3px;accent-color:#FA7B45}.rowactions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin:20px 0 45px}.primary{background:var(--purple);color:white;padding:12px 17px;border:1px solid var(--purple);border-radius:11px;font-weight:850}.primary:disabled{opacity:.5}.status{font-size:12px;color:var(--muted)}.result{border-radius:18px;border:1px solid #cde8d7;background:#f4fbf7;padding:20px}.score{color:var(--good);font-size:36px;font-weight:950}.correct{border-color:#ACE7E1;background:#f8fffb}.wrong{border-color:#f0c3cc;background:#fffafb}.answerLine{font-size:12px;margin-top:10px;line-height:1.65}.answerLine b{color:#19736A}.transcript{white-space:pre-wrap;line-height:1.75;font-size:13px;max-height:540px;overflow:auto;border:1px solid var(--line);border-radius:13px;background:#FFFCFA;padding:18px}.transcript mark{background:#fff1ac;color:inherit;border-radius:3px}.transcriptbox{margin-top:15px}.transcriptbox summary{cursor:pointer;font-weight:800;color:#312C6D}.footer{margin-top:40px;text-align:center;color:#908CA4;font-size:11px} .hide{display:none!important}@media(max-width:720px){.cards{grid-template-columns:1fr}.panel{padding:15px}.hero{padding:20px}.topin{min-height:58px}.brand{font-size:12px}}
+
+/* Inline note/table completion: answer appears precisely at the blank */
+.question.blank-question{background:#FFFDFC;border-color:#FDEADD}
+.blank-question h4{font-size:15px;font-weight:550;line-height:2.35;margin:0}
+.blank-question .n{vertical-align:middle;margin-right:12px}
+.blank-inline{display:inline-block;vertical-align:middle;width:clamp(105px,16vw,190px);max-width:100%;height:38px;margin:3px 5px;padding:5px 11px;border:1.5px solid #F9C094;border-bottom:3px solid #FA7E48;border-radius:8px;background:#fff;color:#1E1B42;outline:none;font:700 14px Inter,system-ui,Arial,sans-serif;text-align:center;transition:border-color .2s,box-shadow .2s}
+.blank-inline:focus{border-color:#FA7942;box-shadow:0 0 0 3px #b9a2fa55}
+.blank-inline::placeholder{font-weight:450;color:#AAA7BA;font-size:12px}
+.blank-inline:disabled{background:#FEF2EA;color:#1F1C45;opacity:1}
+.blank-inline.good-answer{border-color:#31A99D;background:#f1fcf6}
+.blank-inline.bad-answer{border-color:#cf6a7f;background:#fff5f6}
+@media(max-width:650px){.blank-question h4{line-height:2.15}.blank-inline{width:130px;max-width:60vw}}
+.player-box{background:white;border:1px solid #FDEADD;border-radius:17px;padding:17px;margin:17px 0 19px;box-shadow:0 5px 16px #20124808}
+.player-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:13px}
+.player-tab{border:1px solid #FCE0CA;border-radius:9px;background:#fff;color:#312C6D;padding:10px 12px;font-size:12px;font-weight:850;cursor:pointer}
+.player-tab.active{background:#242151;border-color:#242151;color:white}
+.player-head{display:flex;align-items:center;gap:10px;margin:5px 0 12px}
+.player-icon{font-size:20px;border-radius:11px;background:#FEF3EC;padding:8px}
+.player-head b{font-size:13px;color:#1F1C45}
+.player-head p{margin:3px 0;color:#938FA7;font-size:11px}
+.player-time{margin-left:auto;white-space:nowrap;color:#242151;font-weight:900;font-size:12px;font-variant-numeric:tabular-nums}
+.player-controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.player-controls button{font-family:inherit;font-weight:800;cursor:pointer;border-radius:10px;border:1px solid #FCD5CD;background:white;color:#262354;min-height:38px;padding:8px 11px}
+.player-controls .player-main{background:#242151;color:white;border-color:#242151;min-width:43px;font-size:17px}
+.player-seek{flex:1 1 200px;min-width:120px;accent-color:#FA773F;cursor:pointer}
+.player-volume{width:78px;accent-color:#FA773F;cursor:pointer}
+.player-controls select{border:1px solid #FCD1C9;border-radius:9px;background:white;color:#242151;padding:8px 7px;font:inherit}
+.player-controls label{display:inline-flex;gap:7px;align-items:center;font-size:11px;color:#736E8D}
+.player-note{margin-top:11px;padding:10px;background:#FFFAF6;border-radius:9px;color:#87829D;font-size:11px;line-height:1.6}
+.player-msg{color:#b4485a;margin-top:8px;font-size:12px}
+@media(max-width:650px){.player-controls{gap:7px}.player-seek{order:3;flex-basis:100%}.player-controls label{flex:1}}
+
+/* Listening Practice 03: IELTS paper-style completion panels */
+.ielts-sheet{margin:21px 0 27px;padding:22px;border:1px solid #FDEADD;border-radius:18px;background:linear-gradient(180deg,#fff 0%,#FFFDFC 100%);box-shadow:0 7px 24px #28126009}
+.ielts-sheet h3{margin:0 0 7px!important;color:#1F1C45;font-size:19px}.sheet-instruction{color:#706B89;font-size:13px;line-height:1.7;margin:0 0 17px}.sheet-frame{border:1px solid #FDEADD;border-radius:13px;overflow:hidden;background:#fff}.sheet-title{text-align:center;font-size:19px;font-weight:850;color:#242151;background:#FEF7F3;border-bottom:1px solid #FDEADD;padding:17px}.table-scroll{overflow-x:auto}.paper-table{width:100%;border-collapse:collapse;table-layout:fixed;min-width:680px}.paper-table th{background:#FEF9F6;color:#242151;font-size:12px;font-weight:800;text-align:center;padding:14px;border-bottom:1px solid #FDEADD}.paper-table td{vertical-align:top;border-top:1px solid #FDEADD;border-right:1px solid #FDEADD;padding:17px 14px;font-size:13px;line-height:1.9;overflow-wrap:break-word}.paper-table td:last-child,.paper-table th:last-child{border-right:0}.paper-table td strong{color:#242151}.paper-table .paper-row:nth-child(even){background:#FFFDFB}.paper-table p{margin:0 0 9px}.paper-table p:last-child{margin-bottom:0}.paper-notes{padding:21px 25px}.paper-notes h4{color:#242151;font-size:15px;margin:18px 0 9px}.paper-notes h4:first-child{margin-top:0}.paper-notes ul{padding-left:22px;margin:5px 0 12px}.paper-notes li{margin:9px 0;line-height:1.9;font-size:14px}.paper-notes ul ul{padding-left:25px;list-style:circle}.paper-notes li::marker{color:#FA804B}.blank-inline{display:inline-block!important;vertical-align:middle;width:115px;max-width:45vw;min-width:80px;height:34px;line-height:1.2;border:1.5px solid #FAB1A3;border-bottom:2px solid #FA7D47;border-radius:8px;background:#FFFBF8;color:#242151;text-align:center;font-weight:700;padding:5px 7px;margin:3px 4px;outline:none;transition:.15s}.blank-inline:focus{background:white;border-color:#FA7C45;box-shadow:0 0 0 3px #6540cc20}.sheet-q-num{color:#FA7D47;font-weight:900;margin-right:2px}.sheet-feedback{margin:10px 0 0;font-size:12px;line-height:1.5;padding:8px 10px;border-radius:9px;background:#FFFAF6}.sheet-feedback.right{color:#147269;background:#effbf3}.sheet-feedback.incorrect{color:#aa384e;background:#fff4f5}.blank-inline.good-answer{border-color:#279388;background:#effbf3}.blank-inline.bad-answer{border-color:#c85b6b;background:#fff5f6}
+/* Unified round selection controls: pair still permits TWO answers */
+.options .option input[type=radio],.options .option input[type=checkbox]{appearance:none;-webkit-appearance:none;display:inline-grid;place-items:center;flex:none;width:18px;height:18px;border:1.8px solid #B4B1C1;border-radius:50%;background:white;cursor:pointer;margin:1px 2px 0 0;transition:.15s}.options .option input[type=radio]:checked,.options .option input[type=checkbox]:checked{background:#FA7C45;border-color:#FA7C45}.options .option input[type=radio]:checked::after,.options .option input[type=checkbox]:checked::after{content:'';width:7px;height:7px;background:#fff;border-radius:50%}.options .option input:focus-visible{outline:3px solid #FBC7BD;outline-offset:2px}.options .option input:disabled{cursor:default}
+@media(max-width:760px){.ielts-sheet{padding:14px}.paper-notes{padding:15px}.paper-table{min-width:600px}.sheet-title{font-size:17px}.blank-inline{width:95px}}
+
+.review-deep{margin:12px 0 18px;border:1px solid #FDEADD;border-radius:13px;background:#FFFDFC;padding:14px;line-height:1.65}
+.review-deep h4{margin:0 0 10px;color:#242151;font-size:14px}.review-deep .rgrid{display:grid;grid-template-columns:110px 1fr;gap:7px 10px;font-size:12px}.review-deep .rlabel{color:#75708F;font-weight:800}.review-deep .correct-val{color:#168479;font-weight:900}.review-deep blockquote{background:#FEF6F1;border-left:3px solid #F2554D;margin:8px 0;padding:12px;border-radius:7px;color:#2D2963;font-size:12px;white-space:pre-line}.review-deep .actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.review-deep button{background:#fff;color:#312C6D;border:1px solid #FBC7BD;padding:8px 11px;border-radius:8px;font-weight:800;cursor:pointer}.review-deep .notice{font-size:11px;color:#76728B;margin:8px 0 0}.review-deep .explanation{background:#FEF9F6;border-radius:8px;padding:9px 11px;margin-top:9px;font-size:12px}
+.review-detail-list{margin-top:22px;border-top:1px solid #FDEADD;padding-top:15px}.review-detail-list h3{color:#1F1C45}.review-detail-list .review-deep{margin:12px 0}
+@media(max-width:650px){.review-deep .rgrid{grid-template-columns:1fr}.review-deep{padding:11px}}
+</style>
+<link rel="stylesheet" href="../../listening-unified-theme.css?v=20261112-01"><style>
+.transcript-line{position:relative;padding:10px 13px;margin:3px 0;border-radius:9px;line-height:1.8;scroll-margin-top:110px;}
+.transcript-line:nth-child(even){background:#FFFAF7}
+.transcript-line.focused{background:#fff0a3!important;box-shadow:0 0 0 2px #f5d65a;animation:cuePulse .8s ease 2}
+.transcript-nums{display:inline-block;color:#FA7841;font-size:10px;font-weight:850;margin-right:10px}
+@keyframes cuePulse{50%{box-shadow:0 0 0 5px #f9dc62}}
+</style><link rel="stylesheet" href="../../listening-modern-compat.css?v=20261116-v2"><link rel="stylesheet" href="../../listening-learning-tools.css?v=20261116-v6"><link data-sc-site-theme="1" rel="stylesheet" href="../../../../assets/site-electric-blue.css?v=20261118-blue02"></head><body class="listening-unified sc-listening-modern">
+<header class="top"><div class="wrap topin"><a class="back" href="../">← Listening</a><div class="brand">🎧 IELTS Listening · Practice</div><span class="status" id="student"></span></div></header>
+<main class="wrap"><section class="hero"><div class="eyebrow">IELTS PRACTICE · 4 PARTS</div><h1>Listening Practice 03 · Parts 1–4</h1><p>40 câu hỏi trong 4 Section. Hoàn thành bài để xem điểm, đáp án và transcript theo từng phần.</p></section>
+<section class="cards"><div class="tile"><span class="pill">40 QUESTIONS</span><h3>Trọn bộ Listening</h3><p>Section 1: Family Excursions · Section 2: Kitchen Assistants · Section 3: Public Libraries · Section 4: Business Values</p></div><div class="tile"><span class="pill">TỰ LƯU</span><h3>Làm bài theo từng Section</h3><p>Tự lưu câu trả lời trên trình duyệt. Khi nộp sẽ tính điểm trên 40 và mở đáp án cùng transcript.</p></div></section>
+<section class="panel"><div class="toolbar"><div><strong id="sectionTitle"></strong><p class="hint" id="sectionSubtitle"></p></div><span class="pill" id="progress"></span></div><nav class="section-tabs" id="tabs" aria-label="Chọn section"></nav><div id="audioHost"></div><div id="reviewWorkspace"><details class="transcriptbox hide" id="transcriptDetails"><summary>Transcript · Đối chiếu bài nghe</summary><div class="transcript" id="transcript"></div></details><div id="questions"></div></div><div id="result"></div></section>
+<div class="rowactions"><button class="softbtn" id="previous">← Section trước</button><span class="status" id="saveStatus">✓ Tự lưu trên thiết bị</span><div><button class="softbtn" id="next">Section tiếp →</button> <button class="primary" id="submit">Hoàn thành & Chấm bài</button></div></div><p class="footer">IELTS Practice · Lưu trên thiết bị hiện tại. Đây là bài tự luyện, không gửi bài cho giáo viên.</p></main>
+<script src="./test-data.js?v=20261120-cam12t1-02"></script>
+<script>
+'use strict';
+(() => {
+const {sections,questions,transcripts}=TEST_DATA;
+const $=id=>document.getElementById(id);
+const key='IELTS_LISTENING_FULL_TEST_03_CAM12T1_V1';
+let state={section:1,answers:{},submitted:false,submittedAt:null};
+try {const old=JSON.parse(localStorage.getItem(key)||'null');if(old&&typeof old==='object')state={...state,...old,answers:old.answers||{}}}catch(e){}
+const labels=['A','B','C','D','E','F','G'];
+const norm=s=>String(s??'').toLowerCase().trim().replace(/\s+/g,' ').replace(/[.!?,;:]+$/g,'');
+const hasCorrect=(q,v)=>q.ans.some(x=>norm(x)===norm(v));
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const save=()=>{try{localStorage.setItem(key,JSON.stringify(state));$('saveStatus').textContent='✓ Đã lưu trên trình duyệt'}catch(e){$('saveStatus').textContent='Không thể lưu trên trình duyệt'}};
+// Render the editable text box inside the original gap, not underneath it.
+function inlineLead(q){
+ const raw=String(q.lead||'');
+ const gap='_____';
+ const pos=raw.indexOf(gap);
+ const field=`<input type="text" class="blank-inline" data-n="${q.n}" aria-label="Đáp án câu ${q.n}" placeholder="Điền từ" value="${esc(state.answers[q.n]||'')}" ${state.submitted?'disabled':''} autocomplete="off" spellcheck="false">`;
+ if(pos===-1)return esc(raw)+' '+field;
+ return esc(raw.slice(0,pos))+field+esc(raw.slice(pos+gap.length));
+}
+
+
+// IELTS sheet: all blanks sit inside the original table/note rather than separate cards.
+function field(n){return `<span class="sheet-q-num">${n}</span><input class="blank-inline" type="text" data-n="${n}" aria-label="Answer ${n}" value="${esc(state.answers[n]||'')}" ${state.submitted?'disabled':''} autocomplete="off" spellcheck="false"><span class="sheet-feedback-slot" data-feedback="${n}"></span>`}
+function sheetFrame(title,body){return `<div class="sheet-frame"><div class="sheet-title">${title}</div>${body}</div>`}
+
+function sheetOne(){
+ return '<section class="ielts-sheet"><h3>Questions 1–10</h3><p class="sheet-instruction">Complete the notes below.</p><p class="sheet-rule">Write <b>ONE WORD AND/OR A NUMBER</b> for each answer.</p>'+
+ sheetFrame('FAMILY EXCURSIONS', '<div class="paper-notes">'+
+ '<h4>Cruise on a lake</h4><ul><li>Travel on an old <em>steamship</em> (Example)</li>'+
+ '<li>Can take photos of the '+field(1)+' that surround the lake.</li></ul>'+
+ '<h4>Farm visit</h4><ul><li>Children can help feed the sheep.</li>'+
+ '<li>Visit can include a 40-minute ride on a '+field(2)+'.</li>'+
+ '<li>Visitors can walk in the farm’s '+field(3)+' by the lake.</li>'+
+ '<li>'+field(4)+' is available at extra cost.</li></ul>'+
+ '<h4>Cycling trips</h4><ul><li>Cyclists explore the Back Road.</li>'+
+ '<li>A '+field(5)+' is provided.</li>'+
+ '<li>Only suitable for cyclists who have some '+field(6)+'.</li>'+
+ '<li>Bikes can be hired from '+field(7)+' (near the Cruise Ship Terminal).</li>'+
+ '<li>Cyclists need: a repair kit, food and drink and a '+field(8)+' (can be hired).</li>'+
+ '<li>There are no '+field(9)+' or accommodation in the area.</li></ul>'+
+ '<h4>Cost</h4><ul><li>Total cost for whole family of cruise and farm visit: $'+field(10)+'.</li></ul></div>')+'</section>';
+}
+function sheetFour(){
+ return '<section class="ielts-sheet"><h3>Questions 31–40</h3><p class="sheet-instruction">Complete the notes below.</p><p class="sheet-rule">Write <b>NO MORE THAN TWO WORDS</b> for each answer.</p>'+
+ sheetFrame('Four business values','<div class="paper-notes"><ul>'+
+ '<li>Many business values can result in '+field(31)+'.</li>'+
+ '<li>Senior managers need to understand and deal with the potential '+field(32)+' that may result.</li></ul>'+
+ '<h4>Collaboration</h4><ul><li>During a training course, the speaker was in a team that had to build a '+field(33)+'.</li>'+
+ '<li>Other teams experienced '+field(34)+' from trying to collaborate.</li>'+
+ '<li>The speaker’s team won because they reduced collaboration.</li>'+
+ '<li>Sales of a '+field(35)+' were poor because of collaboration.</li></ul>'+
+ '<h4>Industriousness</h4><ul><li>Hard work may be a bad use of various company '+field(36)+'.</li>'+
+ '<li>The word “lazy” refers to people who avoid doing tasks that are '+field(37)+'.</li></ul>'+
+ '<h4>Creativity</h4><ul><li>An advertising campaign for a '+field(38)+' was memorable but failed to boost sales.</li>'+
+ '<li>Creativity should be used as a response to a particular '+field(39)+'.</li></ul>'+
+ '<h4>Excellence</h4><ul><li>On average, pioneers had a '+field(40)+' far higher than followers.</li>'+
+ '<li>Companies aiming only at excellence may miss opportunities.</li></ul></div>')+'</section>';
+}
+
+function sheetThree(){
+ return '<section class="ielts-sheet"><h3>Questions 24–30</h3><p class="sheet-instruction">Complete the notes below.</p><p class="sheet-rule">Write <b>ONE WORD ONLY</b> for each answer.</p>'+
+ sheetFrame('Study of local library: possible questions','<div class="paper-notes"><ul>'+
+ '<li>whether it has a '+field(24)+' of its own</li>'+
+ '<li>its policy regarding noise of various kinds</li>'+
+ '<li>how it’s affected by laws regarding all aspects of '+field(25)+'</li>'+
+ '<li>how the design needs to take the '+field(26)+' of customers into account</li>'+
+ '<li>what '+field(27)+' is required in case of accidents</li>'+
+ '<li>why a famous person’s '+field(28)+' is located in the library</li>'+
+ '<li>whether it has a '+field(29)+' of local organisations</li>'+
+ '<li>how it’s different from a library in a '+field(30)+'</li>'+
+ '</ul></div>')+'</section>';
+}
+function matchingSheetTwo(){
+ const topic=[
+ ['A','training courses'],['B','food stocks'],['C','first aid'],
+ ['D','breakages'],['E','staff discounts'],['F','timetables']
+ ];
+ const rows=questions.filter(q=>q.n>=17&&q.n<=20);
+ return '<section class="ielts-sheet matching-sheet"><h3>Questions 17–20</h3><p class="sheet-instruction">What is the responsibility of each of the following restaurant staff?</p>'+
+ '<p class="sheet-rule">Choose FOUR answers from the box (A–F).</p>'+
+ '<div class="matching-bank"><h4>Responsibilities</h4><div class="matching-topic-grid">'+topic.map(([letter,name])=>'<div class="matching-topic"><b>'+letter+'</b><span>'+name+'</span></div>').join('')+'</div></div>'+
+ '<h4 class="matching-rows-title">Restaurant staff</h4><div class="matching-rows">'+rows.map(q=>{
+  const value=state.answers[q.n]||'';
+  return '<div class="matching-row" id="q-'+q.n+'"><b class="matching-number">'+q.n+'</b><span class="matching-person">'+esc(q.lead)+'</span>'+
+   '<select aria-label="Trách nhiệm của '+esc(q.lead)+'" data-match="'+q.n+'" '+(state.submitted?'disabled':'')+'><option value="">Chọn A–F</option>'+
+   topic.map(([letter])=>'<option value="'+letter+'" '+(value===letter?'selected':'')+'>'+letter+'</option>').join('')+'</select><span class="matching-feedback" id="fb-'+q.n+'"></span></div>';
+ }).join('')+'</div></section>';
+}
+function render(){
+const s=state.section;
+const info=sections.find(x=>x.id===s);
+$('sectionTitle').textContent='SECTION '+s+' · '+info.title;
+$('sectionSubtitle').textContent=info.subtitle+' · Questions '+((s-1)*10+1)+'–'+(s*10);
+$('progress').textContent=questions.filter(x=>state.answers[x.n]&&String(state.answers[x.n]).trim()).length+'/40 đã trả lời';
+$('tabs').innerHTML=sections.map(z=>`<button type="button" class="${z.id===s?'active':''}" data-section="${z.id}">Section ${z.id}</button>`).join('');
+$('tabs').querySelectorAll('button').forEach(b=>b.onclick=()=>{state.section=Number(b.dataset.section);save();render()});
+$('audioHost').innerHTML=`<div class="player-box">
+  <div class="player-head"><span class="player-icon">🎧</span><div><b>Audio Part ${s}</b><p>Nghe lại, tua và đổi tốc độ tùy ý</p></div><span class="player-time" id="playerTime">00:00 / 00:00</span></div>
+  <audio id="audio" preload="metadata" src="${info.audio}"></audio>
+  <div class="player-controls">
+    <button type="button" id="playPause" class="player-main" aria-label="Phát hoặc tạm dừng">▶</button>
+    <button type="button" id="back10" aria-label="Lùi 10 giây">−10s</button>
+    <input id="seekAudio" class="player-seek" type="range" min="0" max="1000" value="0" aria-label="Thanh tua âm thanh">
+    <button type="button" id="forward10" aria-label="Tiến 10 giây">+10s</button>
+    <label>Tốc độ <select id="speedAudio" aria-label="Tốc độ phát"><option value="0.75">0.75×</option><option value="1" selected>1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option><option value="1.75">1.75×</option><option value="2">2×</option></select></label>
+    <label>Âm lượng <input id="volumeAudio" class="player-volume" type="range" min="0" max="1" step="0.01" value="1"></label>
+  </div>
+  <div class="player-note">Mỗi Section có audio riêng. Khi chuyển Section, audio đang phát sẽ dừng.</div>
+  <div id="audioStatus" class="player-msg" role="status"></div><label class="local-audio-file" id="audioFallback" hidden>Chọn audio từ máy: <input type="file" id="audioLocalFile" accept=".mp3,audio/*"></label>
+</div>`;
+const player=$('audio');
+const savedSpeed=localStorage.getItem('IELTS_LISTENING_AUDIO_SPEED')||'1';
+const savedVolume=localStorage.getItem('IELTS_LISTENING_AUDIO_VOLUME')||'1';
+$('speedAudio').value=savedSpeed;
+$('volumeAudio').value=savedVolume;
+player.playbackRate=Number(savedSpeed)||1;
+player.volume=Math.max(0,Math.min(1,Number(savedVolume)));
+const fmt=t=>{t=Number.isFinite(t)?Math.floor(t):0;return String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0')};
+const updatePlayer=()=>{
+ const d=Number.isFinite(player.duration)?player.duration:0;
+ $('playerTime').textContent=fmt(player.currentTime)+' / '+fmt(d);
+ $('seekAudio').value=d?Math.round(player.currentTime/d*1000):0;
+ $('playPause').textContent=player.paused?'▶':'❚❚';
+ $('playPause').setAttribute('aria-label',player.paused?'Phát':'Tạm dừng');
+};
+['loadedmetadata','timeupdate','durationchange','play','pause','ended','ratechange'].forEach(e=>player.addEventListener(e,updatePlayer));
+player.addEventListener('error',()=>{$('audioStatus').textContent='Chưa tải được audio Section '+s+'. Có thể chọn MP3 ngay bên dưới.';$('audioFallback').hidden=false});
+$('audioLocalFile').onchange=ev=>{const f=ev.target.files?.[0];if(!f)return;player.src=URL.createObjectURL(f);player.load();$('audioStatus').textContent='Audio đã sẵn sàng';$('audioFallback').hidden=true};
+$('playPause').onclick=async()=>{if(!player.paused){player.pause();return}try{await player.play()}catch(e){$('audioStatus').textContent='Trình duyệt không phát được audio: '+e.message}};
+$('back10').onclick=()=>{player.currentTime=Math.max(0,player.currentTime-10)};
+$('forward10').onclick=()=>{if(Number.isFinite(player.duration))player.currentTime=Math.min(player.duration,player.currentTime+10)};
+$('seekAudio').oninput=e=>{if(Number.isFinite(player.duration))player.currentTime=(Number(e.target.value)/1000)*player.duration};
+$('speedAudio').onchange=e=>{player.playbackRate=Number(e.target.value);localStorage.setItem('IELTS_LISTENING_AUDIO_SPEED',e.target.value)};
+$('volumeAudio').oninput=e=>{player.volume=Number(e.target.value);localStorage.setItem('IELTS_LISTENING_AUDIO_VOLUME',e.target.value)};
+updatePlayer();
+const qs=questions.filter(x=>x.s===s);let out=s===1?sheetOne():s===4?sheetFour():'',rendered=new Set();let group='';
+for(const q of qs){
+ if(s===2&&q.n===17)out+=matchingSheetTwo();
+ if(s===3&&q.n===24)out+=sheetThree();
+ if((s===1||s===3||s===4)&&q.t==='blank')continue;
+ if(s===2&&q.t==='match')continue;
+ if(q.g!==group){group=q.g;out+=`<h3 style="color:#1F1C45;margin:26px 0 8px">${esc(group)}</h3>`;}
+ if(q.t==='pair'){
+  if(rendered.has(q.pair))continue;rendered.add(q.pair);
+  const nums=questions.filter(x=>x.pair===q.pair).map(x=>x.n);
+  out+=`<div class="question" id="pair-${q.pair}"><h4><span class="n">${nums.join(' & ')}</span>${esc(q.lead)}</h4><p class="hint">Chọn đúng HAI đáp án, không phân biệt thứ tự.</p><div class="options">${q.opts.map((o,i)=>`<label class="option"><input type="checkbox" data-pair="${q.pair}" value="${labels[i]}" ${nums.some(n=>state.answers[n]===labels[i])?'checked':''} ${state.submitted?'disabled':''}><b>${labels[i]}</b> ${esc(o)}</label>`).join('')}</div><div class="answerLine" id="fb-${q.n}"></div></div>`;
+ } else {
+  out+=`<div class="question ${q.t==='blank'?'blank-question':''}" id="q-${q.n}"><h4><span class="n">${q.n}</span>${q.t==='blank'?inlineLead(q):esc(q.lead)}</h4>`;
+  if(q.t==='match')out+=`<div class="matching-inline"><label for="match-${q.n}">Trách nhiệm:</label><select id="match-${q.n}" data-match="${q.n}" ${state.submitted?'disabled':''}><option value="">Chọn A–F</option>${q.opts.map((o,i)=>`<option value="${labels[i]}" ${state.answers[q.n]===labels[i]?'selected':''}>${labels[i]}. ${esc(o)}</option>`).join('')}</select></div>`;
+  else if(q.t!=='blank')out+=`<div class="options">${q.opts.map((o,i)=>`<label class="option"><input type="radio" name="q${q.n}" data-n="${q.n}" value="${labels[i]}" ${state.answers[q.n]===labels[i]?'checked':''} ${state.submitted?'disabled':''}><b>${labels[i]}</b> ${esc(o)}</label>`).join('')}</div>`;
+  out+=`<div class="answerLine" id="fb-${q.n}"></div></div>`;
+ }
+}
+$('questions').innerHTML=out;
+$('questions').querySelectorAll('input[data-n]').forEach(input=>{input.addEventListener(input.type==='text'?'input':'change',()=>{state.answers[input.dataset.n]=input.value;save();$('progress').textContent=questions.filter(x=>state.answers[x.n]&&String(state.answers[x.n]).trim()).length+'/40 đã trả lời'})});
+$('questions').querySelectorAll('select[data-match]').forEach(select=>select.addEventListener('change',()=>{state.answers[select.dataset.match]=select.value;save();$('progress').textContent=questions.filter(x=>state.answers[x.n]&&String(state.answers[x.n]).trim()).length+'/40 đã trả lời'}));
+$('questions').querySelectorAll('input[data-pair]').forEach(input=>input.addEventListener('change',()=>{const pair=input.dataset.pair;const n=pair.split('-').map(Number);let checked=[...$('questions').querySelectorAll(`input[data-pair="${pair}"]:checked`)];if(checked.length>2){input.checked=false;return}checked=[...$('questions').querySelectorAll(`input[data-pair="${pair}"]:checked`)];state.answers[n[0]]=checked[0]?.value||'';state.answers[n[1]]=checked[1]?.value||'';save();$('progress').textContent=questions.filter(x=>state.answers[x.n]&&String(state.answers[x.n]).trim()).length+'/40 đã trả lời'}));
+$('previous').disabled=s===1;$('next').disabled=s===4;$('next').textContent=s===4?'Đã hết Section':'Section tiếp →';
+$('previous').onclick=()=>{state.section--;save();render();window.scrollTo({top:0,behavior:'smooth'})};$('next').onclick=()=>{state.section++;save();render();window.scrollTo({top:0,behavior:'smooth'})};
+$('submit').style.display=state.submitted?'none':'inline-block';
+const rd=$('result');rd.innerHTML='';
+const details=$('transcriptDetails');details.classList.toggle('hide',!state.submitted);
+$('transcript').innerHTML=buildTranscriptMarkup(s);
+if(state.submitted){const total=score();rd.innerHTML=`<div class="result"><b>✓ Đã hoàn thành bài Listening</b><div class="score">${total}/40</div><p class="hint">Đã lưu kết quả trên trình duyệt. Đáp án được hiển thị ngay dưới mỗi câu hỏi, transcript nằm bên trái để đối chiếu từng câu.</p><button class="softbtn" id="restart" type="button">Làm lại toàn bộ bài</button></div>`;$('restart').onclick=()=>{if(confirm('Xóa câu trả lời và kết quả của bài này để làm lại?')){state={section:1,answers:{},submitted:false,submittedAt:null};save();render()}};
+ for(const q of qs){if((s===1||s===3||s===4)&&q.t==='blank'){const correct=hasCorrect(q,state.answers[q.n]);const input=$('questions').querySelector(`input.blank-inline[data-n="${q.n}"]`);input?.classList.add(correct?'good-answer':'bad-answer');const slot=$('questions').querySelector(`[data-feedback="${q.n}"]`);if(slot){slot.innerHTML=`<span class="sheet-feedback ${correct?'right':'incorrect'}">${correct?'✓':'✕'} Đáp án: ${esc(q.ans.join(' / '))}</span>`}continue}if(q.t==='pair'){const box=$('pair-'+q.pair);if(!box)continue;const n=q.pair.split('-').map(Number);const a=n.map(x=>state.answers[x]);const correct=q.ans.every(x=>a.includes(x))&&a.filter(Boolean).length===2;box.classList.add(correct?'correct':'wrong');const fb=$('fb-'+q.n);fb.innerHTML=`<b>${correct?'✓ Đúng':'✕ Cần xem lại'}</b> · Đáp án: <b>${q.ans.join(', ')}</b>`}else{const fb=$('fb-'+q.n);const correct=hasCorrect(q,state.answers[q.n]);$('q-'+q.n)?.classList.add(correct?'correct':'wrong');if(q.t==='blank')$('q-'+q.n)?.querySelector('.blank-inline')?.classList.add(correct?'good-answer':'bad-answer');if(fb)fb.innerHTML=`<b>${correct?'✓ Đúng':'✕ Cần xem lại'}</b> · Đáp án: <b>${esc(q.ans.join(' / '))}</b>`}};
+}
+ if(state.submitted)injectReview();
+}
+
+const REVIEW_EVIDENCE=TEST_DATA.reviewEvidence; const REVIEW_REASONS=TEST_DATA.reviewReasons; const ANSWER_CUES=TEST_DATA.answerCues;
+function reviewCard(q){
+ const group=q.t==='pair';const n=group?q.pair.split('-').map(Number):[q.n];
+ const raw=n.map(i=>state.answers[i]||'').filter(Boolean).join(', ')||'Chưa trả lời';
+ const valid=group?q.ans.every(x=>n.some(i=>state.answers[i]===x)):hasCorrect(q,state.answers[q.n]);
+ const expected=q.ans.join(' / ');
+ const optionsText=q.t==='blank'?`Đáp án được nghe và điền trực tiếp trong bài.`:q.ans.map(x=>`${x}. ${q.opts[labels.indexOf(x)]||''}`).join(' · ');
+ const excerpt=REVIEW_EVIDENCE[q.n];
+ const explanation=REVIEW_REASONS[q.n]|| (q.t==='blank'?'Điền đúng số từ cho phép trong hướng dẫn.':'Dựa vào ngữ cảnh và cách diễn đạt tương đương.');
+ return `<article class="review-deep" id="review-${q.n}"><h4>Câu ${group?n.join(' & '):q.n} · ${valid?'✓ Chính xác':'✕ Cần xem lại'}</h4><div class="rgrid"><span class="rlabel">Học sinh chọn</span><span>${esc(raw)}</span><span class="rlabel">Đáp án</span><span class="correct-val">${esc(expected)}${q.t==='blank'?'':` — ${esc(optionsText)}`}</span></div><div class="explanation"><b>Giải thích:</b> ${explanation}</div>${excerpt?`<p><b>Trích transcript liên quan:</b></p><blockquote>${esc(excerpt)}</blockquote>`:`<p class="notice">Chưa xác định chắc chắn câu trích dẫn cụ thể; xem transcript đầy đủ bên dưới để đối chiếu.</p>`}<div class="actions"><button type="button" data-replay="${q.n}">▶ Nghe đoạn chứa đáp án</button><button type="button" data-show-transcript="${q.n}">📜 Xem trong transcript</button></div></article>`;
+}
+
+// Tạo transcript theo các câu/đoạn có thể liên kết trực tiếp từ phiếu chữa.
+function transcriptPieces(section){
+ const raw=String(transcripts[section]||'').replace(/\r/g,'');
+ const parts=raw.split(/(?<=[.!?])\s+(?=[A-Z“"'])|\n{2,}/g).flatMap(t=>t.split(/\n(?=[A-Z][A-Z ]{2,}:)/g));
+ return parts.map(t=>t.trim()).filter(Boolean);
+}
+function simplifyText(x){return String(x||'').toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim();}
+function evidenceIndex(q){
+ const pieces=transcriptPieces(q.s);
+ const excerpt=simplifyText(REVIEW_EVIDENCE[q.n]||'');
+ const ans=(q.ans||[]).map(simplifyText).filter(x=>x.length>2);
+ let best=-1,score=0;
+ const tokens=excerpt.split(' ').filter(x=>x.length>3);
+ pieces.forEach((p,i)=>{
+  const t=simplifyText(p);
+  let pts=0;
+  if(excerpt && t && (excerpt.includes(t)||t.includes(excerpt)))pts+=30;
+  pts+=tokens.reduce((v,x)=>v+(t.includes(x)?1:0),0);
+  pts+=ans.some(a=>t.includes(a))?5:0;
+  if(pts>score){best=i;score=pts;}
+ });
+ return score>=3?best:-1;
+}
+function buildTranscriptMarkup(section){
+ const pieces=transcriptPieces(section);
+ const anchorNums=questions.filter(q=>q.s===section);
+ const byIndex={};
+ anchorNums.forEach(q=>{const i=evidenceIndex(q);if(i>=0)(byIndex[i]??=[]).push(q.n)});
+ return pieces.map((t,i)=>`<p class="transcript-line" id="evidence-line-${section}-${i}" data-fraction="${(i+.5)/Math.max(1,pieces.length)}"><span class="transcript-nums">${(byIndex[i]||[]).map(n=>'Q'+n).join(' · ')}</span>${esc(t)}</p>`).join('');
+}
+function jumpToEvidenceText(number){
+ const q=questions.find(x=>x.n===number);if(!q)return;
+ if(state.section!==q.s){state.section=q.s;save();render();}
+ const details=$('transcriptDetails');details.classList.remove('hide');details.open=true;
+ requestAnimationFrame(()=>{
+  document.querySelectorAll('.transcript-line.focused').forEach(x=>x.classList.remove('focused'));
+  const ix=evidenceIndex(q);
+  const line=ix>=0?document.getElementById(`evidence-line-${q.s}-${ix}`):null;
+  if(line){line.classList.add('focused');line.scrollIntoView({behavior:'smooth',block:'nearest'});}
+  else{details.scrollTop=0;}
+ });
+}
+function jumpToEvidenceAudio(number){
+ const q=questions.find(x=>x.n===number);if(!q)return;
+ if(state.section!==q.s){state.section=q.s;save();render();}
+ const cue=ANSWER_CUES[number];
+ const audio=$('audio');if(!audio)return;
+ const play=()=>{
+  if(!Number.isFinite(audio.duration)||audio.duration<=0)return;
+  audio.currentTime=Math.min(audio.duration-1,Math.max(0,(cue?.start||0)-2));
+  audio.play().catch(()=>{const status=$('audioStatus');if(status)status.textContent='Không phát được audio. Kiểm tra tệp âm thanh của Section.'});
+  if(!state.submitted)$('audioHost')?.scrollIntoView({behavior:'smooth',block:'center'});
+ };
+ if(audio.readyState>=1)play();else audio.addEventListener('loadedmetadata',play,{once:true});
+}
+
+function injectReview(){
+ document.querySelectorAll('.review-detail-list,.inline-review').forEach(x=>x.remove());
+ const workspace=$('reviewWorkspace');
+ if(workspace)workspace.classList.toggle('review-active',!!state.submitted);
+ if(!state.submitted)return;
+ const host=$('questions');if(!host)return;
+ const selected=questions.filter(q=>q.s===state.section),seen=new Set();
+ selected.forEach(q=>{
+  if(q.t==='pair'){if(seen.has(q.pair))return;seen.add(q.pair)}
+  const target=q.t==='pair'?document.getElementById('pair-'+q.pair):document.getElementById('q-'+q.n);
+  const input=host.querySelector('input.blank-inline[data-n="'+q.n+'"]');
+  const feedback=host.querySelector('[data-feedback="'+q.n+'"]');
+  // For in-text note/table completion, put the analysis immediately after the
+  // row containing the blank. This preserves the original question typography.
+  let parent=target||(input?.closest('li,tr,.note-row,.table-row,.question')||feedback?.parentElement);
+  if(!parent)parent=input?.parentElement;
+  if(!parent)return;
+  const wrapper=document.createElement(parent.tagName==='TR'?'tr':'div');
+  wrapper.className='inline-review';
+  if(parent.tagName==='TR'){
+   const cell=document.createElement('td');cell.colSpan=parent.children.length||1;
+   cell.innerHTML=reviewCard(q);wrapper.appendChild(cell);
+  }else wrapper.innerHTML=reviewCard(q);
+  parent.insertAdjacentElement('afterend',wrapper);
+ });
+ host.querySelectorAll('[data-replay]').forEach(btn=>btn.onclick=()=>{
+  const n=Number(btn.dataset.replay);
+  jumpToEvidenceText(n);jumpToEvidenceAudio(n);
+ });
+ host.querySelectorAll('[data-show-transcript]').forEach(btn=>btn.onclick=()=>jumpToEvidenceText(Number(btn.dataset.showTranscript)));
+ const details=$('transcriptDetails');
+ if(details){details.classList.remove('hide');details.open=true}
+}
+function score(){let total=0;const done=new Set();for(const q of questions){if(q.t==='pair'){if(done.has(q.pair))continue;done.add(q.pair);const ns=q.pair.split('-').map(Number);const given=ns.map(n=>state.answers[n]);const matched=q.ans.filter(x=>given.includes(x)).length;total+=matched;}else if(hasCorrect(q,state.answers[q.n]))total++}return total}
+$('submit').onclick=()=>{const count=questions.filter(x=>state.answers[x.n]&&String(state.answers[x.n]).trim()).length;if(count===0){alert('Bạn chưa điền câu trả lời nào.');return}if(count<40&&!confirm(`Bạn mới trả lời ${count}/40 câu. Vẫn hoàn thành và chấm bài?`))return;state.submitted=true;state.submittedAt=new Date().toISOString();save();
+const payload={kind:'Test',skill:'Listening',title:document.title,exerciseId:'Listening Full Test 03',path:location.pathname,score:score(),total:40,answers:state.answers,submittedAt:state.submittedAt};
+if(window.SmartcomHistory?.report)window.SmartcomHistory.report(payload);
+else window.dispatchEvent(new CustomEvent('sc:attempt-completed',{detail:payload}));
+render();window.scrollTo({top:0,behavior:'smooth'})};
+try{const st=JSON.parse(localStorage.getItem('IELTS_PRACTICE_STUDENT')||'null');if(st?.name)$('student').textContent=st.name}catch(e){}render();
+})();
+</script><script src="../../../../Practice/shared/smartcom-ui.js?v=20261203-interior-all01"></script>
+<script src="../../listening-learning-tools.js?v=20261116-v6"></script></body></html>

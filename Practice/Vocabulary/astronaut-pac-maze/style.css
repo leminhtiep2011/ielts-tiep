@@ -1,0 +1,45 @@
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#05040B;color:#fff;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+button{font:inherit}
+#game{position:relative;width:100vw;height:100vh;min-height:620px;overflow:hidden;background:#05040B}
+canvas{display:block;width:100%;height:100%}
+
+#hud{position:absolute;z-index:20;top:14px;left:14px;right:14px;display:flex;justify-content:space-between;align-items:flex-start;gap:14px;pointer-events:none}
+.question-card,.stat{border:1px solid rgba(243,108,101,.18);background:linear-gradient(180deg,rgba(10,9,23,.86),rgba(8,7,16,.74));backdrop-filter:blur(10px);box-shadow:0 14px 38px rgba(0,0,0,.26)}
+.question-card{width:min(650px,64vw);padding:12px 15px;border-radius:16px}
+.eyebrow{display:block;color:#7BFFF2;font-size:9px;font-weight:950;letter-spacing:.16em;margin-bottom:4px}
+.question-card small{display:block;color:#F36C65;font-size:9px;font-weight:850}
+#question{display:block;margin-top:3px;font-size:clamp(19px,2.4vw,32px);line-height:1.1}
+.stats{display:flex;gap:7px}
+.stat{min-width:78px;padding:9px 11px;border-radius:13px;text-align:center}
+.stat span{display:block;color:#F36A63;font-size:9px;font-weight:800}
+.stat b{display:block;margin-top:2px;font-size:17px}
+
+#message{position:absolute;z-index:32;left:50%;top:100px;transform:translateX(-50%);max-width:90vw;padding:8px 14px;border-radius:999px;background:rgba(11,10,25,.88);font-size:12px;font-weight:950;opacity:0;pointer-events:none;transition:.18s ease;box-shadow:0 12px 32px rgba(0,0,0,.28)}
+#message.show{opacity:1;transform:translateX(-50%) translateY(4px)}
+#message.good{background:rgba(11,119,108,.95)}
+#message.bad{background:rgba(159,40,58,.96)}
+
+#mobileControls{position:absolute;z-index:25;left:18px;bottom:18px;display:grid;grid-template-columns:repeat(3,54px);grid-template-rows:repeat(2,50px);gap:7px}
+#mobileControls button{width:54px;height:50px;border:1px solid rgba(255,255,255,.18);border-radius:14px;background:rgba(10,9,23,.78);color:#fff;font-size:22px;font-weight:950;cursor:pointer;touch-action:none;user-select:none;backdrop-filter:blur(10px);box-shadow:0 10px 24px rgba(0,0,0,.24)}
+#mobileControls button:active{background:rgba(49,44,109,.92)}
+#mobileControls .up{grid-column:2;grid-row:1}
+#mobileControls .left{grid-column:1;grid-row:2}
+#mobileControls .down{grid-column:2;grid-row:2}
+#mobileControls .right{grid-column:3;grid-row:2}
+
+.modal{position:absolute;z-index:100;inset:0;display:grid;place-items:center;padding:20px;background:rgba(4,4,9,.78);backdrop-filter:blur(8px)}
+.modal.hidden,.boot-error.hidden{display:none}
+.modal-card{width:min(430px,94vw);padding:25px;border:1px solid rgba(255,255,255,.15);border-radius:22px;background:linear-gradient(180deg,#14122D,#0C0B1B);text-align:center;box-shadow:0 30px 80px rgba(0,0,0,.45)}
+.modal-card h2{margin:4px 0 7px}.modal-card p{color:#F9A493}
+.modal-card button{min-width:140px;height:46px;border:0;border-radius:13px;background:#F3665F;color:#fff;font-weight:950;cursor:pointer}
+.boot-error{position:absolute;z-index:200;left:50%;top:50%;width:min(720px,92vw);transform:translate(-50%,-50%);padding:16px 18px;border:1px solid #ef9aa8;border-radius:14px;background:#2b1018;color:#ffe9ed;white-space:pre-wrap;line-height:1.5;box-shadow:0 18px 55px rgba(0,0,0,.42)}
+
+@media(max-width:720px){
+  #hud{top:9px;left:9px;right:9px;flex-direction:column;gap:6px}
+  .question-card{width:100%}
+  .stats{width:100%}
+  .stat{flex:1}
+  #message{top:146px}
+  #mobileControls{left:10px;bottom:10px}
+}

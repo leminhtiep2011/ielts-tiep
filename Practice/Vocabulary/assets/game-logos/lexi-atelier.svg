@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 212"><defs>
+<linearGradient id="paper" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff6e3"/><stop offset="1" stop-color="#eec6dc"/></linearGradient><linearGradient id="letters" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff8e8"/><stop offset=".5" stop-color="#ffc5d3"/><stop offset="1" stop-color="#d27fb7"/></linearGradient><filter id="shadow"><feDropShadow dx="1" dy="6" stdDeviation="3" flood-color="#393663" flood-opacity=".6"/></filter></defs>
+<g filter="url(#shadow)" transform="translate(0 -5)">
+<path d="M75 119L85 61L141 45L166 82L211 47L255 69L256 133Z" fill="#f8e5d0" stroke="#6A6581" stroke-width="6"/>
+<path d="M75 68L112 29L146 67L147 78L76 78Z" fill="#d494ba" stroke="#FA7339" stroke-width="5"/>
+<path d="M150 70L207 22L261 71L256 84L150 84Z" fill="#b3cfb6" stroke="#6F6A87" stroke-width="5"/>
+<rect x="80" y="81" width="70" height="65" rx="7" fill="#ffe6d9" stroke="#885d85" stroke-width="5"/>
+<rect x="157" y="86" width="94" height="62" rx="7" fill="#f7deb5" stroke="#885d85" stroke-width="5"/>
+<path d="M89 104H143M168 110H243" stroke="#e7a3a9" stroke-width="10" stroke-dasharray="14 7"/>
+<path d="M110 145V112Q123 99 136 112V145M193 146V119Q206 105 218 119V146" fill="#96E1D9" stroke="#885d85" stroke-width="4"/>
+<circle cx="62" cy="129" r="23" fill="#a9d5b1" stroke="#6c9b87" stroke-width="5"/><circle cx="44" cy="114" r="17" fill="#bfe4b7"/><circle cx="73" cy="104" r="20" fill="#b4dbba"/><path d="M61 126V149" stroke="#805f78" stroke-width="7"/>
+<path d="M255 128Q281 94 293 133Q281 150 255 142" fill="#e7a6a9"/><path d="M262 145L285 126" stroke="#6C6784" stroke-width="5"/>
+<g fill="#fff3b2"><path d="M165 8L170 22L184 26L170 30L165 44L160 30L146 26L160 22Z"/><path d="M275 43L279 52L289 56L279 60L275 70L271 60L261 56L271 52Z"/></g>
+</g>
+<g text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-weight="1000" paint-order="stroke" stroke-linejoin="round" filter="url(#shadow)">
+<text x="160" y="165" fill="#fff3d6" stroke="#3C3960" stroke-width="12" font-size="44" letter-spacing="-2">LEXI</text>
+<text x="160" y="164" fill="#fff3d6" stroke="#f9f7e8" stroke-width="2.8" font-size="44" letter-spacing="-2">LEXI</text>
+<text x="160" y="201" fill="url(#letters)" stroke="#3C3960" stroke-width="11" font-size="34" letter-spacing="-2">ATELIER</text>
+<text x="160" y="200" fill="url(#letters)" stroke="#ffe9cd" stroke-width="1.5" font-size="34" letter-spacing="-2">ATELIER</text>
+</g><path d="M25 45L30 55L41 60L30 65L25 76L20 65L9 60L20 55Z" fill="#ffe9a5"/></svg>

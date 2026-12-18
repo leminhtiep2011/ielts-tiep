@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><script src="../../../assets/tiep-core.js?v=1"></script><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WorldSpeak 3D · Explore. Speak. Connect.</title>
+<meta name="theme-color" content="#312C6D">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap');
+:root{--purple:#312C6D;--orange:#ff9c00;--sky:#F3645C;--ink:#27244D}*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;font:700 14px Nunito,system-ui;color:var(--ink);background:#FBC2B7}
+button,select{font:inherit;cursor:pointer}button:focus-visible,select:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+#viewport{position:fixed;inset:0}#viewport canvas{display:block;width:100%;height:100%}
+#loading{position:fixed;inset:0;background:linear-gradient(135deg,#252152,#FA763D);color:#fff;display:grid;place-items:center;z-index:20;font-size:22px;text-align:center}
+#loading[hidden]{display:none}.spinner{width:42px;height:42px;border:5px solid #ffffff66;border-top-color:#ffc36c;border-radius:50%;animation:spin 1s linear infinite;margin:0 auto 18px}@keyframes spin{to{transform:rotate(360deg)}}
+header{position:fixed;left:18px;top:16px;z-index:5;display:flex;align-items:center;gap:12px;pointer-events:none}
+.brand{display:flex;align-items:center;gap:11px;padding:11px 17px;border-radius:19px;background:#fffef6ec;box-shadow:0 9px 27px #28355f23;backdrop-filter:blur(12px)}
+.logo{display:grid;place-items:center;width:40px;height:40px;color:#fff;background:linear-gradient(145deg,#312C6D,#FB8756);border-radius:13px;font-size:20px}
+.brand b{display:block;font-size:15px;color:#312C6D}.brand small{font-size:11px;color:#FA804B;font-weight:800}
+.preview-tag{background:#352369e6;border:1px solid #F9BD8F;color:#fff;padding:11px 15px;border-radius:13px;box-shadow:0 8px 25px #2b195b26;font-weight:900}
+.panel{position:fixed;z-index:5;background:#fffef6ee;border:1px solid #ffffffea;border-radius:20px;padding:15px;box-shadow:0 13px 33px #29354e2a;backdrop-filter:blur(14px)}
+#settings{top:80px;right:18px;width:225px;max-height:calc(100vh - 95px);overflow-y:auto}
+body:not(.graphics-open) #settings{display:none!important}#settings h2{margin:0 0 9px;color:#312C6D;font-size:16px}
+.control{display:flex;align-items:center;justify-content:space-between;gap:7px;margin:8px 0}.control label{font-size:12px}.control select{max-width:125px;border:1px solid #FDEADD;background:#FEF9F5;border-radius:9px;padding:7px;color:#2F2B6A}
+.toggle{background:#312C6D;color:white;border:0;padding:8px 12px;border-radius:10px;font-size:12px}
+#mission{left:18px;bottom:18px;max-width:330px}
+#mission h2{margin:0 0 5px;color:#312C6D;font-size:19px}#mission p{margin:0;color:#696480;font-size:12px;line-height:1.55}
+#location{position:fixed;top:100px;left:18px;background:#fff9e9e9;color:#363366;z-index:4;border-radius:13px;padding:9px 13px;font-size:12px}
+#interact{position:fixed;z-index:6;left:50%;bottom:105px;transform:translateX(-50%);padding:12px 20px;background:#312C6D;color:#fff;border:2px solid #ffbc54;border-radius:15px;font-size:14px;box-shadow:0 12px 22px #311e6750}
+#interact[hidden]{display:none}
+#legend{position:fixed;bottom:18px;right:18px;background:#fff9e9ed;border-radius:14px;padding:11px 15px;font-size:12px;color:#3C3A5F;box-shadow:0 5px 18px #20233f30;z-index:4;max-width:250px}
+#notice{position:fixed;z-index:7;top:18px;left:50%;transform:translateX(-50%);background:#312C6D;color:white;border-radius:12px;padding:10px 18px;display:none;max-width:75vw;text-align:center}
+#pad{display:none;position:fixed;z-index:6;bottom:23px;left:20px;width:116px;height:116px;background:#ffffff64;border:2px solid #ffffffad;border-radius:50%;touch-action:none}
+#stick{position:absolute;width:50px;height:50px;background:#7654b4b8;border-radius:50%;left:31px;top:31px}
+#actionMobile{display:none;position:fixed;z-index:6;bottom:39px;right:22px;width:76px;height:76px;border-radius:50%;background:#312C6D;color:#fff;border:3px solid #ffbb62;font-size:14px}
+@media(max-width:750px){header{left:10px;top:8px}.brand{padding:8px 10px}.brand small{display:none}.brand b{font-size:11px}.preview-tag{font-size:10px;padding:9px}#settings{right:9px;top:74px;width:178px;padding:11px}#settings h2{font-size:13px}.control{font-size:11px}#location{top:81px;left:10px;max-width:43vw}#mission{bottom:13px;left:10px;max-width:45vw;padding:10px}#mission h2{font-size:13px}#mission p{font-size:10px}#legend{display:none}#pad,#actionMobile{display:block}#interact{bottom:145px;font-size:11px}}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"}}</script>
+<style id="character-editor-styles">
+#avatarOpen{display:none!important;position:fixed;z-index:7;right:18px;top:330px;background:#FEF2EA;color:#312C6D;padding:12px 15px;border-radius:13px;border:2px solid #FAC59C;box-shadow:0 10px 28px #3525602b;font-weight:900}
+#avatarOpen:hover{background:#FDEADD}
+#avatarEditor[hidden]{display:none!important}
+#avatarEditor{position:fixed;z-index:14;right:18px;top:16px;width:320px;max-height:calc(100vh - 32px);overflow-y:auto;background:#fffdfa;border:1px solid #FCE0CB;border-radius:22px;box-shadow:0 25px 65px #1d254b63;padding:16px}
+#avatarEditor .editor-title{display:flex;align-items:center;justify-content:space-between;gap:9px;margin-bottom:9px}
+#avatarEditor h2{margin:0;color:#312C6D;font-size:21px}
+#avatarClose{border:0;border-radius:9px;background:#FDEADD;color:#312C6D;padding:7px 11px;font-size:19px}
+#avatarCanvas{width:100%;height:240px!important;display:block;border-radius:15px;background:#FDEADD;touch-action:pan-y}
+#avatarEditor .rotate-row{display:flex;gap:7px;justify-content:center;padding:9px 0 13px}
+#avatarEditor .rotate-row button{border:1px solid #FCD9BE;border-radius:10px;background:#FEF4ED;color:#312C6D;font-size:13px;padding:7px 12px}
+#avatarEditor .avatar-fields{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#avatarEditor label{display:flex;flex-direction:column;gap:4px;font-size:11px;color:#635F78}
+#avatarEditor select{width:100%;min-width:0;border:1px solid #FBD7BC;border-radius:9px;background:#FFFAF7;color:#34315D;padding:8px 5px;font-size:12px}
+#avatarEditor .talk-test{margin-top:10px;display:flex;flex-direction:row;align-items:center;font-size:12px;color:#3A3762}
+#avatarEditor .hint{margin:10px 0 0;font-size:11px;color:#807B97;line-height:1.5}
+@media(max-width:750px){
+ #avatarOpen{top:auto;bottom:128px;right:15px;padding:8px 10px;font-size:11px}
+ #avatarEditor{top:8px;bottom:8px;right:8px;width:min(320px,calc(100vw - 16px));max-height:none}
+ #avatarCanvas{height:185px!important}
+}
+</style>
+<style id="dialogue-styles">
+#dialoguePanel[hidden],#dialoguePrivacy[hidden]{display:none!important}
+#dialoguePanel{position:fixed;z-index:30;left:50%;bottom:14px;transform:translateX(-50%);width:min(820px,calc(100vw - 24px));background:#fffdf9f7;backdrop-filter:blur(18px);border:2px solid #FCE1CC;border-radius:24px;padding:18px;box-shadow:0 25px 80px #25224c77;max-height:85vh;overflow:auto}
+.dialogue-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.dialogue-head strong{display:block;font-size:18px;color:#312C6D}.dialogue-head small{font-size:11px;color:#837E99}
+#dialogueClose{background:#FDECE1;border:0;color:#363267;border-radius:9px;width:34px;height:34px;font-size:19px}
+#npcSpeech{font-size:18px;font-weight:900;line-height:1.45;color:#2E2B5A;background:#FEF0E6;border-radius:16px;padding:16px;margin:10px 0}
+#dialogueHints{font-size:12px;color:#6D6885;margin:7px 0 12px}
+#dialogueSuggestions{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0}
+.dialogue-suggestion,.dialogue-vocab{background:#FEF4ED;border:1px solid #FBBBAE;color:#312C6D;border-radius:19px;padding:7px 10px;font-size:12px;font-weight:800}
+.dialogue-suggestion:hover{background:#FDEADE}
+#dialogueWords{display:flex;gap:7px;flex-wrap:wrap;min-height:24px}
+.dialogue-reply{display:flex;gap:8px;margin-top:12px}
+#studentReply{flex:1;min-width:0;border:1px solid #FAC297;border-radius:12px;background:#fff;padding:12px;color:#2E2B53}
+#dialogueSend,#dialogueMic{border:0;border-radius:12px;padding:10px 17px;background:#312C6D;color:#fff;font-weight:900}
+#dialogueMic{background:#f19b3d}
+.dialogue-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:9px}
+.dialogue-actions button{background:#FEF4ED;border:1px solid #FCDEC7;border-radius:9px;padding:7px 10px;font-size:11px;color:#3A3762}
+#dialogueStatus{font-size:11px;color:#7F7A97;margin-top:9px}
+#dialoguePrivacy{background:#fff5dc;border:1px solid #edcb83;border-radius:12px;padding:12px;font-size:12px;line-height:1.5;margin-top:10px}
+#dialoguePrivacy button{border:0;border-radius:8px;background:#312C6D;color:#fff;padding:7px 11px;margin-right:8px}
+body.dialogue-active #legend,body.dialogue-active #interact,body.dialogue-active #mission{display:none!important}
+@media(max-width:750px){#dialoguePanel{bottom:6px;padding:12px;max-height:90vh}#npcSpeech{font-size:15px;padding:11px}.dialogue-reply{flex-wrap:wrap}#studentReply{flex-basis:100%}#dialogueMic,#dialogueSend{flex:1}}
+</style>
+
+<style id="game-navigation-styles">
+#gearButton{position:fixed;top:16px;right:16px;z-index:14;width:52px;height:52px;border:1px solid #FDEADE;border-radius:16px;background:#fffdf7f2;color:#312C6D;font-size:27px;font-weight:900;box-shadow:0 8px 24px #1e244d33;backdrop-filter:blur(12px);transition:transform .15s}
+#gearButton:hover{transform:translateY(-2px)}
+#gearButton:active{transform:scale(.96)}
+#gameNav{display:none!important}
+#gameMenu[hidden],#gameSetup[hidden]{display:none!important}
+#gameMenu,#gameSetup{position:fixed;inset:0;z-index:23;background:#17152eaf;backdrop-filter:blur(9px);display:grid;place-items:center;padding:16px}
+#gameMenu .menuCard,#gameSetup .setupCard{width:min(440px,96vw);background:#fffdf8;border:2px solid white;border-radius:25px;box-shadow:0 24px 80px #100f305e;padding:25px;text-align:center}
+#gameMenu h2,#gameSetup h2{font-size:25px;color:#312C6D;margin:4px 0 8px}
+#gameMenu p,#gameSetup p{font-size:13px;color:#5F5B73;line-height:1.5}
+.menuActions{display:grid;gap:10px;margin-top:18px}
+.menuActions button,.setupActions button{padding:13px 16px;border-radius:13px;border:1px solid #FBD1B1;background:#FEF6F1;color:#312C6D;font-weight:900}
+.menuActions .primary,.setupActions .primary{background:linear-gradient(100deg,#FA7C46,#312C6D);color:white;border:0}
+#gameSetup{display:none}
+body.character-setup #gameSetup{display:grid}
+body.character-setup #avatarEditor{display:block!important;position:relative;top:auto;right:auto;bottom:auto;width:min(390px,calc(100vw - 36px));max-height:min(76vh,680px);z-index:25;box-shadow:none;margin:0 auto;padding:12px 0;background:transparent;border:0;overflow:auto}
+body.character-setup #avatarClose,body.character-setup #gearButton{display:none!important}
+body.character-setup #gameSetup{display:flex;flex-direction:column;justify-content:center;overflow:auto}
+body.character-setup #gameSetup .setupCard{width:min(480px,96vw);max-height:97vh;overflow:auto}
+body.character-setup #avatarEditor h2{font-size:18px}
+body.character-setup #avatarCanvas{height:205px!important}
+body.character-setup #avatarEditor .hint{font-size:10px}
+.setupActions{display:grid;gap:9px;margin-top:12px}
+#saveStatus{font-size:12px;color:#645F7A;min-height:18px}
+body.character-setup header,body.character-setup #mission,body.character-setup #settings,body.character-setup #location,body.character-setup #interact,body.character-setup #legend,body.character-setup #pad,body.character-setup #actionMobile{display:none!important}
+body.menu-open #interact,body.menu-open #pad,body.menu-open #actionMobile{display:none!important}
+@media(max-width:750px){#gearButton{top:9px;right:9px;width:44px;height:44px;font-size:23px}#gameSetup .setupCard{padding:16px!important}}
+</style>
+
+<style id="city-selection-style">
+#citySetup[hidden]{display:none!important}
+#citySetup{position:fixed;inset:0;z-index:26;background:#17152ed6;backdrop-filter:blur(10px);padding:20px;display:grid;place-items:center;overflow:auto}
+.cityPanel{width:min(920px,98vw);max-height:95vh;overflow:auto;border-radius:28px;background:#fffdf7;padding:clamp(18px,3vw,32px);box-shadow:0 22px 85px #15113f55;text-align:center}
+.cityPanel h2{font-size:clamp(24px,3vw,34px);color:#312C6D;margin:10px 0}
+.cityPanel p{color:#64607A;font-size:14px;line-height:1.55}
+.stepMark{letter-spacing:2px;color:#FA7F4B;font-size:11px;font-weight:900}
+.cityCards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:23px 0 14px}
+.cityCard{display:flex;flex-direction:column;align-items:center;gap:6px;border:3px solid #FDEADD;background:linear-gradient(155deg,#FEF9F6,#FEF9F5);border-radius:22px;padding:24px 8px;min-height:205px;color:#2E2A67;box-shadow:0 6px 0 #c9b8e554;transition:transform .15s,border-color .15s}
+.cityCard:hover{transform:translateY(-4px)}
+.cityCard.chosen{border-color:#ff9c00;background:linear-gradient(155deg,#FEF2EA,#fff4d8);box-shadow:0 6px 0 #d5a95780}
+.cityEmoji{font-size:57px;line-height:1.1}.cityCard strong{font-size:22px}.cityCard small{font-size:12px;color:#706B88}
+.cityHint{font-size:11px;color:#6F6A87}
+.cityDisclaimer{font-size:11px!important;color:#7E7995!important}
+.cityActions{display:flex;justify-content:center;gap:12px;margin-top:18px}
+.cityActions button{border-radius:14px;border:1px solid #FBD4B6;padding:13px 24px;font-weight:900;color:#312C6D;background:#FEF4EE}
+.cityActions .primary{background:linear-gradient(100deg,#FA804C,#312C6D);border:0;color:white}
+.cityPanel .quiet{background:transparent;border:0;text-decoration:underline;color:#67637D;padding:12px}
+body.city-setup #gearButton,body.city-setup #avatarEditor{display:none!important}
+@media(max-width:650px){.cityCards{grid-template-columns:1fr;gap:9px}.cityCard{min-height:0;display:grid;grid-template-columns:50px 1fr;text-align:left;padding:12px;gap:3px 10px}.cityEmoji{grid-row:span 3;font-size:39px}.cityCard strong{font-size:18px}.cityHint{font-size:10px}.cityActions{flex-direction:column}}
+</style>
+</head><body>
+<div id="loading"><div><div class="spinner"></div>Đang tải thế giới 3D…<p style="font-size:13px;opacity:.7">Phase 0 · Stable Character Mode</p></div></div>
+<div id="viewport" aria-label="Khung cảnh 3D"></div>
+<button id="gearButton" type="button" aria-label="Mở menu cài đặt" title="Cài đặt · Esc">⚙</button>
+<div id="gameMenu" hidden role="dialog" aria-modal="true" aria-label="Tạm dừng game"><div class="menuCard"><h2>⏸️ Tạm dừng</h2><p>Tiến độ được lưu trên trình duyệt đang sử dụng.</p><div id="saveStatus" role="status"></div><div class="menuActions"><button class="primary" id="menuResume">▶ Tiếp tục chơi</button><button id="menuSave">💾 Lưu tiến độ</button><button id="menuCity">🌍 Đổi thành phố</button><button id="menuGraphics">🎨 Cài đặt đồ họa</button><button id="menuLeave">← Về trang Speaking</button></div></div></div>
+<div id="gameSetup" role="dialog" aria-modal="true" aria-label="Chọn nhân vật trước khi chơi"><div class="setupCard"><div class="stepMark">BƯỚC 1 / 2 · CREATE YOUR AVATAR</div><h2>✨ Chọn nhân vật</h2><p>Đây chính là nhân vật em điều khiển trong game. Chọn ngoại hình, kiểu tóc, kính và trang phục trước khi lên đường!</p><div id="setupEditorMount"></div><div class="setupActions"><button id="setupStart" class="primary" type="button">Tiếp theo: Chọn thành phố →</button><button id="setupContinue" type="button" hidden>▶ Chơi tiếp bản đã lưu</button><button id="setupBack" type="button">← Về trang Speaking</button></div></div></div>
+
+<div id="citySetup" hidden role="dialog" aria-modal="true" aria-label="Chọn thành phố">
+ <div class="cityPanel">
+  <div class="stepMark">BƯỚC 2 / 2 · CHOOSE YOUR DESTINATION</div>
+  <h2>🌍 Em muốn khám phá đâu trước?</h2>
+  <p>Chọn thành phố để bắt đầu hành trình giao tiếp tiếng Anh của riêng em.</p>
+  <div id="cityCards" class="cityCards">
+   <button type="button" class="cityCard chosen" data-city="london" aria-pressed="true"><span class="cityEmoji">🇬🇧</span><strong>London</strong><small>United Kingdom</small><span class="cityHint">Phố cổ, xe buýt đỏ, quán café</span></button>
+   <button type="button" class="cityCard" data-city="sydney" aria-pressed="false"><span class="cityEmoji">🇦🇺</span><strong>Sydney</strong><small>Australia</small><span class="cityHint">Harbour Walk, café bên cảng</span></button>
+   <button type="button" class="cityCard" data-city="newyork" aria-pressed="false"><span class="cityEmoji">🇺🇸</span><strong>New York</strong><small>United States</small><span class="cityHint">Taxi vàng, phố Manhattan</span></button><button type="button" class="cityCard" data-city="toronto" aria-pressed="false"><span class="cityEmoji">🇨🇦</span><strong>Toronto</strong><small>Canada</small><span class="cityHint">Streetcar, Queen Street</span></button>
+  </div>
+  <p class="cityDisclaimer">Bản thử nghiệm: 4 thành phố nói tiếng Anh hiện dùng chung bố cục đường phố, với các công trình nhận diện riêng. Hội thoại café hiện dùng chung.</p>
+  <div class="cityActions"><button id="cityBack" type="button">← Chỉnh nhân vật</button><button id="cityStart" class="primary" type="button">🚀 Khám phá London</button></div>
+  <button id="cityReturn" class="quiet" type="button">Về trang Speaking</button>
+ </div>
+</div>
+<header><div class="brand"><span class="logo">✦</span><span><b>WORLDSPEAK 3D</b><small>Explore · Speak · Connect</small></span></div><span class="preview-tag">EXPLORE THE WORLD</span></header>
+<div id="location">📍 London · Neighbourhood Street</div>
+<div id="settings" class="panel"><h2>🎨 Đồ họa <button id="settingsClose" type="button" aria-label="Đóng cài đặt" style="float:right;background:transparent;border:0;font-size:20px;line-height:1;color:#312C6D">×</button></h2><div class="control"><label for="timeChoice">Ánh sáng</label><select id="timeChoice"><option value="day">☀️ Ban ngày</option><option value="dusk">🌇 Hoàng hôn</option><option value="night">🌙 Ban đêm</option></select></div><div class="control"><label for="quality">Đồ họa</label><select id="quality"><option value="auto">Tự động</option><option value="low">Low</option><option value="medium">Medium</option><option value="high">High</option></select></div><div class="control"><label>Hiệu suất</label><strong id="fps">— FPS</strong></div><button id="resetCamera" class="toggle">↺ Đặt lại góc nhìn</button>
+<button id="photoToggle" class="toggle">📷 Photo Mode (P)</button>
+<div id="debugControls"><label><input id="debugShadow" type="checkbox" checked> Shadows</label><label><input id="debugPost" type="checkbox" checked> Color grade</label><label><input id="debugWire" type="checkbox"> Wireframe</label></div>
+</div>
+<style>
+#photoPanel[hidden]{display:none!important}
+#photoPanel{position:fixed;z-index:9;top:16px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:10px;background:#fffdf8f2;border-radius:15px;padding:10px 14px;box-shadow:0 8px 24px #1e244d55}
+#photoPanel select{padding:7px;border-radius:9px;border:1px solid #FAC49A}
+body.photo-mode header,body.photo-mode #location,body.photo-mode #settings,body.photo-mode #mission,body.photo-mode #legend,body.photo-mode #interact,body.photo-mode #pad,body.photo-mode #actionMobile{display:none!important}
+#photoToggle{margin-top:8px}
+#debugControls{margin-top:8px;font-size:11px;display:grid;grid-template-columns:1fr 1fr;gap:5px}
+#debugControls label{display:flex;gap:4px;align-items:center}
+</style>
+<div id="photoPanel" hidden><strong>📷 Photo Mode</strong><select id="photoView" aria-label="Góc máy ảnh"><option value="0">Character close-up</option><option value="1">Street view</option><option value="2">Three-quarter view</option><option value="3">Wide view</option></select><button id="photoExit" class="toggle">Thoát (P)</button></div>
+<div id="mission" class="panel"><h2>☕ Visit the café</h2><p>Đi bộ đến quán cà phê có mái hiên màu cam, nhấn <b>E</b> để vào. Đây là cảnh đồ họa thử nghiệm, chưa có chấm điểm hay hội thoại AI.</p></div>
+
+<aside id="avatarEditor" hidden role="dialog" aria-modal="false" aria-labelledby="avatarEditorTitle">
+ <div class="editor-title"><h2 id="avatarEditorTitle">✨ Character Studio</h2><button type="button" id="avatarClose" aria-label="Đóng">×</button></div>
+ <canvas id="avatarCanvas" width="280" height="335" aria-label="Mô hình nhân vật có thể xoay"></canvas>
+ <div class="rotate-row"><button type="button" id="avatarRotateLeft">↶ Xoay trái</button><button type="button" id="avatarRotateRight">Xoay phải ↷</button></div>
+ <div class="avatar-fields">
+  <label>Độ tuổi<select id="avatarAge"></select></label>
+  <label>Kiểu tóc<select id="avatarHair"></select></label>
+  <label>Màu tóc<select id="avatarHairColor"></select></label>
+  <label>Gương mặt<select id="avatarFace"></select></label>
+  <label>Màu da<select id="avatarSkin"></select></label>
+  <label>Trang phục<select id="avatarOutfit"></select></label>
+  <label>Kiểu kính<select id="avatarGlasses"></select></label>
+ </div>
+ <label class="talk-test"><input type="checkbox" id="avatarExpression"> Thử biểu cảm nói chuyện</label>
+ <p class="hint">Kéo để xoay avatar. Kiểu tóc, kính, màu da và trang phục được áp dụng cho chính nhân vật em điều khiển trong game.</p>
+</aside>
+<div id="legend">WASD / phím mũi tên: Đi lại · Shift: Chạy · Kéo chuột: Xoay camera · E: Tương tác</div>
+<button id="interact" hidden>Nhấn E · Enter Café</button><section id="dialoguePanel" hidden role="dialog" aria-label="Trò chuyện tiếng Anh với barista">
+ <div class="dialogue-head"><div><strong>☕ Mia · Café Barista</strong><small>English Speaking · No tests or scores</small></div><button id="dialogueClose" type="button" aria-label="Đóng hội thoại">×</button></div>
+ <div id="npcSpeech" aria-live="polite"></div><div id="dialogueHints"></div>
+ <div id="dialogueSuggestions" aria-label="Câu gợi ý"></div>
+ <div id="dialogueWords" aria-label="Từ vựng vừa gặp"></div>
+ <div id="dialoguePrivacy" hidden><strong>🎙 Quyền riêng tư / Privacy</strong><p>Chế độ micro dùng tính năng nhận dạng giọng nói của trình duyệt. Tùy trình duyệt, lời nói có thể được xử lý bởi dịch vụ nhận dạng bên ngoài. Game không chủ động lưu hoặc tải lên âm thanh. Bạn có thể dùng nhập chữ thay thế.</p><button type="button" id="dialoguePrivacyConfirm">Đồng ý dùng micro</button><button type="button" id="dialoguePrivacyCancel">Dùng bàn phím</button></div>
+ <div class="dialogue-reply"><input id="studentReply" type="text" maxlength="300" placeholder="Say or type your answer in English..." aria-label="Trả lời tiếng Anh"><button type="button" id="dialogueMic">🎙 Nói</button><button type="button" id="dialogueSend">Gửi ↗</button></div>
+ <div class="dialogue-actions"><button type="button" id="dialogueReplay">🔊 Nghe lại</button><button type="button" id="dialogueSlow">🐢 Nói chậm</button><button type="button" id="dialogueHelp">🇻🇳 Gợi ý</button><button type="button" id="dialogueSkip">Bỏ qua →</button></div>
+ <div id="dialogueStatus" role="status"></div>
+</section>
+<div id="notice" role="status"></div>
+<div id="pad"><div id="stick"></div></div><button id="actionMobile" type="button">E · Vào</button>
+<script type="module" src="./main.js?v=20261121-avatar-city8"></script>
+
+<script src="../../../Practice/shared/smartcom-ui.js?v=20261203-interior-all01"></script>
+</body></html>

@@ -1,0 +1,21 @@
+/* Shared Writing Assistant: counters and proofreading cards. */
+.sc-wa-toolbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:9px 0 4px;padding:0 1px}
+.sc-wa-count{font-size:12px;font-weight:850;color:#312C6D;font-variant-numeric:tabular-nums}
+.sc-wa-check{appearance:none;border:1px solid #F25A52;background:#FEF1E9;color:#312C6D!important;padding:9px 13px;border-radius:9px;font:800 12px/1.3 Inter,system-ui,Arial,sans-serif;cursor:pointer;transition:background .15s,border-color .15s}
+.sc-wa-check:hover{background:#FDEADD;border-color:#F14E45}.sc-wa-check:disabled{opacity:.65;cursor:wait}
+.sc-wa-disclosure{display:block;color:#726D8A;font-size:11px;line-height:1.5;margin:0 0 11px 1px}
+.sc-wa-feedback{margin:12px 0 20px;padding:14px;border:1px solid #FCD1C8;border-radius:13px;background:#FFFBF8;font-size:13px;line-height:1.65;color:#29255C}
+.sc-wa-feedback[hidden]{display:none!important}
+.sc-wa-result-heading{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;border-bottom:1px solid #FDEADD;margin-bottom:12px;padding-bottom:8px;color:#29255B}
+.sc-wa-result-heading small{color:#76718F}
+.sc-wa-issue{background:white;border:1px solid #FDEADD;border-radius:10px;margin:9px 0;padding:11px 12px;overflow-wrap:anywhere}
+.sc-wa-issue p{margin:7px 0!important;font-size:12px}
+.sc-wa-type{display:inline-block;font-size:10px;font-weight:850;text-transform:uppercase;letter-spacing:.025em;border-radius:6px;padding:3px 8px;background:#FEF0E6;color:#312C6D}
+.sc-wa-type.spelling{background:#fff0dc;color:#a25400}.sc-wa-type.grammar{background:#FEF2EA;color:#F14D44}.sc-wa-type.punctuation{background:#E5F8F6;color:#14776D}
+.sc-wa-context{margin:8px 0 4px;color:#2B2850;font-style:italic}
+.sc-wa-context mark{background:#ffe4ac;color:#422810;border-radius:3px;padding:1px 2px}
+.sc-wa-suggestions{display:flex;align-items:center;flex-wrap:wrap;gap:7px;color:#6E6986;font-size:12px}
+.sc-wa-suggestion{font:800 12px Inter,system-ui,Arial,sans-serif;cursor:pointer;border:1px solid #F9A08E;border-radius:7px;color:#312C6D;background:#FEF1E9;padding:5px 9px}
+.sc-wa-suggestion:hover{background:#FDEADD}
+.sc-wa-warning{background:#fff6e7;color:#825012;padding:8px 10px;border-radius:8px;margin:0 0 12px}
+@media(max-width:600px){.sc-wa-toolbar{align-items:flex-start}.sc-wa-feedback{padding:10px}}

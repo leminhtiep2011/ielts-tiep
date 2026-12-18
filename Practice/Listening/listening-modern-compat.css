@@ -1,0 +1,9 @@
+/* Keep existing question, scoring, note and audio logic; align visual language with the latest Listening practice. */
+:root{--sc-listening-purple:#F14D45;--sc-listening-accent:#F15148;--sc-listening-border:#FDEADD}
+body.sc-listening-modern{background:#FEF7F2!important;color:#212036!important;font-family:Inter,system-ui,-apple-system,Segoe UI,Arial,sans-serif!important}
+body.sc-listening-modern .top,body.sc-listening-modern header.top{background:linear-gradient(105deg,#312C6D,#F14C44,#F2554D)!important;color:#fff!important;border-bottom:1px solid #F3665F!important;box-shadow:0 6px 19px rgba(49,44,109,.12)!important}
+body.sc-listening-modern .hero{background:linear-gradient(115deg,#FFFFFF,#FEF7F3 60%,#FEF0E6)!important;border:1px solid #FDEADD!important;border-radius:18px!important;box-shadow:0 10px 24px rgba(49,44,109,.055)!important;color:#2D2965!important}
+body.sc-listening-modern .paper,body.sc-listening-modern .panel,body.sc-listening-modern .audio-panel,body.sc-listening-modern .audio-box,body.sc-listening-modern .player-box,body.sc-listening-modern .question-box,body.sc-listening-modern .cam-pane,body.sc-listening-modern .cam-audio{background:#fff!important;border:1px solid var(--sc-listening-border)!important;border-radius:16px!important;box-shadow:0 8px 20px rgba(49,44,109,.05)!important}
+body.sc-listening-modern .cam-submit,body.sc-listening-modern .btn.primary,body.sc-listening-modern button.primary,body.sc-listening-modern .nav-submit{background:linear-gradient(110deg,#F14D44,#F25850)!important;color:white!important;border-radius:10px!important}
+body.sc-listening-modern input[type=range]{accent-color:#F15149}body.sc-listening-modern input[type=text],body.sc-listening-modern input.ans,body.sc-listening-modern select{border-radius:9px}
+@media(max-width:720px){body.sc-listening-modern .hero{padding:17px!important}body.sc-listening-modern .sc-learning-menu{max-width:92vw}}
